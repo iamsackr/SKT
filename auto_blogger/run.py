@@ -10,6 +10,7 @@ from pathlib import Path
 from .blogger_client import get_access_token, get_recent_post_titles, publish_post
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
+from .indexer import submit_for_indexing
 from .trends import collect_candidates, pick_best_discover_topic
 from .writer import write_humanized_article
 
@@ -125,6 +126,7 @@ def main() -> None:
         is_draft=False,
     )
     print(f"[run] Published! URL: {result.get('url')}")
+    submit_for_indexing(result.get("url", ""))
 
     history.setdefault("posts", []).append(
         {
