@@ -42,9 +42,9 @@ jobs:
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python -m auto_blogger.run --dry-run
+            python -u -m auto_blogger.run --dry-run
           else
-            python -m auto_blogger.run
+            python -u -m auto_blogger.run
           fi
 
       - name: Commit generated image and publish history

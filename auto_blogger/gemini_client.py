@@ -58,9 +58,9 @@ def generate_text(
     temperature: float = 0.8,
     response_mime_type: str = "text/plain",
     model: str = GEMINI_TEXT_MODEL,
-    max_retries: int = 3,
+    max_retries: int = 2,
 ) -> str:
-    """Call Gemini generateContent with automatic model fallback on 404."""
+    """Call Gemini generateContent with automatic model fallback on 404/429."""
     global _DISCOVERED_MODEL
     api_key = get_api_key()
 
@@ -87,17 +87,17 @@ def generate_text(
 
         for attempt in range(1, max_retries + 1):
             try:
-                resp = requests.post(url, json=payload, timeout=90)
-                if resp.status_code == 404:
-                    last_err = RuntimeError(f"Model {active_model} returned 404")
-                    print(f"[gemini] Model {active_model} not found (404), trying fallback...")
+                resp = requests.post(url, json=payload, timeout=(10, 45))
+                if resp.status_code in (404, 429):
+                    last_err = RuntimeError(f"Model {active_model} returned {resp.status_code}: {resp.text[:200]}")
+                    print(f"[gemini] Model {active_model} returned {resp.status_code}, trying next model...")
                     if idx == len(candidates_to_try) - 1:
                         discovered = _discover_text_model(api_key)
                         if discovered and discovered not in candidates_to_try:
                             candidates_to_try.append(discovered)
                     break
-                if resp.status_code in (429, 500, 502, 503, 504):
-                    time.sleep(min(30, 3 * attempt))
+                if resp.status_code in (500, 502, 503, 504):
+                    time.sleep(2 * attempt)
                     last_err = RuntimeError(f"Gemini HTTP {resp.status_code}: {resp.text[:300]}")
                     continue
                 resp.raise_for_status()
