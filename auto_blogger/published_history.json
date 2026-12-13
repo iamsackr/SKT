@@ -1,3 +1,12 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "published_at": "2026-12-13T19:13:40.768334+00:00",
+      "title": "YouTube Now Supports Spatial Video Uploads from iPhone & Vision Pro",
+      "source_title": "YouTube adds native upload support for Apple Vision Pro and iPhone MV-HEVC spatial videos - MacDailyNews",
+      "fingerprint": "fd63cff010b64aa0",
+      "url": "https://www.socialkittools.com/2026/12/youtube-now-supports-spatial-video.html",
+      "image": "auto_blogger/images/20261213-1913-youtube-now-supports-spatial-video-uploads-from-iphone-visio.jpg"
+    }
+  ]
 }
