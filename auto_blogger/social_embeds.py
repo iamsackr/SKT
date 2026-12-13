@@ -1,4 +1,4 @@
-"""Fetch real, topic-matched YouTube video & Reddit discussion embeds for articles."""
+"""Fetch ONE real, topic-matched social embed (X, YouTube, Instagram, Facebook, or Reddit)."""
 
 import html
 import re
@@ -26,12 +26,12 @@ def find_youtube_video_id(query: str) -> str | None:
         return None
 
 
-def find_reddit_thread(query: str) -> tuple[str, str] | None:
-    """Find a real Reddit discussion link via Google News RSS."""
+def _find_rss_social_item(site_domain: str, query: str) -> tuple[str, str] | None:
+    """Find a real social post/thread link via Google News RSS."""
     if not query:
         return None
     try:
-        q = urllib.parse.quote(f"site:reddit.com {query}")
+        q = urllib.parse.quote(f"site:{site_domain} {query}")
         url = f"https://news.google.com/rss/search?q={q}&hl=en-US&gl=US&ceid=US:en"
         resp = requests.get(url, headers=_HEADERS, timeout=15)
         if resp.status_code != 200:
@@ -49,11 +49,22 @@ def find_reddit_thread(query: str) -> tuple[str, str] | None:
 
 
 def build_social_embeds_html(topic_query: str) -> str:
-    """Build clean HTML with an embedded YouTube video and/or Reddit discussion."""
-    blocks = []
+    """Return ONLY ONE real embedded/featured social source (prefer X/Twitter or YouTube)."""
+    # 1. Prefer X / Twitter post if indexed
+    x_post = _find_rss_social_item("x.com", topic_query) or _find_rss_social_item("twitter.com", topic_query)
+    if x_post:
+        t_title, t_link = x_post
+        return (
+            '<div class="skt-embed-social" style="margin:24px 0;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #0f172a;border-radius:10px;">'
+            '<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:#0f172a;margin-bottom:6px;">Related Post on X (Twitter)</div>'
+            f'<a href="{html.escape(t_link, quote=True)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:600;text-decoration:none;">{html.escape(t_title, quote=True)} &rarr;</a>'
+            '</div>'
+        )
+
+    # 2. Otherwise embed real YouTube video
     vid = find_youtube_video_id(topic_query)
     if vid:
-        blocks.append(
+        return (
             '<div class="skt-embed-video" style="margin:28px 0;">'
             '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;">'
             f'<iframe src="https://www.youtube.com/embed/{vid}" title="Related YouTube Video" '
@@ -62,22 +73,27 @@ def build_social_embeds_html(topic_query: str) -> str:
             '</div></div>'
         )
 
-    reddit = find_reddit_thread(topic_query)
-    if reddit:
-        r_title, r_link = reddit
-        safe_title = html.escape(r_title, quote=True)
-        safe_link = html.escape(r_link, quote=True)
-        blocks.append(
-            '<div class="skt-embed-reddit" style="margin:22px 0;padding:14px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid #ea580c;border-radius:10px;">'
-            '<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:#ea580c;margin-bottom:4px;">Community Discussion on Reddit</div>'
-            f'<a href="{safe_link}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:600;text-decoration:none;">{safe_title} &rarr;</a>'
-            '</div>'
-        )
-    return "\n".join(blocks)
+    # 3. Otherwise fallback to 1 real Instagram, Facebook, or Reddit post
+    for domain, label, accent in [
+        ("instagram.com", "Related Post on Instagram", "#db2777"),
+        ("facebook.com", "Related Post on Facebook", "#1877f2"),
+        ("reddit.com", "Community Discussion on Reddit", "#ea580c"),
+    ]:
+        found = _find_rss_social_item(domain, topic_query)
+        if found:
+            s_title, s_link = found
+            return (
+                f'<div class="skt-embed-social" style="margin:24px 0;padding:16px 20px;background:#f8fafc;border:1px solid #e2e8f0;border-left:4px solid {accent};border-radius:10px;">'
+                f'<div style="font-size:0.78rem;font-weight:700;text-transform:uppercase;color:{accent};margin-bottom:6px;">{label}</div>'
+                f'<a href="{html.escape(s_link, quote=True)}" target="_blank" rel="noopener noreferrer" style="color:#0f172a;font-weight:600;text-decoration:none;">{html.escape(s_title, quote=True)} &rarr;</a>'
+                '</div>'
+            )
+
+    return ""
 
 
 def inject_embeds_into_html(body_html: str, topic_query: str) -> str:
-    """Insert real social embeds before the 3rd <h2> (or before FAQ / end)."""
+    """Insert ONE real social embed before the 3rd <h2> (or at end)."""
     embed_html = build_social_embeds_html(topic_query)
     if not embed_html:
         return body_html
