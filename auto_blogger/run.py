@@ -11,6 +11,7 @@ from .blogger_client import get_access_token, get_recent_post_titles, publish_po
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
 from .indexer import submit_for_indexing
+from .social_embeds import inject_embeds_into_html
 from .trends import collect_candidates, pick_best_discover_topic
 from .writer import write_humanized_article
 
@@ -77,6 +78,8 @@ def main() -> None:
     print("[run] Writing & humanizing article...")
     article = write_humanized_article(topic_plan)
     title = article["title"].strip()
+    embed_query = topic_plan.get("primary_keyword") or topic_plan.get("topic") or title
+    article["html_body"] = inject_embeds_into_html(article["html_body"], embed_query)
     slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
 
     print("[run] Generating 1200x675 Google Discover image...")
