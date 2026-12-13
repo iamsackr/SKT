@@ -7,12 +7,11 @@ from .config import BANNED_AI_PHRASES, SITE_NAME, SITE_URL, SOCIAL_KIT_TOOLS
 from .gemini_client import extract_json, generate_text
 
 _WRITER_SYSTEM = (
-    "You are a senior tech and creator-economy journalist writing for Social Kit Tools. "
-    "You follow Google Search Essentials and Helpful Content guidelines strictly: "
-    "every article must be people-first, accurate, original in analysis, and clearly useful. "
-    "Write like a real human editor: direct, specific, conversational yet authoritative, "
-    "with natural rhythm and practical examples. NEVER invent fake statistics, fake quotes, "
-    "or fake personal testing claims ('I tested this for 30 days'), and never stuff keywords."
+    "You are a veteran tech journalist writing in the crisp, punchy, analytical style of Business Insider and The Verge. "
+    "You follow Google Search Essentials and Helpful Content guidelines strictly: people-first, accurate, and genuinely useful. "
+    "Write with high human burstiness: mix sharp 6-word sentences with detailed 25-word explanations, vary paragraph lengths "
+    "(some 1-sentence paragraphs, some 3-4 sentences), use natural contractions, concrete specifics, and direct editorial voice. "
+    "NEVER use stiff academic transitions ('Moreover', 'Furthermore', 'Additionally') or AI buzzwords ('delve', 'landscape', 'robust', 'seamless', 'leverage')."
 )
 
 
@@ -71,7 +70,7 @@ Requirements:
    - Length: 1,100 to 1,450 words.
    - Structure:
      * Opening hook that gets straight to what happened and why creators/users care right now.
-     * Short "Quick Summary" callout box using <div class="skt-takeaways" style="background:rgba(139,92,246,0.08);border-left:4px solid #8b5cf6;padding:16px 20px;border-radius:8px;margin:20px 0;"> with 3-4 crisp bullet points.
+     * Short "Quick Summary" callout box using <div class="skt-takeaways" style="background:#f5f3ff;border-left:4px solid #6d28d9;padding:16px 20px;border-radius:8px;margin:20px 0;color:#0f172a;"> with 3-4 crisp bullet points.
      * 4 to 5 clear <h2> sections (plus <h3> subsections where helpful) breaking down what changed, who it affects, step-by-step practical workflow, and common mistakes to avoid.
      * A natural <h2>Frequently Asked Questions</h2> section with 3 concise Q&As.
    - Style rules:
@@ -97,13 +96,14 @@ Return valid JSON only:
     )
     article = extract_json(raw_draft)
 
-    # Stage 2: Dedicated Humanizer & Editorial Polish Pass
-    polish_prompt = f"""You are a human senior editor doing a final polish before publishing to Google Discover.
+    # Stage 2: Dedicated Humanizer & Burstiness Polish Pass
+    polish_prompt = f"""You are a senior human editor at a major tech publication doing a final de-AI rewrite before publishing.
 
-Rewrite and tighten the HTML article below so it reads 100% like an experienced human tech/creator journalist wrote it:
-- Break up any repetitive sentence starters (e.g., multiple paragraphs starting with "Additionally", "Moreover", "Furthermore", "In addition").
-- Replace stiff or generic phrasing with crisp, natural, everyday editorial English.
-- Keep all facts, headings (<h2>, <h3>), the takeaways box, internal links to socialkittools.com, and the FAQ section intact.
+Rewrite the HTML article below so it reads 100% human-written and avoids uniform AI rhythm:
+- Vary sentence and paragraph lengths noticeably (include occasional short 1-sentence paragraphs and natural parenthetical asides).
+- Eliminate ALL formal/AI transition words ("Moreover", "Furthermore", "Additionally", "Notably", "In conclusion", "It is worth noting") and buzzwords ("robust", "seamless", "leverage", "utilize", "streamline", "pivotal", "landscape", "delve").
+- Avoid repeating the same grammatical structure across consecutive paragraphs or bullet points.
+- Keep all facts, <h2>/<h3> headings, the skt-takeaways box, internal links to socialkittools.com, and the FAQ section intact.
 - Ensure ZERO banned AI clichés appear anywhere.
 - Return ONLY the polished HTML body (no markdown fences, no JSON wrapper).
 

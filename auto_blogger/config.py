@@ -119,7 +119,7 @@ SOCIAL_KIT_TOOLS = {
     ],
 }
 
-# Cliché AI phrases that must never appear in published articles
+# Cliché AI phrases & detector-trigger words that must never appear in published articles
 BANNED_AI_PHRASES = [
     "in today's fast-paced",
     "in today's digital",
@@ -139,10 +139,24 @@ BANNED_AI_PHRASES = [
     "it is worth noting",
     "in conclusion,",
     "to sum up,",
+    "in summary,",
     "revolutionize the way",
     "elevate your",
     "take your .* to the next level",
     "buckle up",
     "without further ado",
     "dive right in",
+    "moreover,",
+    "furthermore,",
+    "additionally,",
+    "pivotal",
+    "underscore",
+    "streamline",
+    "seamless",
+    "robust",
+    "leverage",
+    "utilize",
+    "foster",
+    "realm",
+    "beacon",
 ]
