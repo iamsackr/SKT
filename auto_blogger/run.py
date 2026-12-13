@@ -8,7 +8,7 @@ import os
 from pathlib import Path
 
 from .blogger_client import get_access_token, get_recent_post_titles, publish_post
-from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH
+from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
 from .trends import collect_candidates, pick_best_discover_topic
 from .writer import write_humanized_article
@@ -109,11 +109,19 @@ def main() -> None:
         print(f"[dry-run] Saved 1200x675 image: {img_path}")
         return
 
-    print("[run] Publishing to Blogger...")
+    raw_cat = (topic_plan.get("category") or "").strip()
+    matched_cat = next((c for c in MENU_CATEGORIES if c.lower() == raw_cat.lower()), "Latest Tech")
+    post_labels = ["Blog", matched_cat]
+    for lbl in topic_plan.get("labels") or []:
+        clean = (lbl or "").strip()
+        if clean and clean not in post_labels:
+            post_labels.append(clean)
+
+    print(f"[run] Publishing to Blogger (category={matched_cat}, labels={post_labels})...")
     result = publish_post(
         title=title,
         html_content=final_html,
-        labels=topic_plan.get("labels") or ["Social Media", "Trending"],
+        labels=post_labels,
         is_draft=False,
     )
     print(f"[run] Published! URL: {result.get('url')}")

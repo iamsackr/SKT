@@ -19,23 +19,40 @@ GEMINI_IMAGE_MODELS = [
 DISCOVER_IMAGE_WIDTH = 1200
 DISCOVER_IMAGE_HEIGHT = 675
 
+# Exact Blogger menu categories (every post gets "Blog" + one primary category)
+MENU_CATEGORIES = [
+    "AI Models",
+    "AI Tools",
+    "Latest Tech",
+    "Social Media",
+    "Creator Tips",
+]
+
 # Niche keywords used to filter Google Trends & score news items
 NICHE_KEYWORDS = [
+    # AI Models & AI Tools
+    "ai", "artificial intelligence", "gemini", "openai", "chatgpt", "gpt-", "claude",
+    "anthropic", "llama", "grok", "deepseek", "mistral", "sora", "veo", "midjourney",
+    "llm", "ai model", "ai agent", "ai video", "ai image", "copilot", "perplexity",
+    # Latest Tech
+    "google", "apple", "iphone", "ios", "android", "samsung", "microsoft", "windows",
+    "nvidia", "chip", "app update", "cybersecurity", "browser", "chrome", "pixel",
+    "smartphone", "tech", "software", "cloud", "meta",
+    # Social Media & Creators
     "youtube", "youtu.be", "shorts", "tiktok", "instagram", "reels",
     "facebook", "twitter", "x.com", "pinterest", "snapchat", "douyin",
     "creator", "youtuber", "influencer", "monetization", "algorithm",
     "viral", "video editing", "thumbnail", "caption", "transcript",
-    "social media", "streaming", "podcast", "content creator", "ai video",
-    "capcut", "threads", "whatsapp channel", "telegram",
+    "social media", "streaming", "podcast", "content creator", "capcut", "threads",
 ]
 
-# Targeted Google News RSS feeds for fresh, trending social media & creator news
+# Targeted Google News RSS feeds for AI models, latest tech, and social media
 GOOGLE_NEWS_RSS_FEEDS = [
-    "https://news.google.com/rss/search?q=YouTube+OR+%22YouTube+Shorts%22+update+when:2d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=TikTok+OR+Instagram+Reels+feature+update+when:2d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22AI+model%22+OR+Gemini+OR+ChatGPT+OR+Claude+OR+OpenAI+when:2d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22AI+tools%22+OR+%22AI+video%22+OR+%22AI+agent%22+release+when:2d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=latest+tech+news+Google+OR+Apple+OR+Android+OR+Nvidia+when:2d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=YouTube+OR+TikTok+OR+%22Instagram+Reels%22+update+when:2d&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=social+media+creator+monetization+algorithm+when:3d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=Pinterest+OR+Snapchat+OR+%22X+video%22+feature+when:3d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=AI+video+caption+thumbnail+creator+tools+when:3d&hl=en-US&gl=US&ceid=US:en",
 ]
 
 # Google Trends daily RSS feeds (filtered by NICHE_KEYWORDS)

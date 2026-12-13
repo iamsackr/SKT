@@ -11,6 +11,7 @@ import requests
 from .config import (
     GOOGLE_NEWS_RSS_FEEDS,
     GOOGLE_TRENDS_RSS_FEEDS,
+    MENU_CATEGORIES,
     NICHE_KEYWORDS,
     REDDIT_JSON_FEEDS,
 )
@@ -36,9 +37,14 @@ class TrendCandidate:
         return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
 
 
+_NICHE_PATTERN = re.compile(
+    r"\b(?:" + "|".join(re.escape(kw) for kw in NICHE_KEYWORDS) + r")\b",
+    re.IGNORECASE,
+)
+
+
 def _matches_niche(text: str) -> bool:
-    low = text.lower()
-    return any(kw in low for kw in NICHE_KEYWORDS)
+    return bool(_NICHE_PATTERN.search(text or ""))
 
 
 def _clean_html_text(raw: str) -> str:
@@ -65,7 +71,7 @@ def fetch_google_news_rss() -> List[TrendCandidate]:
                             source="Google News",
                             summary=desc[:400],
                             published=pub,
-                            score=3,
+                            score=5,
                         )
                     )
         except Exception as exc:
@@ -98,7 +104,7 @@ def fetch_google_trends_rss() -> List[TrendCandidate]:
                             source="Google Trends",
                             summary=(news_titles or desc)[:400],
                             published=pub,
-                            score=5,
+                            score=2,
                         )
                     )
         except Exception as exc:
@@ -172,22 +178,24 @@ def pick_best_discover_topic(candidates: List[TrendCandidate]) -> dict:
         for idx, c in enumerate(candidates[:25])
     )
 
-    prompt = f"""You are the Managing Editor for Social Kit Tools (socialkittools.com), a site offering free social media video/reel/audio/thumbnail/caption tools for YouTube, TikTok, Instagram, Facebook, X (Twitter), Pinterest, Snapchat, and Douyin.
+    categories_list = ", ".join(f'"{c}"' for c in MENU_CATEGORIES)
+    prompt = f"""You are the Managing Editor for Social Kit Tools (socialkittools.com), covering Latest Tech, AI Models, AI Tools, and Social Media Creator workflows.
 
 Below are live trending topics right now:
 {formatted}
 
-Pick the ONE topic with the highest potential to get featured in Google Discover AND rank in Google Search today, while staying genuinely relevant to social media creators, platform updates, video/audio/thumbnail workflows, or social media tools.
+Pick the ONE topic with the highest potential to get featured in Google Discover AND rank in Google Search today (prioritize breaking AI model releases, new AI tools, major tech updates, or high-impact social media/creator platform changes).
 
 Return valid JSON only with these exact keys:
 {{
   "chosen_index": 1,
   "topic": "Clear, specific topic summary",
-  "platform": "youtube|tiktok|instagram|facebook|twitter|pinterest|snapchat|douyin|general",
+  "category": "EXACTLY ONE OF: {categories_list}",
+  "platform": "ai|tech|youtube|tiktok|instagram|facebook|twitter|pinterest|snapchat|general",
   "discover_angle": "Why readers on Google Discover will click this right now (specific hook, not clickbait)",
   "primary_keyword": "main SEO search phrase",
   "secondary_keywords": ["kw1", "kw2", "kw3", "kw4"],
-  "labels": ["Label1", "Label2", "Label3"],
+  "labels": ["Exact Category Name", "Specific Subtag 1", "Specific Subtag 2"],
   "key_facts": ["fact 1 from the trend", "fact 2", "fact 3"]
 }}"""
 
