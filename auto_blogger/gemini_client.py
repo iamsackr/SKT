@@ -1,4 +1,4 @@
-"""Shared Google Gemini REST API helper."""
+"""Shared Google Gemini REST API helper with automatic model fallback."""
 
 import json
 import os
@@ -6,9 +6,10 @@ import re
 import time
 import requests
 
-from .config import GEMINI_TEXT_MODEL
+from .config import GEMINI_TEXT_FALLBACKS, GEMINI_TEXT_MODEL
 
 _BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
+_DISCOVERED_MODEL: str | None = None
 
 
 def get_api_key() -> str:
@@ -21,6 +22,35 @@ def get_api_key() -> str:
     return key
 
 
+def _discover_text_model(api_key: str) -> str | None:
+    """Query ListModels to find an available generateContent Gemini model for this key."""
+    try:
+        resp = requests.get(f"{_BASE_URL}/models?key={api_key}", timeout=20)
+        if resp.status_code != 200:
+            return None
+        models = resp.json().get("models") or []
+        flash_candidates = []
+        other_candidates = []
+        for m in models:
+            name = (m.get("name") or "").replace("models/", "")
+            methods = m.get("supportedGenerationMethods") or []
+            if "generateContent" not in methods or "gemini" not in name.lower():
+                continue
+            if "vision" in name.lower() or "image" in name.lower() or "tts" in name.lower():
+                continue
+            if "flash" in name.lower():
+                flash_candidates.append(name)
+            else:
+                other_candidates.append(name)
+        if flash_candidates:
+            return flash_candidates[-1]
+        if other_candidates:
+            return other_candidates[0]
+    except Exception:
+        pass
+    return None
+
+
 def generate_text(
     prompt: str,
     *,
@@ -30,9 +60,14 @@ def generate_text(
     model: str = GEMINI_TEXT_MODEL,
     max_retries: int = 3,
 ) -> str:
-    """Call Gemini generateContent and return the text response."""
+    """Call Gemini generateContent with automatic model fallback on 404."""
+    global _DISCOVERED_MODEL
     api_key = get_api_key()
-    url = f"{_BASE_URL}/models/{model}:generateContent?key={api_key}"
+
+    candidates_to_try = []
+    for m in [_DISCOVERED_MODEL, model, *GEMINI_TEXT_FALLBACKS]:
+        if m and m not in candidates_to_try:
+            candidates_to_try.append(m)
 
     payload: dict = {
         "contents": [{"role": "user", "parts": [{"text": prompt}]}],
@@ -45,29 +80,43 @@ def generate_text(
         payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
     last_err = None
-    for attempt in range(1, max_retries + 1):
-        try:
-            resp = requests.post(url, json=payload, timeout=90)
-            if resp.status_code in (429, 500, 502, 503, 504):
-                wait_s = min(30, 3 * attempt)
-                time.sleep(wait_s)
-                last_err = RuntimeError(f"Gemini HTTP {resp.status_code}: {resp.text[:300]}")
-                continue
-            resp.raise_for_status()
-            data = resp.json()
-            candidates = data.get("candidates") or []
-            if not candidates:
-                raise RuntimeError(f"Gemini returned no candidates: {data}")
-            parts = candidates[0].get("content", {}).get("parts") or []
-            text = "".join(p.get("text", "") for p in parts).strip()
-            if not text:
-                raise RuntimeError(f"Gemini returned empty text: {data}")
-            return text
-        except requests.RequestException as exc:
-            last_err = exc
-            time.sleep(2 * attempt)
+    idx = 0
+    while idx < len(candidates_to_try):
+        active_model = candidates_to_try[idx]
+        url = f"{_BASE_URL}/models/{active_model}:generateContent?key={api_key}"
 
-    raise RuntimeError(f"Gemini text generation failed after {max_retries} attempts: {last_err}")
+        for attempt in range(1, max_retries + 1):
+            try:
+                resp = requests.post(url, json=payload, timeout=90)
+                if resp.status_code == 404:
+                    last_err = RuntimeError(f"Model {active_model} returned 404")
+                    print(f"[gemini] Model {active_model} not found (404), trying fallback...")
+                    if idx == len(candidates_to_try) - 1:
+                        discovered = _discover_text_model(api_key)
+                        if discovered and discovered not in candidates_to_try:
+                            candidates_to_try.append(discovered)
+                    break
+                if resp.status_code in (429, 500, 502, 503, 504):
+                    time.sleep(min(30, 3 * attempt))
+                    last_err = RuntimeError(f"Gemini HTTP {resp.status_code}: {resp.text[:300]}")
+                    continue
+                resp.raise_for_status()
+                data = resp.json()
+                candidates = data.get("candidates") or []
+                if not candidates:
+                    raise RuntimeError(f"Gemini returned no candidates: {data}")
+                parts = candidates[0].get("content", {}).get("parts") or []
+                text = "".join(p.get("text", "") for p in parts).strip()
+                if not text:
+                    raise RuntimeError(f"Gemini returned empty text: {data}")
+                _DISCOVERED_MODEL = active_model
+                return text
+            except requests.RequestException as exc:
+                last_err = exc
+                time.sleep(2 * attempt)
+        idx += 1
+
+    raise RuntimeError(f"Gemini text generation failed: {last_err}")
 
 
 def extract_json(raw_text: str) -> dict:

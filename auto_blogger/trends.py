@@ -138,7 +138,7 @@ def fetch_reddit_trends() -> List[TrendCandidate]:
 
 def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> List[TrendCandidate]:
     """Gather, deduplicate, and filter trending candidates."""
-    raw = fetch_google_trends_rss() + fetch_google_news_rss() + fetch_reddit_trends()
+    raw = fetch_google_trends_rss() + fetch_google_news_rss()
     seen_fp = set(excluded_hashes)
     norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles}
     unique: List[TrendCandidate] = []
