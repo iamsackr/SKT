@@ -31,21 +31,22 @@ def _discover_text_model(api_key: str) -> str | None:
         models = resp.json().get("models") or []
         flash_candidates = []
         other_candidates = []
+        skip_terms = ("vision", "image", "tts", "audio", "embedding", "deep-research", "robotics", "computer-use")
         for m in models:
             name = (m.get("name") or "").replace("models/", "")
             methods = m.get("supportedGenerationMethods") or []
             if "generateContent" not in methods or "gemini" not in name.lower():
                 continue
-            if "vision" in name.lower() or "image" in name.lower() or "tts" in name.lower():
+            if any(t in name.lower() for t in skip_terms):
                 continue
             if "flash" in name.lower():
                 flash_candidates.append(name)
             else:
                 other_candidates.append(name)
-        if flash_candidates:
-            return flash_candidates[-1]
-        if other_candidates:
-            return other_candidates[0]
+        chosen = flash_candidates[-1] if flash_candidates else (other_candidates[0] if other_candidates else None)
+        if chosen:
+            print(f"[gemini] Discovered available model: {chosen}")
+        return chosen
     except Exception:
         pass
     return None
@@ -87,7 +88,7 @@ def generate_text(
 
         for attempt in range(1, max_retries + 1):
             try:
-                resp = requests.post(url, json=payload, timeout=(10, 45))
+                resp = requests.post(url, json=payload, timeout=(15, 120))
                 if resp.status_code in (404, 429):
                     last_err = RuntimeError(f"Model {active_model} returned {resp.status_code}: {resp.text[:200]}")
                     print(f"[gemini] Model {active_model} returned {resp.status_code}, trying next model...")
