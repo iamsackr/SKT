@@ -1,0 +1,205 @@
+"""Live trending topic discovery & Discover-potential scoring for Social Kit Tools."""
+
+import hashlib
+import json
+import re
+import xml.etree.ElementTree as ET
+from dataclasses import dataclass
+from typing import List, Set
+import requests
+
+from .config import (
+    GOOGLE_NEWS_RSS_FEEDS,
+    GOOGLE_TRENDS_RSS_FEEDS,
+    NICHE_KEYWORDS,
+    REDDIT_JSON_FEEDS,
+)
+from .gemini_client import extract_json, generate_text
+
+_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; SocialKitAutoBlogger/1.0; +https://www.socialkittools.com)"
+}
+
+
+@dataclass
+class TrendCandidate:
+    title: str
+    url: str
+    source: str
+    summary: str
+    published: str
+    score: int = 0
+
+    @property
+    def fingerprint(self) -> str:
+        norm = re.sub(r"[^a-z0-9]+", " ", self.title.lower()).strip()
+        return hashlib.sha256(norm.encode("utf-8")).hexdigest()[:16]
+
+
+def _matches_niche(text: str) -> bool:
+    low = text.lower()
+    return any(kw in low for kw in NICHE_KEYWORDS)
+
+
+def _clean_html_text(raw: str) -> str:
+    return re.sub(r"<[^>]+>", " ", raw or "").strip()
+
+
+def fetch_google_news_rss() -> List[TrendCandidate]:
+    items: List[TrendCandidate] = []
+    for feed_url in GOOGLE_NEWS_RSS_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers=_HEADERS, timeout=20)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            for item in root.findall("./channel/item")[:12]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                desc = _clean_html_text(item.findtext("description") or "")
+                if title and link:
+                    items.append(
+                        TrendCandidate(
+                            title=title,
+                            url=link,
+                            source="Google News",
+                            summary=desc[:400],
+                            published=pub,
+                            score=3,
+                        )
+                    )
+        except Exception as exc:
+            print(f"[trends] Google News RSS warning ({feed_url[:50]}): {exc}")
+    return items
+
+
+def fetch_google_trends_rss() -> List[TrendCandidate]:
+    items: List[TrendCandidate] = []
+    for feed_url in GOOGLE_TRENDS_RSS_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers=_HEADERS, timeout=20)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            for item in root.findall("./channel/item")[:25]:
+                title = (item.findtext("title") or "").strip()
+                link = (item.findtext("link") or "").strip()
+                pub = (item.findtext("pubDate") or "").strip()
+                desc = _clean_html_text(item.findtext("description") or "")
+                # Also inspect ht:news_item_title if present
+                news_titles = " ".join(
+                    (el.text or "") for el in item.iter() if el.tag.endswith("news_item_title")
+                )
+                combined = f"{title} {desc} {news_titles}"
+                if title and _matches_niche(combined):
+                    items.append(
+                        TrendCandidate(
+                            title=title,
+                            url=link,
+                            source="Google Trends",
+                            summary=(news_titles or desc)[:400],
+                            published=pub,
+                            score=5,
+                        )
+                    )
+        except Exception as exc:
+            print(f"[trends] Google Trends RSS warning ({feed_url}): {exc}")
+    return items
+
+
+def fetch_reddit_trends() -> List[TrendCandidate]:
+    items: List[TrendCandidate] = []
+    for feed_url in REDDIT_JSON_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers=_HEADERS, timeout=20)
+            resp.raise_for_status()
+            children = resp.json().get("data", {}).get("children", [])
+            for child in children[:10]:
+                post = child.get("data", {})
+                if post.get("stickied"):
+                    continue
+                title = (post.get("title") or "").strip()
+                ups = int(post.get("ups") or 0)
+                if not title or ups < 15:
+                    continue
+                items.append(
+                    TrendCandidate(
+                        title=title,
+                        url=f"https://www.reddit.com{post.get('permalink', '')}",
+                        source=f"Reddit r/{post.get('subreddit', 'social')}",
+                        summary=(post.get("selftext") or "")[:350],
+                        published="",
+                        score=2 if ups < 100 else 4,
+                    )
+                )
+        except Exception as exc:
+            print(f"[trends] Reddit warning ({feed_url}): {exc}")
+    return items
+
+
+def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> List[TrendCandidate]:
+    """Gather, deduplicate, and filter trending candidates."""
+    raw = fetch_google_trends_rss() + fetch_google_news_rss() + fetch_reddit_trends()
+    seen_fp = set(excluded_hashes)
+    norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles}
+    unique: List[TrendCandidate] = []
+
+    for c in raw:
+        fp = c.fingerprint
+        norm = re.sub(r"[^a-z0-9]+", " ", c.title.lower()).strip()
+        if fp in seen_fp or norm in norm_excluded:
+            continue
+        # Fuzzy word-overlap check against recently published titles
+        c_words = set(norm.split())
+        if len(c_words) >= 4 and any(
+            len(c_words & set(ex.split())) / max(1, len(c_words)) >= 0.65
+            for ex in norm_excluded if ex
+        ):
+            continue
+        seen_fp.add(fp)
+        unique.append(c)
+
+    unique.sort(key=lambda x: x.score, reverse=True)
+    return unique[:35]
+
+
+def pick_best_discover_topic(candidates: List[TrendCandidate]) -> dict:
+    """Use Gemini to pick the single best trending topic for Google Discover & Search."""
+    if not candidates:
+        raise RuntimeError("No fresh trending candidates found across RSS/Reddit feeds.")
+
+    formatted = "\n".join(
+        f"{idx + 1}. [{c.source}] {c.title} — {c.summary[:180]}"
+        for idx, c in enumerate(candidates[:25])
+    )
+
+    prompt = f"""You are the Managing Editor for Social Kit Tools (socialkittools.com), a site offering free social media video/reel/audio/thumbnail/caption tools for YouTube, TikTok, Instagram, Facebook, X (Twitter), Pinterest, Snapchat, and Douyin.
+
+Below are live trending topics right now:
+{formatted}
+
+Pick the ONE topic with the highest potential to get featured in Google Discover AND rank in Google Search today, while staying genuinely relevant to social media creators, platform updates, video/audio/thumbnail workflows, or social media tools.
+
+Return valid JSON only with these exact keys:
+{{
+  "chosen_index": 1,
+  "topic": "Clear, specific topic summary",
+  "platform": "youtube|tiktok|instagram|facebook|twitter|pinterest|snapchat|douyin|general",
+  "discover_angle": "Why readers on Google Discover will click this right now (specific hook, not clickbait)",
+  "primary_keyword": "main SEO search phrase",
+  "secondary_keywords": ["kw1", "kw2", "kw3", "kw4"],
+  "labels": ["Label1", "Label2", "Label3"],
+  "key_facts": ["fact 1 from the trend", "fact 2", "fact 3"]
+}}"""
+
+    raw = generate_text(
+        prompt,
+        temperature=0.4,
+        response_mime_type="application/json",
+    )
+    choice = extract_json(raw)
+    idx = max(0, min(len(candidates) - 1, int(choice.get("chosen_index", 1)) - 1))
+    picked = candidates[idx]
+    choice["source_title"] = picked.title
+    choice["source_url"] = picked.url
+    choice["fingerprint"] = picked.fingerprint
+    return choice

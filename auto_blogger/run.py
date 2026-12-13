@@ -1,0 +1,134 @@
+"""Main orchestrator: Trend -> Humanized Article -> 1200x675 Image -> Blogger Publish."""
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+from pathlib import Path
+
+from .blogger_client import get_access_token, get_recent_post_titles, publish_post
+from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH
+from .image_gen import build_public_image_url, generate_discover_image, slugify
+from .trends import collect_candidates, pick_best_discover_topic
+from .writer import write_humanized_article
+
+_PKG_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _PKG_DIR.parent
+_HISTORY_FILE = _PKG_DIR / "published_history.json"
+_IMAGES_DIR = _PKG_DIR / "images"
+
+
+def _load_history() -> dict:
+    if _HISTORY_FILE.is_file():
+        try:
+            return json.loads(_HISTORY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"posts": []}
+
+
+def _save_history(history: dict) -> None:
+    history["posts"] = history.get("posts", [])[-300:]
+    _HISTORY_FILE.write_text(json.dumps(history, indent=2), encoding="utf-8")
+
+
+def _wrap_post_html(image_url: str, image_alt: str, search_desc: str, body_html: str) -> str:
+    safe_alt = html.escape(image_alt or "Social media creator update", quote=True)
+    safe_url = html.escape(image_url, quote=True)
+    safe_desc = html.escape(search_desc or "", quote=True)
+    hero_block = (
+        f'<figure class="discover-hero" style="margin:0 0 22px 0;">'
+        f'<img src="{safe_url}" alt="{safe_alt}" width="{DISCOVER_IMAGE_WIDTH}" '
+        f'height="{DISCOVER_IMAGE_HEIGHT}" loading="eager" fetchpriority="high" '
+        f'style="width:100%;max-width:100%;height:auto;border-radius:12px;display:block;" />'
+        f"</figure>\n"
+    )
+    meta_comment = f"<!-- summary: {safe_desc} -->\n" if safe_desc else ""
+    return f"{meta_comment}{hero_block}{body_html}"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Auto-publish trending Discover articles to Blogger.")
+    parser.add_argument("--dry-run", action="store_true", help="Generate article & image locally without posting.")
+    args = parser.parse_args()
+
+    history = _load_history()
+    past_posts = history.get("posts", [])
+    excluded_titles = {p.get("title", "") for p in past_posts} | {p.get("source_title", "") for p in past_posts}
+    excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
+
+    # Also check live Blogger recent posts when credentials are available
+    if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
+        try:
+            token = get_access_token()
+            excluded_titles.update(get_recent_post_titles(os.environ["BLOGGER_BLOG_ID"], token))
+        except Exception as exc:
+            print(f"[run] Could not fetch recent Blogger titles (continuing with local history): {exc}")
+
+    print("[run] Fetching live trending topics...")
+    candidates = collect_candidates(excluded_titles, excluded_hashes)
+    print(f"[run] Found {len(candidates)} fresh niche candidates.")
+
+    topic_plan = pick_best_discover_topic(candidates)
+    print(f"[run] Selected topic: {topic_plan.get('topic')} (platform={topic_plan.get('platform')})")
+
+    print("[run] Writing & humanizing article...")
+    article = write_humanized_article(topic_plan)
+    title = article["title"].strip()
+    slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
+
+    print("[run] Generating 1200x675 Google Discover image...")
+    img_path = generate_discover_image(
+        article.get("image_prompt") or title,
+        slug=slug,
+        platform=topic_plan.get("platform", "general"),
+        out_dir=_IMAGES_DIR,
+    )
+    rel_img = img_path.relative_to(_REPO_ROOT).as_posix()
+    public_img_url = build_public_image_url(rel_img)
+    final_html = _wrap_post_html(
+        image_url=public_img_url if not args.dry_run else img_path.name,
+        image_alt=article.get("image_alt") or title,
+        search_desc=article.get("search_description") or "",
+        body_html=article["html_body"],
+    )
+
+    if args.dry_run:
+        preview_dir = _PKG_DIR / "preview"
+        preview_dir.mkdir(parents=True, exist_ok=True)
+        preview_html = preview_dir / f"{slug}.html"
+        preview_html.write_text(
+            f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title></head>"
+            f"<body style='max-width:780px;margin:40px auto;font-family:system-ui,sans-serif;line-height:1.7;'>"
+            f"<h1>{html.escape(title)}</h1>{final_html}</body></html>",
+            encoding="utf-8",
+        )
+        print(f"[dry-run] Saved preview HTML: {preview_html}")
+        print(f"[dry-run] Saved 1200x675 image: {img_path}")
+        return
+
+    print("[run] Publishing to Blogger...")
+    result = publish_post(
+        title=title,
+        html_content=final_html,
+        labels=topic_plan.get("labels") or ["Social Media", "Trending"],
+        is_draft=False,
+    )
+    print(f"[run] Published! URL: {result.get('url')}")
+
+    history.setdefault("posts", []).append(
+        {
+            "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "title": title,
+            "source_title": topic_plan.get("source_title", ""),
+            "fingerprint": topic_plan.get("fingerprint", ""),
+            "url": result.get("url", ""),
+            "image": rel_img,
+        }
+    )
+    _save_history(history)
+
+
+if __name__ == "__main__":
+    main()

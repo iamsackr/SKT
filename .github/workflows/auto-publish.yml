@@ -1,0 +1,59 @@
+name: Auto-Publish Trending Blogger Articles
+
+on:
+  schedule:
+    # 10 posts per day, 1 every 2 hours (00:00 to 18:00 UTC = 05:30 to 23:30 IST)
+    - cron: "0 0,2,4,6,8,10,12,14,16,18 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without publishing to Blogger (preview only)"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+permissions:
+  contents: write
+
+jobs:
+  publish-article:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install auto_blogger dependencies
+        run: pip install -r auto_blogger/requirements.txt
+
+      - name: Run auto-blogger pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python -m auto_blogger.run --dry-run
+          else
+            python -m auto_blogger.run
+          fi
+
+      - name: Commit generated image and publish history
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add auto_blogger/images auto_blogger/published_history.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: publish trending article & 1200x675 image"
+            git push
+          fi
