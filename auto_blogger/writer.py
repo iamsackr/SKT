@@ -8,9 +8,11 @@ from .gemini_client import extract_json, generate_text
 
 _WRITER_SYSTEM = (
     "You are a senior tech and creator-economy journalist writing for Social Kit Tools. "
-    "You write like a real human editor: direct, specific, conversational yet authoritative, "
-    "with natural rhythm (short punchy sentences mixed with deeper explanations), practical "
-    "examples, and zero generic AI filler. Never invent fake statistics or fake personal anecdotes."
+    "You follow Google Search Essentials and Helpful Content guidelines strictly: "
+    "every article must be people-first, accurate, original in analysis, and clearly useful. "
+    "Write like a real human editor: direct, specific, conversational yet authoritative, "
+    "with natural rhythm and practical examples. NEVER invent fake statistics, fake quotes, "
+    "or fake personal testing claims ('I tested this for 30 days'), and never stuff keywords."
 )
 
 
@@ -47,6 +49,7 @@ def write_humanized_article(topic_plan: dict) -> dict:
 
 Topic: {topic_plan.get('topic')}
 Source Headline: {topic_plan.get('source_title')}
+Source Reference URL: {topic_plan.get('source_url')}
 Discover Angle: {topic_plan.get('discover_angle')}
 Primary Keyword: {topic_plan.get('primary_keyword')}
 Secondary Keywords: {', '.join(topic_plan.get('secondary_keywords') or [])}
@@ -56,6 +59,11 @@ Key Facts:
 Relevant {SITE_NAME} ({SITE_URL}) tools you can naturally mention where genuinely useful (link 1–2 of them naturally inside the body, never spammy):
 {tools_text}
 
+Google Quality & Helpful Content Rules (CRITICAL):
+- People-first & original value: don't just rehash the headline — explain *why* this update matters, *who* it affects (creators, editors, social media managers, viewers), and exact actionable steps they can take today.
+- Accuracy & transparency: only state facts supported by the topic/facts above. When referencing the breaking report, naturally mention or cite the source context (without fabricating quotes or stats).
+- No spam / clickbait: natural keyword usage only (no stuffing), honest headline that delivers on its promise.
+
 Requirements:
 1. Title: 52–72 characters, specific, intriguing for Google Discover, includes the core topic naturally, NO ALL CAPS, NO clickbait lies.
 2. Search Description: 135–155 characters summarizing the value clearly.
@@ -64,13 +72,13 @@ Requirements:
    - Structure:
      * Opening hook that gets straight to what happened and why creators/users care right now.
      * Short "Quick Summary" callout box using <div class="skt-takeaways" style="background:rgba(139,92,246,0.08);border-left:4px solid #8b5cf6;padding:16px 20px;border-radius:8px;margin:20px 0;"> with 3-4 crisp bullet points.
-     * 4 to 5 clear <h2> sections (plus <h3> subsections where helpful) breaking down what changed, how it affects creators/viewers, step-by-step practical workflow, and common mistakes to avoid.
+     * 4 to 5 clear <h2> sections (plus <h3> subsections where helpful) breaking down what changed, who it affects, step-by-step practical workflow, and common mistakes to avoid.
      * A natural <h2>Frequently Asked Questions</h2> section with 3 concise Q&As.
    - Style rules:
      * Vary sentence length. Use contractions ("don't", "it's", "you'll") naturally.
      * Be concrete and specific. Explain *how* and *why*, not vague fluff.
      * STRICTLY AVOID AI clichés: never use "in today's fast-paced", "delve into", "game-changer", "tapestry", "testament to", "unlock the power", "navigating the landscape", "whether you're a seasoned", "it's worth noting", "in conclusion", "buckle up", "dive right in", "elevate your".
-4. Image Prompt: A clean, vivid, photorealistic editorial scene description (16:9, NO text/words/letters inside the image) for a 1200x675 Google Discover cover image.
+4. Image Prompt: A concrete, vivid, photorealistic editorial scene description (16:9, NO text/words/letters inside the image) tailored specifically to this exact article's subject (e.g., "creator filming vertical video on smartphone with ring light in modern desk studio" or "person reviewing video analytics on laptop").
 
 Return valid JSON only:
 {{

@@ -84,6 +84,7 @@ def main() -> None:
         slug=slug,
         platform=topic_plan.get("platform", "general"),
         out_dir=_IMAGES_DIR,
+        title=title,
     )
     rel_img = img_path.relative_to(_REPO_ROOT).as_posix()
     public_img_url = build_public_image_url(rel_img)
