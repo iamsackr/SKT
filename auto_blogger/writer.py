@@ -280,3 +280,39 @@ ARTICLE:
     article["has_source"] = has_source
     article["reference_text"] = source_text
     return article
+
+
+def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
+    """Rewrite an article in fresh, original human prose to fix quality_gate issues."""
+    html = article.get("html_body", "")
+    reference = article.get("reference_text", "")
+    reasons_str = "\n- ".join(reasons)
+    rewrite_prompt = f"""You are a senior human tech editor. The article draft below was flagged by our quality check for:
+- {reasons_str}
+
+Rewrite the HTML body completely in your own fresh, original, human words so that:
+1. ZERO 8-word phrases are copied from the REFERENCE text (paraphrase everything naturally from scratch).
+2. Every single issue listed above is completely fixed.
+3. All facts, numbers, and dates remain strictly grounded in the REFERENCE, and the final Source: <a ...> line is preserved.
+4. Keep the tone plain, engaging, and human (no em dashes, no AI buzzwords).
+
+Return ONLY the rewritten HTML body (no markdown fences).
+
+REFERENCE:
+{reference[:5000]}
+
+CURRENT HTML:
+{html}"""
+
+    rewritten = _strip_fences(
+        generate_text(
+            rewrite_prompt,
+            system_instruction=_WRITER_SYSTEM,
+            temperature=0.75,
+            response_mime_type="text/plain",
+        )
+    )
+    if rewritten:
+        article["html_body"] = rewritten
+        article["style_problems_left"] = _style_problems(rewritten)
+    return article

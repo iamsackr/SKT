@@ -14,7 +14,7 @@ from .indexer import submit_for_indexing
 from .quality_gate import evaluate as evaluate_quality
 from .social_embeds import inject_embeds_into_html
 from .trends import collect_candidates, pick_best_discover_topic
-from .writer import TopicSkipped, write_humanized_article
+from .writer import TopicSkipped, rewrite_to_pass_gate, write_humanized_article
 
 _PKG_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _PKG_DIR.parent
@@ -94,6 +94,14 @@ def main() -> None:
 
         verdict = evaluate_quality(article, published_titles=list(excluded_titles))
         print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
+        for rw in range(1, 3):
+            if verdict["decision"] == "publish":
+                break
+            print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
+            article = rewrite_to_pass_gate(article, verdict["reasons"])
+            verdict = evaluate_quality(article, published_titles=list(excluded_titles))
+            print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+
         if verdict["decision"] == "publish":
             chosen_plan = topic_plan
             chosen_article = article
