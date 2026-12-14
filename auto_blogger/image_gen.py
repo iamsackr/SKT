@@ -94,25 +94,139 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
     """Free topic-specific 1200x675 AI editorial image (no API key required)."""
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16)
     encoded = urllib.parse.quote(
-        f"{prompt}, Wired magazine editorial cover photography, bold focal subject, dramatic studio lighting, vivid colors, crisp 8k detail, 16:9, strictly no text, no watermark, no logo"
+        f"{prompt}, Wired magazine editorial cover photography, bold focal subject, dramatic studio lighting, vivid colors, crisp 8k detail, 16:9, no watermarks, no garbled text"
     )
-    url = (
-        f"https://image.pollinations.ai/prompt/{encoded}"
-        f"?width={DISCOVER_IMAGE_WIDTH}&height={DISCOVER_IMAGE_HEIGHT + 40}&model=flux&enhance=true&nologo=true&seed={seed}"
-    )
-    try:
-        resp = requests.get(url, timeout=(10, 60))
-        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
-            # Crop bottom 40px strip to ensure zero corner badges/watermarks
-            raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
-            if raw_img.height > 400:
-                raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
-            buf = io.BytesIO()
-            raw_img.save(buf, format="JPEG", quality=92)
-            return buf.getvalue()
-    except Exception as exc:
-        print(f"[image_gen] Pollinations fallback warning: {exc}")
+    for model in ("flux", "turbo"):
+        url = (
+            f"https://image.pollinations.ai/prompt/{encoded}"
+            f"?width={DISCOVER_IMAGE_WIDTH}&height={DISCOVER_IMAGE_HEIGHT + 40}&model={model}&enhance=true&nologo=true&seed={seed}"
+        )
+        try:
+            resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 45))
+            if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
+                raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+                if raw_img.height > 400:
+                    raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
+                buf = io.BytesIO()
+                raw_img.save(buf, format="JPEG", quality=92)
+                return buf.getvalue()
+        except Exception as exc:
+            print(f"[image_gen] Pollinations ({model}) fallback warning: {exc}")
     return None
+
+
+_BRAND_CONFIG = [
+    ("whatsapp", "WhatsApp", ((8, 28, 22), (37, 211, 102), (18, 140, 126))),
+    ("chatgpt", "ChatGPT", ((12, 24, 24), (16, 163, 127), (52, 211, 153))),
+    ("openai", "OpenAI", ((12, 20, 30), (16, 163, 127), (56, 189, 248))),
+    ("gpt-", "ChatGPT", ((12, 24, 24), (16, 163, 127), (52, 211, 153))),
+    ("gemini", "Gemini_(chatbot)", ((15, 18, 42), (66, 133, 244), (168, 85, 247))),
+    ("youtube", "YouTube", ((24, 12, 18), (255, 0, 0), (220, 38, 38))),
+    ("instagram", "Instagram", ((32, 12, 34), (236, 72, 153), (245, 158, 11))),
+    ("tiktok", "TikTok", ((10, 16, 28), (0, 242, 234), (255, 0, 80))),
+    ("facebook", "Facebook", ((12, 22, 44), (24, 119, 242), (59, 130, 246))),
+    ("snapchat", "Snapchat", ((28, 26, 10), (255, 252, 0), (245, 158, 11))),
+    ("claude", "Claude_(language_model)", ((28, 20, 14), (217, 119, 87), (245, 158, 11))),
+    ("anthropic", "Anthropic", ((28, 20, 14), (217, 119, 87), (245, 158, 11))),
+    ("nvidia", "Nvidia", ((12, 24, 14), (118, 185, 0), (34, 197, 94))),
+    ("apple", "Apple_Inc.", ((18, 20, 26), (148, 163, 184), (56, 189, 248))),
+    ("microsoft", "Microsoft", ((14, 22, 36), (0, 164, 239), (127, 186, 0))),
+    ("google", "Google", ((16, 22, 38), (66, 133, 244), (52, 168, 83))),
+    ("meta ", "Meta_Platforms", ((12, 22, 44), (0, 129, 251), (56, 189, 248))),
+    ("reddit", "Reddit", ((30, 14, 12), (255, 69, 0), (251, 146, 60))),
+    ("telegram", "Telegram_(software)", ((10, 22, 36), (38, 165, 228), (56, 189, 248))),
+    ("discord", "Discord", ((18, 18, 42), (88, 101, 242), (139, 92, 246))),
+    ("twitter", "Twitter", ((12, 16, 24), (56, 189, 248), (148, 163, 184))),
+]
+
+
+def _detect_brand_theme(text: str):
+    low = f" {(text or '').lower()} "
+    for key, wiki_page, palette in _BRAND_CONFIG:
+        if key in low:
+            return wiki_page, palette
+    return None, ((15, 23, 42), (139, 92, 246), (56, 189, 248))
+
+
+def _compose_brand_studio_banner(logo_img: Image.Image, palette: tuple) -> bytes:
+    """Place a transparent/square brand mark onto a clean 1200x675 studio backdrop."""
+    bg, c1, c2 = palette
+    canvas = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (*bg, 255))
+    glow = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
+    draw = ImageDraw.Draw(glow)
+    draw.ellipse((240, 20, 960, 655), fill=(*c1, 110))
+    draw.ellipse((420, 140, 1080, 740), fill=(*c2, 75))
+    glow = glow.filter(ImageFilter.GaussianBlur(radius=65))
+    canvas = Image.alpha_composite(canvas, glow)
+
+    # Subtle glass badge behind dark/transparent logos so both dark & light marks pop cleanly
+    badge_size = 330
+    bx = (DISCOVER_IMAGE_WIDTH - badge_size) // 2
+    by = (DISCOVER_IMAGE_HEIGHT - badge_size) // 2
+    badge_draw = ImageDraw.Draw(canvas)
+    badge_draw.rounded_rectangle(
+        (bx, by, bx + badge_size, by + badge_size),
+        radius=56,
+        fill=(255, 255, 255, 242),
+        outline=(255, 255, 255, 255),
+        width=3,
+    )
+
+    mark = logo_img.convert("RGBA")
+    mark.thumbnail((220, 220), Image.Resampling.LANCZOS)
+    mx = (DISCOVER_IMAGE_WIDTH - mark.width) // 2
+    my = (DISCOVER_IMAGE_HEIGHT - mark.height) // 2
+    canvas.paste(mark, (mx, my), mark)
+
+    buf = io.BytesIO()
+    canvas.convert("RGB").save(buf, format="JPEG", quality=92)
+    return buf.getvalue()
+
+
+def _try_wikipedia_topic_image(title: str, prompt: str) -> bytes | None:
+    """Fetch a topic-matched photo or brand visual from Wikipedia/Wikimedia Commons."""
+    headers = {"User-Agent": "SocialKitToolsBot/1.0 (https://www.socialkittools.com)"}
+    wiki_page, palette = _detect_brand_theme(f"{title} {prompt}")
+    if not wiki_page:
+        try:
+            sr = requests.get(
+                "https://en.wikipedia.org/w/api.php",
+                params={"action": "query", "list": "search", "srsearch": title, "srlimit": 1, "format": "json"},
+                headers=headers,
+                timeout=10,
+            )
+            hits = sr.json().get("query", {}).get("search") or []
+            if hits:
+                wiki_page = hits[0]["title"].replace(" ", "_")
+        except Exception:
+            return None
+    if not wiki_page:
+        return None
+
+    try:
+        summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(wiki_page)}"
+        resp = requests.get(summary_url, headers=headers, timeout=10)
+        if resp.status_code != 200:
+            return None
+        data = resp.json()
+        img_url = (data.get("originalimage") or {}).get("source") or (data.get("thumbnail") or {}).get("source")
+        if not img_url:
+            return None
+        img_resp = requests.get(img_url, headers=headers, timeout=15)
+        if img_resp.status_code != 200 or len(img_resp.content) < 3000:
+            return None
+
+        raw_img = Image.open(io.BytesIO(img_resp.content))
+        is_svg_or_alpha = ".svg" in img_url.lower() or raw_img.mode in ("RGBA", "LA", "P")
+        if not is_svg_or_alpha and raw_img.width >= 600 and (raw_img.width / max(1, raw_img.height)) >= 1.2:
+            fitted = _fit_discover_1200x675(raw_img)
+            buf = io.BytesIO()
+            fitted.save(buf, format="JPEG", quality=92)
+            return buf.getvalue()
+        return _compose_brand_studio_banner(raw_img, palette)
+    except Exception as exc:
+        print(f"[image_gen] Wikipedia topic image skipped: {exc}")
+        return None
 
 
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -133,13 +247,15 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
 
 def _fallback_editorial_cover(title: str, platform: str) -> Image.Image:
     """Create a crisp 1200x675 editorial title card if all AI image APIs fail."""
+    bg, c1, c2 = _detect_brand_theme(f"{title} {platform}")[1]
     palettes = {
         "youtube": ((18, 12, 30), (220, 38, 38), (139, 92, 246)),
         "tiktok": ((10, 16, 28), (0, 210, 211), (255, 45, 85)),
         "instagram": ((28, 12, 36), (236, 72, 153), (245, 158, 11)),
         "twitter": ((10, 18, 34), (56, 189, 248), (99, 102, 241)),
     }
-    bg, c1, c2 = palettes.get((platform or "").lower(), ((15, 23, 42), (139, 92, 246), (56, 189, 248)))
+    if (platform or "").lower() in palettes and bg == (15, 23, 42):
+        bg, c1, c2 = palettes[(platform or "").lower()]
     img = Image.new("RGB", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), bg)
     overlay = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
@@ -177,7 +293,7 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
     img_bytes = None
     full_prompt = (
         f"{prompt}. High-resolution editorial photography, crisp lighting, "
-        "16:9 widescreen composition, strictly no text, no watermarks, no logos."
+        "16:9 widescreen composition, no watermarks, no garbled text."
     )
 
     # Tier 1: Gemini Imagen / Image models on user's API key
@@ -200,6 +316,12 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
         img_bytes = _try_pollinations_image(combined_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated topic-specific 1200x675 image via Pollinations.")
+
+    # Tier 3: Topic-matched Wikipedia/Wikimedia brand or editorial visual
+    if not img_bytes:
+        img_bytes = _try_wikipedia_topic_image(title, prompt)
+        if img_bytes:
+            print("[image_gen] Generated topic-matched 1200x675 visual via Wikipedia/Wikimedia.")
 
     if img_bytes:
         try:
