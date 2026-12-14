@@ -192,6 +192,7 @@ FORMAT: write this as {fmt['brief']}
 LENGTH: {low_words} to {high_words} words. Shorter is fine if the material is thin. Never pad.
 
 RULES
+- Paraphrase EVERYTHING in your own fresh, original words. NEVER copy sentences or 8-word phrases from SOURCE TEXT.
 - Use only facts from the source text and key facts. Do not invent numbers, benchmarks, prices, quotes, names or dates.
 - Never describe a future event as if it already happened. Compare every date to today's date ({today}).
 - Name where information comes from in the text (for example "according to the company's announcement"). Do not write "reports say" without saying whose.
@@ -229,13 +230,19 @@ Return valid JSON only:
     if not html:
         raise TopicSkipped("Draft came back without an article body.")
 
-    # Pass 2: fact-check against the source
+    # Pass 2: combined fact-check + style cleanup (single call to save Gemini quota)
+    problems = _style_problems(html)
+    problems_block = (
+        "\nAlso fix these style issues by rewriting the sentences that contain them:\n- " + "\n- ".join(problems)
+        if problems
+        else ""
+    )
     check_prompt = f"""You are a careful fact-checking editor. Today's date is {today}.
 
 Compare the ARTICLE to the REFERENCE. Remove or soften every claim, number, date, quote or
-named detail that the REFERENCE does not support. Fix any sentence that describes a future
-event as already happened. Where you remove something, make sure the paragraph still reads
-naturally. Keep the HTML structure, links and the final Source line. Do not add new facts.
+named detail that the REFERENCE does not support, and paraphrase any phrasing that closely
+mirrors the REFERENCE. Fix any sentence that describes a future event as already happened.{problems_block}
+Keep the HTML structure, links and the final Source line. Do not add new facts.
 Return ONLY the corrected HTML, with no markdown fences.
 
 REFERENCE:
@@ -247,32 +254,10 @@ ARTICLE:
         generate_text(
             check_prompt,
             system_instruction=_WRITER_SYSTEM,
-            temperature=0.3,
+            temperature=0.4,
             response_mime_type="text/plain",
         )
     ) or html
-
-    # Pass 3: deterministic style check with targeted sentence rewrites (up to 2 tries).
-    for _ in range(2):
-        problems = _style_problems(html)
-        if not problems:
-            break
-        fix_prompt = (
-            "Fix ONLY these problems in the HTML below by rewriting the entire sentences that "
-            "contain them (do not just swap in synonyms). Do not change facts, links, headings "
-            "or the final Source line. Return ONLY the HTML.\n\n"
-            "PROBLEMS:\n- " + "\n- ".join(problems) + "\n\nHTML:\n" + html
-        )
-        fixed = _strip_fences(
-            generate_text(
-                fix_prompt,
-                system_instruction=_WRITER_SYSTEM,
-                temperature=0.5,
-                response_mime_type="text/plain",
-            )
-        )
-        if fixed:
-            html = fixed
 
     article["html_body"] = html
     article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()

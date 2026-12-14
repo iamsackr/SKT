@@ -22,12 +22,12 @@ def get_api_key() -> str:
     return key
 
 
-def _discover_text_model(api_key: str) -> str | None:
-    """Query ListModels to find an available generateContent Gemini model for this key."""
+def _discover_text_models(api_key: str) -> list[str]:
+    """Query ListModels to find all available generateContent Gemini models for this key."""
     try:
         resp = requests.get(f"{_BASE_URL}/models?key={api_key}", timeout=20)
         if resp.status_code != 200:
-            return None
+            return []
         models = resp.json().get("models") or []
         flash_candidates = []
         other_candidates = []
@@ -43,13 +43,12 @@ def _discover_text_model(api_key: str) -> str | None:
                 flash_candidates.append(name)
             else:
                 other_candidates.append(name)
-        chosen = flash_candidates[-1] if flash_candidates else (other_candidates[0] if other_candidates else None)
-        if chosen:
-            print(f"[gemini] Discovered available model: {chosen}")
-        return chosen
+        ordered = list(reversed(flash_candidates)) + other_candidates
+        if ordered:
+            print(f"[gemini] Discovered available models: {ordered[:4]}")
+        return ordered
     except Exception:
-        pass
-    return None
+        return []
 
 
 def generate_text(
@@ -61,7 +60,7 @@ def generate_text(
     model: str = GEMINI_TEXT_MODEL,
     max_retries: int = 2,
 ) -> str:
-    """Call Gemini generateContent with automatic model fallback on 404/429."""
+    """Call Gemini generateContent with automatic model fallback & 429 backoff."""
     global _DISCOVERED_MODEL
     api_key = get_api_key()
 
@@ -81,6 +80,7 @@ def generate_text(
         payload["systemInstruction"] = {"parts": [{"text": system_instruction}]}
 
     last_err = None
+    discovered_added = False
     idx = 0
     while idx < len(candidates_to_try):
         active_model = candidates_to_try[idx]
@@ -89,13 +89,27 @@ def generate_text(
         for attempt in range(1, max_retries + 1):
             try:
                 resp = requests.post(url, json=payload, timeout=(15, 120))
-                if resp.status_code in (404, 429):
-                    last_err = RuntimeError(f"Model {active_model} returned {resp.status_code}: {resp.text[:200]}")
-                    print(f"[gemini] Model {active_model} returned {resp.status_code}, trying next model...")
-                    if idx == len(candidates_to_try) - 1:
-                        discovered = _discover_text_model(api_key)
-                        if discovered and discovered not in candidates_to_try:
-                            candidates_to_try.append(discovered)
+                if resp.status_code == 404:
+                    last_err = RuntimeError(f"Model {active_model} returned 404")
+                    print(f"[gemini] Model {active_model} returned 404, trying next model...")
+                    if not discovered_added:
+                        discovered_added = True
+                        for dm in _discover_text_models(api_key):
+                            if dm not in candidates_to_try:
+                                candidates_to_try.append(dm)
+                    break
+                if resp.status_code == 429:
+                    last_err = RuntimeError(f"Model {active_model} returned 429: {resp.text[:200]}")
+                    if not discovered_added:
+                        discovered_added = True
+                        for dm in _discover_text_models(api_key):
+                            if dm not in candidates_to_try:
+                                candidates_to_try.append(dm)
+                    if attempt == 1:
+                        print(f"[gemini] Model {active_model} hit 429, waiting 15s before next attempt...")
+                        time.sleep(15)
+                        continue
+                    print(f"[gemini] Model {active_model} still 429, switching model...")
                     break
                 if resp.status_code in (500, 502, 503, 504):
                     time.sleep(2 * attempt)
