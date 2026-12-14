@@ -65,6 +65,7 @@ def _try_imagen_predict(prompt: str, model: str, api_key: str) -> bytes | None:
     }
     resp = requests.post(url, json=payload, timeout=60)
     if resp.status_code != 200:
+        print(f"[image_gen] {model} returned {resp.status_code}")
         return None
     preds = resp.json().get("predictions") or []
     if preds and preds[0].get("bytesBase64Encoded"):
@@ -74,24 +75,54 @@ def _try_imagen_predict(prompt: str, model: str, api_key: str) -> bytes | None:
 
 def _try_gemini_flash_image(prompt: str, model: str, api_key: str) -> bytes | None:
     url = f"{_BASE_URL}/models/{model}:generateContent?key={api_key}"
-    payload = {
-        "contents": [{"parts": [{"text": f"Create a wide 16:9 editorial photograph, no text or words: {prompt}"}]}],
-        "generationConfig": {"responseModalities": ["IMAGE"]},
-    }
-    resp = requests.post(url, json=payload, timeout=60)
-    if resp.status_code != 200:
+    configs = [
+        {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9"}},
+        {"responseModalities": ["TEXT", "IMAGE"]},
+        {"responseModalities": ["IMAGE"]},
+    ]
+    for gen_cfg in configs:
+        payload = {
+            "contents": [{"parts": [{"text": f"Create a wide 16:9 high-resolution editorial photograph: {prompt}"}]}],
+            "generationConfig": gen_cfg,
+        }
+        resp = requests.post(url, json=payload, timeout=60)
+        if resp.status_code == 200:
+            candidates = resp.json().get("candidates") or []
+            for cand in candidates:
+                for part in cand.get("content", {}).get("parts") or []:
+                    inline = part.get("inlineData") or {}
+                    if inline.get("data"):
+                        return base64.b64decode(inline["data"])
+            return None
+        if resp.status_code != 400:
+            print(f"[image_gen] {model} returned {resp.status_code}")
+            return None
+    return None
+
+
+def _try_huggingface_image(prompt: str) -> bytes | None:
+    """Optional Tier: Hugging Face Inference API if HF_TOKEN is configured."""
+    token = (os.environ.get("HF_TOKEN") or "").strip()
+    if not token:
         return None
-    candidates = resp.json().get("candidates") or []
-    for cand in candidates:
-        for part in cand.get("content", {}).get("parts") or []:
-            inline = part.get("inlineData") or {}
-            if inline.get("data"):
-                return base64.b64decode(inline["data"])
+    url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
+    try:
+        resp = requests.post(
+            url,
+            headers={"Authorization": f"Bearer {token}"},
+            json={"inputs": f"{prompt}, wide 16:9 editorial photography, 8k, no watermarks"},
+            timeout=60,
+        )
+        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
+            return resp.content
+    except Exception as exc:
+        print(f"[image_gen] HuggingFace image skipped: {exc}")
     return None
 
 
 def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
-    """Free topic-specific 1200x675 AI editorial image (no API key required)."""
+    """Free original topic-specific Full HD 1920x1080 AI editorial image."""
+    import time as _time
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16)
     encoded = urllib.parse.quote(
         f"{prompt}, Wired magazine editorial cover photography, bold focal subject, dramatic studio lighting, vivid colors, crisp 8k detail, 16:9, no watermarks, no garbled text"
@@ -101,17 +132,23 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
             f"https://image.pollinations.ai/prompt/{encoded}"
             f"?width={DISCOVER_IMAGE_WIDTH}&height={DISCOVER_IMAGE_HEIGHT + 40}&model={model}&enhance=true&nologo=true&seed={seed}"
         )
-        try:
-            resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 45))
-            if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
-                raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
-                if raw_img.height > 400:
-                    raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
-                buf = io.BytesIO()
-                raw_img.save(buf, format="JPEG", quality=92)
-                return buf.getvalue()
-        except Exception as exc:
-            print(f"[image_gen] Pollinations ({model}) fallback warning: {exc}")
+        for attempt in range(2):
+            try:
+                resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 50))
+                if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
+                    raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+                    if raw_img.height > 400:
+                        raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
+                    buf = io.BytesIO()
+                    raw_img.save(buf, format="JPEG", quality=92)
+                    return buf.getvalue()
+                if resp.status_code in (429, 502, 503, 504) and attempt == 0:
+                    _time.sleep(2)
+                    continue
+                break
+            except Exception as exc:
+                print(f"[image_gen] Pollinations ({model}) fallback warning: {exc}")
+                break
     return None
 
 
@@ -148,87 +185,6 @@ def _detect_brand_theme(text: str):
     return None, ((15, 23, 42), (139, 92, 246), (56, 189, 248))
 
 
-def _compose_brand_studio_banner(logo_img: Image.Image, palette: tuple) -> bytes:
-    """Place a transparent/square brand mark onto a clean 1200x675 studio backdrop."""
-    bg, c1, c2 = palette
-    canvas = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (*bg, 255))
-    glow = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(glow)
-    draw.ellipse((240, 20, 960, 655), fill=(*c1, 110))
-    draw.ellipse((420, 140, 1080, 740), fill=(*c2, 75))
-    glow = glow.filter(ImageFilter.GaussianBlur(radius=65))
-    canvas = Image.alpha_composite(canvas, glow)
-
-    # Subtle glass badge behind dark/transparent logos so both dark & light marks pop cleanly
-    badge_size = 330
-    bx = (DISCOVER_IMAGE_WIDTH - badge_size) // 2
-    by = (DISCOVER_IMAGE_HEIGHT - badge_size) // 2
-    badge_draw = ImageDraw.Draw(canvas)
-    badge_draw.rounded_rectangle(
-        (bx, by, bx + badge_size, by + badge_size),
-        radius=56,
-        fill=(255, 255, 255, 242),
-        outline=(255, 255, 255, 255),
-        width=3,
-    )
-
-    mark = logo_img.convert("RGBA")
-    mark.thumbnail((220, 220), Image.Resampling.LANCZOS)
-    mx = (DISCOVER_IMAGE_WIDTH - mark.width) // 2
-    my = (DISCOVER_IMAGE_HEIGHT - mark.height) // 2
-    canvas.paste(mark, (mx, my), mark)
-
-    buf = io.BytesIO()
-    canvas.convert("RGB").save(buf, format="JPEG", quality=92)
-    return buf.getvalue()
-
-
-def _try_wikipedia_topic_image(title: str, prompt: str) -> bytes | None:
-    """Fetch a topic-matched photo or brand visual from Wikipedia/Wikimedia Commons."""
-    headers = {"User-Agent": "SocialKitToolsBot/1.0 (https://www.socialkittools.com)"}
-    wiki_page, palette = _detect_brand_theme(f"{title} {prompt}")
-    if not wiki_page:
-        try:
-            sr = requests.get(
-                "https://en.wikipedia.org/w/api.php",
-                params={"action": "query", "list": "search", "srsearch": title, "srlimit": 1, "format": "json"},
-                headers=headers,
-                timeout=10,
-            )
-            hits = sr.json().get("query", {}).get("search") or []
-            if hits:
-                wiki_page = hits[0]["title"].replace(" ", "_")
-        except Exception:
-            return None
-    if not wiki_page:
-        return None
-
-    try:
-        summary_url = f"https://en.wikipedia.org/api/rest_v1/page/summary/{urllib.parse.quote(wiki_page)}"
-        resp = requests.get(summary_url, headers=headers, timeout=10)
-        if resp.status_code != 200:
-            return None
-        data = resp.json()
-        img_url = (data.get("originalimage") or {}).get("source") or (data.get("thumbnail") or {}).get("source")
-        if not img_url:
-            return None
-        img_resp = requests.get(img_url, headers=headers, timeout=15)
-        if img_resp.status_code != 200 or len(img_resp.content) < 3000:
-            return None
-
-        raw_img = Image.open(io.BytesIO(img_resp.content))
-        is_svg_or_alpha = ".svg" in img_url.lower() or raw_img.mode in ("RGBA", "LA", "P")
-        if not is_svg_or_alpha and raw_img.width >= 600 and (raw_img.width / max(1, raw_img.height)) >= 1.2:
-            fitted = _fit_discover_1200x675(raw_img)
-            buf = io.BytesIO()
-            fitted.save(buf, format="JPEG", quality=92)
-            return buf.getvalue()
-        return _compose_brand_studio_banner(raw_img, palette)
-    except Exception as exc:
-        print(f"[image_gen] Wikipedia topic image skipped: {exc}")
-        return None
-
-
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -245,43 +201,37 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
     return ImageFont.load_default()
 
 
-def _fallback_editorial_cover(title: str, platform: str) -> Image.Image:
-    """Create a crisp 1200x675 editorial title card if all AI image APIs fail."""
+def _fallback_editorial_cover(title: str, platform: str, slug: str = "") -> Image.Image:
+    """Create a unique 1920x1080 procedural abstract editorial artwork (no copied assets)."""
+    import random as _random
     bg, c1, c2 = _detect_brand_theme(f"{title} {platform}")[1]
-    palettes = {
-        "youtube": ((18, 12, 30), (220, 38, 38), (139, 92, 246)),
-        "tiktok": ((10, 16, 28), (0, 210, 211), (255, 45, 85)),
-        "instagram": ((28, 12, 36), (236, 72, 153), (245, 158, 11)),
-        "twitter": ((10, 18, 34), (56, 189, 248), (99, 102, 241)),
-    }
-    if (platform or "").lower() in palettes and bg == (15, 23, 42):
-        bg, c1, c2 = palettes[(platform or "").lower()]
+    rng = _random.Random(hashlib.sha256((slug or title or platform).encode("utf-8")).hexdigest())
+
     img = Image.new("RGB", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), bg)
     overlay = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
     draw = ImageDraw.Draw(overlay)
-    draw.ellipse((-120, -140, 580, 560), fill=(*c1, 115))
-    draw.ellipse((680, 180, 1360, 860), fill=(*c2, 115))
-    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=45))
+    for _ in range(5):
+        cx = rng.randint(100, DISCOVER_IMAGE_WIDTH - 100)
+        cy = rng.randint(80, DISCOVER_IMAGE_HEIGHT - 80)
+        rx = rng.randint(220, 560)
+        ry = rng.randint(180, 460)
+        col = c1 if rng.random() < 0.5 else c2
+        draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(*col, rng.randint(60, 125)))
+    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=90))
     img = Image.alpha_composite(img.convert("RGBA"), overlay)
 
-    card_draw = ImageDraw.Draw(img)
-    card_draw.rounded_rectangle((70, 70, 1130, 605), radius=28, fill=(15, 18, 32, 205), outline=(255, 255, 255, 55), width=2)
+    # Unique geometric focal rings & nodes per article
+    geo = ImageDraw.Draw(img)
+    fx = rng.randint(620, 1300)
+    fy = rng.randint(340, 740)
+    for r in (160, 270, 390):
+        geo.ellipse((fx - r, fy - r, fx + r, fy + r), outline=(255, 255, 255, 42), width=3)
+    pts = [(rng.randint(180, DISCOVER_IMAGE_WIDTH - 180), rng.randint(140, DISCOVER_IMAGE_HEIGHT - 140)) for _ in range(7)]
+    for i in range(len(pts) - 1):
+        geo.line((pts[i], pts[i + 1]), fill=(*c2, 110), width=3)
+    for px, py in pts:
+        geo.ellipse((px - 12, py - 12, px + 12, py + 12), fill=(255, 255, 255, 200), outline=(*c1, 255), width=4)
 
-    badge_font = _load_font(26, bold=True)
-    title_font = _load_font(54, bold=True)
-    footer_font = _load_font(24, bold=False)
-
-    badge_label = f"  {(platform or 'CREATOR').upper()} UPDATE  "
-    card_draw.rounded_rectangle((115, 120, 380, 170), radius=14, fill=(*c1, 235))
-    card_draw.text((130, 130), badge_label, font=badge_font, fill=(255, 255, 255, 255))
-
-    wrapped = textwrap.wrap(title or "Social Media Creator Update", width=34)[:3]
-    y = 215
-    for line in wrapped:
-        card_draw.text((115, y), line, font=title_font, fill=(248, 250, 252, 255))
-        y += 72
-
-    card_draw.text((115, 525), "Social Kit Tools  •  socialkittools.com", font=footer_font, fill=(186, 196, 214, 230))
     return img.convert("RGB")
 
 
@@ -310,28 +260,28 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
     except Exception as exc:
         print(f"[image_gen] Gemini image generation skipped: {exc}")
 
-    # Tier 2: Free topic-specific Pollinations 1200x675 editorial image
+    # Tier 2: Free topic-specific Pollinations Full HD 1920x1080 AI image
     if not img_bytes:
         combined_prompt = f"{title}: {prompt}" if title and title.lower() not in (prompt or "").lower() else (prompt or title)
         img_bytes = _try_pollinations_image(combined_prompt, slug)
         if img_bytes:
-            print("[image_gen] Generated topic-specific 1200x675 image via Pollinations.")
+            print("[image_gen] Generated original Full HD 1920x1080 image via Pollinations.")
 
-    # Tier 3: Topic-matched Wikipedia/Wikimedia brand or editorial visual
+    # Tier 3: Optional Hugging Face FLUX.1-schnell if HF_TOKEN is set
     if not img_bytes:
-        img_bytes = _try_wikipedia_topic_image(title, prompt)
+        img_bytes = _try_huggingface_image(full_prompt)
         if img_bytes:
-            print("[image_gen] Generated topic-matched 1200x675 visual via Wikipedia/Wikimedia.")
+            print("[image_gen] Generated original image via Hugging Face FLUX.")
 
     if img_bytes:
         try:
             img = Image.open(io.BytesIO(img_bytes))
             img = _fit_discover_1200x675(img)
         except Exception:
-            img = _fallback_editorial_cover(title or prompt, platform)
+            img = _fallback_editorial_cover(title or prompt, platform, slug)
     else:
-        print("[image_gen] Using Pillow editorial title card fallback.")
-        img = _fallback_editorial_cover(title or prompt, platform)
+        print("[image_gen] Using procedural Full HD abstract editorial fallback.")
+        img = _fallback_editorial_cover(title or prompt, platform, slug)
 
     img.save(out_path, format="JPEG", quality=90, optimize=True)
     return out_path

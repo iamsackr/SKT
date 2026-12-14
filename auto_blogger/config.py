@@ -11,13 +11,14 @@ GEMINI_TEXT_FALLBACKS = [
     "gemini-2.0-flash",
 ]
 GEMINI_IMAGE_MODELS = [
-    "imagen-3.0-generate-002",
+    "gemini-2.5-flash-image",
     "gemini-2.0-flash-exp-image-generation",
+    "imagen-3.0-generate-002",
 ]
 
-# Google Discover image dimensions (minimum 1200px wide, 16:9 ratio)
-DISCOVER_IMAGE_WIDTH = 1200
-DISCOVER_IMAGE_HEIGHT = 675
+# Full HD 16:9 Google Discover image dimensions (1920x1080)
+DISCOVER_IMAGE_WIDTH = 1920
+DISCOVER_IMAGE_HEIGHT = 1080
 
 # Exact Blogger menu categories (every post gets "Blog" + one primary category)
 MENU_CATEGORIES = [
