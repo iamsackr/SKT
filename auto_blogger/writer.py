@@ -77,7 +77,7 @@ Requirements:
      * Vary sentence length. Use contractions ("don't", "it's", "you'll") naturally.
      * Be concrete and specific. Explain *how* and *why*, not vague fluff.
      * STRICTLY AVOID AI clichés: never use "in today's fast-paced", "delve into", "game-changer", "tapestry", "testament to", "unlock the power", "navigating the landscape", "whether you're a seasoned", "it's worth noting", "in conclusion", "buckle up", "dive right in", "elevate your".
-4. Image Prompt: A high-CTR, magazine-grade 16:9 editorial photography scene (like Wired or The Verge) tailored directly to this exact article's subject — bold central focal point, rich cinematic lighting, shallow depth of field, vivid contrast, NO boring empty walls, NO text/letters/watermarks inside the image.
+4. Image Prompt: A high-CTR, magazine-grade 16:9 editorial photo/3D render (like Wired or The Verge) that explicitly depicts the exact subject/product/brand of this article (for example: if about ChatGPT, show a smartphone or laptop screen displaying a glowing ChatGPT AI chat interface; if about a new AI model, show a futuristic glowing neural AI core or model benchmark visualization; if about Apple/iPhone, show a sleek iPhone in studio lighting; if about YouTube/TikTok, show a creator filming with a studio camera/ring light). Bold central focal point, dramatic lighting, vivid contrast, NO boring empty walls, NO watermarks.
 
 Return valid JSON only:
 {{

@@ -196,7 +196,8 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
 
     # Tier 2: Free topic-specific Pollinations 1200x675 editorial image
     if not img_bytes:
-        img_bytes = _try_pollinations_image(prompt or title, slug)
+        combined_prompt = f"{title}: {prompt}" if title and title.lower() not in (prompt or "").lower() else (prompt or title)
+        img_bytes = _try_pollinations_image(combined_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated topic-specific 1200x675 image via Pollinations.")
 
