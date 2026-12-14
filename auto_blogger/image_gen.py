@@ -94,16 +94,22 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
     """Free topic-specific 1200x675 AI editorial image (no API key required)."""
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16)
     encoded = urllib.parse.quote(
-        f"{prompt}, editorial tech photography, crisp studio lighting, modern creator setup, 16:9, no text, no watermark"
+        f"{prompt}, Wired magazine editorial cover photography, bold focal subject, dramatic studio lighting, vivid colors, crisp 8k detail, 16:9, strictly no text, no watermark, no logo"
     )
     url = (
         f"https://image.pollinations.ai/prompt/{encoded}"
-        f"?width={DISCOVER_IMAGE_WIDTH}&height={DISCOVER_IMAGE_HEIGHT}&nologo=true&seed={seed}"
+        f"?width={DISCOVER_IMAGE_WIDTH}&height={DISCOVER_IMAGE_HEIGHT + 40}&model=flux&enhance=true&nologo=true&seed={seed}"
     )
     try:
-        resp = requests.get(url, timeout=(10, 45))
-        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/"):
-            return resp.content
+        resp = requests.get(url, timeout=(10, 60))
+        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
+            # Crop bottom 40px strip to ensure zero corner badges/watermarks
+            raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
+            if raw_img.height > 400:
+                raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
+            buf = io.BytesIO()
+            raw_img.save(buf, format="JPEG", quality=92)
+            return buf.getvalue()
     except Exception as exc:
         print(f"[image_gen] Pollinations fallback warning: {exc}")
     return None
