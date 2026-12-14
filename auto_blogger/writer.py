@@ -259,6 +259,10 @@ ARTICLE:
         )
     ) or html
 
+    if "source:" not in html.lower() and topic_plan.get("source_url"):
+        src_title = topic_plan.get("source_title") or "Official Source"
+        html += f'\n<p><strong>Source:</strong> <a href="{topic_plan.get("source_url")}" rel="nofollow noopener" target="_blank">{src_title}</a></p>'
+
     article["html_body"] = html
     article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()
     article["style_problems_left"] = _style_problems(html)

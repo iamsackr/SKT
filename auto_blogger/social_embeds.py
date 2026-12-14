@@ -54,14 +54,15 @@ def find_twitter_embed_html(query: str) -> str | None:
 
 
 def build_social_embeds_html(topic_query: str) -> str:
-    """Return ONE real visual embed (official Tweet widget or playable YouTube player)."""
+    """Return real visual embeds (official Tweet widget AND playable YouTube player)."""
+    blocks = []
     tweet_html = find_twitter_embed_html(topic_query)
     if tweet_html:
-        return tweet_html
+        blocks.append(tweet_html)
 
     vid = find_youtube_video_id(topic_query)
     if vid:
-        return (
+        blocks.append(
             '<div class="skt-embed-video" style="margin:28px 0;">'
             '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;">'
             f'<iframe src="https://www.youtube.com/embed/{vid}" title="Related YouTube Video" '
@@ -69,7 +70,7 @@ def build_social_embeds_html(topic_query: str) -> str:
             'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
             '</div></div>'
         )
-    return ""
+    return "\n".join(blocks)
 
 
 def inject_embeds_into_html(body_html: str, topic_query: str) -> str:
