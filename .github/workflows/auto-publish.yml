@@ -2,8 +2,8 @@ name: Auto-Publish Trending Blogger Articles
 
 on:
   schedule:
-    # 10 posts per day, 1 every 2 hours (00:00 to 18:00 UTC = 05:30 to 23:30 IST)
-    - cron: "0 0,2,4,6,8,10,12,14,16,18 * * *"
+    # 10 posts per day, 1 every 2 hours (offset to :17 to avoid GitHub's :00 UTC queue spike)
+    - cron: "17 0,2,4,6,8,10,12,14,16,18 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
