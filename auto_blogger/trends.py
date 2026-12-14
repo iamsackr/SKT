@@ -221,23 +221,29 @@ def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> 
     return unique[:35]
 
 
-def pick_best_discover_topic(candidates: List[TrendCandidate]) -> dict:
+def pick_best_discover_topic(candidates: List[TrendCandidate], target_category: str = "") -> dict:
     """Use Gemini to pick the single best trending topic for Google Discover & Search."""
     if not candidates:
         raise RuntimeError("No fresh trending candidates found across RSS/Reddit feeds.")
 
     formatted = "\n".join(
         f"{idx + 1}. [{c.source}] {c.title} — {c.summary[:180]}"
-        for idx, c in enumerate(candidates[:25])
+        for idx, c in enumerate(candidates[:30])
     )
 
     categories_list = ", ".join(f'"{c}"' for c in MENU_CATEGORIES)
-    prompt = f"""You are the Managing Editor for Social Kit Tools (socialkittools.com), covering Latest Tech, AI Models, AI Tools, and Social Media Creator workflows.
+    cat_hint = (
+        f'\nIMPORTANT CATEGORY ROTATION: For this run, strongly prefer a story that naturally fits "{target_category}" '
+        f'(unless no candidate in the list fits "{target_category}" well).\n'
+        if target_category
+        else ""
+    )
+    prompt = f"""You are the Managing Editor for Social Kit Tools (socialkittools.com), covering Latest Tech, AI Models, AI Tools, Social Media, and Creator Tips.
 
 Below are live trending topics right now:
 {formatted}
-
-Pick the ONE topic with the highest potential to get featured in Google Discover AND rank in Google Search today (prioritize breaking AI model releases, new AI tools, major tech updates, or high-impact social media/creator platform changes).
+{cat_hint}
+Pick the ONE topic with the highest potential to get featured in Google Discover AND rank in Google Search today.
 
 Return valid JSON only with these exact keys:
 {{

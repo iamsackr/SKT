@@ -54,6 +54,9 @@ DIRECT_TECH_RSS_FEEDS = [
     "https://www.androidauthority.com/feed/",
     "https://www.engadget.com/rss.xml",
     "https://9to5mac.com/feed/",
+    "https://www.socialmediaexaminer.com/feed/",
+    "https://buffer.com/resources/rss/",
+    "https://blog.youtube/rss/",
 ]
 
 # Targeted Google News RSS feeds for AI models, latest tech, and social media

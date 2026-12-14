@@ -75,6 +75,18 @@ def main() -> None:
     # Prioritize direct publisher URLs so full source text is available for grounding
     candidates.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
 
+    # Rotate evenly across all 5 MENU_CATEGORIES (least-recently-published first)
+    recent_cats = [p.get("category") for p in past_posts if p.get("category") in MENU_CATEGORIES]
+    target_category = min(
+        MENU_CATEGORIES,
+        key=lambda c: recent_cats[::-1].index(c) if c in recent_cats else 9999,
+    )
+    # Pick the category that hasn't been published for the longest time
+    if recent_cats:
+        last_seen = {c: len(recent_cats) - 1 - idx for idx, c in enumerate(recent_cats[::-1])}
+        target_category = min(MENU_CATEGORIES, key=lambda c: last_seen.get(c, -1))
+    print(f"[run] Target category for rotation: {target_category}")
+
     chosen_plan = None
     chosen_article = None
     max_attempts = min(5, len(candidates))
@@ -82,7 +94,7 @@ def main() -> None:
     for attempt in range(1, max_attempts + 1):
         if not candidates:
             break
-        topic_plan = pick_best_discover_topic(candidates)
+        topic_plan = pick_best_discover_topic(candidates, target_category=target_category)
         print(f"[run] Attempt {attempt}/{max_attempts}: {topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})")
 
         try:
@@ -170,6 +182,7 @@ def main() -> None:
         {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "title": title,
+            "category": matched_cat,
             "source_title": chosen_plan.get("source_title", ""),
             "fingerprint": chosen_plan.get("fingerprint", ""),
             "url": result.get("url", ""),
