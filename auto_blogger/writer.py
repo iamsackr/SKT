@@ -1,7 +1,14 @@
-"""Source-grounded editorial writer.
+"""Source-grounded editorial writer for Social Kit Tools.
 
-Pipeline: fetch real source text -> draft (rotating format) -> fact-check against
-the source -> deterministic style check with targeted rewrites.
+Pipeline:
+1. Fetch readable source text.
+2. Draft a useful, naturally written article.
+3. Fact-check and edit the draft against the source.
+4. Run deterministic style checks.
+
+This module improves editorial quality. It cannot guarantee human authorship or
+a particular AI-detector score. Review facts and legal/medical/financial claims
+before publication.
 """
 
 import random
@@ -16,41 +23,49 @@ from .gemini_client import extract_json, generate_text
 
 
 class TopicSkipped(Exception):
-    """Raised when there isn't enough reliable material to write an honest article."""
+    """Raised when there is not enough reliable material for an accurate article."""
 
 
 _WRITER_SYSTEM = (
-    "You are an experienced tech blogger. You write plainly and accurately, the way a "
-    "knowledgeable person explains the news to a friend. You follow Google's people-first "
-    "content guidelines. You do not chase rhythm or drama: no stacks of one-line paragraphs, "
-    "no punchy slogans. Use contractions naturally and be specific. "
-    "You only state facts that appear in the source material you are given. If something is "
-    "unknown or unconfirmed, you say so plainly instead of guessing. "
-    "Never use stiff transitions ('Moreover', 'Furthermore', 'Additionally') or buzzwords "
-    "('delve', 'landscape', 'robust', 'seamless', 'leverage')."
+    "You are a careful technology-news editor writing for a general audience. "
+    "Write in plain, direct English. Sound like a knowledgeable editor explaining "
+    "what happened, not like a marketing writer or a press release. "
+    "Use varied but natural sentence lengths. Prefer concrete details to abstract "
+    "commentary. Use contractions only when they fit naturally. "
+    "Do not add personal experiences, testing claims, quotes, or observations that "
+    "were not supplied. Do not invent facts. Attribute claims and allegations to "
+    "the source that made them. State uncertainty plainly. "
+    "Avoid inflated vocabulary, stock transitions, dramatic one-line paragraphs, "
+    "and generic conclusions."
 )
 
-# Rotated per article so posts don't all share one template.
+# These are editorial structures, not rigid templates. A format is selected only
+# when it fits the source material.
 _FORMATS = [
     {
         "name": "news report",
-        "brief": "a tight news report: lead with what happened, then context, then what is still unknown. No FAQ, no how-to steps.",
-        "words": (500, 800),
-    },
-    {
-        "name": "analysis",
-        "brief": "an analysis with one clear argument and one honest counterpoint, written as flowing prose under a few h2 headings.",
-        "words": (700, 1000),
+        "brief": (
+            "Write a straightforward news report. Lead with the development, explain "
+            "the important details, add necessary context, and state what remains unknown."
+        ),
+        "words": (400, 750),
     },
     {
         "name": "explainer",
-        "brief": "an explainer that answers the two or three questions a curious reader would actually ask about this news, each under its own h2.",
-        "words": (700, 1000),
+        "brief": (
+            "Write an explainer that answers the most useful reader questions raised "
+            "by this development. Use a few descriptive section headings."
+        ),
+        "words": (450, 800),
     },
     {
-        "name": "comparison",
-        "brief": "a comparison against the previous version or a competitor, using only comparisons supported by the source. If the source has none, write a news report instead.",
-        "words": (600, 900),
+        "name": "news analysis",
+        "brief": (
+            "Write a restrained news analysis. Explain why the development matters, "
+            "but clearly separate reported facts from interpretation. Include a relevant "
+            "counterpoint only if the source supports one."
+        ),
+        "words": (450, 800),
     },
 ]
 
@@ -68,39 +83,64 @@ _EXTRA_BANNED = [
     r"what this means for you",
 ]
 
-_MAX_SHORT_PARAGRAPHS = 2
+_MAX_SHORT_PARAGRAPHS = 3
 _SHORT_PARAGRAPH_WORDS = 8
 
 
 def _select_internal_tools(platform: str) -> List[Tuple[str, str]]:
-    """Return tool links only when the topic is genuinely about that platform."""
+    """Return up to two relevant internal links for the named platform."""
     key = (platform or "").lower().strip()
     return SOCIAL_KIT_TOOLS.get(key, [])[:2]
 
 
-def _fetch_source_text(url: str, limit: int = 6000) -> str:
-    """Fetch readable article text. Returns '' on failure."""
+def _fetch_source_text(url: str, limit: int = 10000) -> str:
+    """Fetch readable source text. Return an empty string if retrieval fails."""
     if not url:
         return ""
+
     try:
         try:
             import trafilatura
 
-            downloaded = trafilatura.fetch_url(url) or ""
-            text = trafilatura.extract(downloaded) or ""
-            if text:
-                return text[:limit]
+            downloaded = trafilatura.fetch_url(url)
+            if downloaded:
+                extracted = trafilatura.extract(
+                    downloaded,
+                    include_comments=False,
+                    include_tables=True,
+                    favor_precision=True,
+                )
+                if extracted and len(extracted.strip()) >= 500:
+                    return extracted.strip()[:limit]
         except ImportError:
             pass
-        resp = requests.get(
+        except Exception:
+            # Fall back to requests if extraction fails.
+            pass
+
+        response = requests.get(
             url,
-            timeout=12,
-            headers={"User-Agent": "Mozilla/5.0 (compatible; SocialKitBot/1.0)"},
+            timeout=15,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (compatible; SocialKitToolsEditorialBot/1.0)"
+                )
+            },
         )
-        if resp.status_code != 200:
-            return ""
-        raw = re.sub(r"(?is)<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", resp.text)
+        response.raise_for_status()
+
+        raw = response.text
+        raw = re.sub(
+            r"(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>",
+            " ",
+            raw,
+        )
+        raw = re.sub(r"(?i)<br\s*/?>", "\n", raw)
+        raw = re.sub(r"(?i)</(p|div|h[1-6]|li|blockquote)>", "\n", raw)
         raw = re.sub(r"<[^>]+>", " ", raw)
+        raw = re.sub(r"&nbsp;", " ", raw, flags=re.I)
+        raw = re.sub(r"&amp;", "&", raw, flags=re.I)
+        raw = re.sub(r"&quot;", '"', raw, flags=re.I)
         raw = re.sub(r"\s+", " ", raw).strip()
         return raw[:limit]
     except Exception:
@@ -108,200 +148,340 @@ def _fetch_source_text(url: str, limit: int = 6000) -> str:
 
 
 def _normalize(text: str) -> str:
-    """Strip tags and normalise apostrophes/dashes so pattern checks actually match."""
-    text = re.sub(r"<[^>]+>", " ", text)
+    """Normalize text before applying style checks."""
+    text = re.sub(r"<[^>]+>", " ", text or "")
     text = (
         text.replace("\u2019", "'")
         .replace("\u2018", "'")
         .replace("&#39;", "'")
         .replace("&rsquo;", "'")
         .replace("&apos;", "'")
+        .replace("\u2014", " ")
+        .replace("&mdash;", " ")
+        .replace("&#8212;", " ")
     )
-    return text.lower()
+    return re.sub(r"\s+", " ", text).lower()
 
 
 def _find_banned_phrases(html_text: str) -> List[str]:
     low = _normalize(html_text)
     hits = []
     for pattern in list(BANNED_AI_PHRASES) + _EXTRA_BANNED:
-        if re.search(pattern, low):
-            hits.append(pattern)
+        try:
+            if re.search(pattern, low, flags=re.I):
+                hits.append(pattern)
+        except re.error:
+            if pattern.lower() in low:
+                hits.append(pattern)
     return hits
 
 
 def _style_problems(html_text: str) -> List[str]:
-    problems = [f"banned pattern: {p}" for p in _find_banned_phrases(html_text)]
+    """Find mechanical style issues; this is not an AI detector."""
+    problems = [
+        f"stock phrase: {phrase}"
+        for phrase in _find_banned_phrases(html_text)
+    ]
+
     if "\u2014" in html_text or "&mdash;" in html_text or "&#8212;" in html_text:
-        problems.append("em dashes (replace with commas, periods or parentheses)")
+        problems.append("em dash found; use punctuation that suits the sentence")
+
     paragraphs = re.findall(r"(?is)<p[^>]*>(.*?)</p>", html_text)
     short = [
-        p for p in paragraphs
-        if 0 < len(re.sub(r"<[^>]+>", " ", p).split()) <= _SHORT_PARAGRAPH_WORDS
+        paragraph
+        for paragraph in paragraphs
+        if 0 < len(re.sub(r"<[^>]+>", " ", paragraph).split())
+        <= _SHORT_PARAGRAPH_WORDS
     ]
     if len(short) > _MAX_SHORT_PARAGRAPHS:
         problems.append(
-            f"{len(short)} very short paragraphs (max {_MAX_SHORT_PARAGRAPHS}); merge the extras into neighbouring paragraphs"
+            f"{len(short)} very short paragraphs; use no more than "
+            f"{_MAX_SHORT_PARAGRAPHS} unless the format genuinely needs them"
         )
+
+    if re.search(r"(?is)<h1\b", html_text):
+        problems.append("article body must not contain an h1 heading")
+
     return problems
 
 
 def _strip_fences(text: str) -> str:
-    return re.sub(r"^```(?:html)?\s*|\s*```$", "", text.strip()).strip()
+    return re.sub(r"^```(?:html|json)?\s*|\s*```$", "", (text or "").strip(), flags=re.I)
 
 
-def write_humanized_article(topic_plan: dict) -> dict:
-    """Write one article. Raises TopicSkipped when the material is too thin to be accurate."""
+def _source_line(source_url: str, source_title: str) -> str:
+    """Build the required source attribution line."""
+    safe_url = (source_url or "").replace('"', "%22").replace(" ", "%20")
+    safe_title = (source_title or "Original source").replace("<", "&lt;").replace(">", "&gt;")
+    return (
+        f'<p><strong>Source:</strong> <a href="{safe_url}" '
+        f'rel="nofollow noopener" target="_blank">{safe_title}</a></p>'
+    )
+
+
+def _choose_format(source_text: str, requested_format: str = "") -> dict:
+    """Use an explicitly requested format or choose a sensible default."""
+    requested = (requested_format or "").strip().lower()
+    for item in _FORMATS:
+        if item["name"] == requested:
+            return item
+
+    # A short source should not be forced into a long analysis or explainer.
+    if len(source_text.split()) < 900:
+        return _FORMATS[0]
+    return random.choice(_FORMATS)
+
+
+def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str) -> str:
     platform = topic_plan.get("platform", "general")
     tools = _select_internal_tools(platform)
-    key_facts = [f for f in (topic_plan.get("key_facts") or []) if f]
-    facts_text = "\n".join(f"- {f}" for f in key_facts)
 
-    source_text = _fetch_source_text(topic_plan.get("source_url", ""))
-    has_source = len(source_text) >= 800
-    if not has_source:
-        raise TopicSkipped("Could not retrieve full readable source article text.")
-
-    fmt = random.choice(_FORMATS)
-    low_words, high_words = fmt["words"]
-    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    key_facts = [str(item).strip() for item in (topic_plan.get("key_facts") or []) if item]
+    facts_text = "\n".join(f"- {fact}" for fact in key_facts) or "(No additional key facts supplied.)"
 
     tools_block = ""
     if tools:
         tools_text = "\n".join(f"- {name}: {url}" for name, url in tools)
         tools_block = (
-            f"\nOptional internal links ({SITE_NAME}, {SITE_URL}). Link at most one, only if it is "
-            f"genuinely useful to a reader of THIS story, otherwise skip them:\n{tools_text}\n"
+            f"\nOptional internal links from {SITE_NAME} ({SITE_URL}):\n{tools_text}\n"
+            "Use at most one, and only when it directly helps the reader. "
+            "Otherwise, do not add an internal link.\n"
         )
 
-    draft_prompt = f"""Today's date is {today}. Write an article for a tech blog.
+    source_url = topic_plan.get("source_url", "")
+    source_title = topic_plan.get("source_title", "Original source")
 
-Topic: {topic_plan.get('topic')}
-Source headline: {topic_plan.get('source_title')}
-Source URL: {topic_plan.get('source_url')}
-Angle: {topic_plan.get('discover_angle')}
-Primary keyword: {topic_plan.get('primary_keyword')}
+    return f"""Write an original article for the technology website {SITE_NAME}.
+
+DATE
+Today's date: {today}
+
+STORY
+Topic: {topic_plan.get('topic', '')}
+Source headline: {source_title}
+Source URL: {source_url}
+Angle: {topic_plan.get('discover_angle', '')}
+Primary keyword: {topic_plan.get('primary_keyword', '')}
 Secondary keywords: {', '.join(topic_plan.get('secondary_keywords') or [])}
 
-Key facts:
+KEY FACTS
 {facts_text}
 
-SOURCE TEXT (the only place facts may come from, besides the key facts):
+SOURCE MATERIAL
+The source material below is the factual basis for the article. Key facts above may also
+be used, but do not treat an unsupported planning note as proof if it conflicts with
+the source.
+---
 {source_text}
+---
 {tools_block}
-FORMAT: write this as {fmt['brief']}
-LENGTH: {low_words} to {high_words} words. Shorter is fine if the material is thin. Never pad.
 
-RULES
-- Paraphrase EVERYTHING in your own fresh, original words. NEVER copy sentences or 8-word phrases from SOURCE TEXT.
-- Use only facts from the source text and key facts. Do not invent numbers, benchmarks, prices, quotes, names or dates.
-- Never describe a future event as if it already happened. Compare every date to today's date ({today}).
-- Name where information comes from in the text (for example "according to the company's announcement"). Do not write "reports say" without saying whose.
-- Mark anything unconfirmed as unconfirmed.
-- Lead with the most important fact. No scene-setting opener.
-- Add one angle of your own that is supported by the material: who this matters for, or one honest doubt.
-- Vary sentence length naturally. Use contractions. Do not use em dashes. At most two one-sentence paragraphs in the whole article.
-- Do not use these structures: "It isn't just X, it's Y", "Then there's...", stacks of exactly three items, dramatic one-line paragraphs.
-- Do not use AI cliches: "in today's fast-paced", "delve", "game-changer", "unlock", "navigating the landscape", "in conclusion", "it's worth noting".
+FORMAT
+{fmt['brief']}
+
+LENGTH
+Aim for {fmt['words'][0]} to {fmt['words'][1]} words. A shorter article is better than
+padding a story with repetition. Do not invent sections merely to reach a word count.
+
+EDITORIAL RULES
+- Start with the actual news. Avoid a generic scene-setting introduction.
+- Explain who did what, when, and according to whom.
+- Attribute allegations, estimates, plans, and opinions to the person or publication
+  that reported or stated them.
+- Preserve uncertainty. Do not present a proposal as an action that definitely happened.
+- Do not turn a court ruling or a spokesperson's argument into a universal legal conclusion.
+- Include useful context only when the source supports it.
+- Add original explanation, not invented reporting or personal experience.
+- Do not repeat the same fact in multiple sections.
+- Use descriptive headings that tell readers what the section covers.
+- Use plain, specific language. Avoid corporate wording, inflated adjectives, filler,
+  repetitive transitions, and generic closing paragraphs.
+- Vary sentence and paragraph length naturally. Do not force a fixed rhythm.
+- Do not use em dashes.
+- Do not copy long passages from the source. Common factual terms and proper names
+  do not need awkward paraphrasing.
+- Do not add facts, quotes, dates, figures, product capabilities, or legal claims
+  that are absent from the supplied material.
 
 OUTPUT REQUIREMENTS
-1. title: 52 to 72 characters, specific and honest, no ALL CAPS, no clickbait.
-2. search_description: 135 to 155 characters.
-3. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a. No html/head/body/h1 tags. Start directly with a <p>. End with a final <p> reading: Source: <a href="{topic_plan.get('source_url')}" rel="nofollow noopener" target="_blank">{topic_plan.get('source_title')}</a>
-4. image_prompt: a 16:9 editorial photo or 3D render that clearly shows the exact subject of the article (the real product, brand or concept). Bold focal point, dramatic lighting, no watermarks, no text overlays.
-5. image_alt: short, descriptive alt text.
+Return valid JSON with these keys:
+1. title: clear, specific headline, ideally 50-70 characters.
+2. search_description: accurate summary, ideally 135-155 characters.
+3. image_prompt: 16:9 editorial image concept showing the actual subject. Do not request
+   fake screenshots, fake logos, text overlays, or misleading depictions.
+4. image_alt: concise, literal description of the proposed image.
+5. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a.
+   Start with a paragraph, not a heading. Do not include html, head, body, or h1 tags.
+   End with this source attribution:
+   {_source_line(source_url, source_title)}
 
-Return valid JSON only:
-{{
-  "title": "...",
-  "search_description": "...",
-  "image_prompt": "...",
-  "image_alt": "...",
-  "html_body": "..."
-}}"""
+Return JSON only. Do not wrap it in markdown fences."""
+
+
+def _fact_check_prompt(html: str, source_text: str, today: str, source_line: str) -> str:
+    return f"""You are a cautious copy editor and fact-checker. Today's date is {today}.
+
+Check the ARTICLE against the REFERENCE. Make only edits needed for accuracy, clarity,
+and the listed style issues.
+
+FACT-CHECKING
+- Remove or qualify claims the reference does not support.
+- Keep allegations attributed to the party or publication making them.
+- Keep reported plans distinct from actions that were completed.
+- Preserve numbers, dates, names, quotations, and uncertainty accurately.
+- Do not add outside knowledge or new facts.
+- Do not imply that a legal decision settles issues it did not address.
+- Do not invent a quote, source, test, personal experience, or observation.
+
+EDITORIAL EDITING
+- Replace vague or inflated wording with clear, specific language.
+- Remove repeated points and generic conclusions.
+- Keep sentence flow natural; do not make every paragraph the same length.
+- Do not rewrite merely to change words when the existing sentence is clear.
+- Do not use em dashes or stock transitions.
+- Keep useful headings and valid HTML.
+
+The final source attribution must remain present and point to the supplied source:
+{source_line}
+
+Return ONLY corrected HTML. No markdown fences or explanation.
+
+REFERENCE:
+{source_text[:10000]}
+
+ARTICLE:
+{html[:12000]}"""
+
+
+def write_humanized_article(topic_plan: dict) -> dict:
+    """Write one source-grounded article.
+
+    Raises TopicSkipped when source retrieval fails or the generated article is
+    empty. The returned article should still be passed through quality_gate.evaluate().
+    """
+    source_url = (topic_plan.get("source_url") or "").strip()
+    source_title = (topic_plan.get("source_title") or "Original source").strip()
+
+    source_text = _fetch_source_text(source_url)
+    if len(source_text) < 800:
+        raise TopicSkipped("Could not retrieve enough readable source text.")
+
+    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+    fmt = _choose_format(source_text, topic_plan.get("format", ""))
 
     raw = generate_text(
-        draft_prompt,
+        _make_draft_prompt(topic_plan, source_text, fmt, today),
         system_instruction=_WRITER_SYSTEM,
-        temperature=0.8,
+        temperature=0.65,
         response_mime_type="application/json",
     )
-    article = extract_json(raw)
+
+    try:
+        article = extract_json(raw)
+    except Exception as exc:
+        raise TopicSkipped(f"Could not parse the generated article JSON: {exc}") from exc
+
+    if not isinstance(article, dict):
+        raise TopicSkipped("The writing model did not return a JSON object.")
+
     html = _strip_fences(article.get("html_body", ""))
     if not html:
         raise TopicSkipped("Draft came back without an article body.")
 
-    # Pass 2: combined fact-check + style cleanup (single call to save Gemini quota)
-    problems = _style_problems(html)
-    problems_block = (
-        "\nAlso fix these style issues by rewriting the sentences that contain them:\n- " + "\n- ".join(problems)
-        if problems
-        else ""
+    # Fix the body in one editorial pass. Keep the original source as the factual basis.
+    source_line = _source_line(source_url, source_title)
+    checked = generate_text(
+        _fact_check_prompt(html, source_text, today, source_line),
+        system_instruction=_WRITER_SYSTEM,
+        temperature=0.2,
+        response_mime_type="text/plain",
     )
-    check_prompt = f"""You are a careful fact-checking editor. Today's date is {today}.
+    checked = _strip_fences(checked)
 
-Compare the ARTICLE to the REFERENCE. Remove or soften every claim, number, date, quote or
-named detail that the REFERENCE does not support, and paraphrase any phrasing that closely
-mirrors the REFERENCE. Fix any sentence that describes a future event as already happened.{problems_block}
-Keep the HTML structure, links and the final Source line. Do not add new facts.
-Return ONLY the corrected HTML, with no markdown fences.
+    if checked and "<p" in checked.lower():
+        html = checked
 
-REFERENCE:
-{source_text}
-
-ARTICLE:
-{html}"""
-    html = _strip_fences(
-        generate_text(
-            check_prompt,
-            system_instruction=_WRITER_SYSTEM,
-            temperature=0.4,
-            response_mime_type="text/plain",
-        )
-    ) or html
-
-    if "source:" not in html.lower() and topic_plan.get("source_url"):
-        src_title = topic_plan.get("source_title") or "Official Source"
-        html += f'\n<p><strong>Source:</strong> <a href="{topic_plan.get("source_url")}" rel="nofollow noopener" target="_blank">{src_title}</a></p>'
+    # Ensure the source attribution is present exactly once at the end.
+    html = re.sub(
+        r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
+        "",
+        html,
+    ).strip()
+    html += "\n" + source_line
 
     article["html_body"] = html
     article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()
+    article["search_description"] = (
+        article.get("search_description")
+        or topic_plan.get("search_description")
+        or ""
+    ).strip()
     article["style_problems_left"] = _style_problems(html)
-    article["has_source"] = has_source
+    article["has_source"] = True
+    article["source_url"] = source_url
+    article["source_title"] = source_title
     article["reference_text"] = source_text
+    article["format_used"] = fmt["name"]
+    article["editorial_review_required"] = True
     return article
 
 
 def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
-    """Rewrite an article in fresh, original human prose to fix quality_gate issues."""
+    """Targetedly revise quality-gate failures without trying to game detectors."""
     html = article.get("html_body", "")
     reference = article.get("reference_text", "")
-    reasons_str = "\n- ".join(reasons)
-    rewrite_prompt = f"""You are a senior human tech editor. The article draft below was flagged by our quality check for:
-- {reasons_str}
+    if not html or not reference:
+        article["style_problems_left"] = ["missing article body or reference text"]
+        return article
 
-Rewrite the HTML body completely in your own fresh, original, human words so that:
-1. ZERO 8-word phrases are copied from the REFERENCE text (paraphrase everything naturally from scratch).
-2. Every single issue listed above is completely fixed.
-3. All facts, numbers, and dates remain strictly grounded in the REFERENCE, and the final Source: <a ...> line is preserved.
-4. Keep the tone plain, engaging, and human (no em dashes, no AI buzzwords).
+    reasons_text = "\n".join(f"- {reason}" for reason in (reasons or []))
+    source_url = article.get("source_url", "")
+    source_title = article.get("source_title", "Original source")
+    source_line = _source_line(source_url, source_title) if source_url else ""
 
-Return ONLY the rewritten HTML body (no markdown fences).
+    prompt = f"""You are a senior technology-news editor revising an article that failed
+an editorial quality check.
+
+ISSUES TO ADDRESS
+{reasons_text}
+
+REQUIREMENTS
+- Fix each listed issue where it is valid.
+- Preserve facts and attribution supported by the reference.
+- Do not add information or invent reporting.
+- Do not mechanically replace words just to make the prose different.
+- Remove repetition, filler, unsupported claims, and generic commentary.
+- Keep the article useful and close to its current length unless it contains padding.
+- Keep valid HTML and the source attribution at the end.
+- Do not write for an AI detector or promise a detector score.
 
 REFERENCE:
-{reference[:5000]}
+{reference[:10000]}
 
-CURRENT HTML:
-{html}"""
+CURRENT ARTICLE:
+{html[:12000]}
 
-    rewritten = _strip_fences(
-        generate_text(
-            rewrite_prompt,
-            system_instruction=_WRITER_SYSTEM,
-            temperature=0.75,
-            response_mime_type="text/plain",
-        )
+Return only the revised HTML body, without markdown fences or commentary."""
+
+    rewritten = generate_text(
+        prompt,
+        system_instruction=_WRITER_SYSTEM,
+        temperature=0.35,
+        response_mime_type="text/plain",
     )
-    if rewritten:
+    rewritten = _strip_fences(rewritten)
+
+    if rewritten and "<p" in rewritten.lower():
+        if source_line:
+            rewritten = re.sub(
+                r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
+                "",
+                rewritten,
+            ).strip()
+            rewritten += "\n" + source_line
+
         article["html_body"] = rewritten
         article["style_problems_left"] = _style_problems(rewritten)
+        article["editorial_review_required"] = True
+
     return article
