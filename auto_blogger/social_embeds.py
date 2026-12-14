@@ -1,4 +1,4 @@
-"""Fetch ONE real visual embed (official X/Twitter tweet embed or playable YouTube iframe)."""
+"""Fetch official, source-backed Tweet and YouTube video embeds for articles."""
 
 import re
 import urllib.parse
@@ -8,64 +8,141 @@ _HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 }
 
+# Official verified brand/company X handles & YouTube channel names
+_OFFICIAL_ACCOUNTS = {
+    "openai": ("OpenAI", "OpenAI"),
+    "chatgpt": ("OpenAI", "OpenAI"),
+    "sora": ("OpenAI", "OpenAI"),
+    "gemini": ("Google", "Google"),
+    "google": ("Google", "Google"),
+    "deepmind": ("GoogleDeepMind", "Google DeepMind"),
+    "android": ("Android", "Android"),
+    "pixel": ("madebygoogle", "Made by Google"),
+    "youtube": ("YouTube", "YouTube"),
+    "shorts": ("YouTubeCreators", "YouTube Creators"),
+    "anthropic": ("AnthropicAI", "Anthropic"),
+    "claude": ("AnthropicAI", "Anthropic"),
+    "meta": ("Meta", "Meta"),
+    "llama": ("AIatMeta", "AI at Meta"),
+    "instagram": ("instagram", "Instagram"),
+    "reels": ("creators", "Instagram Creators"),
+    "tiktok": ("tiktok_us", "TikTok"),
+    "apple": ("Apple", "Apple"),
+    "iphone": ("Apple", "Apple"),
+    "microsoft": ("Microsoft", "Microsoft"),
+    "copilot": ("Microsoft", "Microsoft"),
+    "nvidia": ("nvidia", "NVIDIA"),
+    "samsung": ("SamsungMobile", "Samsung"),
+    "x ": ("X", "X"),
+}
 
-def find_youtube_video_id(query: str) -> str | None:
-    """Return the first real YouTube videoId matching the article topic."""
-    if not query:
-        return None
+
+def _extract_from_source_page(source_url: str) -> tuple[str | None, str | None]:
+    """Extract tweet URL and YouTube videoId directly cited in the source article."""
+    if not source_url or "news.google.com" in source_url:
+        return None, None
     try:
-        q = urllib.parse.quote(query)
-        resp = requests.get(f"https://www.youtube.com/results?search_query={q}", headers=_HEADERS, timeout=15)
+        resp = requests.get(source_url, headers=_HEADERS, timeout=12)
         if resp.status_code != 200:
-            return None
-        ids = re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', resp.text)
-        return ids[0] if ids else None
-    except Exception:
-        return None
+            return None, None
+        html = resp.text
+        tweet_m = re.search(r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)", html)
+        tweet_url = None
+        if tweet_m and tweet_m.group(1).lower() not in ("intent", "share", "home", "search"):
+            tweet_url = f"https://twitter.com/{tweet_m.group(1)}/status/{tweet_m.group(2)}"
 
-
-def find_twitter_embed_html(query: str) -> str | None:
-    """Find a real tweet status URL and fetch its official Twitter oEmbed widget."""
-    if not query:
-        return None
-    try:
-        q = urllib.parse.quote(f"site:x.com/status {query}")
-        search_resp = requests.get(
-            f"https://html.duckduckgo.com/html/?q={q}",
-            headers=_HEADERS,
-            timeout=12,
+        yt_m = re.search(
+            r"(?:youtube\.com/embed/|youtube-nocookie\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{11})",
+            html,
         )
-        if search_resp.status_code == 200:
-            m = re.search(r"https?://(?:x|twitter)\.com/[A-Za-z0-9_]+/status/(\d+)", search_resp.text)
-            if m:
-                tweet_url = m.group(0).replace("https://x.com/", "https://twitter.com/")
-                oembed = requests.get(
-                    "https://publish.twitter.com/oembed",
-                    params={"url": tweet_url, "omit_script": "false", "dnt": "true"},
-                    timeout=10,
-                )
-                if oembed.status_code == 200:
-                    embed_html = (oembed.json().get("html") or "").strip()
-                    if embed_html:
-                        return f'<div class="skt-embed-tweet" style="margin:24px auto;max-width:550px;">{embed_html}</div>'
+        yt_id = yt_m.group(1) if yt_m else None
+        return tweet_url, yt_id
+    except Exception:
+        return None, None
+
+
+def _oembed_tweet(tweet_url: str) -> str | None:
+    try:
+        oembed = requests.get(
+            "https://publish.twitter.com/oembed",
+            params={"url": tweet_url, "omit_script": "false", "dnt": "true"},
+            timeout=10,
+        )
+        if oembed.status_code == 200:
+            embed_html = (oembed.json().get("html") or "").strip()
+            if embed_html:
+                return f'<div class="skt-embed-tweet" style="margin:24px auto;max-width:550px;">{embed_html}</div>'
     except Exception:
         pass
     return None
 
 
-def build_social_embeds_html(topic_query: str) -> str:
-    """Return real visual embeds (official Tweet widget AND playable YouTube player)."""
+def _detect_official_brand(topic_query: str) -> tuple[str, str] | None:
+    low = (topic_query or "").lower()
+    for kw, pair in _OFFICIAL_ACCOUNTS.items():
+        if kw in low:
+            return pair
+    return None
+
+
+def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
+    """Prefer tweet from the source article; else search only the official brand X handle."""
+    src_tweet, _ = _extract_from_source_page(source_url)
+    if src_tweet:
+        emb = _oembed_tweet(src_tweet)
+        if emb:
+            return emb
+
+    brand = _detect_official_brand(topic_query)
+    if not brand:
+        return None
+    handle, _ = brand
+    try:
+        q = urllib.parse.quote(f"site:x.com/{handle}/status {topic_query}")
+        r = requests.get(f"https://html.duckduckgo.com/html/?q={q}", headers=_HEADERS, timeout=12)
+        if r.status_code == 200:
+            m = re.search(rf"https?://(?:x|twitter)\.com/{re.escape(handle)}/status/(\d+)", r.text, re.IGNORECASE)
+            if m:
+                return _oembed_tweet(f"https://twitter.com/{handle}/status/{m.group(1)}")
+    except Exception:
+        pass
+    return None
+
+
+def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | None:
+    """Prefer YouTube video from source article; else search official brand YouTube channel."""
+    _, src_yt = _extract_from_source_page(source_url)
+    if src_yt:
+        return src_yt
+
+    brand = _detect_official_brand(topic_query)
+    if not brand:
+        return None
+    _, channel_name = brand
+    try:
+        q = urllib.parse.quote(f"{channel_name} {topic_query}")
+        resp = requests.get(f"https://www.youtube.com/results?search_query={q}", headers=_HEADERS, timeout=15)
+        if resp.status_code == 200:
+            ids = re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', resp.text)
+            return ids[0] if ids else None
+    except Exception:
+        pass
+    return None
+
+
+def build_social_embeds_html(topic_query: str, source_url: str = "") -> str:
+    """Return official, source-backed Tweet and/or YouTube embed."""
     blocks = []
-    tweet_html = find_twitter_embed_html(topic_query)
+    tweet_html = find_official_tweet(topic_query, source_url=source_url)
     if tweet_html:
         blocks.append(tweet_html)
 
-    vid = find_youtube_video_id(topic_query)
+    vid = find_official_youtube_id(topic_query, source_url=source_url)
     if vid:
         blocks.append(
             '<div class="skt-embed-video" style="margin:28px 0;">'
             '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;">'
-            f'<iframe src="https://www.youtube.com/embed/{vid}" title="Related YouTube Video" '
+            f'<iframe src="https://www.youtube.com/embed/{vid}" title="Official Related Video" '
             'style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" '
             'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
             '</div></div>'
@@ -73,9 +150,9 @@ def build_social_embeds_html(topic_query: str) -> str:
     return "\n".join(blocks)
 
 
-def inject_embeds_into_html(body_html: str, topic_query: str) -> str:
-    """Insert ONE real visual embed before the 3rd <h2> (or at end)."""
-    embed_html = build_social_embeds_html(topic_query)
+def inject_embeds_into_html(body_html: str, topic_query: str, source_url: str = "") -> str:
+    """Insert official visual embeds before the 3rd <h2> (or at end)."""
+    embed_html = build_social_embeds_html(topic_query, source_url=source_url)
     if not embed_html:
         return body_html
 

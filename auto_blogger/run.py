@@ -126,7 +126,11 @@ def main() -> None:
 
     title = chosen_article["title"].strip()
     embed_query = chosen_plan.get("primary_keyword") or chosen_plan.get("topic") or title
-    chosen_article["html_body"] = inject_embeds_into_html(chosen_article["html_body"], embed_query)
+    chosen_article["html_body"] = inject_embeds_into_html(
+        chosen_article["html_body"],
+        embed_query,
+        source_url=chosen_plan.get("source_url", ""),
+    )
     slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
 
     print("[run] Generating 1200x675 Google Discover image...")
