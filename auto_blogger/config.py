@@ -46,6 +46,16 @@ NICHE_KEYWORDS = [
     "social media", "streaming", "podcast", "content creator", "capcut", "threads",
 ]
 
+# Direct Tech, AI & Social RSS feeds (real publisher URLs with full readable source text)
+DIRECT_TECH_RSS_FEEDS = [
+    "https://www.wired.com/feed/tag/ai/latest/rss",
+    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
+    "https://9to5google.com/feed/",
+    "https://www.androidauthority.com/feed/",
+    "https://www.engadget.com/rss.xml",
+    "https://9to5mac.com/feed/",
+]
+
 # Targeted Google News RSS feeds for AI models, latest tech, and social media
 GOOGLE_NEWS_RSS_FEEDS = [
     "https://news.google.com/rss/search?q=%22AI+model%22+OR+Gemini+OR+ChatGPT+OR+Claude+OR+OpenAI+when:2d&hl=en-US&gl=US&ceid=US:en",

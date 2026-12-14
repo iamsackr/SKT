@@ -1,4 +1,4 @@
-"""Main orchestrator: Trend -> Humanized Article -> 1200x675 Image -> Blogger Publish."""
+"""Main orchestrator: Trend -> Source-Grounded Writer -> Quality Gate -> 1200x675 Image -> Publish."""
 
 import argparse
 import datetime as dt
@@ -11,9 +11,10 @@ from .blogger_client import get_access_token, get_recent_post_titles, publish_po
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
 from .indexer import submit_for_indexing
+from .quality_gate import evaluate as evaluate_quality
 from .social_embeds import inject_embeds_into_html
 from .trends import collect_candidates, pick_best_discover_topic
-from .writer import write_humanized_article
+from .writer import TopicSkipped, write_humanized_article
 
 _PKG_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _PKG_DIR.parent
@@ -60,7 +61,6 @@ def main() -> None:
     excluded_titles = {p.get("title", "") for p in past_posts} | {p.get("source_title", "") for p in past_posts}
     excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
 
-    # Also check live Blogger recent posts when credentials are available
     if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
         try:
             token = get_access_token()
@@ -72,21 +72,48 @@ def main() -> None:
     candidates = collect_candidates(excluded_titles, excluded_hashes)
     print(f"[run] Found {len(candidates)} fresh niche candidates.")
 
-    topic_plan = pick_best_discover_topic(candidates)
-    print(f"[run] Selected topic: {topic_plan.get('topic')} (platform={topic_plan.get('platform')})")
+    # Prioritize direct publisher URLs so full source text is available for grounding
+    candidates.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
 
-    print("[run] Writing & humanizing article...")
-    article = write_humanized_article(topic_plan)
-    title = article["title"].strip()
-    embed_query = topic_plan.get("primary_keyword") or topic_plan.get("topic") or title
-    article["html_body"] = inject_embeds_into_html(article["html_body"], embed_query)
+    chosen_plan = None
+    chosen_article = None
+    max_attempts = min(5, len(candidates))
+
+    for attempt in range(1, max_attempts + 1):
+        if not candidates:
+            break
+        topic_plan = pick_best_discover_topic(candidates)
+        print(f"[run] Attempt {attempt}/{max_attempts}: {topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})")
+
+        try:
+            article = write_humanized_article(topic_plan)
+        except TopicSkipped as exc:
+            print(f"[run] Skipping topic: {exc}")
+            candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+            continue
+
+        verdict = evaluate_quality(article, published_titles=list(excluded_titles))
+        print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
+        if verdict["decision"] == "publish":
+            chosen_plan = topic_plan
+            chosen_article = article
+            break
+
+        candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+
+    if not chosen_article or not chosen_plan:
+        raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")
+
+    title = chosen_article["title"].strip()
+    embed_query = chosen_plan.get("primary_keyword") or chosen_plan.get("topic") or title
+    chosen_article["html_body"] = inject_embeds_into_html(chosen_article["html_body"], embed_query)
     slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
 
     print("[run] Generating 1200x675 Google Discover image...")
     img_path = generate_discover_image(
-        article.get("image_prompt") or title,
+        chosen_article.get("image_prompt") or title,
         slug=slug,
-        platform=topic_plan.get("platform", "general"),
+        platform=chosen_plan.get("platform", "general"),
         out_dir=_IMAGES_DIR,
         title=title,
     )
@@ -94,9 +121,9 @@ def main() -> None:
     public_img_url = build_public_image_url(rel_img)
     final_html = _wrap_post_html(
         image_url=public_img_url if not args.dry_run else img_path.name,
-        image_alt=article.get("image_alt") or title,
-        search_desc=article.get("search_description") or "",
-        body_html=article["html_body"],
+        image_alt=chosen_article.get("image_alt") or title,
+        search_desc=chosen_article.get("search_description") or "",
+        body_html=chosen_article["html_body"],
     )
 
     if args.dry_run:
@@ -113,10 +140,10 @@ def main() -> None:
         print(f"[dry-run] Saved 1200x675 image: {img_path}")
         return
 
-    raw_cat = (topic_plan.get("category") or "").strip()
+    raw_cat = (chosen_plan.get("category") or "").strip()
     matched_cat = next((c for c in MENU_CATEGORIES if c.lower() == raw_cat.lower()), "Latest Tech")
     post_labels = ["Blog", matched_cat]
-    for lbl in topic_plan.get("labels") or []:
+    for lbl in chosen_plan.get("labels") or []:
         clean = (lbl or "").strip()
         if clean and clean not in post_labels:
             post_labels.append(clean)
@@ -135,8 +162,8 @@ def main() -> None:
         {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
             "title": title,
-            "source_title": topic_plan.get("source_title", ""),
-            "fingerprint": topic_plan.get("fingerprint", ""),
+            "source_title": chosen_plan.get("source_title", ""),
+            "fingerprint": chosen_plan.get("fingerprint", ""),
             "url": result.get("url", ""),
             "image": rel_img,
         }

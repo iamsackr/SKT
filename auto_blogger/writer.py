@@ -1,83 +1,213 @@
-"""Multi-pass editorial writer & humanizer optimized for Google Discover and Search."""
+"""Source-grounded editorial writer.
 
+Pipeline: fetch real source text -> draft (rotating format) -> fact-check against
+the source -> deterministic style check with targeted rewrites.
+"""
+
+import random
 import re
+from datetime import datetime, timezone
 from typing import List, Tuple
+
+import requests
 
 from .config import BANNED_AI_PHRASES, SITE_NAME, SITE_URL, SOCIAL_KIT_TOOLS
 from .gemini_client import extract_json, generate_text
 
+
+class TopicSkipped(Exception):
+    """Raised when there isn't enough reliable material to write an honest article."""
+
+
 _WRITER_SYSTEM = (
-    "You are a veteran tech journalist writing in the crisp, punchy, analytical style of Business Insider and The Verge. "
-    "You follow Google Search Essentials and Helpful Content guidelines strictly: people-first, accurate, and genuinely useful. "
-    "Write with high human burstiness: mix sharp 6-word sentences with detailed 25-word explanations, vary paragraph lengths "
-    "(some 1-sentence paragraphs, some 3-4 sentences), use natural contractions, concrete specifics, and direct editorial voice. "
-    "NEVER use stiff academic transitions ('Moreover', 'Furthermore', 'Additionally') or AI buzzwords ('delve', 'landscape', 'robust', 'seamless', 'leverage')."
+    "You are an experienced tech blogger. You write plainly and accurately, the way a "
+    "knowledgeable person explains the news to a friend. You follow Google's people-first "
+    "content guidelines. You do not chase rhythm or drama: no stacks of one-line paragraphs, "
+    "no punchy slogans. Use contractions naturally and be specific. "
+    "You only state facts that appear in the source material you are given. If something is "
+    "unknown or unconfirmed, you say so plainly instead of guessing. "
+    "Never use stiff transitions ('Moreover', 'Furthermore', 'Additionally') or buzzwords "
+    "('delve', 'landscape', 'robust', 'seamless', 'leverage')."
 )
+
+# Rotated per article so posts don't all share one template.
+_FORMATS = [
+    {
+        "name": "news report",
+        "brief": "a tight news report: lead with what happened, then context, then what is still unknown. No FAQ, no how-to steps.",
+        "words": (500, 800),
+    },
+    {
+        "name": "analysis",
+        "brief": "an analysis with one clear argument and one honest counterpoint, written as flowing prose under a few h2 headings.",
+        "words": (700, 1000),
+    },
+    {
+        "name": "explainer",
+        "brief": "an explainer that answers the two or three questions a curious reader would actually ask about this news, each under its own h2.",
+        "words": (700, 1000),
+    },
+    {
+        "name": "comparison",
+        "brief": "a comparison against the previous version or a competitor, using only comparisons supported by the source. If the source has none, write a news report instead.",
+        "words": (600, 900),
+    },
+]
+
+_EXTRA_BANNED = [
+    r"isn't (just|merely|a cosmetic|only)",
+    r"it's not (just|merely|only|about)",
+    r"then there's",
+    r"child's play",
+    r"different beast",
+    r"the timing is",
+    r"here's the thing",
+    r"let's be honest",
+    r"make no mistake",
+    r"the bottom line",
+    r"what this means for you",
+]
+
+_MAX_SHORT_PARAGRAPHS = 2
+_SHORT_PARAGRAPH_WORDS = 8
 
 
 def _select_internal_tools(platform: str) -> List[Tuple[str, str]]:
-    key = (platform or "general").lower().strip()
-    if key in SOCIAL_KIT_TOOLS:
-        return SOCIAL_KIT_TOOLS[key][:3]
-    # General fallback: top 3 popular tools
-    return [
-        SOCIAL_KIT_TOOLS["youtube"][0],
-        SOCIAL_KIT_TOOLS["tiktok"][0],
-        SOCIAL_KIT_TOOLS["instagram"][0],
-    ]
+    """Return tool links only when the topic is genuinely about that platform."""
+    key = (platform or "").lower().strip()
+    return SOCIAL_KIT_TOOLS.get(key, [])[:2]
+
+
+def _fetch_source_text(url: str, limit: int = 6000) -> str:
+    """Fetch readable article text. Returns '' on failure."""
+    if not url:
+        return ""
+    try:
+        try:
+            import trafilatura
+
+            downloaded = trafilatura.fetch_url(url) or ""
+            text = trafilatura.extract(downloaded) or ""
+            if text:
+                return text[:limit]
+        except ImportError:
+            pass
+        resp = requests.get(
+            url,
+            timeout=12,
+            headers={"User-Agent": "Mozilla/5.0 (compatible; SocialKitBot/1.0)"},
+        )
+        if resp.status_code != 200:
+            return ""
+        raw = re.sub(r"(?is)<(script|style|nav|footer|header)[^>]*>.*?</\1>", " ", resp.text)
+        raw = re.sub(r"<[^>]+>", " ", raw)
+        raw = re.sub(r"\s+", " ", raw).strip()
+        return raw[:limit]
+    except Exception:
+        return ""
+
+
+def _normalize(text: str) -> str:
+    """Strip tags and normalise apostrophes/dashes so pattern checks actually match."""
+    text = re.sub(r"<[^>]+>", " ", text)
+    text = (
+        text.replace("\u2019", "'")
+        .replace("\u2018", "'")
+        .replace("&#39;", "'")
+        .replace("&rsquo;", "'")
+        .replace("&apos;", "'")
+    )
+    return text.lower()
 
 
 def _find_banned_phrases(html_text: str) -> List[str]:
-    low = re.sub(r"<[^>]+>", " ", html_text).lower()
+    low = _normalize(html_text)
     hits = []
-    for pattern in BANNED_AI_PHRASES:
+    for pattern in list(BANNED_AI_PHRASES) + _EXTRA_BANNED:
         if re.search(pattern, low):
             hits.append(pattern)
     return hits
 
 
+def _style_problems(html_text: str) -> List[str]:
+    problems = [f"banned pattern: {p}" for p in _find_banned_phrases(html_text)]
+    if "\u2014" in html_text or "&mdash;" in html_text or "&#8212;" in html_text:
+        problems.append("em dashes (replace with commas, periods or parentheses)")
+    paragraphs = re.findall(r"(?is)<p[^>]*>(.*?)</p>", html_text)
+    short = [
+        p for p in paragraphs
+        if 0 < len(re.sub(r"<[^>]+>", " ", p).split()) <= _SHORT_PARAGRAPH_WORDS
+    ]
+    if len(short) > _MAX_SHORT_PARAGRAPHS:
+        problems.append(
+            f"{len(short)} very short paragraphs (max {_MAX_SHORT_PARAGRAPHS}); merge the extras into neighbouring paragraphs"
+        )
+    return problems
+
+
+def _strip_fences(text: str) -> str:
+    return re.sub(r"^```(?:html)?\s*|\s*```$", "", text.strip()).strip()
+
+
 def write_humanized_article(topic_plan: dict) -> dict:
-    """Run a 3-stage pipeline: outline/SEO -> deep draft -> humanizer polish."""
+    """Write one article. Raises TopicSkipped when the material is too thin to be accurate."""
     platform = topic_plan.get("platform", "general")
     tools = _select_internal_tools(platform)
-    tools_text = "\n".join(f"- {name}: {url}" for name, url in tools)
-    facts_text = "\n".join(f"- {f}" for f in (topic_plan.get("key_facts") or []))
+    key_facts = [f for f in (topic_plan.get("key_facts") or []) if f]
+    facts_text = "\n".join(f"- {f}" for f in key_facts)
 
-    # Stage 1: Draft full article + SEO metadata
-    draft_prompt = f"""Write an in-depth, genuinely helpful, Discover-ready article about this trending topic:
+    source_text = _fetch_source_text(topic_plan.get("source_url", ""))
+    has_source = len(source_text) >= 800
+    if not has_source:
+        raise TopicSkipped("Could not retrieve full readable source article text.")
+
+    fmt = random.choice(_FORMATS)
+    low_words, high_words = fmt["words"]
+    today = datetime.now(timezone.utc).strftime("%B %d, %Y")
+
+    tools_block = ""
+    if tools:
+        tools_text = "\n".join(f"- {name}: {url}" for name, url in tools)
+        tools_block = (
+            f"\nOptional internal links ({SITE_NAME}, {SITE_URL}). Link at most one, only if it is "
+            f"genuinely useful to a reader of THIS story, otherwise skip them:\n{tools_text}\n"
+        )
+
+    draft_prompt = f"""Today's date is {today}. Write an article for a tech blog.
 
 Topic: {topic_plan.get('topic')}
-Source Headline: {topic_plan.get('source_title')}
-Source Reference URL: {topic_plan.get('source_url')}
-Discover Angle: {topic_plan.get('discover_angle')}
-Primary Keyword: {topic_plan.get('primary_keyword')}
-Secondary Keywords: {', '.join(topic_plan.get('secondary_keywords') or [])}
-Key Facts:
+Source headline: {topic_plan.get('source_title')}
+Source URL: {topic_plan.get('source_url')}
+Angle: {topic_plan.get('discover_angle')}
+Primary keyword: {topic_plan.get('primary_keyword')}
+Secondary keywords: {', '.join(topic_plan.get('secondary_keywords') or [])}
+
+Key facts:
 {facts_text}
 
-Relevant {SITE_NAME} ({SITE_URL}) tools you can naturally mention where genuinely useful (link 1–2 of them naturally inside the body, never spammy):
-{tools_text}
+SOURCE TEXT (the only place facts may come from, besides the key facts):
+{source_text}
+{tools_block}
+FORMAT: write this as {fmt['brief']}
+LENGTH: {low_words} to {high_words} words. Shorter is fine if the material is thin. Never pad.
 
-Google Quality & Helpful Content Rules (CRITICAL):
-- People-first & original value: don't just rehash the headline — explain *why* this update matters, *who* it affects (creators, editors, social media managers, viewers), and exact actionable steps they can take today.
-- Accuracy & transparency: only state facts supported by the topic/facts above. When referencing the breaking report, naturally mention or cite the source context (without fabricating quotes or stats).
-- No spam / clickbait: natural keyword usage only (no stuffing), honest headline that delivers on its promise.
+RULES
+- Use only facts from the source text and key facts. Do not invent numbers, benchmarks, prices, quotes, names or dates.
+- Never describe a future event as if it already happened. Compare every date to today's date ({today}).
+- Name where information comes from in the text (for example "according to the company's announcement"). Do not write "reports say" without saying whose.
+- Mark anything unconfirmed as unconfirmed.
+- Lead with the most important fact. No scene-setting opener.
+- Add one angle of your own that is supported by the material: who this matters for, or one honest doubt.
+- Vary sentence length naturally. Use contractions. Do not use em dashes. At most two one-sentence paragraphs in the whole article.
+- Do not use these structures: "It isn't just X, it's Y", "Then there's...", stacks of exactly three items, dramatic one-line paragraphs.
+- Do not use AI cliches: "in today's fast-paced", "delve", "game-changer", "unlock", "navigating the landscape", "in conclusion", "it's worth noting".
 
-Requirements:
-1. Title: 52–72 characters, specific, intriguing for Google Discover, includes the core topic naturally, NO ALL CAPS, NO clickbait lies.
-2. Search Description: 135–155 characters summarizing the value clearly.
-3. Article Body (HTML only — NO <html>, <head>, <body>, or <h1> tags, start directly with a strong 2-sentence hook <p>):
-   - Length: 1,100 to 1,450 words.
-   - Structure:
-     * Opening hook that gets straight to what happened and why creators/users care right now.
-     * Short "Quick Summary" callout box using <div class="skt-takeaways" style="background:#f5f3ff;border-left:4px solid #6d28d9;padding:16px 20px;border-radius:8px;margin:20px 0;color:#0f172a;"> with 3-4 crisp bullet points.
-     * 4 to 5 clear <h2> sections (plus <h3> subsections where helpful) breaking down what changed, who it affects, step-by-step practical workflow, and common mistakes to avoid.
-     * A natural <h2>Frequently Asked Questions</h2> section with 3 concise Q&As.
-   - Style rules:
-     * Vary sentence length. Use contractions ("don't", "it's", "you'll") naturally.
-     * Be concrete and specific. Explain *how* and *why*, not vague fluff.
-     * STRICTLY AVOID AI clichés: never use "in today's fast-paced", "delve into", "game-changer", "tapestry", "testament to", "unlock the power", "navigating the landscape", "whether you're a seasoned", "it's worth noting", "in conclusion", "buckle up", "dive right in", "elevate your".
-4. Image Prompt: A high-CTR, magazine-grade 16:9 editorial photo/3D render (like Wired or The Verge) that explicitly depicts the exact subject/product/brand of this article (for example: if about ChatGPT, show a smartphone or laptop screen displaying a glowing ChatGPT AI chat interface; if about a new AI model, show a futuristic glowing neural AI core or model benchmark visualization; if about Apple/iPhone, show a sleek iPhone in studio lighting; if about YouTube/TikTok, show a creator filming with a studio camera/ring light). Bold central focal point, dramatic lighting, vivid contrast, NO boring empty walls, NO watermarks.
+OUTPUT REQUIREMENTS
+1. title: 52 to 72 characters, specific and honest, no ALL CAPS, no clickbait.
+2. search_description: 135 to 155 characters.
+3. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a. No html/head/body/h1 tags. Start directly with a <p>. End with a final <p> reading: Source: <a href="{topic_plan.get('source_url')}" rel="nofollow noopener" target="_blank">{topic_plan.get('source_title')}</a>
+4. image_prompt: a 16:9 editorial photo or 3D render that clearly shows the exact subject of the article (the real product, brand or concept). Bold focal point, dramatic lighting, no watermarks, no text overlays.
+5. image_alt: short, descriptive alt text.
 
 Return valid JSON only:
 {{
@@ -88,52 +218,65 @@ Return valid JSON only:
   "html_body": "..."
 }}"""
 
-    raw_draft = generate_text(
+    raw = generate_text(
         draft_prompt,
         system_instruction=_WRITER_SYSTEM,
-        temperature=0.85,
+        temperature=0.8,
         response_mime_type="application/json",
     )
-    article = extract_json(raw_draft)
+    article = extract_json(raw)
+    html = _strip_fences(article.get("html_body", ""))
+    if not html:
+        raise TopicSkipped("Draft came back without an article body.")
 
-    # Stage 2: Dedicated Humanizer & Burstiness Polish Pass
-    polish_prompt = f"""You are a senior human editor at a major tech publication doing a final de-AI rewrite before publishing.
+    # Pass 2: fact-check against the source
+    check_prompt = f"""You are a careful fact-checking editor. Today's date is {today}.
 
-Rewrite the HTML article below so it reads 100% human-written and avoids uniform AI rhythm:
-- Vary sentence and paragraph lengths noticeably (include occasional short 1-sentence paragraphs and natural parenthetical asides).
-- Eliminate ALL formal/AI transition words ("Moreover", "Furthermore", "Additionally", "Notably", "In conclusion", "It is worth noting") and buzzwords ("robust", "seamless", "leverage", "utilize", "streamline", "pivotal", "landscape", "delve").
-- Avoid repeating the same grammatical structure across consecutive paragraphs or bullet points.
-- Keep all facts, <h2>/<h3> headings, the skt-takeaways box, internal links to socialkittools.com, and the FAQ section intact.
-- Ensure ZERO banned AI clichés appear anywhere.
-- Return ONLY the polished HTML body (no markdown fences, no JSON wrapper).
+Compare the ARTICLE to the REFERENCE. Remove or soften every claim, number, date, quote or
+named detail that the REFERENCE does not support. Fix any sentence that describes a future
+event as already happened. Where you remove something, make sure the paragraph still reads
+naturally. Keep the HTML structure, links and the final Source line. Do not add new facts.
+Return ONLY the corrected HTML, with no markdown fences.
 
-HTML to polish:
-{article.get('html_body', '')}"""
+REFERENCE:
+{source_text}
 
-    polished_html = generate_text(
-        polish_prompt,
-        system_instruction=_WRITER_SYSTEM,
-        temperature=0.75,
-        response_mime_type="text/plain",
-    )
-    # Strip accidental markdown fences if any
-    polished_html = re.sub(r"^```(?:html)?\s*|\s*```$", "", polished_html.strip()).strip()
-
-    # Stage 3: Deterministic AI-cliché check & cleanup if any slipped through
-    hits = _find_banned_phrases(polished_html)
-    if hits:
-        fix_prompt = (
-            f"Remove or naturally rephrase these exact cliché patterns from the HTML below "
-            f"without changing the structure or links: {', '.join(hits)}. "
-            f"Return ONLY the clean HTML.\n\n{polished_html}"
-        )
-        polished_html = generate_text(
-            fix_prompt,
+ARTICLE:
+{html}"""
+    html = _strip_fences(
+        generate_text(
+            check_prompt,
             system_instruction=_WRITER_SYSTEM,
-            temperature=0.6,
+            temperature=0.3,
             response_mime_type="text/plain",
         )
-        polished_html = re.sub(r"^```(?:html)?\s*|\s*```$", "", polished_html.strip()).strip()
+    ) or html
 
-    article["html_body"] = polished_html
+    # Pass 3: deterministic style check with targeted sentence rewrites (up to 2 tries).
+    for _ in range(2):
+        problems = _style_problems(html)
+        if not problems:
+            break
+        fix_prompt = (
+            "Fix ONLY these problems in the HTML below by rewriting the entire sentences that "
+            "contain them (do not just swap in synonyms). Do not change facts, links, headings "
+            "or the final Source line. Return ONLY the HTML.\n\n"
+            "PROBLEMS:\n- " + "\n- ".join(problems) + "\n\nHTML:\n" + html
+        )
+        fixed = _strip_fences(
+            generate_text(
+                fix_prompt,
+                system_instruction=_WRITER_SYSTEM,
+                temperature=0.5,
+                response_mime_type="text/plain",
+            )
+        )
+        if fixed:
+            html = fixed
+
+    article["html_body"] = html
+    article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()
+    article["style_problems_left"] = _style_problems(html)
+    article["has_source"] = has_source
+    article["reference_text"] = source_text
     return article

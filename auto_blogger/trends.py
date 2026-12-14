@@ -9,6 +9,7 @@ from typing import List, Set
 import requests
 
 from .config import (
+    DIRECT_TECH_RSS_FEEDS,
     GOOGLE_NEWS_RSS_FEEDS,
     GOOGLE_TRENDS_RSS_FEEDS,
     MENU_CATEGORIES,
@@ -49,6 +50,58 @@ def _matches_niche(text: str) -> bool:
 
 def _clean_html_text(raw: str) -> str:
     return re.sub(r"<[^>]+>", " ", raw or "").strip()
+
+
+def fetch_direct_tech_rss() -> List[TrendCandidate]:
+    """Fetch direct publisher RSS/Atom feeds with real, crawlable article URLs."""
+    items: List[TrendCandidate] = []
+    atom_ns = "{http://www.w3.org/2005/Atom}"
+    for feed_url in DIRECT_TECH_RSS_FEEDS:
+        try:
+            resp = requests.get(feed_url, headers=_HEADERS, timeout=20)
+            resp.raise_for_status()
+            root = ET.fromstring(resp.content)
+            # Standard RSS 2.0
+            rss_items = root.findall("./channel/item")
+            if rss_items:
+                for item in rss_items[:8]:
+                    title = (item.findtext("title") or "").strip()
+                    link = (item.findtext("link") or "").strip()
+                    pub = (item.findtext("pubDate") or "").strip()
+                    desc = _clean_html_text(item.findtext("description") or "")
+                    if title and link:
+                        items.append(
+                            TrendCandidate(
+                                title=title,
+                                url=link,
+                                source=feed_url.split("/")[2],
+                                summary=desc[:400],
+                                published=pub,
+                                score=7,
+                            )
+                        )
+            else:
+                # Atom feed (e.g. The Verge)
+                for entry in root.findall(f"{atom_ns}entry")[:8]:
+                    title = (entry.findtext(f"{atom_ns}title") or "").strip()
+                    link_el = entry.find(f"{atom_ns}link")
+                    link = link_el.attrib.get("href", "").strip() if link_el is not None else ""
+                    pub = (entry.findtext(f"{atom_ns}published") or entry.findtext(f"{atom_ns}updated") or "").strip()
+                    desc = _clean_html_text(entry.findtext(f"{atom_ns}summary") or entry.findtext(f"{atom_ns}content") or "")
+                    if title and link:
+                        items.append(
+                            TrendCandidate(
+                                title=title,
+                                url=link,
+                                source=feed_url.split("/")[2],
+                                summary=desc[:400],
+                                published=pub,
+                                score=7,
+                            )
+                        )
+        except Exception as exc:
+            print(f"[trends] Direct RSS warning ({feed_url}): {exc}")
+    return items
 
 
 def fetch_google_news_rss() -> List[TrendCandidate]:
@@ -144,7 +197,7 @@ def fetch_reddit_trends() -> List[TrendCandidate]:
 
 def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> List[TrendCandidate]:
     """Gather, deduplicate, and filter trending candidates."""
-    raw = fetch_google_trends_rss() + fetch_google_news_rss()
+    raw = fetch_direct_tech_rss() + fetch_google_trends_rss() + fetch_google_news_rss()
     seen_fp = set(excluded_hashes)
     norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles}
     unique: List[TrendCandidate] = []
