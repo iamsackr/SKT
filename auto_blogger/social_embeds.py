@@ -326,6 +326,17 @@ def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | No
     return None
 
 
+def _build_youtube_embed_html(vid: str) -> str:
+    return (
+        '<div class="skt-embed-video" style="margin:26px 0;">'
+        '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;">'
+        f'<iframe src="https://www.youtube.com/embed/{vid}" title="Official Related Video" '
+        'style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" '
+        'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
+        '</div></div>'
+    )
+
+
 def build_social_embeds_html(topic_query: str, source_url: str = "") -> str:
     """Return official, source-backed Tweet and/or YouTube embed."""
     blocks = []
@@ -335,25 +346,99 @@ def build_social_embeds_html(topic_query: str, source_url: str = "") -> str:
 
     vid = find_official_youtube_id(topic_query, source_url=source_url)
     if vid:
-        blocks.append(
-            '<div class="skt-embed-video" style="margin:28px 0;">'
-            '<div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;">'
-            f'<iframe src="https://www.youtube.com/embed/{vid}" title="Official Related Video" '
-            'style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;" '
-            'loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>'
-            '</div></div>'
-        )
+        blocks.append(_build_youtube_embed_html(vid))
     return "\n".join(blocks)
 
 
+def _pick_section_slot(sections: list[str], keywords: tuple[str, ...], default_idx: int, avoid_idx: int = -1) -> int:
+    """Pick the best <h2> boundary index matching keywords while avoiding another embed's slot."""
+    best_idx = -1
+    best_score = 0
+    for idx, text in enumerate(sections):
+        if idx == avoid_idx or idx == 0:
+            continue
+        low = re.sub(r"<[^>]+>", " ", text).lower()
+        if "frequently asked questions" in low or "faq" in low[:40]:
+            continue
+        score = sum(1 for kw in keywords if kw in low)
+        if score > best_score:
+            best_score = score
+            best_idx = idx
+    if best_idx != -1:
+        return best_idx
+    if default_idx != avoid_idx and 0 < default_idx < len(sections):
+        return default_idx
+    for idx in range(1, len(sections)):
+        if idx != avoid_idx:
+            return idx
+    return -1
+
+
 def inject_embeds_into_html(body_html: str, topic_query: str, source_url: str = "") -> str:
-    """Insert official visual embeds before the 3rd <h2> (or at end)."""
-    embed_html = build_social_embeds_html(topic_query, source_url=source_url)
-    if not embed_html:
+    """Place official X/Twitter post and YouTube video separately in relevant sections."""
+    tweet_html = find_official_tweet(topic_query, source_url=source_url)
+    vid = find_official_youtube_id(topic_query, source_url=source_url)
+    video_html = _build_youtube_embed_html(vid) if vid else None
+
+    if not tweet_html and not video_html:
         return body_html
 
-    matches = list(re.finditer(r"<h2\b", body_html, flags=re.IGNORECASE))
-    if len(matches) >= 3:
-        pos = matches[2].start()
-        return body_html[:pos] + embed_html + "\n" + body_html[pos:]
-    return body_html + "\n" + embed_html
+    h2_matches = list(re.finditer(r"<h2\b", body_html, flags=re.IGNORECASE))
+    if len(h2_matches) >= 3:
+        # Build list of section slices ending at each <h2>
+        bounds = [m.start() for m in h2_matches]
+        sections = [body_html[:bounds[0]]]
+        for i in range(len(bounds)):
+            end = bounds[i + 1] if i + 1 < len(bounds) else len(body_html)
+            sections.append(body_html[bounds[i]:end])
+
+        tweet_slot = -1
+        video_slot = -1
+        if tweet_html:
+            tweet_slot = _pick_section_slot(
+                sections,
+                ("announced", "statement", "post", "twitter", "x ", "said", "shared", "ceo", "company", "update"),
+                default_idx=1,
+            )
+        if video_html:
+            video_slot = _pick_section_slot(
+                sections,
+                ("video", "demo", "watch", "how ", "works", "feature", "shorts", "reels", "guide", "steps", "example"),
+                default_idx=min(3, len(sections) - 1),
+                avoid_idx=tweet_slot,
+            )
+
+        # Insert from end to start so string offsets stay valid
+        insertions = []
+        if tweet_html and 0 < tweet_slot < len(bounds):
+            insertions.append((bounds[tweet_slot], tweet_html))
+        elif tweet_html:
+            insertions.append((bounds[0], tweet_html))
+
+        if video_html and 0 < video_slot < len(bounds):
+            insertions.append((bounds[video_slot], video_html))
+        elif video_html:
+            # Place before trailing Source: paragraph if present, else at end
+            src_m = re.search(r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:", body_html)
+            pos = src_m.start() if src_m else len(body_html)
+            insertions.append((pos, video_html))
+
+        out = body_html
+        for pos, block in sorted(insertions, key=lambda x: x[0], reverse=True):
+            out = out[:pos] + block + "\n" + out[pos:]
+        return out
+
+    # Fallback for short articles with fewer than 3 <h2> tags: separate by paragraphs
+    out = body_html
+    if tweet_html:
+        p_ends = [m.end() for m in re.finditer(r"</p>", out, flags=re.IGNORECASE)]
+        if len(p_ends) >= 2:
+            pos = p_ends[1]
+            out = out[:pos] + "\n" + tweet_html + out[pos:]
+        else:
+            out = out + "\n" + tweet_html
+    if video_html:
+        src_m = re.search(r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:", out)
+        pos = src_m.start() if src_m else len(out)
+        out = out[:pos] + video_html + "\n" + out[pos:]
+    return out
