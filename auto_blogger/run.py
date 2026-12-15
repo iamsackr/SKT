@@ -136,6 +136,7 @@ def _finalize_and_publish(
     final_html = _wrap_post_html(
         image_url=public_img_url if not dry_run else img_path.name,
         image_alt=chosen_article.get("image_alt") or title,
+        image_title=title,
         search_desc=chosen_article.get("search_description") or "",
         body_html=chosen_article["html_body"],
     )
@@ -201,13 +202,29 @@ def _finalize_and_publish(
     return result
 
 
-def _wrap_post_html(image_url: str, image_alt: str, search_desc: str, body_html: str) -> str:
-    safe_alt = html.escape(image_alt or "Social media creator update", quote=True)
+def _clean_alt_text(raw_alt: str, fallback_title: str) -> str:
+    """Ensure image alt text is post-relevant SEO copy, never an AI image prompt."""
+    import re as _re
+    alt = (raw_alt or "").strip()
+    prompt_junk = (
+        "editorial photography", "studio lighting", "shallow depth of field",
+        "photorealistic", "8k", "16:9", "wired", "the verge", "no watermarks",
+        "garbled", "widescreen", "magazine cover",
+    )
+    if not alt or any(j in alt.lower() for j in prompt_junk) or len(alt) > 130:
+        alt = fallback_title
+    return _re.sub(r"\s+", " ", alt).strip()
+
+
+def _wrap_post_html(image_url: str, image_alt: str, image_title: str, search_desc: str, body_html: str) -> str:
+    clean_alt = _clean_alt_text(image_alt, image_title)
+    safe_alt = html.escape(clean_alt or "Social media creator update", quote=True)
+    safe_title = html.escape((image_title or clean_alt or "Social Kit Tools").strip(), quote=True)
     safe_url = html.escape(image_url, quote=True)
     safe_desc = html.escape(search_desc or "", quote=True)
     hero_block = (
         f'<figure class="discover-hero" style="margin:0 0 22px 0;">'
-        f'<img src="{safe_url}" alt="{safe_alt}" width="{DISCOVER_IMAGE_WIDTH}" '
+        f'<img src="{safe_url}" alt="{safe_alt}" title="{safe_title}" width="{DISCOVER_IMAGE_WIDTH}" '
         f'height="{DISCOVER_IMAGE_HEIGHT}" loading="eager" fetchpriority="high" '
         f'style="width:100%;max-width:100%;height:auto;border-radius:12px;display:block;" />'
         f"</figure>\n"

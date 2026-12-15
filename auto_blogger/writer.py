@@ -326,7 +326,10 @@ Return valid JSON with these keys:
    sleek studio hardware/creator desk for YouTube). Describe physical objects, lighting,
    colors, and mood so it looks like a real Wired/The Verge cover photo with NO readable
    text, NO tiny UI screenshots, and NO garbled words.
-4. image_alt: concise, literal description of the proposed image.
+4. image_alt: SEO-friendly, natural 8-14 word alt text describing the post's topic and
+   primary keyword (e.g., "Google Gemini Live agentic features and Messages access").
+   NEVER use AI image-prompt terms like "8k", "editorial photography", "studio lighting",
+   "16:9", "shallow depth of field", or "glowing orb".
 5. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a.
    Start with a paragraph, not a heading. Do not include html, head, body, or h1 tags.
    Do NOT add a "Source:" line linking to any news article at the end.
