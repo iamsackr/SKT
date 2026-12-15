@@ -51,13 +51,18 @@ jobs:
             python -u -m auto_blogger.run
           fi
 
-      - name: Commit generated image and publish history
-        if: github.event.inputs.dry_run != 'true'
+      - name: Commit generated image, checkpoint, and publish history
+        if: always() && github.event.inputs.dry_run != 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add auto_blogger/images auto_blogger/published_history.json
+          git add -A auto_blogger/images auto_blogger/published_history.json
+          if [ -f auto_blogger/pending_checkpoint.json ]; then
+            git add auto_blogger/pending_checkpoint.json
+          else
+            git rm -f --ignore-unmatch auto_blogger/pending_checkpoint.json
+          fi
           if ! git diff --cached --quiet; then
-            git commit -m "chore: publish trending article & 1200x675 image"
+            git commit -m "chore: publish trending article & Full HD image"
             git push
           fi

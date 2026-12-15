@@ -19,6 +19,7 @@ from .writer import TopicSkipped, rewrite_to_pass_gate, write_humanized_article
 _PKG_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _PKG_DIR.parent
 _HISTORY_FILE = _PKG_DIR / "published_history.json"
+_CHECKPOINT_FILE = _PKG_DIR / "pending_checkpoint.json"
 _IMAGES_DIR = _PKG_DIR / "images"
 
 
@@ -34,6 +35,142 @@ def _load_history() -> dict:
 def _save_history(history: dict) -> None:
     history["posts"] = history.get("posts", [])[-300:]
     _HISTORY_FILE.write_text(json.dumps(history, indent=2), encoding="utf-8")
+
+
+def _load_checkpoint() -> dict | None:
+    if _CHECKPOINT_FILE.is_file():
+        try:
+            data = json.loads(_CHECKPOINT_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("article") and data.get("plan"):
+                return data
+        except Exception:
+            pass
+    return None
+
+
+def _save_checkpoint(data: dict) -> None:
+    _CHECKPOINT_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _clear_checkpoint() -> None:
+    if _CHECKPOINT_FILE.is_file():
+        try:
+            _CHECKPOINT_FILE.unlink()
+        except Exception:
+            pass
+
+
+def _finalize_and_publish(
+    chosen_plan: dict,
+    chosen_article: dict,
+    history: dict,
+    dry_run: bool = False,
+    slug: str = "",
+    rel_img: str = "",
+    attempts: int = 0,
+    embeds_done: bool = False,
+) -> dict:
+    """Inject embeds (if needed), generate Full HD image (if needed), checkpoint, and publish."""
+    title = chosen_article["title"].strip()
+    if not embeds_done:
+        embed_query = chosen_plan.get("primary_keyword") or chosen_plan.get("topic") or title
+        chosen_article["html_body"] = inject_embeds_into_html(
+            chosen_article["html_body"],
+            embed_query,
+            source_url=chosen_plan.get("source_url", ""),
+        )
+    if not slug:
+        slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
+
+    if not dry_run:
+        _save_checkpoint(
+            {
+                "stage": "imaged" if rel_img else "written",
+                "plan": chosen_plan,
+                "article": chosen_article,
+                "slug": slug,
+                "rel_img": rel_img,
+                "attempts": attempts,
+            }
+        )
+
+    img_path = (_REPO_ROOT / rel_img) if rel_img else None
+    if not img_path or not img_path.is_file():
+        print(f"[run] Generating {DISCOVER_IMAGE_WIDTH}x{DISCOVER_IMAGE_HEIGHT} Google Discover image...")
+        img_path = generate_discover_image(
+            chosen_article.get("image_prompt") or title,
+            slug=slug,
+            platform=chosen_plan.get("platform", "general"),
+            out_dir=_IMAGES_DIR,
+            title=title,
+        )
+        rel_img = img_path.relative_to(_REPO_ROOT).as_posix()
+        if not dry_run:
+            _save_checkpoint(
+                {
+                    "stage": "imaged",
+                    "plan": chosen_plan,
+                    "article": chosen_article,
+                    "slug": slug,
+                    "rel_img": rel_img,
+                    "attempts": attempts,
+                }
+            )
+
+    public_img_url = build_public_image_url(rel_img)
+    final_html = _wrap_post_html(
+        image_url=public_img_url if not dry_run else img_path.name,
+        image_alt=chosen_article.get("image_alt") or title,
+        search_desc=chosen_article.get("search_description") or "",
+        body_html=chosen_article["html_body"],
+    )
+
+    if dry_run:
+        preview_dir = _PKG_DIR / "preview"
+        preview_dir.mkdir(parents=True, exist_ok=True)
+        preview_html = preview_dir / f"{slug}.html"
+        preview_html.write_text(
+            f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title></head>"
+            f"<body style='max-width:780px;margin:40px auto;font-family:system-ui,sans-serif;line-height:1.7;'>"
+            f"<h1>{html.escape(title)}</h1>{final_html}</body></html>",
+            encoding="utf-8",
+        )
+        print(f"[dry-run] Saved preview HTML: {preview_html}")
+        print(f"[dry-run] Saved {DISCOVER_IMAGE_WIDTH}x{DISCOVER_IMAGE_HEIGHT} image: {img_path}")
+        return {}
+
+    raw_cat = (chosen_plan.get("category") or "").strip()
+    matched_cat = next((c for c in MENU_CATEGORIES if c.lower() == raw_cat.lower()), "Latest Tech")
+    post_labels = ["Blog", matched_cat]
+    for lbl in chosen_plan.get("labels") or []:
+        clean = (lbl or "").strip()
+        if clean and clean not in post_labels:
+            post_labels.append(clean)
+
+    print(f"[run] Publishing to Blogger (category={matched_cat}, labels={post_labels})...")
+    result = publish_post(
+        title=title,
+        html_content=final_html,
+        labels=post_labels,
+        is_draft=False,
+    )
+    print(f"[run] Published! URL: {result.get('url')}")
+    submit_for_indexing(result.get("url", ""))
+
+    history.setdefault("posts", []).append(
+        {
+            "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "title": title,
+            "category": matched_cat,
+            "source_title": chosen_plan.get("source_title", ""),
+            "fingerprint": chosen_plan.get("fingerprint", ""),
+            "url": result.get("url", ""),
+            "image": rel_img,
+        }
+    )
+    _save_history(history)
+    _clear_checkpoint()
+    return result
 
 
 def _wrap_post_html(image_url: str, image_alt: str, search_desc: str, body_html: str) -> str:
@@ -60,6 +197,39 @@ def main() -> None:
     past_posts = history.get("posts", [])
     excluded_titles = {p.get("title", "") for p in past_posts} | {p.get("source_title", "") for p in past_posts}
     excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
+
+    if not args.dry_run:
+        pending = _load_checkpoint()
+        if pending:
+            attempts = int(pending.get("attempts") or 0)
+            if attempts >= 2:
+                print("[run] Clearing stale checkpoint after repeated failures.")
+                _clear_checkpoint()
+            else:
+                p_plan = pending["plan"]
+                p_article = pending["article"]
+                p_title = (p_article.get("title") or "").strip()
+                print(f"[run] Resuming pending post from checkpoint (stage={pending.get('stage')}): {p_title}")
+                try:
+                    _save_checkpoint({**pending, "attempts": attempts + 1})
+                    _finalize_and_publish(
+                        p_plan,
+                        p_article,
+                        history,
+                        dry_run=False,
+                        slug=pending.get("slug", ""),
+                        rel_img=pending.get("rel_img", ""),
+                        attempts=attempts + 1,
+                        embeds_done=True,
+                    )
+                    if p_title:
+                        excluded_titles.add(p_title)
+                    if p_plan.get("source_title"):
+                        excluded_titles.add(p_plan["source_title"])
+                    if p_plan.get("fingerprint"):
+                        excluded_hashes.add(p_plan["fingerprint"])
+                except Exception as exc:
+                    print(f"[run] Resume of pending post failed (will retry next run): {exc}")
 
     if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
         try:
@@ -120,76 +290,7 @@ def main() -> None:
     if not chosen_article or not chosen_plan:
         raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")
 
-    title = chosen_article["title"].strip()
-    embed_query = chosen_plan.get("primary_keyword") or chosen_plan.get("topic") or title
-    chosen_article["html_body"] = inject_embeds_into_html(
-        chosen_article["html_body"],
-        embed_query,
-        source_url=chosen_plan.get("source_url", ""),
-    )
-    slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
-
-    print("[run] Generating 1200x675 Google Discover image...")
-    img_path = generate_discover_image(
-        chosen_article.get("image_prompt") or title,
-        slug=slug,
-        platform=chosen_plan.get("platform", "general"),
-        out_dir=_IMAGES_DIR,
-        title=title,
-    )
-    rel_img = img_path.relative_to(_REPO_ROOT).as_posix()
-    public_img_url = build_public_image_url(rel_img)
-    final_html = _wrap_post_html(
-        image_url=public_img_url if not args.dry_run else img_path.name,
-        image_alt=chosen_article.get("image_alt") or title,
-        search_desc=chosen_article.get("search_description") or "",
-        body_html=chosen_article["html_body"],
-    )
-
-    if args.dry_run:
-        preview_dir = _PKG_DIR / "preview"
-        preview_dir.mkdir(parents=True, exist_ok=True)
-        preview_html = preview_dir / f"{slug}.html"
-        preview_html.write_text(
-            f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title></head>"
-            f"<body style='max-width:780px;margin:40px auto;font-family:system-ui,sans-serif;line-height:1.7;'>"
-            f"<h1>{html.escape(title)}</h1>{final_html}</body></html>",
-            encoding="utf-8",
-        )
-        print(f"[dry-run] Saved preview HTML: {preview_html}")
-        print(f"[dry-run] Saved 1200x675 image: {img_path}")
-        return
-
-    raw_cat = (chosen_plan.get("category") or "").strip()
-    matched_cat = next((c for c in MENU_CATEGORIES if c.lower() == raw_cat.lower()), "Latest Tech")
-    post_labels = ["Blog", matched_cat]
-    for lbl in chosen_plan.get("labels") or []:
-        clean = (lbl or "").strip()
-        if clean and clean not in post_labels:
-            post_labels.append(clean)
-
-    print(f"[run] Publishing to Blogger (category={matched_cat}, labels={post_labels})...")
-    result = publish_post(
-        title=title,
-        html_content=final_html,
-        labels=post_labels,
-        is_draft=False,
-    )
-    print(f"[run] Published! URL: {result.get('url')}")
-    submit_for_indexing(result.get("url", ""))
-
-    history.setdefault("posts", []).append(
-        {
-            "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
-            "title": title,
-            "category": matched_cat,
-            "source_title": chosen_plan.get("source_title", ""),
-            "fingerprint": chosen_plan.get("fingerprint", ""),
-            "url": result.get("url", ""),
-            "image": rel_img,
-        }
-    )
-    _save_history(history)
+    _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":
