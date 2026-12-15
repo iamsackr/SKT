@@ -221,20 +221,62 @@ def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> 
     return unique[:35]
 
 
+_CATEGORY_KEYWORDS = {
+    "AI Models": [
+        "llm", "gpt", "gemini", "claude", "llama", "grok", "deepseek", "mistral",
+        "model", "openai", "anthropic", "reasoning", "weights", "benchmark", "multimodal",
+    ],
+    "AI Tools": [
+        "tool", "app", "agent", "copilot", "perplexity", "midjourney", "sora", "veo",
+        "generator", "workflow", "plugin", "extension", "cursor", "assistant", "coding", "automation",
+    ],
+    "Latest Tech": [
+        "apple", "iphone", "android", "samsung", "google", "pixel", "microsoft", "windows",
+        "nvidia", "chip", "browser", "chrome", "cybersecurity", "smartphone", "hardware", "device",
+    ],
+    "Social Media": [
+        "youtube", "tiktok", "instagram", "facebook", "twitter", "x.com", "threads",
+        "snapchat", "pinterest", "reddit", "whatsapp", "telegram", "discord", "social", "reels", "shorts",
+    ],
+    "Creator Tips": [
+        "creator", "youtuber", "influencer", "monetization", "editing", "thumbnail",
+        "caption", "transcript", "podcast", "streaming", "capcut", "views", "subscribers",
+        "algorithm", "buffer", "socialmediaexaminer", "marketing", "growth", "engagement",
+    ],
+}
+
+
+def _category_match_score(c: TrendCandidate, category: str) -> int:
+    kws = _CATEGORY_KEYWORDS.get(category, [])
+    if not kws:
+        return 0
+    blob = f"{c.title} {c.summary} {c.source} {c.url}".lower()
+    return sum(1 for kw in kws if kw in blob)
+
+
 def pick_best_discover_topic(candidates: List[TrendCandidate], target_category: str = "") -> dict:
     """Use Gemini to pick the single best trending topic for Google Discover & Search."""
     if not candidates:
         raise RuntimeError("No fresh trending candidates found across RSS/Reddit feeds.")
 
+    pool = list(candidates)
+    if target_category:
+        pool.sort(
+            key=lambda c: (_category_match_score(c, target_category) > 0, _category_match_score(c, target_category), c.score),
+            reverse=True,
+        )
+    pool = pool[:30]
+
     formatted = "\n".join(
         f"{idx + 1}. [{c.source}] {c.title} — {c.summary[:180]}"
-        for idx, c in enumerate(candidates[:30])
+        for idx, c in enumerate(pool)
     )
 
     categories_list = ", ".join(f'"{c}"' for c in MENU_CATEGORIES)
     cat_hint = (
-        f'\nIMPORTANT CATEGORY ROTATION: For this run, strongly prefer a story that naturally fits "{target_category}" '
-        f'(unless no candidate in the list fits "{target_category}" well).\n'
+        f'\nMANDATORY CATEGORY ROTATION: This run\'s assigned category is "{target_category}". '
+        f'Pick a story from the list above that fits "{target_category}" (look at the top items) '
+        f'and set "category" to "{target_category}".\n'
         if target_category
         else ""
     )
@@ -264,8 +306,8 @@ Return valid JSON only with these exact keys:
         response_mime_type="application/json",
     )
     choice = extract_json(raw)
-    idx = max(0, min(len(candidates) - 1, int(choice.get("chosen_index", 1)) - 1))
-    picked = candidates[idx]
+    idx = max(0, min(len(pool) - 1, int(choice.get("chosen_index", 1)) - 1))
+    picked = pool[idx]
     choice["source_title"] = picked.title
     choice["source_url"] = picked.url
     choice["fingerprint"] = picked.fingerprint
