@@ -118,6 +118,21 @@ def _finalize_and_publish(
             )
 
     public_img_url = build_public_image_url(rel_img)
+    if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true":
+        import subprocess as _sp
+        try:
+            _sp.run(["git", "config", "user.name", "github-actions[bot]"], cwd=str(_REPO_ROOT), check=False)
+            _sp.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=str(_REPO_ROOT), check=False)
+            _sp.run(["git", "add", rel_img], cwd=str(_REPO_ROOT), check=False)
+            diff_res = _sp.run(["git", "diff", "--cached", "--quiet"], cwd=str(_REPO_ROOT))
+            if diff_res.returncode != 0:
+                _sp.run(["git", "commit", "-m", f"chore: upload image {slug}"], cwd=str(_REPO_ROOT), check=False)
+                _sp.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
+                _sp.run(["git", "push", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
+                print(f"[run] Pushed image to GitHub before publishing: {rel_img}")
+        except Exception as git_exc:
+            print(f"[run] Pre-publish image push warning: {git_exc}")
+
     final_html = _wrap_post_html(
         image_url=public_img_url if not dry_run else img_path.name,
         image_alt=chosen_article.get("image_alt") or title,
