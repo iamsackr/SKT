@@ -52,6 +52,95 @@ _OFFICIAL_ACCOUNTS = {
 }
 
 
+_NEWS_DOMAINS = (
+    "theverge.com", "wired.com", "9to5google.com", "9to5mac.com", "engadget.com",
+    "androidauthority.com", "techcrunch.com", "searchenginejournal.com", "ppc.land",
+    "mediapost.com", "socialmediaexaminer.com", "buffer.com", "reuters.com",
+    "bloomberg.com", "wsj.com", "nytimes.com", "cnbc.com", "forbes.com",
+    "businessinsider.com", "theguardian.com", "bbc.com", "cnn.com", "arstechnica.com",
+    "mashable.com", "gizmodo.com", "zdnet.com", "cnet.com", "news.google.com",
+    "doubleclick.net", "googletagmanager.com", "google-analytics.com", "schema.org",
+    "w3.org", "facebook.com/sharer", "twitter.com/intent", "linkedin.com/sharing",
+)
+
+
+def _is_official_primary_url(url: str) -> bool:
+    low = (url or "").lower()
+    if not low.startswith("http"):
+        return False
+    if any(bad in low for bad in _NEWS_DOMAINS):
+        return False
+    if re.search(r"https?://(?:x|twitter)\.com/[A-Za-z0-9_]+/status/\d+", low):
+        return True
+    if any(k in low for k in (
+        "blog.google", "openai.com", "anthropic.com", "about.fb.com", "ai.meta.com",
+        "newsroom.", "blog.", "press.", "support.google.com", "developers.",
+        "github.com/", ".gov", "youtube.com/watch", "youtu.be/",
+        "apple.com/newsroom", "blogs.microsoft.com", "nvidianews.", "fujifilm.com",
+    )):
+        return True
+    return False
+
+
+def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str | None, str | None]:
+    """Find an official company statement, blog post, press release, or official X post (never a news article)."""
+    # 1. Check links inside the source article first
+    if source_url and "news.google.com" not in source_url:
+        try:
+            resp = requests.get(source_url, headers=_HEADERS, timeout=12)
+            if resp.status_code == 200:
+                links = re.findall(r'href=["\'](https?://[^"\'>\s]+)["\']', resp.text)
+                for u in links:
+                    if _is_official_primary_url(u):
+                        label = "Official Statement on X" if ("x.com/" in u or "twitter.com/" in u) else "Official Announcement"
+                        return u, label
+        except Exception:
+            pass
+
+    # 2. Use Gemini Google Search grounding to find the official primary statement/tweet
+    try:
+        api_key = get_api_key()
+        prompt = (
+            f"Find the official primary source URL for this topic: {topic}. "
+            "It MUST be an official company blog post, official press release, official support/docs page, "
+            "government regulator notice, or official X/Twitter post from the company itself — "
+            "NOT a news article (no The Verge, Wired, 9to5Google, TechCrunch, Reuters, etc.). "
+            "Return ONLY the exact https:// URL, or NONE if no official primary link exists."
+        )
+        for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
+            r = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": {"temperature": 0.1},
+                },
+                timeout=20,
+            )
+            if r.status_code != 200:
+                continue
+            data = r.json()
+            urls = []
+            for cand in data.get("candidates") or []:
+                for p in cand.get("content", {}).get("parts") or []:
+                    if p.get("text"):
+                        urls.extend(re.findall(r"https?://[^\s<>\"')]+", p["text"]))
+                gm = cand.get("groundingMetadata") or {}
+                for ch in gm.get("groundingChunks") or []:
+                    u = (ch.get("web") or {}).get("uri") or ""
+                    if u:
+                        urls.append(u)
+            for u in urls:
+                u_clean = u.rstrip(".,;:)")
+                if _is_official_primary_url(u_clean):
+                    label = "Official Statement on X" if ("x.com/" in u_clean or "twitter.com/" in u_clean) else "Official Announcement"
+                    print(f"[social_embeds] Found official primary source: {u_clean}")
+                    return u_clean, label
+    except Exception:
+        pass
+    return None, None
+
+
 def _extract_from_source_page(source_url: str) -> tuple[str | None, str | None]:
     """Extract tweet URL and YouTube videoId directly cited in the source article."""
     if not source_url or "news.google.com" in source_url:

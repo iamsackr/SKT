@@ -20,6 +20,7 @@ import requests
 
 from .config import BANNED_AI_PHRASES, SITE_NAME, SITE_URL, SOCIAL_KIT_TOOLS
 from .gemini_client import extract_json, generate_text
+from .social_embeds import find_official_primary_source
 
 
 class TopicSkipped(Exception):
@@ -220,9 +221,11 @@ def _strip_fences(text: str) -> str:
 
 
 def _source_line(source_url: str, source_title: str) -> str:
-    """Build the required source attribution line."""
-    safe_url = (source_url or "").replace('"', "%22").replace(" ", "%20")
-    safe_title = (source_title or "Original source").replace("<", "&lt;").replace(">", "&gt;")
+    """Build an official primary source attribution line (returns '' if no official URL)."""
+    if not source_url:
+        return ""
+    safe_url = source_url.replace('"', "%22").replace(" ", "%20")
+    safe_title = (source_title or "Official Announcement").replace("<", "&lt;").replace(">", "&gt;")
     return (
         f'<p><strong>Source:</strong> <a href="{safe_url}" '
         f'rel="nofollow noopener" target="_blank">{safe_title}</a></p>'
@@ -326,8 +329,7 @@ Return valid JSON with these keys:
 4. image_alt: concise, literal description of the proposed image.
 5. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a.
    Start with a paragraph, not a heading. Do not include html, head, body, or h1 tags.
-   End with this source attribution:
-   {_source_line(source_url, source_title)}
+   Do NOT add a "Source:" line linking to any news article at the end.
 
 Return JSON only. Do not wrap it in markdown fences."""
 
@@ -403,9 +405,18 @@ def write_humanized_article(topic_plan: dict) -> dict:
         raise TopicSkipped("Draft came back without an article body.")
 
     # Fix the body in one editorial pass. Keep the original source as the factual basis.
-    source_line = _source_line(source_url, source_title)
+    official_url, official_label = find_official_primary_source(
+        topic_plan.get("topic") or source_title,
+        source_url=source_url,
+    )
+    source_line = _source_line(official_url or "", official_label or "")
     checked = generate_text(
-        _fact_check_prompt(html, source_text, today, source_line),
+        _fact_check_prompt(
+            html,
+            source_text,
+            today,
+            source_line or "(Do NOT add any news-article Source link at the end.)",
+        ),
         system_instruction=_WRITER_SYSTEM,
         temperature=0.2,
         response_mime_type="text/plain",
@@ -421,13 +432,14 @@ def write_humanized_article(topic_plan: dict) -> dict:
         .replace("&#8212;", ", ")
     )
 
-    # Ensure the source attribution is present exactly once at the end.
+    # Strip any trailing news-article Source: line; only append official primary statement if found.
     html = re.sub(
         r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
         "",
         html,
     ).strip()
-    html += "\n" + source_line
+    if source_line:
+        html += "\n" + source_line
 
     article["html_body"] = html
     article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()
@@ -440,6 +452,8 @@ def write_humanized_article(topic_plan: dict) -> dict:
     article["has_source"] = True
     article["source_url"] = source_url
     article["source_title"] = source_title
+    article["official_source_url"] = official_url or ""
+    article["official_source_label"] = official_label or ""
     article["reference_text"] = source_text
     article["format_used"] = fmt["name"]
     article["editorial_review_required"] = True
@@ -455,9 +469,9 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
         return article
 
     reasons_text = "\n".join(f"- {reason}" for reason in (reasons or []))
-    source_url = article.get("source_url", "")
-    source_title = article.get("source_title", "Original source")
-    source_line = _source_line(source_url, source_title) if source_url else ""
+    official_url = article.get("official_source_url", "")
+    official_label = article.get("official_source_label", "Official Announcement")
+    source_line = _source_line(official_url, official_label) if official_url else ""
 
     needs_expand = any("too short" in r.lower() for r in (reasons or []))
     length_rule = (
@@ -504,12 +518,12 @@ Return only the revised HTML body, without markdown fences or commentary."""
             .replace("&mdash;", ", ")
             .replace("&#8212;", ", ")
         )
+        rewritten = re.sub(
+            r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
+            "",
+            rewritten,
+        ).strip()
         if source_line:
-            rewritten = re.sub(
-                r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
-                "",
-                rewritten,
-            ).strip()
             rewritten += "\n" + source_line
 
         article["html_body"] = rewritten
