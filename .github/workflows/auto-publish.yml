@@ -22,7 +22,7 @@ concurrency:
 jobs:
   publish-article:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -49,14 +49,14 @@ jobs:
             python -u -m auto_blogger.run --dry-run
           else
             ok=0
-            for attempt in 1 2 3 4 5; do
-              echo "[workflow] Attempt $attempt/5..."
+            for attempt in 1 2 3; do
+              echo "[workflow] Attempt $attempt/3..."
               if python -u -m auto_blogger.run; then
                 ok=1
                 break
               fi
-              echo "[workflow] Attempt $attempt failed; retrying in 15s..."
-              sleep 15
+              echo "[workflow] Attempt $attempt failed; retrying in 20s..."
+              sleep 20
             done
             if [ "$ok" -ne 1 ]; then
               exit 1

@@ -45,27 +45,27 @@ _FORMATS = [
     {
         "name": "news report",
         "brief": (
-            "Write a straightforward news report. Lead with the development, explain "
-            "the important details, add necessary context, and state what remains unknown."
+            "Write a thorough, straightforward news report. Lead with the development, explain "
+            "all key details, add background context from the source, explain what changes for users or developers, and state what remains unknown."
         ),
-        "words": (400, 750),
+        "words": (550, 850),
     },
     {
         "name": "explainer",
         "brief": (
-            "Write an explainer that answers the most useful reader questions raised "
-            "by this development. Use a few descriptive section headings."
+            "Write an in-depth explainer that answers the most useful reader questions raised "
+            "by this development. Use 3 to 4 descriptive section headings."
         ),
-        "words": (450, 800),
+        "words": (600, 900),
     },
     {
         "name": "news analysis",
         "brief": (
-            "Write a restrained news analysis. Explain why the development matters, "
-            "but clearly separate reported facts from interpretation. Include a relevant "
+            "Write a clear news analysis. Explain why the development matters, provide context "
+            "from the source, and separate reported facts from interpretation. Include a relevant "
             "counterpoint only if the source supports one."
         ),
-        "words": (450, 800),
+        "words": (600, 900),
     },
 ]
 
@@ -401,6 +401,12 @@ def write_humanized_article(topic_plan: dict) -> dict:
     if checked and "<p" in checked.lower():
         html = checked
 
+    html = (
+        html.replace("\u2014", ", ")
+        .replace("&mdash;", ", ")
+        .replace("&#8212;", ", ")
+    )
+
     # Ensure the source attribution is present exactly once at the end.
     html = re.sub(
         r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
@@ -439,6 +445,13 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
     source_title = article.get("source_title", "Original source")
     source_line = _source_line(source_url, source_title) if source_url else ""
 
+    needs_expand = any("too short" in r.lower() for r in (reasons or []))
+    length_rule = (
+        "- Expand the article to 550-750 words by adding concrete background, context, and practical implications supported by the reference."
+        if needs_expand
+        else "- Keep the article useful and close to its current length unless it contains padding."
+    )
+
     prompt = f"""You are a senior technology-news editor revising an article that failed
 an editorial quality check.
 
@@ -451,7 +464,7 @@ REQUIREMENTS
 - Do not add information or invent reporting.
 - Do not mechanically replace words just to make the prose different.
 - Remove repetition, filler, unsupported claims, and generic commentary.
-- Keep the article useful and close to its current length unless it contains padding.
+{length_rule}
 - Keep valid HTML and the source attribution at the end.
 - Do not write for an AI detector or promise a detector score.
 
@@ -472,6 +485,11 @@ Return only the revised HTML body, without markdown fences or commentary."""
     rewritten = _strip_fences(rewritten)
 
     if rewritten and "<p" in rewritten.lower():
+        rewritten = (
+            rewritten.replace("\u2014", ", ")
+            .replace("&mdash;", ", ")
+            .replace("&#8212;", ", ")
+        )
         if source_line:
             rewritten = re.sub(
                 r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
