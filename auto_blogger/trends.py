@@ -5,6 +5,8 @@ import json
 import re
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from datetime import datetime, timezone
+from email.utils import parsedate_to_datetime
 from typing import List, Set
 import requests
 
@@ -195,6 +197,27 @@ def fetch_reddit_trends() -> List[TrendCandidate]:
     return items
 
 
+def _is_older_than_hours(published: str, max_hours: int = 48) -> bool:
+    """Return True when a candidate's feed timestamp is older than max_hours."""
+    raw = (published or "").strip()
+    if not raw:
+        return False
+    dt = None
+    try:
+        dt = parsedate_to_datetime(raw)
+    except Exception:
+        pass
+    if dt is None:
+        try:
+            dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        except Exception:
+            return False
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    age_sec = (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).total_seconds()
+    return age_sec > max_hours * 3600
+
+
 def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> List[TrendCandidate]:
     """Gather, deduplicate, and filter trending candidates."""
     raw = fetch_direct_tech_rss() + fetch_google_trends_rss() + fetch_google_news_rss()
@@ -203,6 +226,8 @@ def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> 
     unique: List[TrendCandidate] = []
 
     for c in raw:
+        if _is_older_than_hours(c.published, max_hours=48):
+            continue
         fp = c.fingerprint
         norm = re.sub(r"[^a-z0-9]+", " ", c.title.lower()).strip()
         if fp in seen_fp or norm in norm_excluded:
