@@ -27,6 +27,18 @@ _OFFICIAL_ACCOUNTS = {
     "instagram": ("instagram", "Instagram"),
     "reels": ("creators", "Instagram Creators"),
     "tiktok": ("tiktok_us", "TikTok"),
+    "whatsapp": ("WhatsApp", "WhatsApp"),
+    "threads": ("threads", "Threads"),
+    "grok": ("xai", "xAI"),
+    "deepseek": ("deepseek_ai", "DeepSeek"),
+    "perplexity": ("perplexity_ai", "Perplexity AI"),
+    "midjourney": ("midjourney", "Midjourney"),
+    "adobe": ("Adobe", "Adobe"),
+    "snapchat": ("Snapchat", "Snapchat"),
+    "pinterest": ("Pinterest", "Pinterest"),
+    "reddit": ("Reddit", "Reddit"),
+    "discord": ("discord", "Discord"),
+    "telegram": ("telegram", "Telegram"),
     "apple": ("Apple", "Apple"),
     "iphone": ("Apple", "Apple"),
     "microsoft": ("Microsoft", "Microsoft"),
@@ -86,26 +98,48 @@ def _detect_official_brand(topic_query: str) -> tuple[str, str] | None:
 
 
 def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
-    """Prefer tweet from the source article; else search only the official brand X handle."""
+    """Prefer tweet from the source article; else search official brand / topic X post."""
     src_tweet, _ = _extract_from_source_page(source_url)
     if src_tweet:
         emb = _oembed_tweet(src_tweet)
         if emb:
+            print(f"[social_embeds] Embedded Tweet from source article: {src_tweet}")
             return emb
 
     brand = _detect_official_brand(topic_query)
-    if not brand:
-        return None
-    handle, _ = brand
-    try:
-        q = urllib.parse.quote(f"site:x.com/{handle}/status {topic_query}")
-        r = requests.get(f"https://html.duckduckgo.com/html/?q={q}", headers=_HEADERS, timeout=12)
-        if r.status_code == 200:
-            m = re.search(rf"https?://(?:x|twitter)\.com/{re.escape(handle)}/status/(\d+)", r.text, re.IGNORECASE)
+    short_kw = " ".join((topic_query or "").split()[:5])
+    queries = []
+    if brand:
+        handle, _ = brand
+        queries.append((handle, f"site:x.com/{handle}/status {short_kw}"))
+        queries.append((handle, f"site:x.com/{handle}/status"))
+    queries.append((None, f"site:x.com/*/status {short_kw}"))
+
+    for handle, q_raw in queries:
+        try:
+            q = urllib.parse.quote(q_raw)
+            r = requests.get(f"https://html.duckduckgo.com/html/?q={q}", headers=_HEADERS, timeout=12)
+            if r.status_code != 200:
+                continue
+            pattern = (
+                rf"https?://(?:x|twitter)\.com/{re.escape(handle)}/status/(\d+)"
+                if handle
+                else r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)"
+            )
+            m = re.search(pattern, urllib.parse.unquote(r.text), re.IGNORECASE)
             if m:
-                return _oembed_tweet(f"https://twitter.com/{handle}/status/{m.group(1)}")
-    except Exception:
-        pass
+                if handle:
+                    url = f"https://twitter.com/{handle}/status/{m.group(1)}"
+                else:
+                    if m.group(1).lower() in ("intent", "share", "home", "search", "i"):
+                        continue
+                    url = f"https://twitter.com/{m.group(1)}/status/{m.group(2)}"
+                emb = _oembed_tweet(url)
+                if emb:
+                    print(f"[social_embeds] Embedded Tweet via search: {url}")
+                    return emb
+        except Exception:
+            pass
     return None
 
 
