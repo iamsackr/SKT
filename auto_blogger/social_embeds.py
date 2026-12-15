@@ -110,21 +110,39 @@ def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
 
 
 def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | None:
-    """Prefer YouTube video from source article; else search official brand YouTube channel."""
+    """Prefer YouTube video from source article; else search official brand / topic YouTube video."""
     _, src_yt = _extract_from_source_page(source_url)
     if src_yt:
+        print(f"[social_embeds] Using YouTube video from source article: {src_yt}")
         return src_yt
 
     brand = _detect_official_brand(topic_query)
-    if not brand:
-        return None
-    _, channel_name = brand
+    search_term = f"{brand[1]} {topic_query}" if brand else topic_query
+    q = urllib.parse.quote(search_term)
     try:
-        q = urllib.parse.quote(f"{channel_name} {topic_query}")
-        resp = requests.get(f"https://www.youtube.com/results?search_query={q}", headers=_HEADERS, timeout=15)
+        resp = requests.get(
+            f"https://www.youtube.com/results?search_query={q}",
+            headers=_HEADERS,
+            cookies={"CONSENT": "YES+cb"},
+            timeout=15,
+        )
         if resp.status_code == 200:
             ids = re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', resp.text)
-            return ids[0] if ids else None
+            if ids:
+                print(f"[social_embeds] Found YouTube video via search: {ids[0]}")
+                return ids[0]
+    except Exception:
+        pass
+
+    # Fallback: DuckDuckGo site:youtube.com/watch (useful when datacenter IPs hit YouTube walls)
+    try:
+        ddg_q = urllib.parse.quote(f"site:youtube.com/watch {search_term}")
+        r = requests.get(f"https://html.duckduckgo.com/html/?q={ddg_q}", headers=_HEADERS, timeout=12)
+        if r.status_code == 200:
+            m = re.search(r"youtube\.com/watch\?v=([A-Za-z0-9_-]{11})", urllib.parse.unquote(r.text))
+            if m:
+                print(f"[social_embeds] Found YouTube video via DDG fallback: {m.group(1)}")
+                return m.group(1)
     except Exception:
         pass
     return None
