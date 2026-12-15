@@ -115,17 +115,21 @@ def _try_huggingface_image(prompt: str) -> bytes | None:
         )
         if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
             return resp.content
+        print(f"[image_gen] HuggingFace router returned {resp.status_code}: {resp.text[:160]}")
     except Exception as exc:
         print(f"[image_gen] HuggingFace image skipped: {exc}")
     return None
 
 
 def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
-    """Free original FLUX.1-schnell AI image via Hugging Face Gradio Space (no API key)."""
+    """Free original FLUX.1-schnell AI image via Hugging Face Gradio Space."""
     import json as _json
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16) % 2147483647
     space_base = "https://black-forest-labs-flux-1-schnell.hf.space"
     headers = {"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}
+    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
+    if hf_token:
+        headers["Authorization"] = f"Bearer {hf_token}"
     styled_prompt = (
         f"{prompt}, Wired and The Verge magazine editorial cover photography, bold single focal subject, "
         "dramatic studio lighting, rich colors, shallow depth of field, photorealistic 8k, 16:9 widescreen, "
@@ -139,16 +143,21 @@ def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
             timeout=15,
         )
         if call_resp.status_code != 200:
+            print(f"[image_gen] FLUX Space call returned {call_resp.status_code}: {call_resp.text[:160]}")
             return None
         event_id = (call_resp.json() or {}).get("event_id")
         if not event_id:
             return None
+        sse_headers = {"User-Agent": "Mozilla/5.0"}
+        if hf_token:
+            sse_headers["Authorization"] = f"Bearer {hf_token}"
         sse_resp = requests.get(
             f"{space_base}/gradio_api/call/infer/{event_id}",
-            headers={"User-Agent": "Mozilla/5.0"},
+            headers=sse_headers,
             timeout=60,
         )
         if sse_resp.status_code != 200:
+            print(f"[image_gen] FLUX Space SSE returned {sse_resp.status_code}")
             return None
         for line in sse_resp.text.splitlines():
             if line.startswith("data: "):
@@ -159,6 +168,7 @@ def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
                         img_resp = requests.get(file_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
                         if img_resp.status_code == 200 and len(img_resp.content) > 15000:
                             return img_resp.content
+        print(f"[image_gen] FLUX Space returned no image: {sse_resp.text[:220]}")
     except Exception as exc:
         print(f"[image_gen] FLUX.1-schnell Space skipped: {exc}")
     return None
@@ -304,24 +314,24 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
     except Exception as exc:
         print(f"[image_gen] Gemini image generation skipped: {exc}")
 
-    # Tier 2: Free FLUX.1-schnell AI editorial image (1280x720 -> upscaled to 1920x1080)
+    # Tier 2: Hugging Face Inference API FLUX.1-schnell (if HF_TOKEN is set — dedicated quota)
     combined_prompt = prompt.strip() if (prompt and len(prompt.strip()) > 25) else (title or prompt)
+    if not img_bytes:
+        img_bytes = _try_huggingface_image(combined_prompt)
+        if img_bytes:
+            print("[image_gen] Generated original AI image via Hugging Face FLUX.")
+
+    # Tier 3: Free FLUX.1-schnell AI editorial image (1280x720 -> upscaled to 1920x1080)
     if not img_bytes:
         img_bytes = _try_flux_schnell_space(combined_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated original AI image via FLUX.1-schnell Space.")
 
-    # Tier 3: Free topic-specific Pollinations Full HD 1920x1080 AI image
+    # Tier 4: Free topic-specific Pollinations Full HD 1920x1080 AI image
     if not img_bytes:
         img_bytes = _try_pollinations_image(combined_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated original Full HD 1920x1080 image via Pollinations.")
-
-    # Tier 4: Optional Hugging Face FLUX.1-schnell if HF_TOKEN is set
-    if not img_bytes:
-        img_bytes = _try_huggingface_image(full_prompt)
-        if img_bytes:
-            print("[image_gen] Generated original image via Hugging Face FLUX.")
 
     if img_bytes:
         try:
