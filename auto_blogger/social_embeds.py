@@ -1,8 +1,11 @@
 """Fetch official, source-backed Tweet and YouTube video embeds for articles."""
 
+import os
 import re
 import urllib.parse
 import requests
+
+from .gemini_client import get_api_key
 
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -97,8 +100,52 @@ def _detect_official_brand(topic_query: str) -> tuple[str, str] | None:
     return None
 
 
+def _find_tweet_via_gemini_search(topic_query: str, handle: str | None = None) -> str | None:
+    """Use Gemini Google Search grounding to find a real, verifiable X/Twitter status URL."""
+    try:
+        api_key = get_api_key()
+    except Exception:
+        return None
+    target = f"from @{handle} (or an official tech/news account) " if handle else ""
+    prompt = (
+        f"Find one real, recent X (Twitter) post URL {target}about: {topic_query}. "
+        "Return ONLY the exact https://x.com/.../status/... URL, or NONE if not found."
+    )
+    for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": {"temperature": 0.1},
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            text_parts = []
+            for cand in data.get("candidates") or []:
+                for p in cand.get("content", {}).get("parts") or []:
+                    if p.get("text"):
+                        text_parts.append(p["text"])
+                gm = cand.get("groundingMetadata") or {}
+                for ch in gm.get("groundingChunks") or []:
+                    u = (ch.get("web") or {}).get("uri") or ""
+                    if u:
+                        text_parts.append(u)
+            blob = "\n".join(text_parts)
+            m = re.search(r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d{10,22})", blob)
+            if m and m.group(1).lower() not in ("intent", "share", "home", "search", "i"):
+                return f"https://twitter.com/{m.group(1)}/status/{m.group(2)}"
+        except Exception:
+            continue
+    return None
+
+
 def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
-    """Prefer tweet from the source article; else search official brand / topic X post."""
+    """Prefer tweet from the source article; else search via Gemini Google Search + oEmbed."""
     src_tweet, _ = _extract_from_source_page(source_url)
     if src_tweet:
         emb = _oembed_tweet(src_tweet)
@@ -107,6 +154,14 @@ def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
             return emb
 
     brand = _detect_official_brand(topic_query)
+    handle = brand[0] if brand else None
+    gs_tweet = _find_tweet_via_gemini_search(topic_query, handle=handle)
+    if gs_tweet:
+        emb = _oembed_tweet(gs_tweet)
+        if emb:
+            print(f"[social_embeds] Embedded Tweet via Gemini Google Search: {gs_tweet}")
+            return emb
+
     short_kw = " ".join((topic_query or "").split()[:5])
     queries = []
     if brand:
