@@ -82,9 +82,40 @@ def _is_official_primary_url(url: str) -> bool:
     return False
 
 
+_TRUSTED_OUTLETS = {
+    "reuters.com": "Reuters",
+    "apnews.com": "Associated Press",
+    "bloomberg.com": "Bloomberg",
+    "wsj.com": "The Wall Street Journal",
+    "ft.com": "Financial Times",
+    "bbc.com": "BBC",
+    "nytimes.com": "The New York Times",
+    "cnbc.com": "CNBC",
+    "theverge.com": "The Verge",
+    "wired.com": "Wired",
+    "techcrunch.com": "TechCrunch",
+    "arstechnica.com": "Ars Technica",
+    "9to5google.com": "9to5Google",
+    "9to5mac.com": "9to5Mac",
+    "engadget.com": "Engadget",
+    "androidauthority.com": "Android Authority",
+    "searchenginejournal.com": "Search Engine Journal",
+    "socialmediaexaminer.com": "Social Media Examiner",
+    "buffer.com": "Buffer",
+}
+
+
+def _trusted_outlet_label(url: str) -> str | None:
+    low = (url or "").lower()
+    for dom, name in _TRUSTED_OUTLETS.items():
+        if dom in low:
+            return name
+    return None
+
+
 def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str | None, str | None]:
-    """Find an official company statement, blog post, press release, or official X post (never a news article)."""
-    # 1. Check links inside the source article first
+    """Prefer official company statement/tweet; fall back to the most trusted third-party outlet."""
+    # 1. Check official links inside the source article first
     if source_url and "news.google.com" not in source_url:
         try:
             resp = requests.get(source_url, headers=_HEADERS, timeout=12)
@@ -97,7 +128,7 @@ def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str 
         except Exception:
             pass
 
-    # 2. Use Gemini Google Search grounding to find the official primary statement/tweet
+    # 2. Use Gemini Google Search grounding to find an official primary statement/tweet
     try:
         api_key = get_api_key()
         prompt = (
@@ -138,6 +169,15 @@ def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str 
                     return u_clean, label
     except Exception:
         pass
+
+    # 3. Trusted third-party fallback (prefer top wire/tech publication)
+    if source_url and "news.google.com" not in source_url:
+        outlet = _trusted_outlet_label(source_url)
+        if outlet:
+            return source_url, outlet
+        domain = urllib.parse.urlparse(source_url).netloc.replace("www.", "")
+        if domain:
+            return source_url, domain
     return None, None
 
 
