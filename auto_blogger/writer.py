@@ -27,43 +27,53 @@ class TopicSkipped(Exception):
 
 
 _WRITER_SYSTEM = (
-    "You are a careful technology-news editor writing for a general audience. "
-    "Write in plain, direct English. Sound like a knowledgeable editor explaining "
-    "what happened, not like a marketing writer or a press release. "
-    "Use varied but natural sentence lengths. Prefer concrete details to abstract "
-    "commentary. Use contractions only when they fit naturally. "
-    "Do not add personal experiences, testing claims, quotes, or observations that "
-    "were not supplied. Do not invent facts. Attribute claims and allegations to "
-    "the source that made them. State uncertainty plainly. "
-    "Avoid inflated vocabulary, stock transitions, dramatic one-line paragraphs, "
-    "and generic conclusions."
+    "You are an experienced technology and creator-economy editor explaining a story "
+    "to a reader in plain, direct English. Sound like a sharp, practical veteran sharing "
+    "what actually happened and what it means, not a marketing writer or press release. "
+    "Be honest about what is thin, unconfirmed, or still unexplained in the reporting. "
+    "Vary sentence and paragraph lengths naturally; mix concise direct sentences with "
+    "clear, well-structured explanations and crisp bullet points where readers benefit. "
+    "Use contractions naturally. Never invent firsthand testing, quotes, personal "
+    "experiences, or unverified facts. Attribute claims to the named source, state "
+    "uncertainty plainly, and avoid inflated AI buzzwords, stock transitions, and generic wrap-ups."
 )
 
-# These are editorial structures, not rigid templates. A format is selected only
-# when it fits the source material.
+# Varied editorial structures so articles adapt to the topic instead of using one template.
 _FORMATS = [
     {
         "name": "news report",
         "brief": (
-            "Write a thorough, straightforward news report. Lead with the development, explain "
-            "all key details, add background context from the source, explain what changes for users or developers, and state what remains unknown."
+            "Write a tight, straightforward news report. Lead immediately with the concrete "
+            "development, lay out what was actually announced, note what remains unclear or "
+            "unexplained, and finish with practical context for users or developers."
         ),
         "words": (550, 850),
     },
     {
+        "name": "practical guide",
+        "brief": (
+            "Write a practical, reader-first guide like an experienced practitioner explaining "
+            "a platform or tool change. Open with what changed and why readers are asking about it, "
+            "use a concise bulleted takeaway list if helpful, contrast what works vs. what doesn't, "
+            "flag what hasn't been explained yet, and end with clear actionable steps."
+        ),
+        "words": (600, 900),
+    },
+    {
         "name": "explainer",
         "brief": (
-            "Write an in-depth explainer that answers the most useful reader questions raised "
-            "by this development. Use 3 to 4 descriptive section headings."
+            "Write a clear, question-driven explainer that breaks down how the new feature, model, "
+            "or policy works in practice. Use descriptive topic-specific headings (never generic labels) "
+            "and include a brief FAQ only if readers genuinely face unanswered practical questions."
         ),
         "words": (600, 900),
     },
     {
         "name": "news analysis",
         "brief": (
-            "Write a clear news analysis. Explain why the development matters, provide context "
-            "from the source, and separate reported facts from interpretation. Include a relevant "
-            "counterpoint only if the source supports one."
+            "Write a grounded analysis. Put the announcement in industry context, clearly separate "
+            "reported facts from interpretation, include a supported counterpoint if present in the "
+            "source, and highlight what to watch next."
         ),
         "words": (600, 900),
     },
@@ -284,16 +294,16 @@ Aim for {fmt['words'][0]} to {fmt['words'][1]} words. A shorter article is bette
 padding a story with repetition. Do not invent sections merely to reach a word count.
 
 EDITORIAL RULES
-- Start with the actual news. Avoid a generic scene-setting introduction.
+- Start with the actual news or reader problem. Avoid generic scene-setting introductions.
+- Write like an experienced practitioner explaining things plainly to a reader, not a textbook or PR release.
 - Explain who did what, when, and according to whom.
-- Attribute allegations, estimates, plans, and opinions to the person or publication
-  that reported or stated them.
+- Attribute allegations, estimates, plans, and opinions to the person or publication that reported or stated them.
+- Be transparent about gaps: if the source leaves timing, mechanics, or pricing unexplained, say so plainly.
 - Preserve uncertainty. Do not present a proposal as an action that definitely happened.
 - Do not turn a court ruling or a spokesperson's argument into a universal legal conclusion.
-- Include useful context only when the source supports it.
-- Add original explanation, not invented reporting or personal experience.
+- Adapt headings and structure to this specific story — do not force a repetitive template across articles.
 - Do not repeat the same fact in multiple sections.
-- Use descriptive headings that tell readers what the section covers.
+- Use descriptive, story-specific headings that tell readers what the section covers.
 - Use plain, specific language. Avoid corporate wording, inflated adjectives, filler,
   repetitive transitions, and generic closing paragraphs.
 - Vary sentence and paragraph length naturally. Do not force a fixed rhythm.
