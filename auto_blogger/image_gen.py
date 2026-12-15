@@ -127,8 +127,9 @@ def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
     space_base = "https://black-forest-labs-flux-1-schnell.hf.space"
     headers = {"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}
     styled_prompt = (
-        f"{prompt}, Wired magazine editorial photography, crisp studio lighting, "
-        "photorealistic, 16:9 widescreen, no watermarks, no garbled text"
+        f"{prompt}, Wired and The Verge magazine editorial cover photography, bold single focal subject, "
+        "dramatic studio lighting, rich colors, shallow depth of field, photorealistic 8k, 16:9 widescreen, "
+        "strictly no readable text, no tiny screen UI words, no garbled letters, no watermarks"
     )
     try:
         call_resp = requests.post(
@@ -304,7 +305,7 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
         print(f"[image_gen] Gemini image generation skipped: {exc}")
 
     # Tier 2: Free FLUX.1-schnell AI editorial image (1280x720 -> upscaled to 1920x1080)
-    combined_prompt = f"{title}: {prompt}" if title and title.lower() not in (prompt or "").lower() else (prompt or title)
+    combined_prompt = prompt.strip() if (prompt and len(prompt.strip()) > 25) else (title or prompt)
     if not img_bytes:
         img_bytes = _try_flux_schnell_space(combined_prompt, slug)
         if img_bytes:

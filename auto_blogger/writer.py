@@ -307,8 +307,12 @@ OUTPUT REQUIREMENTS
 Return valid JSON with these keys:
 1. title: clear, specific headline, ideally 50-70 characters.
 2. search_description: accurate summary, ideally 135-155 characters.
-3. image_prompt: 16:9 editorial image concept showing the actual subject. Do not request
-   fake screenshots, fake logos, text overlays, or misleading depictions.
+3. image_prompt: High-CTR 16:9 Google Discover editorial photography concept that visually
+   represents the exact headline and brand/product (e.g., glowing blue-violet AI star orb
+   and floating 3D chat bubbles for Gemini/Messages, emerald glowing neural orb for ChatGPT,
+   sleek studio hardware/creator desk for YouTube). Describe physical objects, lighting,
+   colors, and mood so it looks like a real Wired/The Verge cover photo with NO readable
+   text, NO tiny UI screenshots, and NO garbled words.
 4. image_alt: concise, literal description of the proposed image.
 5. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a.
    Start with a paragraph, not a heading. Do not include html, head, body, or h1 tags.
