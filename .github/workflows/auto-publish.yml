@@ -1,9 +1,6 @@
 name: Auto-Publish Trending Blogger Articles
 
 on:
-  schedule:
-    # 10 posts per day, 1 every 2 hours (offset to :17 to avoid GitHub's :00 UTC queue spike)
-    - cron: "17 0,2,4,6,8,10,12,14,16,18 * * *"
   workflow_dispatch:
     inputs:
       dry_run:
@@ -18,9 +15,14 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: auto-publish
+  cancel-in-progress: false
+
 jobs:
   publish-article:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
