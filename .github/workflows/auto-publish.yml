@@ -48,7 +48,19 @@ jobs:
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python -u -m auto_blogger.run --dry-run
           else
-            python -u -m auto_blogger.run
+            ok=0
+            for attempt in 1 2 3 4 5; do
+              echo "[workflow] Attempt $attempt/5..."
+              if python -u -m auto_blogger.run; then
+                ok=1
+                break
+              fi
+              echo "[workflow] Attempt $attempt failed; retrying in 15s..."
+              sleep 15
+            done
+            if [ "$ok" -ne 1 ]; then
+              exit 1
+            fi
           fi
 
       - name: Commit generated image, checkpoint, and publish history

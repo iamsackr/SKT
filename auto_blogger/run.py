@@ -148,12 +148,25 @@ def _finalize_and_publish(
             post_labels.append(clean)
 
     print(f"[run] Publishing to Blogger (category={matched_cat}, labels={post_labels})...")
-    result = publish_post(
-        title=title,
-        html_content=final_html,
-        labels=post_labels,
-        is_draft=False,
-    )
+    import time as _time
+    result = None
+    last_pub_err = None
+    for pub_try in range(1, 6):
+        try:
+            result = publish_post(
+                title=title,
+                html_content=final_html,
+                labels=post_labels,
+                is_draft=False,
+            )
+            break
+        except Exception as pub_exc:
+            last_pub_err = pub_exc
+            print(f"[run] Blogger publish attempt {pub_try}/5 failed: {pub_exc}")
+            if pub_try < 5:
+                _time.sleep(5 * pub_try)
+    if not result:
+        raise RuntimeError(f"Blogger publish failed after 5 attempts: {last_pub_err}")
     print(f"[run] Published! URL: {result.get('url')}")
     submit_for_indexing(result.get("url", ""))
 
@@ -202,8 +215,8 @@ def main() -> None:
         pending = _load_checkpoint()
         if pending:
             attempts = int(pending.get("attempts") or 0)
-            if attempts >= 2:
-                print("[run] Clearing stale checkpoint after repeated failures.")
+            if attempts >= 5:
+                print("[run] Clearing stale checkpoint after 5 failed resume attempts.")
                 _clear_checkpoint()
             else:
                 p_plan = pending["plan"]
