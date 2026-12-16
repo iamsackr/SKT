@@ -13,6 +13,7 @@ from .image_gen import build_public_image_url, generate_discover_image, slugify
 from .indexer import submit_for_indexing
 from .quality_gate import evaluate as evaluate_quality
 from .social_embeds import inject_embeds_into_html
+from .social_poster import publish_to_social_media
 from .trends import collect_candidates, pick_best_discover_topic
 from .writer import TopicSkipped, rewrite_to_pass_gate, write_humanized_article
 
@@ -185,7 +186,23 @@ def _finalize_and_publish(
     if not result:
         raise RuntimeError(f"Blogger publish failed after 5 attempts: {last_pub_err}")
     print(f"[run] Published! URL: {result.get('url')}")
-    submit_for_indexing(result.get("url", ""))
+    post_url = result.get("url", "")
+    submit_for_indexing(post_url)
+
+    today_prefix = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    today_x_count = sum(
+        1 for p in history.get("posts", [])
+        if p.get("x_shared") and str(p.get("published_at", "")).startswith(today_prefix)
+    )
+    social_results = publish_to_social_media(
+        title=title,
+        description=chosen_article.get("search_description") or "",
+        post_url=post_url,
+        image_url=public_img_url,
+        category=matched_cat,
+        labels=post_labels,
+        today_x_count=today_x_count,
+    )
 
     history.setdefault("posts", []).append(
         {
@@ -195,8 +212,9 @@ def _finalize_and_publish(
             "source_title": chosen_plan.get("source_title", ""),
             "source_url": chosen_plan.get("source_url", ""),
             "fingerprint": chosen_plan.get("fingerprint", ""),
-            "url": result.get("url", ""),
+            "url": post_url,
             "image": rel_img,
+            "x_shared": bool(social_results.get("x")),
         }
     )
     _save_history(history)
