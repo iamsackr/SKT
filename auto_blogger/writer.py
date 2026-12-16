@@ -349,10 +349,11 @@ def _choose_format(source_text: str, requested_format: str = "") -> dict:
         if item["name"] == requested:
             return item
 
-    # Short news items flow best as straight news briefs or tight reports without forced padding.
+    # Vary article structure strongly: 45% straight-paragraph news brief (zero H2s),
+    # 25% tight news report, 30% structured guide/explainer/analysis.
     if len(source_text.split()) < 650:
-        return random.choice([_FORMATS[0], _FORMATS[1]])
-    return random.choice(_FORMATS)
+        return random.choices([_FORMATS[0], _FORMATS[1]], weights=[65, 35], k=1)[0]
+    return random.choices(_FORMATS, weights=[40, 20, 15, 15, 10], k=1)[0]
 
 
 def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str) -> str:
@@ -399,8 +400,9 @@ the source.
 ---
 {tools_block}
 
-FORMAT
+FORMAT ({fmt['name'].upper()})
 {fmt['brief']}
+{"IMPORTANT: For this 'straight news brief' format, write ONLY clean <p>...</p> paragraphs (5-9 short, punchy journalistic paragraphs). Do NOT include ANY <h2> headings, <h3> headings, <ul> bullet lists, Quick Highlights, or FAQ." if fmt['name'] == 'straight news brief' else ""}
 
 LENGTH
 Aim for {fmt['words'][0]} to {fmt['words'][1]} words. A shorter article is better than

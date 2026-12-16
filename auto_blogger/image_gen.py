@@ -101,7 +101,7 @@ def _try_gemini_flash_image(prompt: str, model: str, api_key: str) -> bytes | No
 
 
 def _try_huggingface_image(prompt: str) -> bytes | None:
-    """Optional Tier: Hugging Face Inference API if HF_TOKEN is configured."""
+    """Optional Tier: Hugging Face InferenceClient (auto provider) + router fallback."""
     token = (os.environ.get("HF_TOKEN") or "").strip()
     if not token:
         return None
@@ -110,12 +110,37 @@ def _try_huggingface_image(prompt: str) -> bytes | None:
         "stabilityai/stable-diffusion-xl-base-1.0",
         "black-forest-labs/FLUX.1-dev",
     )
-    full = f"{prompt}, wide 16:9 editorial photography, 8k, no watermarks"
+    # 1. Official InferenceClient with provider="auto" (routes to active Inference Provider)
+    try:
+        from huggingface_hub import InferenceClient
+
+        client = InferenceClient(provider="auto", api_key=token)
+        for model in hf_models:
+            try:
+                pil_img = client.text_to_image(
+                    prompt[:500],
+                    model=model,
+                    width=1280,
+                    height=720,
+                )
+                if pil_img is not None:
+                    buf = io.BytesIO()
+                    pil_img.convert("RGB").save(buf, format="JPEG", quality=92)
+                    data = buf.getvalue()
+                    if len(data) > 15000:
+                        print(f"[image_gen] Generated via HF InferenceClient ({model})")
+                        return data
+            except Exception as exc:
+                print(f"[image_gen] HF InferenceClient {model} skipped: {str(exc)[:140]}")
+    except ImportError:
+        pass
+
+    # 2. Direct hf-inference router fallback
     for model in hf_models:
         url = f"https://router.huggingface.co/hf-inference/models/{model}"
         for payload in (
-            {"inputs": full, "parameters": {"width": 1280, "height": 720}},
-            {"inputs": full},
+            {"inputs": prompt[:500], "parameters": {"width": 1280, "height": 720}},
+            {"inputs": prompt[:500]},
         ):
             try:
                 resp = requests.post(
@@ -194,13 +219,13 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
     """Free original topic-specific 16:9 AI editorial image (1280x720 -> 1920x1080)."""
     import time as _time
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16)
-    encoded = urllib.parse.quote(
-        f"{prompt}, Wired magazine editorial cover photography, bold focal subject, dramatic studio lighting, vivid colors, crisp 8k detail, 16:9, no watermarks, no garbled text"
-    )
+    # Keep URL-safe prompt concise (<= 300 chars) so Pollinations does not reject long URLs
+    short_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()[:300]
+    encoded = urllib.parse.quote(short_prompt)
     for model in ("flux", "flux-realism", "turbo"):
         url = (
             f"https://image.pollinations.ai/prompt/{encoded}"
-            f"?width=1280&height=760&model={model}&enhance=true&nologo=true&seed={seed}"
+            f"?width=1280&height=760&model={model}&nologo=true&seed={seed}"
         )
         for attempt in range(3):
             try:
@@ -212,6 +237,7 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
                     buf = io.BytesIO()
                     raw_img.save(buf, format="JPEG", quality=92)
                     return buf.getvalue()
+                print(f"[image_gen] Pollinations ({model}) returned {resp.status_code} ({len(resp.content)} bytes)")
                 if resp.status_code in (429, 502, 503, 504) and attempt < 2:
                     _time.sleep(2 * (attempt + 1))
                     continue
