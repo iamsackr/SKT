@@ -109,9 +109,27 @@ def _post_instagram(title: str, description: str, post_url: str, image_url: str,
     return False
 
 
-def _post_pinterest(title: str, description: str, post_url: str, image_url: str, tags: str) -> bool:
+_PINTEREST_CATEGORY_BOARD_ENV = {
+    "ai models": "PINTEREST_BOARD_AI_MODELS",
+    "ai tools": "PINTEREST_BOARD_AI_TOOLS",
+    "latest tech": "PINTEREST_BOARD_LATEST_TECH",
+    "social media": "PINTEREST_BOARD_SOCIAL_MEDIA",
+    "creator tips": "PINTEREST_BOARD_CREATOR_TIPS",
+}
+
+
+def _resolve_pinterest_board_id(category: str) -> str:
+    env_name = _PINTEREST_CATEGORY_BOARD_ENV.get((category or "").strip().lower())
+    if env_name:
+        val = (os.environ.get(env_name) or "").strip()
+        if val:
+            return val
+    return (os.environ.get("PINTEREST_BOARD_ID") or "").strip()
+
+
+def _post_pinterest(title: str, description: str, post_url: str, image_url: str, category: str, tags: str) -> bool:
     token = (os.environ.get("PINTEREST_ACCESS_TOKEN") or "").strip()
-    board_id = (os.environ.get("PINTEREST_BOARD_ID") or "").strip()
+    board_id = _resolve_pinterest_board_id(category)
     if not token or not board_id or not image_url.startswith("http"):
         return False
 
@@ -193,6 +211,6 @@ def publish_to_social_media(
     return {
         "facebook": _post_facebook(title, description, post_url, tags),
         "instagram": _post_instagram(title, description, post_url, image_url, tags),
-        "pinterest": _post_pinterest(title, description, post_url, image_url, tags),
+        "pinterest": _post_pinterest(title, description, post_url, image_url, category, tags),
         "x": _post_x(title, post_url, tags, today_x_count),
     }
