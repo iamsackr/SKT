@@ -47,17 +47,21 @@ def _numbers(text: str) -> set:
     return found
 
 
-def _judge(article_text: str, reference: str, today: str) -> dict:
+def _judge(title: str, article_text: str, reference: str, today: str) -> dict:
     prompt = f"""You are a strict fact-checking editor. Today's date is {today}.
-Compare the ARTICLE to the REFERENCE material.
+Compare the HEADLINE and ARTICLE to the REFERENCE material.
 
 Return JSON only:
 {{
   "unsupported_claims": ["every specific claim, date, number or quote in the article that the reference does not support"],
   "future_stated_as_past": ["any future or unconfirmed event described as if it already happened"],
+  "headline_delivered": <true or false — does the article actually deliver what the headline promises without exaggeration?>,
   "usefulness": <1-10, would a reader learn something real beyond the headline>,
   "reads_like_template": <true or false>
 }}
+
+HEADLINE:
+{title}
 
 REFERENCE:
 {reference[:6000]}
@@ -136,11 +140,13 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
 
     # 7. LLM judge (fails closed)
     try:
-        verdict = _judge(text, reference, today)
+        verdict = _judge(article.get("title", ""), text, reference, today)
         if verdict.get("unsupported_claims"):
             reasons.append(f"unsupported claims: {verdict['unsupported_claims'][:3]}")
         if verdict.get("future_stated_as_past"):
             reasons.append(f"future event stated as past: {verdict['future_stated_as_past'][:2]}")
+        if verdict.get("headline_delivered") is False:
+            reasons.append("headline promises information not delivered in the article")
         if float(verdict.get("usefulness", 0)) < MIN_JUDGE_SCORE:
             reasons.append(f"usefulness score {verdict.get('usefulness')}")
         if verdict.get("reads_like_template"):

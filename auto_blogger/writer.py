@@ -618,17 +618,21 @@ def _review_headline(article: dict, topic_plan: dict, source_text: str, today: s
     prompt = f"""You are a strict headline editor for {SITE_NAME}.
 Today's date: {today}
 
-Choose or improve the headline for the article below. First create five genuinely
-different candidate headlines internally, then score them against this rubric:
-- factual accuracy and delivery by the article: 30
-- specific curiosity: 25
-- reader relevance: 20
-- clarity and natural language: 15
-- concise wording: 10
+Choose or improve the headline for the article below. First create eight genuinely
+different candidate headlines internally using distinct editorial angles (unexpected
+development, hidden limitation, reader consequence, specific revelation, genuine
+unanswered question, contradiction, practical discovery, industry implication), then
+score them against this 100-point rubric:
+- genuine curiosity: 25
+- factual accuracy and delivery by the article: 25
+- specificity: 20
+- reader relevance: 15
+- natural language: 10
+- headline clarity: 5
 
-Reject any candidate that exaggerates, implies unsupported urgency, hides the
-subject, or promises information the article does not contain. Accuracy is a
-hard requirement, not a score that can be traded away.
+Reject any candidate that fails factual accuracy, exaggerates, implies unsupported
+urgency, hides the subject, or promises information the article does not contain —
+regardless of its total score.
 
 Prefer approximately 50-75 characters, but clarity and truth take priority.
 Do not copy the source headline. Do not use ALL CAPS or vague clickbait.
