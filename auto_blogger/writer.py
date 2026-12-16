@@ -138,6 +138,30 @@ def _resolve_google_news_url(url: str) -> str:
     return url
 
 
+def _check_article_freshness(raw_html: str, max_hours: float = 6.0) -> None:
+    """Raise TopicSkipped if the fetched page's own publish timestamp is older than max_hours."""
+    if not raw_html:
+        return
+    m = re.search(
+        r'(?:article:published_time|pubdate|datePublished)["\']?\s*(?:content|datetime)?[:=]\s*["\'](\d{4}-\d{2}-\d{2}T[^"\']+)["\']',
+        raw_html,
+        flags=re.I,
+    )
+    if not m:
+        return
+    try:
+        dt = datetime.fromisoformat(m.group(1).replace("Z", "+00:00"))
+        if dt.tzinfo is None:
+            dt = dt.replace(tzinfo=timezone.utc)
+        age_hrs = (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).total_seconds() / 3600.0
+        if age_hrs > max_hours:
+            raise TopicSkipped(f"Source article is {age_hrs:.1f}h old (older than {max_hours:.0f}h limit).")
+    except TopicSkipped:
+        raise
+    except Exception:
+        pass
+
+
 def _fetch_source_text(url: str, limit: int = 10000) -> str:
     """Fetch readable source text. Return an empty string if retrieval fails."""
     if not url:
@@ -150,6 +174,7 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
 
             downloaded = trafilatura.fetch_url(url)
             if downloaded:
+                _check_article_freshness(downloaded)
                 extracted = trafilatura.extract(
                     downloaded,
                     include_comments=False,
@@ -158,6 +183,8 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
                 )
                 if extracted and len(extracted.strip()) >= 500:
                     return extracted.strip()[:limit]
+        except TopicSkipped:
+            raise
         except ImportError:
             pass
         except Exception:

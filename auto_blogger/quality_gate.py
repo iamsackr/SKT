@@ -105,10 +105,22 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
         if overlap > MAX_SOURCE_OVERLAP:
             reasons.append(f"too much copied wording from source ({overlap:.0%})")
 
-    # 5. Duplicate of an earlier post
+    # 5. Duplicate of an earlier post (string similarity OR shared event keywords)
+    _stop = {
+        "the", "and", "for", "with", "that", "this", "from", "into", "over", "its",
+        "your", "what", "when", "where", "how", "why", "now", "new", "adds", "add",
+        "update", "updates", "feature", "features", "users", "tool", "tools", "app",
+        "rolls", "out", "launches", "announces", "unveils", "brings", "gets",
+    }
+    new_toks = {w for w in re.findall(r"[a-z0-9]+", article.get("title", "").lower()) if len(w) >= 3 and w not in _stop}
     for old in published_titles or []:
         if difflib.SequenceMatcher(None, article.get("title", "").lower(), old.lower()).ratio() > TITLE_SIMILARITY_LIMIT:
             reasons.append(f"title too similar to existing post: {old}")
+            break
+        old_toks = {w for w in re.findall(r"[a-z0-9]+", old.lower()) if len(w) >= 3 and w not in _stop}
+        shared = new_toks & old_toks
+        if len(shared) >= 3 or (len(shared) >= 2 and len(shared) / max(1, min(len(new_toks), len(old_toks))) >= 0.5):
+            reasons.append(f"same event/topic as existing post: {old}")
             break
 
     # 6. Numbers that appear nowhere in the source (deterministic fact check)

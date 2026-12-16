@@ -277,32 +277,70 @@ def _age_hours(published: str) -> float | None:
     return max(0.0, (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).total_seconds() / 3600.0)
 
 
-def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> List[TrendCandidate]:
-    """Gather, deduplicate, and filter trending candidates (prefer <=1h, max 2h)."""
+_EVENT_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "over", "its",
+    "your", "what", "when", "where", "how", "why", "now", "new", "adds", "add",
+    "using", "about", "after", "more", "than", "will", "just", "rolls", "out",
+    "launches", "launch", "announces", "announced", "unveils", "brings", "gets",
+    "update", "updates", "feature", "features", "users", "tool", "tools", "app",
+    "can", "are", "was", "has", "have", "says", "said", "report", "reports",
+}
+
+
+def _content_tokens(text: str) -> set:
+    return {
+        w for w in re.findall(r"[a-z0-9]+", (text or "").lower())
+        if len(w) >= 3 and w not in _EVENT_STOPWORDS
+    }
+
+
+def _is_same_event(title_a: str, title_b: str) -> bool:
+    """Return True if two headlines likely describe the same news event or topic."""
+    ta = _content_tokens(title_a)
+    tb = _content_tokens(title_b)
+    if not ta or not tb:
+        return False
+    shared = ta & tb
+    if len(shared) >= 3:
+        return True
+    overlap = len(shared) / max(1, min(len(ta), len(tb)))
+    return len(shared) >= 2 and overlap >= 0.50
+
+
+def collect_candidates(
+    excluded_titles: Set[str],
+    excluded_hashes: Set[str],
+    excluded_urls: Set[str] | None = None,
+) -> List[TrendCandidate]:
+    """Gather, deduplicate, and filter trending candidates (prefer <=1h, max 2h, never yesterday)."""
     raw = (
         fetch_x_trending_tech()
         + fetch_direct_tech_rss()
         + fetch_google_trends_rss()
         + fetch_google_news_rss()
     )
-    norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles}
+    norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles if t}
+    bad_urls = {(u or "").strip().rstrip("/") for u in (excluded_urls or set()) if u}
 
-    def _filter_by_window(max_hrs: float) -> List[TrendCandidate]:
+    def _filter_by_window(max_hrs: float, allow_undated: bool = False) -> List[TrendCandidate]:
         seen_fp = set(excluded_hashes)
         out: List[TrendCandidate] = []
         for c in raw:
             age = _age_hours(c.published)
+            if age is None and not allow_undated:
+                continue
             if age is not None and age > max_hrs:
+                continue
+            clean_url = (c.url or "").strip().rstrip("/")
+            if clean_url and clean_url in bad_urls:
                 continue
             fp = c.fingerprint
             norm = re.sub(r"[^a-z0-9]+", " ", c.title.lower()).strip()
             if fp in seen_fp or norm in norm_excluded:
                 continue
-            c_words = set(norm.split())
-            if len(c_words) >= 4 and any(
-                len(c_words & set(ex.split())) / max(1, len(c_words)) >= 0.65
-                for ex in norm_excluded if ex
-            ):
+            if any(_is_same_event(c.title, ex) for ex in excluded_titles if ex):
+                continue
+            if any(_is_same_event(c.title, prev.title) for prev in out):
                 continue
             seen_fp.add(fp)
             recency_bonus = 6 if (age is not None and age <= 1.0) else (3 if (age is not None and age <= 2.0) else 0)
@@ -318,13 +356,13 @@ def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> 
             )
         return out
 
-    unique = _filter_by_window(1.0)
+    unique = _filter_by_window(1.0, allow_undated=False)
     if len(unique) < 4:
         print("[trends] Fewer than 4 candidates within 1 hour; expanding window to 2 hours...")
-        unique = _filter_by_window(2.0)
+        unique = _filter_by_window(2.0, allow_undated=False)
     if not unique:
-        print("[trends] No candidates within 2 hours; using 6-hour safety fallback...")
-        unique = _filter_by_window(6.0)
+        print("[trends] No candidates within 2 hours; using 4-hour safety fallback...")
+        unique = _filter_by_window(4.0, allow_undated=True)
 
     unique.sort(key=lambda x: x.score, reverse=True)
     return unique[:35]
@@ -363,7 +401,11 @@ def _category_match_score(c: TrendCandidate, category: str) -> int:
     return sum(1 for kw in kws if kw in blob)
 
 
-def pick_best_discover_topic(candidates: List[TrendCandidate], target_category: str = "") -> dict:
+def pick_best_discover_topic(
+    candidates: List[TrendCandidate],
+    target_category: str = "",
+    recent_titles: List[str] | None = None,
+) -> dict:
     """Use Gemini to pick the single best trending topic for Google Discover & Search."""
     if not candidates:
         raise RuntimeError("No fresh trending candidates found across RSS/Reddit feeds.")
@@ -389,11 +431,19 @@ def pick_best_discover_topic(candidates: List[TrendCandidate], target_category: 
         if target_category
         else ""
     )
+    recent_block = ""
+    if recent_titles:
+        recent_lines = "\n".join(f"- {t}" for t in recent_titles[-25:] if t)
+        recent_block = (
+            "\nALREADY PUBLISHED TOPICS (STRICTLY DO NOT pick any story about these same events, "
+            "announcements, or products — every post must be a completely different event):\n"
+            f"{recent_lines}\n"
+        )
     prompt = f"""You are the Managing Editor for Social Kit Tools (socialkittools.com), covering Latest Tech, AI Models, AI Tools, Social Media, and Creator Tips.
 
 Below are live trending topics right now:
 {formatted}
-{cat_hint}
+{cat_hint}{recent_block}
 Pick the ONE topic with the highest potential to get featured in Google Discover AND rank in Google Search today.
 
 Return valid JSON only with these exact keys:

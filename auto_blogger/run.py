@@ -193,6 +193,7 @@ def _finalize_and_publish(
             "title": title,
             "category": matched_cat,
             "source_title": chosen_plan.get("source_title", ""),
+            "source_url": chosen_plan.get("source_url", ""),
             "fingerprint": chosen_plan.get("fingerprint", ""),
             "url": result.get("url", ""),
             "image": rel_img,
@@ -243,6 +244,8 @@ def main() -> None:
     past_posts = history.get("posts", [])
     excluded_titles = {p.get("title", "") for p in past_posts} | {p.get("source_title", "") for p in past_posts}
     excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
+    excluded_urls = {p.get("source_url", "") for p in past_posts if p.get("source_url")}
+    recent_titles = [p.get("title", "") for p in past_posts[-25:] if p.get("title")]
 
     if not args.dry_run:
         pending = _load_checkpoint()
@@ -285,7 +288,11 @@ def main() -> None:
             print(f"[run] Could not fetch recent Blogger titles (continuing with local history): {exc}")
 
     print("[run] Fetching live trending topics...")
-    candidates = collect_candidates(excluded_titles, excluded_hashes)
+    candidates = collect_candidates(
+        excluded_titles=excluded_titles,
+        excluded_hashes=excluded_hashes,
+        excluded_urls=excluded_urls,
+    )
     print(f"[run] Found {len(candidates)} fresh niche candidates.")
 
     # Prioritize direct publisher URLs so full source text is available for grounding
@@ -314,7 +321,11 @@ def main() -> None:
     for attempt in range(1, max_attempts + 1):
         if not candidates:
             break
-        topic_plan = pick_best_discover_topic(candidates, target_category=target_category)
+        topic_plan = pick_best_discover_topic(
+            candidates,
+            target_category=target_category,
+            recent_titles=recent_titles,
+        )
         print(f"[run] Attempt {attempt}/{max_attempts}: {topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})")
 
         try:
