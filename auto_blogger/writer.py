@@ -431,7 +431,11 @@ EDITORIAL RULES
 
 OUTPUT REQUIREMENTS
 Return valid JSON with these keys:
-1. title: catchy, curiosity-sparking, human-readable Google Discover headline (50-70 characters) that makes readers want to click without clickbait lies.
+1. title: High-CTR, scroll-stopping Google Discover headline (52-70 characters) in plain,
+   natural English. Give it a real curiosity hook, concrete stakes, or a specific surprising
+   number/detail from the source (e.g., "Discord's New Privacy Rule: Change This Setting Before It Tracks You"
+   or "Motorola's Wide Foldable Leaks Early — And the Specs Surprise"), NEVER a bland generic summary
+   or clickbait lie.
 2. search_description: accurate summary, ideally 135-155 characters.
 3. image_prompt: A rich, detailed 45-70 word visual prompt for a High-CTR 16:9 Google Discover
    editorial hero photograph that directly illustrates this exact headline and makes readers

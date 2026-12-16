@@ -162,29 +162,21 @@ def _try_huggingface_image(prompt: str) -> bytes | None:
     return None
 
 
-def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
-    """Free original FLUX.1-schnell AI image via Hugging Face Gradio Space."""
+def _call_gradio_image_space(space_base: str, data_payload: list, hf_token: str = "") -> bytes | None:
+    """Invoke a Gradio 5 /gradio_api/call/infer Space and download the generated image."""
     import json as _json
-    seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16) % 2147483647
-    space_base = "https://black-forest-labs-flux-1-schnell.hf.space"
     headers = {"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}
-    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
     if hf_token:
         headers["Authorization"] = f"Bearer {hf_token}"
-    styled_prompt = (
-        f"{prompt}, Wired and The Verge magazine editorial cover photography, bold single focal subject, "
-        "dramatic studio lighting, rich colors, shallow depth of field, photorealistic 8k, 16:9 widescreen, "
-        "strictly no readable text, no tiny screen UI words, no garbled letters, no watermarks"
-    )
     try:
         call_resp = requests.post(
             f"{space_base}/gradio_api/call/infer",
             headers=headers,
-            json={"data": [styled_prompt, seed, False, 1280, 720, 4]},
-            timeout=15,
+            json={"data": data_payload},
+            timeout=20,
         )
         if call_resp.status_code != 200:
-            print(f"[image_gen] FLUX Space call returned {call_resp.status_code}: {call_resp.text[:160]}")
+            print(f"[image_gen] {space_base} call returned {call_resp.status_code}: {call_resp.text[:140]}")
             return None
         event_id = (call_resp.json() or {}).get("event_id")
         if not event_id:
@@ -195,10 +187,10 @@ def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
         sse_resp = requests.get(
             f"{space_base}/gradio_api/call/infer/{event_id}",
             headers=sse_headers,
-            timeout=60,
+            timeout=65,
         )
         if sse_resp.status_code != 200:
-            print(f"[image_gen] FLUX Space SSE returned {sse_resp.status_code}")
+            print(f"[image_gen] {space_base} SSE returned {sse_resp.status_code}")
             return None
         for line in sse_resp.text.splitlines():
             if line.startswith("data: "):
@@ -206,12 +198,44 @@ def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
                 if isinstance(payload, list) and payload and isinstance(payload[0], dict):
                     file_url = payload[0].get("url")
                     if file_url:
-                        img_resp = requests.get(file_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20)
-                        if img_resp.status_code == 200 and len(img_resp.content) > 15000:
+                        img_resp = requests.get(file_url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25)
+                        if img_resp.status_code == 200 and len(img_resp.content) > 4000:
                             return img_resp.content
-        print(f"[image_gen] FLUX Space returned no image: {sse_resp.text[:220]}")
+        print(f"[image_gen] {space_base} returned no image: {sse_resp.text[:200]}")
     except Exception as exc:
-        print(f"[image_gen] FLUX.1-schnell Space skipped: {exc}")
+        print(f"[image_gen] {space_base} skipped: {exc}")
+    return None
+
+
+def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
+    """Free original FLUX.1-schnell AI image via Hugging Face Gradio Space."""
+    seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16) % 2147483647
+    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
+    tokens_to_try = [hf_token, ""] if hf_token else [""]
+    for tok in tokens_to_try:
+        img = _call_gradio_image_space(
+            "https://black-forest-labs-flux-1-schnell.hf.space",
+            [prompt[:450], seed, False, 1280, 720, 4],
+            hf_token=tok,
+        )
+        if img:
+            return img
+    return None
+
+
+def _try_flux_merged_space(prompt: str, seed_key: str) -> bytes | None:
+    """Backup free FLUX.1-merged AI image via Hugging Face Gradio Space."""
+    seed = int(hashlib.sha256((seed_key + "-m").encode("utf-8")).hexdigest()[:8], 16) % 2147483647
+    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
+    tokens_to_try = [hf_token, ""] if hf_token else [""]
+    for tok in tokens_to_try:
+        img = _call_gradio_image_space(
+            "https://multimodalart-flux-1-merged.hf.space",
+            [prompt[:450], seed, False, 1280, 720, 3.5, 8],
+            hf_token=tok,
+        )
+        if img:
+            return img
     return None
 
 
@@ -391,7 +415,13 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
         if img_bytes:
             print("[image_gen] Generated original AI image via FLUX.1-schnell Space.")
 
-    # Tier 4: Free topic-specific Pollinations Full HD 1920x1080 AI image
+    # Tier 4: Backup FLUX.1-merged Space
+    if not img_bytes:
+        img_bytes = _try_flux_merged_space(full_prompt, slug)
+        if img_bytes:
+            print("[image_gen] Generated original AI image via FLUX.1-merged Space.")
+
+    # Tier 5: Free topic-specific Pollinations Full HD 1920x1080 AI image
     if not img_bytes:
         img_bytes = _try_pollinations_image(full_prompt, slug)
         if img_bytes:
