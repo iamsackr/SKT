@@ -74,6 +74,7 @@ def _try_imagen_predict(prompt: str, model: str, api_key: str) -> bytes | None:
 
 
 def _try_gemini_flash_image(prompt: str, model: str, api_key: str) -> bytes | None:
+    import time as _time
     url = f"{_BASE_URL}/models/{model}:generateContent?key={api_key}"
     configs = [
         {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9"}},
@@ -85,18 +86,23 @@ def _try_gemini_flash_image(prompt: str, model: str, api_key: str) -> bytes | No
             "contents": [{"parts": [{"text": f"Create a wide 16:9 high-resolution editorial photograph: {prompt}"}]}],
             "generationConfig": gen_cfg,
         }
-        resp = requests.post(url, json=payload, timeout=60)
-        if resp.status_code == 200:
-            candidates = resp.json().get("candidates") or []
-            for cand in candidates:
-                for part in cand.get("content", {}).get("parts") or []:
-                    inline = part.get("inlineData") or {}
-                    if inline.get("data"):
-                        return base64.b64decode(inline["data"])
-            return None
-        if resp.status_code != 400:
-            print(f"[image_gen] {model} returned {resp.status_code}")
-            return None
+        for attempt in range(2):
+            resp = requests.post(url, json=payload, timeout=60)
+            if resp.status_code == 200:
+                candidates = resp.json().get("candidates") or []
+                for cand in candidates:
+                    for part in cand.get("content", {}).get("parts") or []:
+                        inline = part.get("inlineData") or {}
+                        if inline.get("data"):
+                            return base64.b64decode(inline["data"])
+                return None
+            if resp.status_code in (429, 500, 503) and attempt == 0:
+                _time.sleep(3)
+                continue
+            if resp.status_code != 400:
+                print(f"[image_gen] {model} returned {resp.status_code}: {resp.text[:160]}")
+                return None
+            break
     return None
 
 
@@ -324,41 +330,6 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
     return ImageFont.load_default()
 
 
-def _fallback_editorial_cover(title: str, platform: str, slug: str = "") -> Image.Image:
-    """Create a unique 1920x1080 procedural abstract editorial artwork (no copied assets)."""
-    import random as _random
-    bg, c1, c2 = _detect_brand_theme(f"{title} {platform}")[1]
-    rng = _random.Random(hashlib.sha256((slug or title or platform).encode("utf-8")).hexdigest())
-
-    img = Image.new("RGB", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), bg)
-    overlay = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
-    draw = ImageDraw.Draw(overlay)
-    for _ in range(5):
-        cx = rng.randint(100, DISCOVER_IMAGE_WIDTH - 100)
-        cy = rng.randint(80, DISCOVER_IMAGE_HEIGHT - 80)
-        rx = rng.randint(220, 560)
-        ry = rng.randint(180, 460)
-        col = c1 if rng.random() < 0.5 else c2
-        draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(*col, rng.randint(60, 125)))
-    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=110))
-    img = Image.alpha_composite(img.convert("RGBA"), overlay)
-
-    # Soft diagonal light streaks (no dotted circles)
-    streaks = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
-    sdraw = ImageDraw.Draw(streaks)
-    for _ in range(4):
-        x0 = rng.randint(-200, DISCOVER_IMAGE_WIDTH - 200)
-        y0 = rng.randint(0, DISCOVER_IMAGE_HEIGHT)
-        sdraw.polygon(
-            [(x0, y0), (x0 + 480, y0 - 260), (x0 + 620, y0 - 180), (x0 + 140, y0 + 80)],
-            fill=(*c1, rng.randint(25, 55)),
-        )
-    streaks = streaks.filter(ImageFilter.GaussianBlur(radius=35))
-    img = Image.alpha_composite(img, streaks)
-
-    return img.convert("RGB")
-
-
 def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     """Ensure the image generator always receives a detailed, title-matched 16:9 editorial prompt."""
     clean_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()
@@ -368,7 +339,6 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
         if clean_title and clean_title.lower().split()[0] not in clean_prompt.lower():
             base = f"Editorial visual concept for '{clean_title}': {clean_prompt}"
     else:
-        _, palette = _detect_brand_theme(f"{clean_title} {platform}")
         base = (
             f"Striking editorial cover scene representing '{clean_title or clean_prompt}', "
             f"featuring sleek modern technology hardware, dramatic rim lighting, rich atmospheric glow, "
@@ -381,8 +351,21 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     )
 
 
+def _is_meaningful_image(img: Image.Image) -> bool:
+    """Reject blank, solid-color, or nearly featureless images."""
+    from PIL import ImageStat
+    small = img.convert("RGB").resize((64, 36))
+    stat = ImageStat.Stat(small)
+    # Require noticeable pixel variance across RGB channels
+    return max(stat.stddev) >= 12.0
+
+
 def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path, title: str = "") -> Path:
-    """Generate and save a 1200x675 JPEG image, returning its local file path."""
+    """Generate and save a 1200x675 JPEG image, returning its local file path.
+
+    Fails closed: raises RuntimeError if no real story-specific AI image can be
+    generated, so a random or abstract fallback image is never published.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{slug}.jpg"
 
@@ -427,15 +410,17 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
         if img_bytes:
             print("[image_gen] Generated original Full HD 1920x1080 image via Pollinations.")
 
-    if img_bytes:
-        try:
-            img = Image.open(io.BytesIO(img_bytes))
-            img = _fit_discover_1200x675(img)
-        except Exception:
-            img = _fallback_editorial_cover(title or prompt, platform, slug)
-    else:
-        print("[image_gen] Using procedural Full HD abstract editorial fallback.")
-        img = _fallback_editorial_cover(title or prompt, platform, slug)
+    if not img_bytes:
+        raise RuntimeError(
+            "All AI image generation tiers failed; refusing to publish a random or abstract fallback image."
+        )
+
+    img = Image.open(io.BytesIO(img_bytes))
+    img = _fit_discover_1200x675(img)
+    if not _is_meaningful_image(img):
+        raise RuntimeError(
+            "Generated image was blank or low-detail; refusing to publish."
+        )
 
     img.save(out_path, format="JPEG", quality=90, optimize=True)
     return out_path
