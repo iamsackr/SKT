@@ -330,8 +330,9 @@ def _strip_fences(text: str) -> str:
 
 
 def _source_line(source_url: str, source_title: str) -> str:
-    """Build an official primary source attribution line (returns '' if no official URL)."""
-    if not source_url:
+    """Build an official primary source attribution line (returns '' if no valid URL)."""
+    low = (source_url or "").lower()
+    if not source_url or any(b in low for b in ("trends.google.com", "news.google.com", "google.com/trends")):
         return ""
     safe_url = source_url.replace('"', "%22").replace(" ", "%20")
     safe_title = (source_title or "Official Announcement").replace("<", "&lt;").replace(">", "&gt;")

@@ -61,6 +61,7 @@ _NEWS_DOMAINS = (
     "mashable.com", "gizmodo.com", "zdnet.com", "cnet.com", "news.google.com",
     "doubleclick.net", "googletagmanager.com", "google-analytics.com", "schema.org",
     "w3.org", "facebook.com/sharer", "twitter.com/intent", "linkedin.com/sharing",
+    "trends.google.com", "google.com/trends",
 )
 
 
@@ -171,8 +172,9 @@ def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str 
     except Exception:
         pass
 
-    # 3. Trusted third-party fallback (prefer top wire/tech publication)
-    if source_url and "news.google.com" not in source_url:
+    # 3. Trusted third-party fallback (prefer top wire/tech publication; never Google Trends/News)
+    low_src = (source_url or "").lower()
+    if source_url and not any(b in low_src for b in ("news.google.com", "trends.google.com", "google.com/trends")):
         outlet = _trusted_outlet_label(source_url)
         if outlet:
             return source_url, outlet
