@@ -105,19 +105,35 @@ def _try_huggingface_image(prompt: str) -> bytes | None:
     token = (os.environ.get("HF_TOKEN") or "").strip()
     if not token:
         return None
-    url = "https://router.huggingface.co/hf-inference/models/black-forest-labs/FLUX.1-schnell"
-    try:
-        resp = requests.post(
-            url,
-            headers={"Authorization": f"Bearer {token}"},
-            json={"inputs": f"{prompt}, wide 16:9 editorial photography, 8k, no watermarks"},
-            timeout=60,
-        )
-        if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
-            return resp.content
-        print(f"[image_gen] HuggingFace router returned {resp.status_code}: {resp.text[:160]}")
-    except Exception as exc:
-        print(f"[image_gen] HuggingFace image skipped: {exc}")
+    hf_models = (
+        "black-forest-labs/FLUX.1-schnell",
+        "stabilityai/stable-diffusion-xl-base-1.0",
+        "black-forest-labs/FLUX.1-dev",
+    )
+    full = f"{prompt}, wide 16:9 editorial photography, 8k, no watermarks"
+    for model in hf_models:
+        url = f"https://router.huggingface.co/hf-inference/models/{model}"
+        for payload in (
+            {"inputs": full, "parameters": {"width": 1280, "height": 720}},
+            {"inputs": full},
+        ):
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Authorization": f"Bearer {token}"},
+                    json=payload,
+                    timeout=60,
+                )
+                if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
+                    return resp.content
+                print(f"[image_gen] HuggingFace {model} returned {resp.status_code}: {resp.text[:140]}")
+                if resp.status_code in (401, 403):
+                    return None
+                if resp.status_code != 400:
+                    break
+            except Exception as exc:
+                print(f"[image_gen] HuggingFace {model} skipped: {exc}")
+                break
     return None
 
 
@@ -175,20 +191,20 @@ def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
 
 
 def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
-    """Free original topic-specific Full HD 1920x1080 AI editorial image."""
+    """Free original topic-specific 16:9 AI editorial image (1280x720 -> 1920x1080)."""
     import time as _time
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16)
     encoded = urllib.parse.quote(
         f"{prompt}, Wired magazine editorial cover photography, bold focal subject, dramatic studio lighting, vivid colors, crisp 8k detail, 16:9, no watermarks, no garbled text"
     )
-    for model in ("flux", "turbo"):
+    for model in ("flux", "flux-realism", "turbo"):
         url = (
             f"https://image.pollinations.ai/prompt/{encoded}"
-            f"?width={DISCOVER_IMAGE_WIDTH}&height={DISCOVER_IMAGE_HEIGHT + 40}&model={model}&enhance=true&nologo=true&seed={seed}"
+            f"?width=1280&height=760&model={model}&enhance=true&nologo=true&seed={seed}"
         )
-        for attempt in range(2):
+        for attempt in range(3):
             try:
-                resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 50))
+                resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 45))
                 if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
                     raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
                     if raw_img.height > 400:
@@ -196,12 +212,15 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
                     buf = io.BytesIO()
                     raw_img.save(buf, format="JPEG", quality=92)
                     return buf.getvalue()
-                if resp.status_code in (429, 502, 503, 504) and attempt == 0:
-                    _time.sleep(2)
+                if resp.status_code in (429, 502, 503, 504) and attempt < 2:
+                    _time.sleep(2 * (attempt + 1))
                     continue
                 break
             except Exception as exc:
                 print(f"[image_gen] Pollinations ({model}) fallback warning: {exc}")
+                if attempt < 2:
+                    _time.sleep(2)
+                    continue
                 break
     return None
 
@@ -271,22 +290,45 @@ def _fallback_editorial_cover(title: str, platform: str, slug: str = "") -> Imag
         ry = rng.randint(180, 460)
         col = c1 if rng.random() < 0.5 else c2
         draw.ellipse((cx - rx, cy - ry, cx + rx, cy + ry), fill=(*col, rng.randint(60, 125)))
-    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=90))
+    overlay = overlay.filter(ImageFilter.GaussianBlur(radius=110))
     img = Image.alpha_composite(img.convert("RGBA"), overlay)
 
-    # Unique geometric focal rings & nodes per article
-    geo = ImageDraw.Draw(img)
-    fx = rng.randint(620, 1300)
-    fy = rng.randint(340, 740)
-    for r in (160, 270, 390):
-        geo.ellipse((fx - r, fy - r, fx + r, fy + r), outline=(255, 255, 255, 42), width=3)
-    pts = [(rng.randint(180, DISCOVER_IMAGE_WIDTH - 180), rng.randint(140, DISCOVER_IMAGE_HEIGHT - 140)) for _ in range(7)]
-    for i in range(len(pts) - 1):
-        geo.line((pts[i], pts[i + 1]), fill=(*c2, 110), width=3)
-    for px, py in pts:
-        geo.ellipse((px - 12, py - 12, px + 12, py + 12), fill=(255, 255, 255, 200), outline=(*c1, 255), width=4)
+    # Soft diagonal light streaks (no dotted circles)
+    streaks = Image.new("RGBA", (DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), (0, 0, 0, 0))
+    sdraw = ImageDraw.Draw(streaks)
+    for _ in range(4):
+        x0 = rng.randint(-200, DISCOVER_IMAGE_WIDTH - 200)
+        y0 = rng.randint(0, DISCOVER_IMAGE_HEIGHT)
+        sdraw.polygon(
+            [(x0, y0), (x0 + 480, y0 - 260), (x0 + 620, y0 - 180), (x0 + 140, y0 + 80)],
+            fill=(*c1, rng.randint(25, 55)),
+        )
+    streaks = streaks.filter(ImageFilter.GaussianBlur(radius=35))
+    img = Image.alpha_composite(img, streaks)
 
     return img.convert("RGB")
+
+
+def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
+    """Ensure the image generator always receives a detailed, title-matched 16:9 editorial prompt."""
+    clean_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()
+    clean_title = re.sub(r"\s+", " ", (title or "")).strip()
+    if clean_prompt and len(clean_prompt) >= 60:
+        base = clean_prompt
+        if clean_title and clean_title.lower().split()[0] not in clean_prompt.lower():
+            base = f"Editorial visual concept for '{clean_title}': {clean_prompt}"
+    else:
+        _, palette = _detect_brand_theme(f"{clean_title} {platform}")
+        base = (
+            f"Striking editorial cover scene representing '{clean_title or clean_prompt}', "
+            f"featuring sleek modern technology hardware, dramatic rim lighting, rich atmospheric glow, "
+            f"and a bold foreground focal object on a clean dark studio surface"
+        )
+    return (
+        f"{base}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
+        "high-contrast Wired and The Verge magazine cover photography, 16:9 widescreen, "
+        "strictly no readable text, no letters, no watermarks."
+    )
 
 
 def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path, title: str = "") -> Path:
@@ -295,10 +337,7 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
     out_path = out_dir / f"{slug}.jpg"
 
     img_bytes = None
-    full_prompt = (
-        f"{prompt}. High-resolution editorial photography, crisp lighting, "
-        "16:9 widescreen composition, no watermarks, no garbled text."
-    )
+    full_prompt = _build_rich_visual_prompt(prompt, title, platform)
 
     # Tier 1: Gemini Imagen / Image models on user's API key
     try:
@@ -315,21 +354,20 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
         print(f"[image_gen] Gemini image generation skipped: {exc}")
 
     # Tier 2: Hugging Face Inference API FLUX.1-schnell (if HF_TOKEN is set — dedicated quota)
-    combined_prompt = prompt.strip() if (prompt and len(prompt.strip()) > 25) else (title or prompt)
     if not img_bytes:
-        img_bytes = _try_huggingface_image(combined_prompt)
+        img_bytes = _try_huggingface_image(full_prompt)
         if img_bytes:
             print("[image_gen] Generated original AI image via Hugging Face FLUX.")
 
     # Tier 3: Free FLUX.1-schnell AI editorial image (1280x720 -> upscaled to 1920x1080)
     if not img_bytes:
-        img_bytes = _try_flux_schnell_space(combined_prompt, slug)
+        img_bytes = _try_flux_schnell_space(full_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated original AI image via FLUX.1-schnell Space.")
 
     # Tier 4: Free topic-specific Pollinations Full HD 1920x1080 AI image
     if not img_bytes:
-        img_bytes = _try_pollinations_image(combined_prompt, slug)
+        img_bytes = _try_pollinations_image(full_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated original Full HD 1920x1080 image via Pollinations.")
 

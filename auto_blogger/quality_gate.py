@@ -10,7 +10,7 @@ from typing import List
 
 from .gemini_client import extract_json, generate_text
 
-MIN_WORDS = 350
+MIN_WORDS = 220
 MAX_SOURCE_OVERLAP = 0.25      # share of 8-word runs copied from the source
 MAX_UNSUPPORTED_NUMBERS = 2    # numbers in the article that appear nowhere in the source
 MIN_JUDGE_SCORE = 7

@@ -5,7 +5,7 @@ import re
 import urllib.parse
 import requests
 
-from .gemini_client import get_api_key
+from .gemini_client import _discover_text_models, get_api_key
 
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
@@ -48,7 +48,7 @@ _OFFICIAL_ACCOUNTS = {
     "copilot": ("Microsoft", "Microsoft"),
     "nvidia": ("nvidia", "NVIDIA"),
     "samsung": ("SamsungMobile", "Samsung"),
-    "x ": ("X", "X"),
+    "twitter": ("X", "X"),
 }
 
 
@@ -138,7 +138,8 @@ def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str 
             "NOT a news article (no The Verge, Wired, 9to5Google, TechCrunch, Reuters, etc.). "
             "Return ONLY the exact https:// URL, or NONE if no official primary link exists."
         )
-        for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
+        models = _discover_text_models(api_key) or ["gemini-flash-latest", "gemini-2.5-flash"]
+        for model in models[:4]:
             r = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
                 json={
@@ -224,7 +225,7 @@ def _oembed_tweet(tweet_url: str) -> str | None:
 def _detect_official_brand(topic_query: str) -> tuple[str, str] | None:
     low = (topic_query or "").lower()
     for kw, pair in _OFFICIAL_ACCOUNTS.items():
-        if kw in low:
+        if re.search(rf"\b{re.escape(kw.strip())}\b", low):
             return pair
     return None
 
@@ -240,7 +241,8 @@ def _find_tweet_via_gemini_search(topic_query: str, handle: str | None = None) -
         f"Find one real, recent X (Twitter) post URL {target}about: {topic_query}. "
         "Return ONLY the exact https://x.com/.../status/... URL, or NONE if not found."
     )
-    for model in ("gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"):
+    models = _discover_text_models(api_key) or ["gemini-flash-latest", "gemini-2.5-flash"]
+    for model in models[:4]:
         try:
             resp = requests.post(
                 f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
@@ -296,7 +298,6 @@ def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
     if brand:
         handle, _ = brand
         queries.append((handle, f"site:x.com/{handle}/status {short_kw}"))
-        queries.append((handle, f"site:x.com/{handle}/status"))
     queries.append((None, f"site:x.com/*/status {short_kw}"))
 
     for handle, q_raw in queries:
@@ -327,12 +328,99 @@ def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
     return None
 
 
+_YT_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "over",
+    "your", "what", "when", "where", "how", "why", "now", "new", "adds",
+    "using", "about", "after", "more", "than", "will", "just",
+}
+
+
+def _youtube_video_matches_topic(vid: str, topic_query: str) -> bool:
+    """Verify via YouTube oEmbed that the candidate video title is strongly related to the post title."""
+    try:
+        r = requests.get(
+            "https://www.youtube.com/oembed",
+            params={"url": f"https://www.youtube.com/watch?v={vid}", "format": "json"},
+            timeout=8,
+        )
+        if r.status_code != 200:
+            return False
+        title = (r.json().get("title") or "").lower()
+        if not title:
+            return False
+        tokens = list(dict.fromkeys(
+            w for w in re.findall(r"[a-z0-9]+", (topic_query or "").lower())
+            if len(w) >= 3 and w not in _YT_STOPWORDS
+        ))
+        if not tokens:
+            return True
+        matches = sum(1 for t in tokens if t in title)
+        required = 1 if len(tokens) <= 1 else min(3, max(2, (len(tokens) + 1) // 2))
+        return matches >= required
+    except Exception:
+        return False
+
+
+def _find_youtube_via_gemini_search(topic_query: str) -> str | None:
+    """Use Gemini Google Search grounding to find a YouTube video matching the exact post title."""
+    try:
+        api_key = get_api_key()
+    except Exception:
+        return None
+    prompt = (
+        f"Find one real, relevant YouTube video specifically about this topic/headline: {topic_query}. "
+        "Prefer an official product announcement, demo, or reputable tech coverage of this exact story. "
+        "Return ONLY the exact https://www.youtube.com/watch?v=... or https://youtu.be/... URL, or NONE if not found."
+    )
+    models = _discover_text_models(api_key) or ["gemini-flash-latest", "gemini-2.5-flash"]
+    for model in models[:4]:
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": {"temperature": 0.1},
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            text_parts = []
+            for cand in data.get("candidates") or []:
+                for p in cand.get("content", {}).get("parts") or []:
+                    if p.get("text"):
+                        text_parts.append(p["text"])
+                gm = cand.get("groundingMetadata") or {}
+                for ch in gm.get("groundingChunks") or []:
+                    u = (ch.get("web") or {}).get("uri") or ""
+                    if u:
+                        text_parts.append(u)
+            blob = "\n".join(text_parts)
+            ids = list(dict.fromkeys(re.findall(
+                r"(?:youtube\.com/watch\?v=|youtu\.be/|youtube\.com/embed/)([A-Za-z0-9_-]{11})",
+                blob,
+            )))
+            for vid in ids[:4]:
+                if _youtube_video_matches_topic(vid, topic_query):
+                    return vid
+        except Exception:
+            continue
+    return None
+
+
 def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | None:
-    """Prefer YouTube video from source article; else search official brand / topic YouTube video."""
+    """Prefer relevant YouTube video from source article; else search and verify title relevance."""
     _, src_yt = _extract_from_source_page(source_url)
-    if src_yt:
-        print(f"[social_embeds] Using YouTube video from source article: {src_yt}")
+    if src_yt and _youtube_video_matches_topic(src_yt, topic_query):
+        print(f"[social_embeds] Using relevant YouTube video from source article: {src_yt}")
         return src_yt
+
+    gs_vid = _find_youtube_via_gemini_search(topic_query)
+    if gs_vid:
+        print(f"[social_embeds] Found relevant YouTube video via Gemini Google Search: {gs_vid}")
+        return gs_vid
 
     brand = _detect_official_brand(topic_query)
     search_term = f"{brand[1]} {topic_query}" if brand else topic_query
@@ -345,10 +433,11 @@ def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | No
             timeout=15,
         )
         if resp.status_code == 200:
-            ids = re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', resp.text)
-            if ids:
-                print(f"[social_embeds] Found YouTube video via search: {ids[0]}")
-                return ids[0]
+            ids = list(dict.fromkeys(re.findall(r'"videoId":"([A-Za-z0-9_-]{11})"', resp.text)))
+            for vid in ids[:5]:
+                if _youtube_video_matches_topic(vid, topic_query):
+                    print(f"[social_embeds] Found relevant YouTube video via search: {vid}")
+                    return vid
     except Exception:
         pass
 
@@ -357,10 +446,11 @@ def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | No
         ddg_q = urllib.parse.quote(f"site:youtube.com/watch {search_term}")
         r = requests.get(f"https://html.duckduckgo.com/html/?q={ddg_q}", headers=_HEADERS, timeout=12)
         if r.status_code == 200:
-            m = re.search(r"youtube\.com/watch\?v=([A-Za-z0-9_-]{11})", urllib.parse.unquote(r.text))
-            if m:
-                print(f"[social_embeds] Found YouTube video via DDG fallback: {m.group(1)}")
-                return m.group(1)
+            ids = list(dict.fromkeys(re.findall(r"youtube\.com/watch\?v=([A-Za-z0-9_-]{11})", urllib.parse.unquote(r.text))))
+            for vid in ids[:5]:
+                if _youtube_video_matches_topic(vid, topic_query):
+                    print(f"[social_embeds] Found relevant YouTube video via DDG fallback: {vid}")
+                    return vid
     except Exception:
         pass
     return None

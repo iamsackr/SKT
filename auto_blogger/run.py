@@ -73,7 +73,7 @@ def _finalize_and_publish(
     """Inject embeds (if needed), generate Full HD image (if needed), checkpoint, and publish."""
     title = chosen_article["title"].strip()
     if not embeds_done:
-        embed_query = chosen_plan.get("primary_keyword") or chosen_plan.get("topic") or title
+        embed_query = title or chosen_plan.get("topic") or chosen_plan.get("primary_keyword") or ""
         chosen_article["html_body"] = inject_embeds_into_html(
             chosen_article["html_body"],
             embed_query,
@@ -157,10 +157,11 @@ def _finalize_and_publish(
 
     raw_cat = (chosen_plan.get("category") or "").strip()
     matched_cat = next((c for c in MENU_CATEGORIES if c.lower() == raw_cat.lower()), "Latest Tech")
+    menu_cat_set = {c.lower() for c in MENU_CATEGORIES}
     post_labels = ["Blog", matched_cat]
     for lbl in chosen_plan.get("labels") or []:
         clean = (lbl or "").strip()
-        if clean and clean not in post_labels:
+        if clean and clean.lower() not in menu_cat_set and clean not in post_labels and len(post_labels) < 4:
             post_labels.append(clean)
 
     print(f"[run] Publishing to Blogger (category={matched_cat}, labels={post_labels})...")
@@ -292,10 +293,18 @@ def main() -> None:
 
     # Rotate strictly round-robin across all 5 MENU_CATEGORIES each run
     recent_cats = [p.get("category") for p in past_posts if p.get("category") in MENU_CATEGORIES]
-    if recent_cats:
-        target_category = MENU_CATEGORIES[(MENU_CATEGORIES.index(recent_cats[-1]) + 1) % len(MENU_CATEGORIES)]
-    else:
-        target_category = MENU_CATEGORIES[0]
+    # Weighted category rotation: prioritize Social Media, Latest Tech & Creator Tips
+    weighted_cycle = [
+        "Social Media",
+        "Latest Tech",
+        "Creator Tips",
+        "AI Tools",
+        "Social Media",
+        "Latest Tech",
+        "Creator Tips",
+        "AI Models",
+    ]
+    target_category = weighted_cycle[len(past_posts) % len(weighted_cycle)]
     print(f"[run] Target category for rotation: {target_category}")
 
     chosen_plan = None

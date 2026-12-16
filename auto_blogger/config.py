@@ -60,13 +60,13 @@ DIRECT_TECH_RSS_FEEDS = [
     "https://blog.youtube/rss/",
 ]
 
-# Targeted Google News RSS feeds for AI models, latest tech, and social media
+# Targeted Google News RSS feeds (1h-2h fresh window) prioritizing social platforms, creator tips & latest tech
 GOOGLE_NEWS_RSS_FEEDS = [
-    "https://news.google.com/rss/search?q=%22AI+model%22+OR+Gemini+OR+ChatGPT+OR+Claude+OR+OpenAI+when:2d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=%22AI+tools%22+OR+%22AI+video%22+OR+%22AI+agent%22+release+when:2d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=latest+tech+news+Google+OR+Apple+OR+Android+OR+Nvidia+when:2d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=YouTube+OR+TikTok+OR+%22Instagram+Reels%22+update+when:2d&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=social+media+creator+monetization+algorithm+when:3d&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=YouTube+OR+Shorts+OR+Instagram+OR+Reels+OR+Facebook+OR+%22X+update%22+when:2h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22content+creator%22+OR+monetization+OR+algorithm+OR+YouTuber+OR+TikTok+when:2h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Google+OR+Apple+OR+Android+OR+Nvidia+OR+Microsoft+OR+Cloudflare+tech+when:1h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22AI+model%22+OR+Gemini+OR+ChatGPT+OR+Claude+OR+OpenAI+when:2h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22AI+tools%22+OR+%22AI+agent%22+OR+Copilot+OR+Perplexity+when:2h&hl=en-US&gl=US&ceid=US:en",
 ]
 
 # Google Trends daily RSS feeds (filtered by NICHE_KEYWORDS)

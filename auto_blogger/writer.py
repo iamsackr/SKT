@@ -42,23 +42,34 @@ _WRITER_SYSTEM = (
 # Varied editorial structures so articles adapt to the topic instead of using one template.
 _FORMATS = [
     {
+        "name": "straight news brief",
+        "brief": (
+            "Write a crisp, punchy straight news story using clean, engaging paragraphs "
+            "(similar to a sharp tech news desk report). Do NOT force <h2> headings, "
+            "Quick Highlights, or an FAQ if the story flows better as direct paragraphs. "
+            "Lead with the key news, share concrete specs/numbers/quotes from the source, "
+            "and keep every paragraph tight and 100% human-sounding."
+        ),
+        "words": (250, 460),
+    },
+    {
         "name": "news report",
         "brief": (
-            "Write a tight, straightforward news report. Lead immediately with the concrete "
-            "development, lay out what was actually announced, note what remains unclear or "
-            "unexplained, and finish with practical context for users or developers."
+            "Write a tight, straightforward news report. Lead with 1-2 short intro paragraphs, "
+            "add 1-2 focused headings only where they help readability, note what remains "
+            "unexplained, and skip takeaways or FAQ unless readers genuinely need them."
         ),
-        "words": (550, 850),
+        "words": (420, 720),
     },
     {
         "name": "practical guide",
         "brief": (
             "Write a practical, reader-first guide like an experienced practitioner explaining "
             "a platform or tool change. Open with what changed and why readers are asking about it, "
-            "use a concise bulleted takeaway list if helpful, contrast what works vs. what doesn't, "
-            "flag what hasn't been explained yet, and end with clear actionable steps."
+            "include a concise Quick Highlights list if helpful, contrast what works vs. what doesn't, "
+            "and include a brief FAQ only if readers genuinely face unanswered practical questions."
         ),
-        "words": (600, 900),
+        "words": (550, 850),
     },
     {
         "name": "explainer",
@@ -67,7 +78,7 @@ _FORMATS = [
             "or policy works in practice. Use descriptive topic-specific headings (never generic labels) "
             "and include a brief FAQ only if readers genuinely face unanswered practical questions."
         ),
-        "words": (600, 900),
+        "words": (550, 850),
     },
     {
         "name": "news analysis",
@@ -76,7 +87,7 @@ _FORMATS = [
             "reported facts from interpretation, include a supported counterpoint if present in the "
             "source, and highlight what to watch next."
         ),
-        "words": (600, 900),
+        "words": (550, 850),
     },
 ]
 
@@ -213,7 +224,27 @@ def _style_problems(html_text: str) -> List[str]:
     if re.search(r"(?is)<h1\b", html_text):
         problems.append("article body must not contain an h1 heading")
 
+    h2_pos = re.search(r"(?is)<h2\b", html_text)
+    if h2_pos:
+        before_h2 = html_text[:h2_pos.start()]
+        if not re.search(r"(?is)<p\b", before_h2):
+            problems.append("article must start with an intro paragraph before the first h2 heading")
+
     return problems
+
+
+def _ensure_intro_paragraph(html: str, fallback_intro: str) -> str:
+    """Guarantee that the article begins with a short <p> intro before the first <h2>."""
+    cleaned = (html or "").lstrip()
+    if not cleaned:
+        return html
+    h2_match = re.search(r"(?is)<h2\b", cleaned)
+    if h2_match and not re.search(r"(?is)<p\b", cleaned[:h2_match.start()]):
+        intro = (fallback_intro or "").strip()
+        if intro:
+            safe_intro = intro.replace("<", "&lt;").replace(">", "&gt;")
+            return f"<p>{safe_intro}</p>\n" + cleaned
+    return html
 
 
 def _strip_fences(text: str) -> str:
@@ -239,9 +270,9 @@ def _choose_format(source_text: str, requested_format: str = "") -> dict:
         if item["name"] == requested:
             return item
 
-    # A short source should not be forced into a long analysis or explainer.
-    if len(source_text.split()) < 900:
-        return _FORMATS[0]
+    # Short news items flow best as straight news briefs or tight reports without forced padding.
+    if len(source_text.split()) < 650:
+        return random.choice([_FORMATS[0], _FORMATS[1]])
     return random.choice(_FORMATS)
 
 
@@ -297,7 +328,8 @@ Aim for {fmt['words'][0]} to {fmt['words'][1]} words. A shorter article is bette
 padding a story with repetition. Do not invent sections merely to reach a word count.
 
 EDITORIAL RULES
-- Start with the actual news or reader problem. Avoid generic scene-setting introductions.
+- Start with 1-2 short intro <p> paragraphs explaining the actual news or reader problem. Never start with an <h2> heading.
+- Match the article structure to the FORMAT above: if it is a straight news brief, use clean, punchy paragraphs without forced <h2> headings, takeaways, or FAQ. Only include Quick Highlights / Key Takeaways, subheadings, or a brief <h2>Frequently Asked Questions</h2> section when the topic genuinely benefits from them — never use the same template on every post.
 - Write like an experienced practitioner explaining things plainly to a reader, not a textbook or PR release.
 - Explain who did what, when, and according to whom.
 - Attribute allegations, estimates, plans, and opinions to the person or publication that reported or stated them.
@@ -318,20 +350,26 @@ EDITORIAL RULES
 
 OUTPUT REQUIREMENTS
 Return valid JSON with these keys:
-1. title: clear, specific headline, ideally 50-70 characters.
+1. title: catchy, curiosity-sparking, human-readable Google Discover headline (50-70 characters) that makes readers want to click without clickbait lies.
 2. search_description: accurate summary, ideally 135-155 characters.
-3. image_prompt: High-CTR 16:9 Google Discover editorial photography concept that visually
-   represents the exact headline and brand/product (e.g., glowing blue-violet AI star orb
-   and floating 3D chat bubbles for Gemini/Messages, emerald glowing neural orb for ChatGPT,
-   sleek studio hardware/creator desk for YouTube). Describe physical objects, lighting,
-   colors, and mood so it looks like a real Wired/The Verge cover photo with NO readable
-   text, NO tiny UI screenshots, and NO garbled words.
+3. image_prompt: A rich, detailed 45-70 word visual prompt for a High-CTR 16:9 Google Discover
+   editorial hero photograph that directly illustrates this exact headline and makes readers
+   curious to click. Specify:
+   (a) the concrete physical foreground subject and visual metaphor tied to the headline
+       (e.g., glowing sky-blue glass butterfly prism over a sleek smartphone for Bluesky,
+       sunlit editorial newsprint turning into luminous data threads for a publishing AI deal,
+       cinema camera rig and glowing red studio rim light for YouTube creator tips,
+       dark matte server blades with warm amber fiber-optic light for Cloudflare),
+   (b) camera framing and depth (35mm or 50mm f/1.8 shallow depth of field, clean 16:9 composition),
+   (c) dramatic lighting, reflections, and rich color contrast (Wired / The Verge cover photo feel).
+   Strictly NO readable text, NO logos with words, NO tiny UI screenshots, and NO garbled letters.
 4. image_alt: SEO-friendly, natural 8-14 word alt text describing the post's topic and
    primary keyword (e.g., "Google Gemini Live agentic features and Messages access").
    NEVER use AI image-prompt terms like "8k", "editorial photography", "studio lighting",
    "16:9", "shallow depth of field", or "glowing orb".
 5. html_body: HTML only. Allowed tags: h2, h3, p, ul, li, strong, a.
-   Start with a paragraph, not a heading. Do not include html, head, body, or h1 tags.
+   ALWAYS start with 1-2 short intro <p> paragraphs (2-3 sentences summarizing the post) BEFORE the first <h2> heading — NEVER start with an <h2> heading.
+   Do not include html, head, body, or h1 tags.
    Do NOT add a "Source:" line linking to any news article at the end.
 
 Return JSON only. Do not wrap it in markdown fences."""
@@ -358,7 +396,7 @@ EDITORIAL EDITING
 - Keep sentence flow natural; do not make every paragraph the same length.
 - Do not rewrite merely to change words when the existing sentence is clear.
 - Do not use em dashes or stock transitions.
-- Keep useful headings and valid HTML.
+- Keep the opening intro paragraph(s), the article's existing structure (do not force headings or FAQ onto a straight news brief), and valid HTML.
 
 The final source attribution must remain present and point to the supplied source:
 {source_line}
@@ -444,13 +482,14 @@ def write_humanized_article(topic_plan: dict) -> dict:
     if source_line:
         html += "\n" + source_line
 
-    article["html_body"] = html
     article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()
     article["search_description"] = (
         article.get("search_description")
         or topic_plan.get("search_description")
         or ""
     ).strip()
+    html = _ensure_intro_paragraph(html, article["search_description"])
+    article["html_body"] = html
     article["style_problems_left"] = _style_problems(html)
     article["has_source"] = True
     article["source_url"] = source_url
@@ -496,7 +535,7 @@ REQUIREMENTS
 - Do not mechanically replace words just to make the prose different.
 - Remove repetition, filler, unsupported claims, and generic commentary.
 {length_rule}
-- Keep valid HTML and the source attribution at the end.
+- Keep valid HTML, start with a short intro <p> paragraph before the first <h2> heading, and keep the source attribution at the end.
 - Do not write for an AI detector or promise a detector score.
 
 REFERENCE:
@@ -529,6 +568,10 @@ Return only the revised HTML body, without markdown fences or commentary."""
         if source_line:
             rewritten += "\n" + source_line
 
+        rewritten = _ensure_intro_paragraph(
+            rewritten,
+            article.get("search_description") or "",
+        )
         article["html_body"] = rewritten
         article["style_problems_left"] = _style_problems(rewritten)
         article["editorial_review_required"] = True

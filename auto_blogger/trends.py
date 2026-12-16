@@ -18,7 +18,7 @@ from .config import (
     NICHE_KEYWORDS,
     REDDIT_JSON_FEEDS,
 )
-from .gemini_client import extract_json, generate_text
+from .gemini_client import _discover_text_models, extract_json, generate_text, get_api_key
 
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; SocialKitAutoBlogger/1.0; +https://www.socialkittools.com)"
@@ -197,11 +197,71 @@ def fetch_reddit_trends() -> List[TrendCandidate]:
     return items
 
 
-def _is_older_than_hours(published: str, max_hours: int = 48) -> bool:
-    """Return True when a candidate's feed timestamp is older than max_hours."""
+def fetch_x_trending_tech() -> List[TrendCandidate]:
+    """Use Gemini Google Search grounding to find breaking tech & social media discussions on X right now."""
+    items: List[TrendCandidate] = []
+    try:
+        api_key = get_api_key()
+    except Exception:
+        return items
+
+    prompt = (
+        "Find 6 breaking tech, AI, YouTube, Instagram, Facebook, X, or creator news stories "
+        "that people are actively discussing on X (Twitter) and tech news in the last 1 to 2 hours. "
+        "For each story, return a JSON array of objects with keys: "
+        '"title", "url" (real article or official x.com post URL), "summary". '
+        "Return JSON array only."
+    )
+    models = _discover_text_models(api_key) or ["gemini-flash-latest", "gemini-2.5-flash"]
+    for model in models[:3]:
+        try:
+            resp = requests.post(
+                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                json={
+                    "contents": [{"parts": [{"text": prompt}]}],
+                    "tools": [{"google_search": {}}],
+                    "generationConfig": {"temperature": 0.2},
+                },
+                timeout=20,
+            )
+            if resp.status_code != 200:
+                continue
+            data = resp.json()
+            text_blob = ""
+            for cand in data.get("candidates") or []:
+                for p in cand.get("content", {}).get("parts") or []:
+                    if p.get("text"):
+                        text_blob += p["text"] + "\n"
+            parsed = extract_json(text_blob)
+            if isinstance(parsed, list):
+                now_iso = datetime.now(timezone.utc).isoformat()
+                for row in parsed[:6]:
+                    t = (row.get("title") or "").strip()
+                    u = (row.get("url") or "").strip()
+                    s = (row.get("summary") or "").strip()
+                    if t and u.startswith("http"):
+                        items.append(
+                            TrendCandidate(
+                                title=t,
+                                url=u,
+                                source="X & Live Search",
+                                summary=s[:400],
+                                published=now_iso,
+                                score=9,
+                            )
+                        )
+            if items:
+                break
+        except Exception:
+            continue
+    return items
+
+
+def _age_hours(published: str) -> float | None:
+    """Return candidate age in hours, or None if timestamp is missing/unparseable."""
     raw = (published or "").strip()
     if not raw:
-        return False
+        return None
     dt = None
     try:
         dt = parsedate_to_datetime(raw)
@@ -211,36 +271,60 @@ def _is_older_than_hours(published: str, max_hours: int = 48) -> bool:
         try:
             dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
         except Exception:
-            return False
+            return None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    age_sec = (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).total_seconds()
-    return age_sec > max_hours * 3600
+    return max(0.0, (datetime.now(timezone.utc) - dt.astimezone(timezone.utc)).total_seconds() / 3600.0)
 
 
 def collect_candidates(excluded_titles: Set[str], excluded_hashes: Set[str]) -> List[TrendCandidate]:
-    """Gather, deduplicate, and filter trending candidates."""
-    raw = fetch_direct_tech_rss() + fetch_google_trends_rss() + fetch_google_news_rss()
-    seen_fp = set(excluded_hashes)
+    """Gather, deduplicate, and filter trending candidates (prefer <=1h, max 2h)."""
+    raw = (
+        fetch_x_trending_tech()
+        + fetch_direct_tech_rss()
+        + fetch_google_trends_rss()
+        + fetch_google_news_rss()
+    )
     norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles}
-    unique: List[TrendCandidate] = []
 
-    for c in raw:
-        if _is_older_than_hours(c.published, max_hours=48):
-            continue
-        fp = c.fingerprint
-        norm = re.sub(r"[^a-z0-9]+", " ", c.title.lower()).strip()
-        if fp in seen_fp or norm in norm_excluded:
-            continue
-        # Fuzzy word-overlap check against recently published titles
-        c_words = set(norm.split())
-        if len(c_words) >= 4 and any(
-            len(c_words & set(ex.split())) / max(1, len(c_words)) >= 0.65
-            for ex in norm_excluded if ex
-        ):
-            continue
-        seen_fp.add(fp)
-        unique.append(c)
+    def _filter_by_window(max_hrs: float) -> List[TrendCandidate]:
+        seen_fp = set(excluded_hashes)
+        out: List[TrendCandidate] = []
+        for c in raw:
+            age = _age_hours(c.published)
+            if age is not None and age > max_hrs:
+                continue
+            fp = c.fingerprint
+            norm = re.sub(r"[^a-z0-9]+", " ", c.title.lower()).strip()
+            if fp in seen_fp or norm in norm_excluded:
+                continue
+            c_words = set(norm.split())
+            if len(c_words) >= 4 and any(
+                len(c_words & set(ex.split())) / max(1, len(c_words)) >= 0.65
+                for ex in norm_excluded if ex
+            ):
+                continue
+            seen_fp.add(fp)
+            recency_bonus = 6 if (age is not None and age <= 1.0) else (3 if (age is not None and age <= 2.0) else 0)
+            out.append(
+                TrendCandidate(
+                    title=c.title,
+                    url=c.url,
+                    source=c.source,
+                    summary=c.summary,
+                    published=c.published,
+                    score=c.score + recency_bonus,
+                )
+            )
+        return out
+
+    unique = _filter_by_window(1.0)
+    if len(unique) < 4:
+        print("[trends] Fewer than 4 candidates within 1 hour; expanding window to 2 hours...")
+        unique = _filter_by_window(2.0)
+    if not unique:
+        print("[trends] No candidates within 2 hours; using 6-hour safety fallback...")
+        unique = _filter_by_window(6.0)
 
     unique.sort(key=lambda x: x.score, reverse=True)
     return unique[:35]
@@ -299,9 +383,9 @@ def pick_best_discover_topic(candidates: List[TrendCandidate], target_category: 
 
     categories_list = ", ".join(f'"{c}"' for c in MENU_CATEGORIES)
     cat_hint = (
-        f'\nMANDATORY CATEGORY ROTATION: This run\'s assigned category is "{target_category}". '
-        f'Pick a story from the list above that fits "{target_category}" (look at the top items) '
-        f'and set "category" to "{target_category}".\n'
+        f'\nMANDATORY CATEGORY ROTATION: Prefer a story that genuinely fits "{target_category}". '
+        f'NEVER force a non-social-media story into "Social Media" or "Creator Tips", and NEVER put non-tech stories into "Latest Tech". '
+        f'If none of the top items truly fit "{target_category}", pick the best story and assign its TRUE category from {categories_list}.\n'
         if target_category
         else ""
     )
@@ -336,4 +420,14 @@ Return valid JSON only with these exact keys:
     choice["source_title"] = picked.title
     choice["source_url"] = picked.url
     choice["fingerprint"] = picked.fingerprint
+
+    # Guard against mismatched category labels
+    chosen_cat = (choice.get("category") or "").strip()
+    if chosen_cat in ("Social Media", "Creator Tips") and _category_match_score(picked, "Social Media") == 0 and _category_match_score(picked, "Creator Tips") == 0:
+        if _category_match_score(picked, "AI Models") > _category_match_score(picked, "AI Tools"):
+            choice["category"] = "AI Models"
+        elif _category_match_score(picked, "AI Tools") > 0:
+            choice["category"] = "AI Tools"
+        else:
+            choice["category"] = "Latest Tech"
     return choice
