@@ -10,6 +10,7 @@ from .config import GEMINI_TEXT_FALLBACKS, GEMINI_TEXT_MODEL
 
 _BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 _DISCOVERED_MODEL: str | None = None
+_DISCOVERED_MODELS_CACHE: list[str] | None = None
 
 
 def get_api_key() -> str:
@@ -23,7 +24,10 @@ def get_api_key() -> str:
 
 
 def _discover_text_models(api_key: str) -> list[str]:
-    """Query ListModels to find all available generateContent Gemini models for this key."""
+    """Query ListModels once per run to find all available generateContent Gemini models."""
+    global _DISCOVERED_MODELS_CACHE
+    if _DISCOVERED_MODELS_CACHE is not None:
+        return _DISCOVERED_MODELS_CACHE
     try:
         resp = requests.get(f"{_BASE_URL}/models?key={api_key}", timeout=20)
         if resp.status_code != 200:
@@ -46,6 +50,7 @@ def _discover_text_models(api_key: str) -> list[str]:
         ordered = list(reversed(flash_candidates)) + other_candidates
         if ordered:
             print(f"[gemini] Discovered available models: {ordered[:4]}")
+        _DISCOVERED_MODELS_CACHE = ordered
         return ordered
     except Exception:
         return []
@@ -106,8 +111,8 @@ def generate_text(
                             if dm not in candidates_to_try:
                                 candidates_to_try.append(dm)
                     if attempt == 1:
-                        print(f"[gemini] Model {active_model} hit 429, waiting 15s before next attempt...")
-                        time.sleep(15)
+                        print(f"[gemini] Model {active_model} hit 429, waiting 5s before next attempt...")
+                        time.sleep(5)
                         continue
                     print(f"[gemini] Model {active_model} still 429, switching model...")
                     break

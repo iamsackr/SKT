@@ -115,10 +115,34 @@ def _select_internal_tools(platform: str) -> List[Tuple[str, str]]:
     return SOCIAL_KIT_TOOLS.get(key, [])[:2]
 
 
+def _resolve_google_news_url(url: str) -> str:
+    """Decode Google News RSS wrapper URLs into the real publisher article URL."""
+    if not url or "news.google.com" not in url:
+        return url
+    try:
+        from googlenewsdecoder import new_decoderv1
+
+        decoded = new_decoderv1(url, interval=1)
+        if isinstance(decoded, dict) and decoded.get("status") and decoded.get("decoded_url"):
+            real_url = decoded["decoded_url"].strip()
+            print(f"[writer] Decoded Google News URL -> {real_url[:80]}")
+            return real_url
+    except Exception as exc:
+        print(f"[writer] googlenewsdecoder warning: {exc}")
+    try:
+        r = requests.get(url, timeout=10, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
+        if r.url and "news.google.com" not in r.url:
+            return r.url
+    except Exception:
+        pass
+    return url
+
+
 def _fetch_source_text(url: str, limit: int = 10000) -> str:
     """Fetch readable source text. Return an empty string if retrieval fails."""
     if not url:
         return ""
+    url = _resolve_google_news_url(url)
 
     try:
         try:
