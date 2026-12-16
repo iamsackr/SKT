@@ -11,6 +11,7 @@ from typing import List, Set
 import requests
 
 from .config import (
+    CREATOR_SOCIAL_RSS_FEEDS,
     DIRECT_TECH_RSS_FEEDS,
     GOOGLE_NEWS_RSS_FEEDS,
     GOOGLE_TRENDS_RSS_FEEDS,
@@ -54,11 +55,11 @@ def _clean_html_text(raw: str) -> str:
     return re.sub(r"<[^>]+>", " ", raw or "").strip()
 
 
-def fetch_direct_tech_rss() -> List[TrendCandidate]:
+def fetch_direct_tech_rss(feeds: List[str] | None = None, base_score: int = 7) -> List[TrendCandidate]:
     """Fetch direct publisher RSS/Atom feeds with real, crawlable article URLs."""
     items: List[TrendCandidate] = []
     atom_ns = "{http://www.w3.org/2005/Atom}"
-    for feed_url in DIRECT_TECH_RSS_FEEDS:
+    for feed_url in (feeds if feeds is not None else DIRECT_TECH_RSS_FEEDS):
         try:
             resp = requests.get(feed_url, headers=_HEADERS, timeout=20)
             resp.raise_for_status()
@@ -79,7 +80,7 @@ def fetch_direct_tech_rss() -> List[TrendCandidate]:
                                 source=feed_url.split("/")[2],
                                 summary=desc[:400],
                                 published=pub,
-                                score=7,
+                                score=base_score,
                             )
                         )
             else:
@@ -98,12 +99,17 @@ def fetch_direct_tech_rss() -> List[TrendCandidate]:
                                 source=feed_url.split("/")[2],
                                 summary=desc[:400],
                                 published=pub,
-                                score=7,
+                                score=base_score,
                             )
                         )
         except Exception as exc:
             print(f"[trends] Direct RSS warning ({feed_url}): {exc}")
     return items
+
+
+def fetch_creator_social_rss() -> List[TrendCandidate]:
+    """Fetch Social Media & Creator Economy RSS feeds."""
+    return fetch_direct_tech_rss(CREATOR_SOCIAL_RSS_FEEDS, base_score=8)
 
 
 def fetch_google_news_rss() -> List[TrendCandidate]:
@@ -307,14 +313,26 @@ def _is_same_event(title_a: str, title_b: str) -> bool:
     return len(shared) >= 2 and overlap >= 0.50
 
 
+def _is_social_or_creator(c: TrendCandidate) -> bool:
+    return (
+        _category_match_score(c, "Social Media") > 0
+        or _category_match_score(c, "Creator Tips") > 0
+    )
+
+
 def collect_candidates(
     excluded_titles: Set[str],
     excluded_hashes: Set[str],
     excluded_urls: Set[str] | None = None,
 ) -> List[TrendCandidate]:
-    """Gather, deduplicate, and filter trending candidates (prefer <=1h, max 2h, never yesterday)."""
+    """Gather, deduplicate, and filter trending candidates.
+
+    Tech/AI news uses a tight 1h-2h window; Social Media & Creator Tips feeds
+    publish less frequently so they are allowed up to 36h.
+    """
     raw = (
         fetch_x_trending_tech()
+        + fetch_creator_social_rss()
         + fetch_direct_tech_rss()
         + fetch_google_trends_rss()
         + fetch_google_news_rss()
@@ -322,14 +340,15 @@ def collect_candidates(
     norm_excluded = {re.sub(r"[^a-z0-9]+", " ", t.lower()).strip() for t in excluded_titles if t}
     bad_urls = {(u or "").strip().rstrip("/") for u in (excluded_urls or set()) if u}
 
-    def _filter_by_window(max_hrs: float, allow_undated: bool = False) -> List[TrendCandidate]:
+    def _filter_by_window(max_hrs: float, social_max_hrs: float = 36.0, allow_undated: bool = False) -> List[TrendCandidate]:
         seen_fp = set(excluded_hashes)
         out: List[TrendCandidate] = []
         for c in raw:
             age = _age_hours(c.published)
             if age is None and not allow_undated:
                 continue
-            if age is not None and age > max_hrs:
+            limit = social_max_hrs if _is_social_or_creator(c) else max_hrs
+            if age is not None and age > limit:
                 continue
             clean_url = (c.url or "").strip().rstrip("/")
             if clean_url and clean_url in bad_urls:
@@ -356,19 +375,19 @@ def collect_candidates(
             )
         return out
 
-    unique = _filter_by_window(1.0, allow_undated=False)
+    unique = _filter_by_window(1.0, social_max_hrs=36.0, allow_undated=False)
     direct_count = sum(1 for c in unique if "news.google.com" not in c.url)
     if direct_count < 3:
         print("[trends] Fewer than 3 direct candidates within 1 hour; expanding window to 2 hours...")
-        unique = _filter_by_window(2.0, allow_undated=False)
+        unique = _filter_by_window(2.0, social_max_hrs=36.0, allow_undated=False)
         direct_count = sum(1 for c in unique if "news.google.com" not in c.url)
     if direct_count < 3:
         print("[trends] Fewer than 3 direct candidates within 2 hours; expanding to 6 hours...")
-        unique = _filter_by_window(6.0, allow_undated=True)
+        unique = _filter_by_window(6.0, social_max_hrs=48.0, allow_undated=True)
 
     # Always prefer direct crawlable publisher URLs over news.google.com wrappers
     unique.sort(key=lambda x: (0 if "news.google.com" in x.url else 1, x.score), reverse=True)
-    return unique[:35]
+    return unique[:50]
 
 
 _CATEGORY_KEYWORDS = {
@@ -414,8 +433,14 @@ def pick_best_discover_topic(
         raise RuntimeError("No fresh trending candidates found across RSS/Reddit feeds.")
 
     direct_pool = [c for c in candidates if "news.google.com" not in c.url]
-    pool = direct_pool if len(direct_pool) >= 3 else list(candidates)
     if target_category:
+        # Keep category-matching candidates even if they come via Google News RSS,
+        # otherwise Social Media / Creator Tips Google News items get dropped.
+        cat_matches = [c for c in candidates if _category_match_score(c, target_category) > 0]
+        seen_fp = {c.fingerprint for c in cat_matches}
+        pool = cat_matches + [c for c in direct_pool if c.fingerprint not in seen_fp]
+        if len(pool) < 3:
+            pool = list(candidates)
         pool.sort(
             key=lambda c: (
                 _category_match_score(c, target_category) > 0,
@@ -426,6 +451,7 @@ def pick_best_discover_topic(
             reverse=True,
         )
     else:
+        pool = direct_pool if len(direct_pool) >= 3 else list(candidates)
         pool.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
     pool = pool[:30]
 
@@ -491,4 +517,7 @@ Return valid JSON only with these exact keys:
             choice["category"] = "AI Tools"
         else:
             choice["category"] = "Latest Tech"
+
+    final_cat = (choice.get("category") or "").strip()
+    choice["max_source_age_hours"] = 48.0 if final_cat in ("Social Media", "Creator Tips") else 8.0
     return choice

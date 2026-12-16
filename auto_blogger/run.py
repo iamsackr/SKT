@@ -214,6 +214,7 @@ def _finalize_and_publish(
             "fingerprint": chosen_plan.get("fingerprint", ""),
             "url": post_url,
             "image": rel_img,
+            "format": chosen_article.get("format_used", ""),
             "x_shared": bool(social_results.get("x")),
         }
     )
@@ -334,6 +335,7 @@ def main() -> None:
 
     chosen_plan = None
     chosen_article = None
+    recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
     max_attempts = min(5, len(candidates))
 
     for attempt in range(1, max_attempts + 1):
@@ -347,7 +349,7 @@ def main() -> None:
         print(f"[run] Attempt {attempt}/{max_attempts}: {topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})")
 
         try:
-            article = write_humanized_article(topic_plan)
+            article = write_humanized_article(topic_plan, recent_formats=recent_formats)
         except TopicSkipped as exc:
             print(f"[run] Skipping topic: {exc}")
             candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]

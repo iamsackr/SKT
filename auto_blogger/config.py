@@ -47,7 +47,7 @@ NICHE_KEYWORDS = [
     "social media", "streaming", "podcast", "content creator", "capcut", "threads",
 ]
 
-# Direct Tech, AI & Social RSS feeds (real publisher URLs with full readable source text)
+# Direct Tech & AI RSS feeds (fast-moving breaking news, 1h-2h window)
 DIRECT_TECH_RSS_FEEDS = [
     "https://www.theverge.com/rss/index.xml",
     "https://techcrunch.com/feed/",
@@ -59,18 +59,24 @@ DIRECT_TECH_RSS_FEEDS = [
     "https://9to5mac.com/feed/",
     "https://www.zdnet.com/news/rss.xml",
     "https://mashable.com/feeds/rss/all",
+]
+
+# Direct Social Media & Creator Economy RSS feeds (publish daily/weekly, 24h-48h window)
+CREATOR_SOCIAL_RSS_FEEDS = [
     "https://www.socialmediatoday.com/feeds/news/",
     "https://www.searchenginejournal.com/feed/",
     "https://www.socialmediaexaminer.com/feed/",
     "https://buffer.com/resources/rss/",
     "https://blog.youtube/rss/",
+    "https://www.tubefilter.com/feed/",
+    "https://sproutsocial.com/insights/feed/",
 ]
 
-# Targeted Google News RSS feeds (1h-2h fresh window) prioritizing social platforms, creator tips & latest tech
+# Targeted Google News RSS feeds prioritizing social platforms, creator tips & latest tech
 GOOGLE_NEWS_RSS_FEEDS = [
-    "https://news.google.com/rss/search?q=YouTube+OR+Shorts+OR+Instagram+OR+Reels+OR+Facebook+OR+%22X+update%22+when:2h&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=%22content+creator%22+OR+monetization+OR+algorithm+OR+YouTuber+OR+TikTok+when:2h&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=Google+OR+Apple+OR+Android+OR+Nvidia+OR+Microsoft+OR+Cloudflare+tech+when:1h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=YouTube+OR+Shorts+OR+Instagram+OR+Reels+OR+Facebook+OR+%22X+update%22+when:12h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22content+creator%22+OR+monetization+OR+algorithm+OR+YouTuber+OR+TikTok+when:24h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Google+OR+Apple+OR+Android+OR+Nvidia+OR+Microsoft+OR+Cloudflare+tech+when:2h&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=%22AI+model%22+OR+Gemini+OR+ChatGPT+OR+Claude+OR+OpenAI+when:2h&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=%22AI+tools%22+OR+%22AI+agent%22+OR+Copilot+OR+Perplexity+when:2h&hl=en-US&gl=US&ceid=US:en",
 ]

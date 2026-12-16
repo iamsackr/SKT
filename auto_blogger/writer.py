@@ -148,6 +148,21 @@ _FORMATS = [
         "brief": "Address specific misunderstandings raised by the source material. Pair each misconception with what the evidence actually establishes. Do not invent myths merely to fill sections.",
         "words": (500, 800),
     },
+    {
+        "name": "quick creator playbook",
+        "brief": "Action-oriented creator briefing. Open with 1 short paragraph explaining the opportunity or change, then provide a numbered <ol> list of concrete steps or tactics supported by the source, and end with 1-2 paragraphs on caveats or metrics to watch. Do not use H2 headings.",
+        "words": (400, 650),
+    },
+    {
+        "name": "q&a breakdown",
+        "brief": "Question-and-answer format for a platform or policy change. Start with a brief 1-paragraph intro, then use 3-4 specific question-phrased <h2> headings (e.g., 'Who gets access?', 'What changes for payouts?') answered concisely from the source.",
+        "words": (450, 750),
+    },
+    {
+        "name": "key shifts brief",
+        "brief": "Fast-scanning update. Lead with 1-2 paragraphs on the announcement, follow with a tight <ul> bullet list of the 3-4 verified changes, and close with 2-3 paragraphs of practical context and unknowns. Use at most one H2 heading.",
+        "words": (350, 600),
+    },
 ]
 
 _EXTRA_BANNED = [
@@ -228,7 +243,7 @@ def _check_article_freshness(raw_html: str, max_hours: float = 6.0) -> None:
         pass
 
 
-def _fetch_source_text(url: str, limit: int = 10000) -> str:
+def _fetch_source_text(url: str, limit: int = 10000, max_age_hours: float = 6.0) -> str:
     """Fetch readable source text. Return an empty string if retrieval fails."""
     if not url:
         return ""
@@ -253,7 +268,7 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
 
             downloaded = raw_html or trafilatura.fetch_url(url)
             if downloaded:
-                _check_article_freshness(downloaded)
+                _check_article_freshness(downloaded, max_hours=max_age_hours)
                 extracted = trafilatura.extract(
                     downloaded,
                     include_comments=False,
@@ -274,7 +289,7 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
             response.raise_for_status()
             raw_html = response.text
 
-        _check_article_freshness(raw_html)
+        _check_article_freshness(raw_html, max_hours=max_age_hours)
         raw = raw_html
         raw = re.sub(
             r"(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>",
@@ -405,14 +420,17 @@ def _choose_format(
     source_text: str,
     requested_format: str = "",
     topic_plan: dict | None = None,
+    recent_formats: List[str] | None = None,
 ) -> dict:
-    """Choose a structure from reader intent and story signals, not random rotation."""
+    """Choose a structure from reader intent and story signals, avoiding back-to-back repeats."""
     requested = (requested_format or "").strip().lower()
     for item in _FORMATS:
         if item["name"] == requested:
             return item
 
     plan = topic_plan or {}
+    recent = {f.strip().lower() for f in (recent_formats or [])[-2:] if f}
+    category = (plan.get("category") or "").strip().lower()
     signals = " ".join(
         str(plan.get(key) or "")
         for key in ("topic", "source_title", "discover_angle", "primary_keyword")
@@ -429,13 +447,24 @@ def _choose_format(
         (r"\b(feature|rolls out|rolling out|update|new tool|new capability|available to)\b", "feature breakdown"),
     ]
     for pattern, name in rules:
-        if re.search(pattern, signals, flags=re.I):
+        if re.search(pattern, signals, flags=re.I) and name not in recent:
             return next(item for item in _FORMATS if item["name"] == name)
 
-    word_count = len((source_text or "").split())
-    if word_count < 900:
-        return next(item for item in _FORMATS if item["name"] == "straight news brief")
-    return next(item for item in _FORMATS if item["name"] == "news report")
+    # Varied fallback pool by category so consecutive posts don't share the same layout
+    if category == "creator tips":
+        candidates = ["quick creator playbook", "practical guide", "q&a breakdown", "detailed explainer", "myth versus fact"]
+    elif category == "social media":
+        candidates = ["key shifts brief", "q&a breakdown", "feature breakdown", "straight news brief", "industry analysis"]
+    else:
+        word_count = len((source_text or "").split())
+        if word_count < 900:
+            candidates = ["straight news brief", "key shifts brief", "q&a breakdown", "news report"]
+        else:
+            candidates = ["news report", "deep news report", "q&a breakdown", "industry analysis", "key shifts brief"]
+
+    fresh = [name for name in candidates if name not in recent]
+    picked_name = random.choice(fresh or candidates)
+    return next(item for item in _FORMATS if item["name"] == picked_name)
 
 
 def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str) -> str:
@@ -550,8 +579,8 @@ h2, h3, p, ul, ol, li, strong, a.
 - Do not use em dashes, stock transitions, filler or generic AI phrases.
 - Links may only use supplied verified URLs and must genuinely help readers.
 
-For "straight news brief", write 5-9 informative paragraphs and do not use
-H2/H3 headings, lists, highlights or FAQ.
+For "straight news brief" or "quick creator playbook", do NOT use H2/H3 headings.
+For "straight news brief", write 5-9 informative paragraphs and do not use lists, highlights or FAQ.
 
 FINAL SELF-CHECK (perform internally)
 - Every factual claim is supported or clearly attributed.
@@ -680,7 +709,7 @@ Return JSON only:
     return article
 
 
-def write_humanized_article(topic_plan: dict) -> dict:
+def write_humanized_article(topic_plan: dict, recent_formats: List[str] | None = None) -> dict:
     """Write one source-grounded article.
 
     Raises TopicSkipped when source retrieval fails or the generated article is
@@ -688,13 +717,19 @@ def write_humanized_article(topic_plan: dict) -> dict:
     """
     source_url = (topic_plan.get("source_url") or "").strip()
     source_title = (topic_plan.get("source_title") or "Original source").strip()
+    max_age_hours = float(topic_plan.get("max_source_age_hours") or 6.0)
 
-    source_text = _fetch_source_text(source_url)
+    source_text = _fetch_source_text(source_url, max_age_hours=max_age_hours)
     if len(source_text) < 800:
         raise TopicSkipped("Could not retrieve enough readable source text.")
 
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    fmt = _choose_format(source_text, topic_plan.get("format", ""), topic_plan)
+    fmt = _choose_format(
+        source_text,
+        topic_plan.get("format", ""),
+        topic_plan,
+        recent_formats=recent_formats,
+    )
 
     raw = generate_text(
         _make_draft_prompt(topic_plan, source_text, fmt, today),
