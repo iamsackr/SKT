@@ -413,9 +413,16 @@ def pick_best_discover_topic(
     pool = list(candidates)
     if target_category:
         pool.sort(
-            key=lambda c: (_category_match_score(c, target_category) > 0, _category_match_score(c, target_category), c.score),
+            key=lambda c: (
+                _category_match_score(c, target_category) > 0,
+                0 if "news.google.com" in c.url else 1,
+                _category_match_score(c, target_category),
+                c.score,
+            ),
             reverse=True,
         )
+    else:
+        pool.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
     pool = pool[:30]
 
     formatted = "\n".join(

@@ -120,17 +120,24 @@ def _resolve_google_news_url(url: str) -> str:
     if not url or "news.google.com" not in url:
         return url
     try:
-        from googlenewsdecoder import new_decoderv1
+        import googlenewsdecoder as _gnd
 
-        decoded = new_decoderv1(url, interval=1)
-        if isinstance(decoded, dict) and decoded.get("status") and decoded.get("decoded_url"):
-            real_url = decoded["decoded_url"].strip()
-            print(f"[writer] Decoded Google News URL -> {real_url[:80]}")
-            return real_url
+        decoder = getattr(_gnd, "gnewsdecoder", None) or getattr(_gnd, "new_decoderv1", None)
+        if decoder:
+            decoded = decoder(url, interval=1)
+            if isinstance(decoded, dict) and decoded.get("status") and decoded.get("decoded_url"):
+                real_url = decoded["decoded_url"].strip()
+                print(f"[writer] Decoded Google News URL -> {real_url[:80]}")
+                return real_url
     except Exception as exc:
         print(f"[writer] googlenewsdecoder warning: {exc}")
     try:
-        r = requests.get(url, timeout=10, allow_redirects=True, headers={"User-Agent": "Mozilla/5.0"})
+        r = requests.get(
+            url,
+            timeout=10,
+            allow_redirects=True,
+            headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"},
+        )
         if r.url and "news.google.com" not in r.url:
             return r.url
     except Exception:
@@ -168,11 +175,24 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
         return ""
     url = _resolve_google_news_url(url)
 
+    browser_headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
     try:
+        raw_html = ""
+        try:
+            resp = requests.get(url, timeout=15, headers=browser_headers)
+            if resp.status_code == 200 and resp.text:
+                raw_html = resp.text
+        except Exception:
+            pass
+
         try:
             import trafilatura
 
-            downloaded = trafilatura.fetch_url(url)
+            downloaded = raw_html or trafilatura.fetch_url(url)
             if downloaded:
                 _check_article_freshness(downloaded)
                 extracted = trafilatura.extract(
@@ -181,28 +201,22 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
                     include_tables=True,
                     favor_precision=True,
                 )
-                if extracted and len(extracted.strip()) >= 500:
+                if extracted and len(extracted.strip()) >= 280:
                     return extracted.strip()[:limit]
         except TopicSkipped:
             raise
         except ImportError:
             pass
         except Exception:
-            # Fall back to requests if extraction fails.
             pass
 
-        response = requests.get(
-            url,
-            timeout=15,
-            headers={
-                "User-Agent": (
-                    "Mozilla/5.0 (compatible; SocialKitToolsEditorialBot/1.0)"
-                )
-            },
-        )
-        response.raise_for_status()
+        if not raw_html:
+            response = requests.get(url, timeout=15, headers=browser_headers)
+            response.raise_for_status()
+            raw_html = response.text
 
-        raw = response.text
+        _check_article_freshness(raw_html)
+        raw = raw_html
         raw = re.sub(
             r"(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>",
             " ",
