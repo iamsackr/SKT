@@ -35,6 +35,13 @@ jobs:
       - name: Install auto_blogger dependencies
         run: pip install -r auto_blogger/requirements.txt
 
+      - name: Install Playwright Chromium for X browser posting
+        if: env.X_COOKIES_JSON != '' || env.X_AUTH_TOKEN != ''
+        env:
+          X_COOKIES_JSON: ${{ secrets.X_COOKIES_JSON }}
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+        run: python -m playwright install chromium --with-deps
+
       - name: Run auto-blogger pipeline
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
@@ -63,6 +70,10 @@ jobs:
           X_API_SECRET: ${{ secrets.X_API_SECRET }}
           X_ACCESS_TOKEN: ${{ secrets.X_ACCESS_TOKEN }}
           X_ACCESS_TOKEN_SECRET: ${{ secrets.X_ACCESS_TOKEN_SECRET }}
+          X_COOKIES_JSON: ${{ secrets.X_COOKIES_JSON }}
+          X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
+          X_CT0: ${{ secrets.X_CT0 }}
+          X_DAILY_LIMIT: ${{ secrets.X_DAILY_LIMIT }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
             python -u -m auto_blogger.run --dry-run

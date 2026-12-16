@@ -5,11 +5,15 @@ import re
 import time
 import requests
 
+from .x_browser import has_x_browser_credentials, post_x_via_browser
+
 _GRAPH_BASE = "https://graph.facebook.com/v21.0"
 _PINTEREST_API = "https://api.pinterest.com/v5/pins"
 _X_TWEETS_URL = "https://api.twitter.com/2/tweets"
 
-_X_DAILY_LIMIT = int(os.environ.get("X_DAILY_LIMIT") or "15")
+_X_DAILY_LIMIT = int(
+    os.environ.get("X_DAILY_LIMIT") or ("50" if has_x_browser_credentials() else "15")
+)
 
 
 def _hashtags(category: str, labels: list[str] | None = None) -> str:
@@ -195,6 +199,12 @@ def _post_x(title: str, post_url: str, tags: str, today_x_count: int) -> bool:
     max_title_len = 240 - len(short_tags)
     headline = title if len(title) <= max_title_len else title[: max_title_len - 1].rstrip() + "…"
     tweet_text = "\n\n".join(p for p in [headline, post_url, short_tags] if p)
+
+    # Prefer free Playwright browser automation when X session cookies are configured
+    if has_x_browser_credentials():
+        if post_x_via_browser(tweet_text):
+            return True
+        print("[social_poster] Browser X post failed; checking API fallback if configured.")
 
     # Prefer OAuth 2.0 (required for X apps created on/after Dec 1, 2026)
     bearer_user_token = _get_x_oauth2_access_token()
