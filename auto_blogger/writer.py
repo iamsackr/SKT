@@ -229,9 +229,22 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
         raw = re.sub(r"&amp;", "&", raw, flags=re.I)
         raw = re.sub(r"&quot;", '"', raw, flags=re.I)
         raw = re.sub(r"\s+", " ", raw).strip()
-        return raw[:limit]
+        if len(raw) >= 280:
+            return raw[:limit]
+    except TopicSkipped:
+        raise
     except Exception:
-        return ""
+        pass
+
+    # Fallback: Jina Reader (cleanly extracts text when sites block datacenter IPs)
+    if url and "news.google.com" not in url:
+        try:
+            jr = requests.get(f"https://r.jina.ai/{url}", timeout=20, headers={"User-Agent": "Mozilla/5.0"})
+            if jr.status_code == 200 and len(jr.text.strip()) >= 280:
+                return jr.text.strip()[:limit]
+        except Exception:
+            pass
+    return ""
 
 
 def _normalize(text: str) -> str:

@@ -49,12 +49,18 @@ NICHE_KEYWORDS = [
 
 # Direct Tech, AI & Social RSS feeds (real publisher URLs with full readable source text)
 DIRECT_TECH_RSS_FEEDS = [
+    "https://www.theverge.com/rss/index.xml",
+    "https://techcrunch.com/feed/",
+    "https://feeds.arstechnica.com/arstechnica/index",
     "https://www.wired.com/feed/tag/ai/latest/rss",
-    "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml",
     "https://9to5google.com/feed/",
     "https://www.androidauthority.com/feed/",
     "https://www.engadget.com/rss.xml",
     "https://9to5mac.com/feed/",
+    "https://www.zdnet.com/news/rss.xml",
+    "https://mashable.com/feeds/rss/all",
+    "https://www.socialmediatoday.com/feeds/news/",
+    "https://www.searchenginejournal.com/feed/",
     "https://www.socialmediaexaminer.com/feed/",
     "https://buffer.com/resources/rss/",
     "https://blog.youtube/rss/",

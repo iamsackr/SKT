@@ -357,14 +357,17 @@ def collect_candidates(
         return out
 
     unique = _filter_by_window(1.0, allow_undated=False)
-    if len(unique) < 4:
-        print("[trends] Fewer than 4 candidates within 1 hour; expanding window to 2 hours...")
+    direct_count = sum(1 for c in unique if "news.google.com" not in c.url)
+    if direct_count < 3:
+        print("[trends] Fewer than 3 direct candidates within 1 hour; expanding window to 2 hours...")
         unique = _filter_by_window(2.0, allow_undated=False)
-    if not unique:
-        print("[trends] No candidates within 2 hours; using 4-hour safety fallback...")
-        unique = _filter_by_window(4.0, allow_undated=True)
+        direct_count = sum(1 for c in unique if "news.google.com" not in c.url)
+    if direct_count < 3:
+        print("[trends] Fewer than 3 direct candidates within 2 hours; expanding to 6 hours...")
+        unique = _filter_by_window(6.0, allow_undated=True)
 
-    unique.sort(key=lambda x: x.score, reverse=True)
+    # Always prefer direct crawlable publisher URLs over news.google.com wrappers
+    unique.sort(key=lambda x: (0 if "news.google.com" in x.url else 1, x.score), reverse=True)
     return unique[:35]
 
 
@@ -410,7 +413,8 @@ def pick_best_discover_topic(
     if not candidates:
         raise RuntimeError("No fresh trending candidates found across RSS/Reddit feeds.")
 
-    pool = list(candidates)
+    direct_pool = [c for c in candidates if "news.google.com" not in c.url]
+    pool = direct_pool if len(direct_pool) >= 3 else list(candidates)
     if target_category:
         pool.sort(
             key=lambda c: (
