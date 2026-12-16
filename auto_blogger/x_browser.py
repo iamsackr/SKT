@@ -129,9 +129,24 @@ def post_x_via_browser(tweet_text: str) -> bool:
                 browser.close()
                 return False
 
+            # Dismiss cookie/promo banners if they appear over the composer
+            for dismiss_sel in (
+                'button:has-text("Refuse non-essential cookies")',
+                'button:has-text("Accept all cookies")',
+                'button:has-text("Got it")',
+                'button[data-testid="xMigrationBottomBar"] button',
+            ):
+                try:
+                    btn = page.locator(dismiss_sel).first
+                    if btn.is_visible(timeout=800):
+                        btn.click(timeout=2000)
+                        time.sleep(0.5)
+                except Exception:
+                    pass
+
             textbox = page.locator('div[data-testid="tweetTextarea_0"]').first
             textbox.wait_for(state="visible", timeout=20000)
-            textbox.click()
+            textbox.click(force=True)
             time.sleep(random.uniform(0.4, 0.9))
 
             # Use insert_text for React/Draft.js reliability with URLs and newlines
@@ -148,7 +163,32 @@ def post_x_via_browser(tweet_text: str) -> bool:
                 browser.close()
                 return False
 
-            post_btn.click()
+            clicked = False
+            try:
+                post_btn.click(timeout=8000)
+                clicked = True
+            except Exception as click_exc:
+                print(f"[x_browser] Standard click intercepted ({str(click_exc).splitlines()[0]}); trying Ctrl+Enter / JS click...")
+                try:
+                    textbox.focus()
+                    page.keyboard.press("Control+Enter")
+                    time.sleep(2.0)
+                    still_here = (
+                        "/compose/post" in page.url
+                        and page.locator('div[data-testid="tweetTextarea_0"]').count() > 0
+                        and bool(page.locator('div[data-testid="tweetTextarea_0"]').first.inner_text().strip())
+                    )
+                    if still_here and not post_btn.is_disabled():
+                        post_btn.evaluate("el => el.click()")
+                    clicked = True
+                except Exception:
+                    post_btn.click(force=True)
+                    clicked = True
+
+            if not clicked:
+                browser.close()
+                return False
+
             # Wait for compose dialog to close or confirmation toast
             time.sleep(random.uniform(3.0, 5.0))
 
