@@ -88,8 +88,13 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
         reasons.append("title length out of range")
     if not 100 <= len(article.get("search_description", "")) <= 165:
         reasons.append("search description length out of range")
-    if "Source:" not in text:
-        reasons.append("missing source line")
+    # A visible Source line is preferred, but some feeds provide only an
+    # aggregator URL and no independently linkable publisher URL. In that case,
+    # retain source provenance in article metadata rather than rejecting a sound draft.
+    if "Source:" not in text and not (
+        article.get("source_url") and article.get("source_title")
+    ):
+        reasons.append("missing source attribution and source metadata")
 
     # 2. Never auto-publish without a real source article
     if not article.get("has_source"):

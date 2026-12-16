@@ -1,5 +1,5 @@
 """
-Article human-style editor for Social Kit Tools.
+Article editorial line editor for Social Kit Tools.
 
 Purpose:
 - Rewrite source-based news drafts into clear, natural technology journalism.
@@ -112,7 +112,9 @@ WRITING RULES
 
 OUTPUT RULES
 - Return only the revised article body.
-- Keep valid HTML structure if the draft uses HTML.
+- Preserve the existing HTML structure and tags. The supplied draft includes
+  its HTML markup; do not convert it into plain text or remove useful headings,
+  lists, links or paragraph boundaries.
 - Do not include a preface, explanation, markdown code fence, AI disclosure, or editor notes.
 - Do not output a new headline unless the draft body already contains one.
 
@@ -156,11 +158,9 @@ def humanize_article(article: Dict[str, Any]) -> Dict[str, Any]:
     title = article.get("title", "") or ""
     search_description = article.get("search_description", "") or ""
     category = article.get("category", "") or ""
-    draft_text = _strip_html(draft_html)
-
     prompt = _build_prompt(
         title=title,
-        draft=draft_text,
+        draft=draft_html,
         source=source,
         search_description=search_description,
         category=category,
