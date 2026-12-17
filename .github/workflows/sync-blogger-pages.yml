@@ -1,0 +1,42 @@
+name: Sync Blogger Pages
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "blogger-pages/**"
+      - "auto_blogger/config.py"
+      - "auto_blogger/sync_pages.py"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview page updates without modifying Blogger"
+        required: false
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+
+jobs:
+  sync-pages:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install requests
+      - name: Run Blogger page sync
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            python -u -m auto_blogger.sync_pages --dry-run
+          else
+            python -u -m auto_blogger.sync_pages
+          fi

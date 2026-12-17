@@ -1,0 +1,423 @@
+"""Main orchestrator: Trend -> Source-Grounded Writer -> Quality Gate -> 1200x675 Image -> Publish."""
+
+import argparse
+import datetime as dt
+import html
+import json
+import os
+from pathlib import Path
+
+from .blogger_client import get_access_token, get_recent_post_titles, publish_post
+from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
+from .image_gen import build_public_image_url, generate_discover_image, slugify
+from .indexer import submit_for_indexing
+from .quality_gate import evaluate as evaluate_quality
+from .social_embeds import inject_embeds_into_html
+from .social_poster import publish_to_social_media
+from .trends import collect_candidates, pick_best_discover_topic
+from .writer import TopicSkipped, rewrite_to_pass_gate, write_humanized_article
+
+_PKG_DIR = Path(__file__).resolve().parent
+_REPO_ROOT = _PKG_DIR.parent
+_HISTORY_FILE = _PKG_DIR / "published_history.json"
+_CHECKPOINT_FILE = _PKG_DIR / "pending_checkpoint.json"
+_IMAGES_DIR = _PKG_DIR / "images"
+
+
+def _load_history() -> dict:
+    if _HISTORY_FILE.is_file():
+        try:
+            return json.loads(_HISTORY_FILE.read_text(encoding="utf-8"))
+        except Exception:
+            pass
+    return {"posts": []}
+
+
+def _save_history(history: dict) -> None:
+    history["posts"] = history.get("posts", [])[-300:]
+    _HISTORY_FILE.write_text(json.dumps(history, indent=2), encoding="utf-8")
+
+
+def _load_checkpoint() -> dict | None:
+    if _CHECKPOINT_FILE.is_file():
+        try:
+            data = json.loads(_CHECKPOINT_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, dict) and data.get("article") and data.get("plan"):
+                return data
+        except Exception:
+            pass
+    return None
+
+
+def _save_checkpoint(data: dict) -> None:
+    _CHECKPOINT_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+
+def _clear_checkpoint() -> None:
+    if _CHECKPOINT_FILE.is_file():
+        try:
+            _CHECKPOINT_FILE.unlink()
+        except Exception:
+            pass
+
+
+def _finalize_and_publish(
+    chosen_plan: dict,
+    chosen_article: dict,
+    history: dict,
+    dry_run: bool = False,
+    slug: str = "",
+    rel_img: str = "",
+    attempts: int = 0,
+    embeds_done: bool = False,
+) -> dict:
+    """Inject embeds (if needed), generate Full HD image (if needed), checkpoint, and publish."""
+    title = chosen_article["title"].strip()
+    if not embeds_done:
+        embed_query = title or chosen_plan.get("topic") or chosen_plan.get("primary_keyword") or ""
+        chosen_article["html_body"] = inject_embeds_into_html(
+            chosen_article["html_body"],
+            embed_query,
+            source_url=chosen_plan.get("source_url", ""),
+        )
+    if not slug:
+        slug = f"{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%d-%H%M')}-{slugify(title)}"
+
+    if not dry_run:
+        _save_checkpoint(
+            {
+                "stage": "imaged" if rel_img else "written",
+                "plan": chosen_plan,
+                "article": chosen_article,
+                "slug": slug,
+                "rel_img": rel_img,
+                "attempts": attempts,
+            }
+        )
+
+    img_path = (_REPO_ROOT / rel_img) if rel_img else None
+    if not img_path or not img_path.is_file():
+        print(f"[run] Generating {DISCOVER_IMAGE_WIDTH}x{DISCOVER_IMAGE_HEIGHT} Google Discover image...")
+        img_bytes_path = None
+        for img_attempt in range(1, 4):
+            try:
+                img_bytes_path = generate_discover_image(
+                    chosen_article.get("image_prompt") or title,
+                    slug=slug,
+                    platform=chosen_plan.get("platform", "general"),
+                    out_dir=_IMAGES_DIR,
+                    title=title,
+                )
+                break
+            except Exception as img_exc:
+                print(f"[run] Image generation attempt {img_attempt}/3 failed: {img_exc}")
+                if img_attempt < 3:
+                    import time as _t
+                    _t.sleep(3 * img_attempt)
+        if not img_bytes_path:
+            raise RuntimeError("Image generation failed after 3 retries; refusing to publish without a valid image.")
+        img_path = img_bytes_path
+        rel_img = img_path.relative_to(_REPO_ROOT).as_posix()
+        if not dry_run:
+            _save_checkpoint(
+                {
+                    "stage": "imaged",
+                    "plan": chosen_plan,
+                    "article": chosen_article,
+                    "slug": slug,
+                    "rel_img": rel_img,
+                    "attempts": attempts,
+                }
+            )
+
+    public_img_url = build_public_image_url(rel_img)
+    if not dry_run and os.environ.get("GITHUB_ACTIONS") == "true":
+        import subprocess as _sp
+        try:
+            _sp.run(["git", "config", "user.name", "github-actions[bot]"], cwd=str(_REPO_ROOT), check=False)
+            _sp.run(["git", "config", "user.email", "github-actions[bot]@users.noreply.github.com"], cwd=str(_REPO_ROOT), check=False)
+            _sp.run(["git", "add", rel_img], cwd=str(_REPO_ROOT), check=False)
+            diff_res = _sp.run(["git", "diff", "--cached", "--quiet"], cwd=str(_REPO_ROOT))
+            if diff_res.returncode != 0:
+                _sp.run(["git", "commit", "-m", f"chore: upload image {slug}"], cwd=str(_REPO_ROOT), check=False)
+                _sp.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
+                _sp.run(["git", "push", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
+                print(f"[run] Pushed image to GitHub before publishing: {rel_img}")
+        except Exception as git_exc:
+            print(f"[run] Pre-publish image push warning: {git_exc}")
+
+    final_html = _wrap_post_html(
+        image_url=public_img_url if not dry_run else img_path.name,
+        image_alt=chosen_article.get("image_alt") or title,
+        image_title=title,
+        search_desc=chosen_article.get("search_description") or "",
+        body_html=chosen_article["html_body"],
+    )
+
+    if dry_run:
+        preview_dir = _PKG_DIR / "preview"
+        preview_dir.mkdir(parents=True, exist_ok=True)
+        preview_html = preview_dir / f"{slug}.html"
+        preview_html.write_text(
+            f"<!doctype html><html><head><meta charset='utf-8'><title>{html.escape(title)}</title></head>"
+            f"<body style='max-width:780px;margin:40px auto;font-family:system-ui,sans-serif;line-height:1.7;'>"
+            f"<h1>{html.escape(title)}</h1>{final_html}</body></html>",
+            encoding="utf-8",
+        )
+        print(f"[dry-run] Saved preview HTML: {preview_html}")
+        print(f"[dry-run] Saved {DISCOVER_IMAGE_WIDTH}x{DISCOVER_IMAGE_HEIGHT} image: {img_path}")
+        return {}
+
+    raw_cat = (chosen_plan.get("category") or "").strip()
+    matched_cat = next((c for c in MENU_CATEGORIES if c.lower() == raw_cat.lower()), "Latest Tech")
+    menu_cat_set = {c.lower() for c in MENU_CATEGORIES}
+    post_labels = ["Blog", matched_cat]
+    for lbl in chosen_plan.get("labels") or []:
+        clean = (lbl or "").strip()
+        if clean and clean.lower() not in menu_cat_set and clean not in post_labels and len(post_labels) < 4:
+            post_labels.append(clean)
+
+    print(f"[run] Publishing to Blogger (category={matched_cat}, labels={post_labels})...")
+    import time as _time
+    result = None
+    last_pub_err = None
+    for pub_try in range(1, 6):
+        try:
+            result = publish_post(
+                title=title,
+                html_content=final_html,
+                labels=post_labels,
+                is_draft=False,
+            )
+            break
+        except Exception as pub_exc:
+            last_pub_err = pub_exc
+            print(f"[run] Blogger publish attempt {pub_try}/5 failed: {pub_exc}")
+            if pub_try < 5:
+                _time.sleep(5 * pub_try)
+    if not result:
+        raise RuntimeError(f"Blogger publish failed after 5 attempts: {last_pub_err}")
+    print(f"[run] Published! URL: {result.get('url')}")
+    post_url = result.get("url", "")
+    submit_for_indexing(post_url)
+
+    today_prefix = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d")
+    today_x_count = sum(
+        1 for p in history.get("posts", [])
+        if p.get("x_shared") and str(p.get("published_at", "")).startswith(today_prefix)
+    )
+    social_results = publish_to_social_media(
+        title=title,
+        description=chosen_article.get("search_description") or "",
+        post_url=post_url,
+        image_url=public_img_url,
+        category=matched_cat,
+        labels=post_labels,
+        today_x_count=today_x_count,
+    )
+
+    history.setdefault("posts", []).append(
+        {
+            "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+            "title": title,
+            "category": matched_cat,
+            "source_title": chosen_plan.get("source_title", ""),
+            "source_url": chosen_plan.get("source_url", ""),
+            "fingerprint": chosen_plan.get("fingerprint", ""),
+            "url": post_url,
+            "image": rel_img,
+            "format": chosen_article.get("format_used", ""),
+            "summary_label": chosen_article.get("summary_label", ""),
+            "x_shared": bool(social_results.get("x")),
+            "telegram_shared": bool(social_results.get("telegram")),
+            "whatsapp_shared": bool(social_results.get("whatsapp")),
+            "reddit_shared": bool(social_results.get("reddit")),
+            "tumblr_shared": bool(social_results.get("tumblr")),
+            "threads_shared": bool(social_results.get("threads")),
+        }
+    )
+    _save_history(history)
+    _clear_checkpoint()
+    return result
+
+
+def _clean_alt_text(raw_alt: str, fallback_title: str) -> str:
+    """Ensure image alt text is post-relevant SEO copy, never an AI image prompt."""
+    import re as _re
+    alt = (raw_alt or "").strip()
+    prompt_junk = (
+        "editorial photography", "studio lighting", "shallow depth of field",
+        "photorealistic", "8k", "16:9", "wired", "the verge", "no watermarks",
+        "garbled", "widescreen", "magazine cover",
+    )
+    if not alt or any(j in alt.lower() for j in prompt_junk) or len(alt) > 130:
+        alt = fallback_title
+    return _re.sub(r"\s+", " ", alt).strip()
+
+
+def _wrap_post_html(image_url: str, image_alt: str, image_title: str, search_desc: str, body_html: str) -> str:
+    clean_alt = _clean_alt_text(image_alt, image_title)
+    safe_alt = html.escape(clean_alt or "Social media creator update", quote=True)
+    safe_title = html.escape((image_title or clean_alt or "Social Kit Tools").strip(), quote=True)
+    safe_url = html.escape(image_url, quote=True)
+    safe_desc = html.escape(search_desc or "", quote=True)
+    hero_block = (
+        f'<figure class="discover-hero" style="margin:0 0 22px 0;">'
+        f'<img src="{safe_url}" alt="{safe_alt}" title="{safe_title}" width="{DISCOVER_IMAGE_WIDTH}" '
+        f'height="{DISCOVER_IMAGE_HEIGHT}" loading="eager" fetchpriority="high" '
+        f'style="width:100%;max-width:100%;height:auto;border-radius:12px;display:block;" />'
+        f"</figure>\n"
+    )
+    meta_comment = f"<!-- summary: {safe_desc} -->\n" if safe_desc else ""
+    return f"{meta_comment}{hero_block}{body_html}"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description="Auto-publish trending Discover articles to Blogger.")
+    parser.add_argument("--dry-run", action="store_true", help="Generate article & image locally without posting.")
+    args = parser.parse_args()
+
+    history = _load_history()
+    past_posts = history.get("posts", [])
+    excluded_titles = {p.get("title", "") for p in past_posts} | {p.get("source_title", "") for p in past_posts}
+    excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
+    excluded_urls = {p.get("source_url", "") for p in past_posts if p.get("source_url")}
+    recent_titles = [p.get("title", "") for p in past_posts[-25:] if p.get("title")]
+
+    if not args.dry_run:
+        pending = _load_checkpoint()
+        if pending:
+            attempts = int(pending.get("attempts") or 0)
+            if attempts >= 5:
+                print("[run] Clearing stale checkpoint after 5 failed resume attempts.")
+                _clear_checkpoint()
+            else:
+                p_plan = pending["plan"]
+                p_article = pending["article"]
+                p_title = (p_article.get("title") or "").strip()
+                print(f"[run] Resuming pending post from checkpoint (stage={pending.get('stage')}): {p_title}")
+                try:
+                    _save_checkpoint({**pending, "attempts": attempts + 1})
+                    _finalize_and_publish(
+                        p_plan,
+                        p_article,
+                        history,
+                        dry_run=False,
+                        slug=pending.get("slug", ""),
+                        rel_img=pending.get("rel_img", ""),
+                        attempts=attempts + 1,
+                        embeds_done=True,
+                    )
+                    if p_title:
+                        excluded_titles.add(p_title)
+                    if p_plan.get("source_title"):
+                        excluded_titles.add(p_plan["source_title"])
+                    if p_plan.get("fingerprint"):
+                        excluded_hashes.add(p_plan["fingerprint"])
+                except Exception as exc:
+                    print(f"[run] Resume of pending post failed (will retry next run): {exc}")
+
+    if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
+        try:
+            token = get_access_token()
+            excluded_titles.update(get_recent_post_titles(os.environ["BLOGGER_BLOG_ID"], token))
+        except Exception as exc:
+            print(f"[run] Could not fetch recent Blogger titles (continuing with local history): {exc}")
+
+    print("[run] Fetching live trending topics...")
+    candidates = collect_candidates(
+        excluded_titles=excluded_titles,
+        excluded_hashes=excluded_hashes,
+        excluded_urls=excluded_urls,
+    )
+    print(f"[run] Found {len(candidates)} fresh niche candidates.")
+
+    # Prioritize direct publisher URLs so full source text is available for grounding
+    candidates.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
+
+    # Rotate strictly round-robin across all 5 MENU_CATEGORIES each run
+    recent_cats = [p.get("category") for p in past_posts if p.get("category") in MENU_CATEGORIES]
+    # Weighted category rotation: prioritize Social Media, Latest Tech & Creator Tips
+    weighted_cycle = [
+        "Social Media",
+        "Latest Tech",
+        "Creator Tips",
+        "AI Tools",
+        "Social Media",
+        "Latest Tech",
+        "Creator Tips",
+        "AI Models",
+    ]
+    target_category = weighted_cycle[len(past_posts) % len(weighted_cycle)]
+    print(f"[run] Target category for rotation: {target_category}")
+
+    chosen_plan = None
+    chosen_article = None
+    recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
+    recent_summary_labels = [p.get("summary_label", "") for p in past_posts[-6:] if p.get("summary_label")]
+
+    # Build category fallback order: start with target_category, then rotate through others
+    category_order = [target_category] + [c for c in MENU_CATEGORIES if c != target_category]
+    attempts_per_category = 2
+    total_attempt = 0
+
+    for cat in category_order:
+        if chosen_article or not candidates:
+            break
+        print(f"[run] Searching category: {cat}")
+        for cat_try in range(1, attempts_per_category + 1):
+            if not candidates:
+                break
+            total_attempt += 1
+            topic_plan = pick_best_discover_topic(
+                candidates,
+                target_category=cat,
+                recent_titles=recent_titles,
+            )
+            print(
+                f"[run] Attempt {total_attempt} ({cat} {cat_try}/{attempts_per_category}): "
+                f"{topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})"
+            )
+
+            try:
+                article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
+            except TopicSkipped as exc:
+                if "older than" in str(exc).lower() and float(topic_plan.get("max_source_age_hours") or 8.0) < 24.0:
+                    print(f"[run] Retrying {cat} topic with 24h freshness fallback...")
+                    topic_plan["max_source_age_hours"] = 24.0
+                    try:
+                        article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
+                    except TopicSkipped as retry_exc:
+                        print(f"[run] Skipping topic: {retry_exc}")
+                        candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                        continue
+                else:
+                    print(f"[run] Skipping topic: {exc}")
+                    candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                    continue
+
+            verdict = evaluate_quality(article, published_titles=list(excluded_titles))
+            print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            for rw in range(1, 3):
+                if verdict["decision"] == "publish":
+                    break
+                print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
+                article = rewrite_to_pass_gate(article, verdict["reasons"])
+                verdict = evaluate_quality(article, published_titles=list(excluded_titles))
+                print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+
+            if verdict["decision"] == "publish":
+                chosen_plan = topic_plan
+                chosen_article = article
+                break
+
+            candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+
+    if not chosen_article or not chosen_plan:
+        raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")
+
+    _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
+
+
+if __name__ == "__main__":
+    main()

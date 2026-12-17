@@ -1,0 +1,5 @@
+requests>=2.31.0
+Pillow>=10.0.0
+trafilatura>=1.8.0
+googlenewsdecoder>=0.1.7
+huggingface_hub>=0.28.0

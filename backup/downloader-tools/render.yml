@@ -1,0 +1,5 @@
+services:
+  - type: web
+    name: social-kit-tools-api
+    env: docker
+    autoDeploy: true

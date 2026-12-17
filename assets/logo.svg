@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="sktGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6d28d9"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#sktGrad)"/>
+  <!-- Magic wand shaft -->
+  <path d="M128 384 L322 190" stroke="#ffffff" stroke-width="34" stroke-linecap="round"/>
+  <path d="M276 236 L322 190" stroke="#fde047" stroke-width="34" stroke-linecap="round"/>
+  <!-- Main 4-point sparkle -->
+  <path d="M352 104 L368 144 L408 160 L368 176 L352 216 L336 176 L296 160 L336 144 Z" fill="#ffffff"/>
+  <!-- Secondary top-left sparkle -->
+  <path d="M214 112 L224 136 L248 146 L224 156 L214 180 L204 156 L180 146 L204 136 Z" fill="#ffffff" opacity="0.92"/>
+  <!-- Small bottom-right sparkle -->
+  <path d="M380 260 L388 280 L408 288 L388 296 L380 316 L372 296 L352 288 L372 280 Z" fill="#ffffff" opacity="0.92"/>
+</svg>

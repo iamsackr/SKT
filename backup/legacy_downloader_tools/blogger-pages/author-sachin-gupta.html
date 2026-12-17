@@ -1,0 +1,135 @@
+<style>
+  .author-hero {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    flex-wrap: wrap;
+    padding: 30px;
+    background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(56, 189, 248, 0.08));
+    border: 1px solid rgba(139, 92, 246, 0.32);
+    border-radius: 16px;
+    margin-bottom: 30px;
+  }
+  .author-anim-avatar {
+    position: relative;
+    width: 116px;
+    height: 116px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .author-anim-ring {
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #8b5cf6, #ec4899, #38bdf8, #8b5cf6);
+    animation: authorSpin 5s linear infinite;
+    padding: 4px;
+  }
+  .author-anim-core {
+    position: relative;
+    width: 106px;
+    height: 106px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  @keyframes authorSpin {
+    to { transform: rotate(360deg); }
+  }
+  .author-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    background: #ede9fe;
+    border: 1px solid #ddd6fe;
+    color: #6d28d9;
+    margin: 4px 6px 4px 0;
+  }
+</style>
+
+<div class="author-hero">
+  <div class="author-anim-avatar">
+    <div class="author-anim-ring"></div>
+    <div class="author-anim-core">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaiCu_4Ld9f1E_DDV66thZPm3REjL3HBWQIbwCP1QZAO8m_NP06EuU2MZqtiLgAoCN_de1qZEwJXQWxcJ9NqNtp3K2Y3XCjMObxTXHtAvttb0QUG-TrkZz2Itvv6G815OTWoL5c6dh2jPDsRWSYV278rhi-A9-X5O7dnu3Tr0aCYhJ9OAKihHWY5390DU/s1600/image.png" alt="Sachin Kumar - Founder and Tech Editor at Social Kit Tools" title="Sachin Kumar" width="106" height="106" style="width:100%;height:100%;object-fit:cover;border-radius:50%;display:block;" />
+    </div>
+  </div>
+
+  <div style="flex: 1; min-width: 240px;">
+    <h2 style="margin: 0 0 6px 0; border: none; padding: 0; font-size: 1.9rem; color: var(--text-main);">Sachin Kumar</h2>
+    <div style="color: #6d28d9; font-weight: 600; font-size: 0.98rem; margin-bottom: 12px;">Data Engineer &bull; Web &amp; AI Enthusiast &bull; Founder at Social Kit Tools</div>
+    <p style="margin: 0 0 14px 0; color: var(--text-muted); line-height: 1.65;">
+      Data engineer by profession, and an enthusiastic learner in web and AI development. Building privacy-first browser utilities at Social Kit Tools while exploring and sharing updates on new AI models, practical AI tools, and creator workflows.
+    </p>
+    <div>
+      <span class="author-pill">Data Engineering</span>
+      <span class="author-pill">AI Development</span>
+      <span class="author-pill">Web Development</span>
+      <span class="author-pill">AI Models &amp; Tools</span>
+      <span class="author-pill">Latest Tech</span>
+    </div>
+    <div style="margin-top: 14px;">
+      <a href="https://www.linkedin.com/in/sachin567kr/" rel="noopener noreferrer me" target="_blank" style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:10px;background:#0a66c2;color:#ffffff;font-weight:600;font-size:0.9rem;text-decoration:none;"><i class="fa-brands fa-linkedin"></i> Connect on LinkedIn</a>
+    </div>
+  </div>
+</div>
+
+<h3>Editorial Standards &amp; Coverage</h3>
+<p>Every article published under Sachin Kumar's byline on <strong>Social Kit Tools</strong> is focused on clarity, accuracy, and real-world usefulness for developers and digital creators. We track announcements from OpenAI, Google DeepMind, Anthropic, Meta, YouTube, TikTok, and Instagram, translating complex technical updates into actionable guides.</p>
+
+<ul style="color: var(--text-main); font-size: 1.02rem; line-height: 1.8; margin-bottom: 26px; padding-left: 20px;">
+  <li><strong>Primary Focus:</strong> Practical AI model comparisons, developer API shifts, creator monetization updates, and privacy-first web utilities.</li>
+  <li><strong>Corrections &amp; Inquiries:</strong> Reach out anytime at <a href="mailto:socialkittools@gmail.com" style="color: var(--primary); font-weight: 600; text-decoration: none;">socialkittools@gmail.com</a> or via our <a href="https://www.socialkittools.com/p/contact.html" style="color: var(--primary); font-weight: 600; text-decoration: none;">Contact Page</a>.</li>
+</ul>
+
+<h3>Recent Articles by Sachin Kumar</h3>
+<div id="author-posts-grid" class="skt-compact-grid" style="margin-top: 16px;"></div>
+
+<script>
+  (function() {
+    fetch('/feeds/posts/default?alt=json&max-results=12')
+      .then(function(r) { return r.json(); })
+      .then(function(data) {
+        var grid = document.getElementById('author-posts-grid');
+        if (!grid) return;
+        var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+        var html = entries.map(function(e) {
+          var link = (e.link || []).find(function(l) { return l.rel === 'alternate'; });
+          if (!link) return '';
+          var title = (e.title && e.title.$t) ? e.title.$t : '';
+          var thumb = '';
+          if (e.content && e.content.$t) {
+            var m = e.content.$t.match(/<img[^>]+src=["']([^"']+)["']/i);
+            if (m && m[1]) thumb = m[1];
+          }
+          if (!thumb && e['media$thumbnail'] && e['media$thumbnail'].url) {
+            thumb = e['media$thumbnail'].url.replace(/\/s\d+(-c)?\//, '/w640-h360-c/');
+          }
+          var metaParts = [];
+          if (e.published && e.published.$t) {
+            var d = new Date(e.published.$t);
+            if (!isNaN(d.getTime())) {
+              var p2 = function(n) { return n < 10 ? '0' + n : '' + n; };
+              metaParts.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) + ', ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ' UTC');
+            }
+          }
+          if (e.content && e.content.$t) {
+            var txt = e.content.$t.replace(/<[^>]+>/g, ' ').trim();
+            var words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
+            if (words > 0) metaParts.push(Math.max(1, Math.ceil(words / 200)) + ' min read');
+          }
+          var metaHtml = metaParts.length ? '<span class="skt-compact-meta">' + metaParts.join(' • ') + '</span>' : '';
+          var imgHtml = thumb ? '<img src="' + thumb + '" alt="' + title.replace(/"/g, '&quot;') + '"/>' : '';
+          return '<a class="skt-compact-card" href="' + link.href + '"><div class="skt-compact-card-body"><h3>' + title + '</h3>' + metaHtml + '</div>' + imgHtml + '</a>';
+        }).join('');
+        grid.innerHTML = html;
+      }).catch(function() {});
+  })();
+</script>
