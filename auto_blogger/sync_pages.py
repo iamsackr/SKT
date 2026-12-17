@@ -7,6 +7,7 @@ Blogger -> Theme -> Edit HTML / Restore.
 """
 
 import argparse
+import time
 from pathlib import Path
 import requests
 
@@ -56,9 +57,24 @@ def _list_existing_pages(blog_id: str, token: str) -> dict[str, dict]:
     return by_slug
 
 
+def _request_with_backoff(method: str, url: str, headers: dict, payload: dict) -> requests.Response:
+    for attempt, wait_sec in enumerate((15, 30, 60), start=1):
+        resp = requests.request(method, url, headers=headers, json=payload, timeout=30)
+        if resp.status_code not in (429, 500, 502, 503):
+            resp.raise_for_status()
+            return resp
+        print(f"[sync_pages] HTTP {resp.status_code} on attempt {attempt}/3; waiting {wait_sec}s...")
+        time.sleep(wait_sec)
+    resp.raise_for_status()
+    return resp
+
+
 def _upsert_page(blog_id: str, token: str, existing: dict[str, dict], slug: str, title: str, content: str, dry_run: bool = False) -> None:
     headers = {"Authorization": f"Bearer {token}", "Content-Type": "application/json"}
     match = existing.get(slug.lower())
+    if match and (match.get("content") or "").strip() == content.strip() and (match.get("title") or "").strip() == title.strip():
+        print(f"[sync_pages] Unchanged /p/{slug} ({title})")
+        return
     if dry_run:
         action = "UPDATE" if match else "CREATE"
         print(f"[sync_pages] [DRY-RUN] {action} /p/{slug} -> {title}")
@@ -66,23 +82,22 @@ def _upsert_page(blog_id: str, token: str, existing: dict[str, dict], slug: str,
 
     if match:
         page_id = match["id"]
-        resp = requests.patch(
+        _request_with_backoff(
+            "PATCH",
             f"{_BLOGGER_API}/blogs/{blog_id}/pages/{page_id}",
-            headers=headers,
-            json={"title": title, "content": content},
-            timeout=30,
+            headers,
+            {"title": title, "content": content},
         )
-        resp.raise_for_status()
         print(f"[sync_pages] Updated /p/{slug} ({title})")
     else:
-        resp = requests.post(
+        _request_with_backoff(
+            "POST",
             f"{_BLOGGER_API}/blogs/{blog_id}/pages",
-            headers=headers,
-            json={"kind": "blogger#page", "blog": {"id": blog_id}, "title": title, "content": content},
-            timeout=30,
+            headers,
+            {"kind": "blogger#page", "blog": {"id": blog_id}, "title": title, "content": content},
         )
-        resp.raise_for_status()
         print(f"[sync_pages] Created /p/{slug} ({title})")
+    time.sleep(2.5)
 
 
 def main() -> None:
