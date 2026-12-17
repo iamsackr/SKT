@@ -880,6 +880,19 @@
       "format": "key shifts brief",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T12:52:04.157001+00:00",
+      "title": "Why Open AI Models Diverge From Traditional Open Source Software",
+      "category": "AI Models",
+      "source_title": "Open models had a moment this year: Here's what you need to know about them.",
+      "source_url": "https://arstechnica.com/ai/2026/12/open-models-had-a-moment-this-year-heres-what-you-need-to-know-about-them/",
+      "fingerprint": "539edc6a5aa5e8c7",
+      "url": "https://www.socialkittools.com/2026/12/why-open-ai-models-diverge-from.html",
+      "image": "auto_blogger/images/20261217-1251-why-open-ai-models-diverge-from-traditional-open-source-soft.jpg",
+      "format": "comparison analysis",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
