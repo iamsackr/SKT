@@ -802,6 +802,19 @@
       "format": "news report",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T08:28:12.793111+00:00",
+      "title": "Google Requires Desktop Searchers to Log In to View Results Past Page 3",
+      "category": "Latest Tech",
+      "source_title": "Google Search now forces you to log in after 3 pages of results",
+      "source_url": "https://www.androidauthority.com/google-search-require-login-3747502/",
+      "fingerprint": "a2c75fe7d66347a5",
+      "url": "https://www.socialkittools.com/2026/12/google-requires-desktop-searchers-to.html",
+      "image": "auto_blogger/images/20261217-0827-google-requires-desktop-searchers-to-log-in-to-view-results.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
