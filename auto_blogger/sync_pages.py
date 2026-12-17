@@ -118,7 +118,7 @@ def main() -> None:
     # 2. Ensure category hub pages exist (content is rendered dynamically by theme JS)
     for slug, title in _CATEGORY_PAGE_TITLES.items():
         if slug not in existing:
-            body = f"<p>Explore our free, 100% browser-based {title} on <a href='{SITE_URL}/'>{SITE_URL}</a>.</p>"
+            body = f"<!-- {title} (rendered by Social Kit Tools theme) -->"
             _upsert_page(blog_id, token, existing, slug, title, body, dry_run=args.dry_run)
 
     # 3. Ensure all safe tool pages exist (UI & guide rendered dynamically by theme JS)

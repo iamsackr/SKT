@@ -2481,6 +2481,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       if (path.includes('-tools.html')) {
         document.body.classList.remove('is-real-tool');
         document.body.classList.add('is-category-tools-page');
+        if (bloggerPageContent) bloggerPageContent.style.setProperty('display', 'none', 'important');
         if (dlWrap) dlWrap.style.setProperty('display', 'none', 'important');
         if (toolAds) toolAds.style.setProperty('display', 'block', 'important');
         if (toolHero) toolHero.style.display = 'none';
@@ -2499,13 +2500,17 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
 
       const found = findRegisteredTool(path);
       if (found) {
+        const slug = found.tool.url.replace('.html', '');
         document.body.classList.add('is-real-tool');
+        if (bloggerPageContent && slug !== 'instagram-caption-copy' && slug !== 'facebook-caption-copy') {
+          bloggerPageContent.style.setProperty('display', 'none', 'important');
+        }
         if (toolHero) toolHero.style.display = 'block';
         if (title) title.innerHTML = `<i class='${found.tool.icon}' style='color:var(--primary);'></i> ${found.tool.title}`;
         if (desc) desc.innerText = found.tool.desc;
         if (dlWrap) dlWrap.style.setProperty('display', 'block', 'important');
         if (toolAds) toolAds.style.setProperty('display', 'block', 'important');
-        renderSafeToolUI(found.tool.url.replace('.html', ''), found.tool);
+        renderSafeToolUI(slug, found.tool);
         generateRelatedTools(path);
         enforce4x1AdLayout();
         populateAndScaleResultAds(document.getElementById('pre-process-ad-wrap'));
