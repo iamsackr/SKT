@@ -932,6 +932,19 @@
       "format": "q&a breakdown",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T14:52:40.897055+00:00",
+      "title": "Android 18 Beta Uncovers Audio Boost for Older Wireless Earbuds",
+      "category": "Latest Tech",
+      "source_title": "Your Android phone and old earbuds could get a big Bluetooth audio upgrade in 2027",
+      "source_url": "https://www.zdnet.com/tech/android-18-bluetooth-audio-upgrade-sbc-dual-channel/",
+      "fingerprint": "7814640a4b959db0",
+      "url": "https://www.socialkittools.com/2026/12/android-18-beta-uncovers-audio-boost.html",
+      "image": "auto_blogger/images/20261217-1451-android-18-beta-uncovers-audio-boost-for-older-wireless-earb.jpg",
+      "format": "feature breakdown",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
