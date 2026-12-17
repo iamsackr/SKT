@@ -1,6 +1,13 @@
 name: Sync Blogger Pages
 
 on:
+  push:
+    branches:
+      - main
+    paths:
+      - "blogger-pages/**"
+      - "auto_blogger/config.py"
+      - "auto_blogger/sync_pages.py"
   workflow_dispatch:
     inputs:
       dry_run:
