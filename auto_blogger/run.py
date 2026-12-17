@@ -215,6 +215,7 @@ def _finalize_and_publish(
             "url": post_url,
             "image": rel_img,
             "format": chosen_article.get("format_used", ""),
+            "summary_label": chosen_article.get("summary_label", ""),
             "x_shared": bool(social_results.get("x")),
         }
     )
@@ -336,6 +337,7 @@ def main() -> None:
     chosen_plan = None
     chosen_article = None
     recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
+    recent_summary_labels = [p.get("summary_label", "") for p in past_posts[-6:] if p.get("summary_label")]
 
     # Build category fallback order: start with target_category, then rotate through others
     category_order = [target_category] + [c for c in MENU_CATEGORIES if c != target_category]
@@ -361,13 +363,13 @@ def main() -> None:
             )
 
             try:
-                article = write_humanized_article(topic_plan, recent_formats=recent_formats)
+                article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
             except TopicSkipped as exc:
                 if "older than" in str(exc).lower() and float(topic_plan.get("max_source_age_hours") or 8.0) < 24.0:
                     print(f"[run] Retrying {cat} topic with 24h freshness fallback...")
                     topic_plan["max_source_age_hours"] = 24.0
                     try:
-                        article = write_humanized_article(topic_plan, recent_formats=recent_formats)
+                        article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
                     except TopicSkipped as retry_exc:
                         print(f"[run] Skipping topic: {retry_exc}")
                         candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]

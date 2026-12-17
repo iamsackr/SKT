@@ -349,6 +349,11 @@
     .skt-toc-list a:hover { color: var(--primary); }
     .skt-also-read { background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--primary); border-radius: 10px; padding: 14px 18px; margin: 26px 0; font-size: 0.96rem; }
     .skt-also-read a { color: var(--primary); font-weight: 700; border-bottom: none !important; }
+    .skt-key-box { background: #f5f3ff; border: 1px solid #ddd6fe; border-left: 4px solid var(--primary); border-radius: 12px; padding: 18px 22px; margin: 20px 0; }
+    .skt-key-box p:first-child { margin: 0 0 10px 0; font-size: 1rem; color: var(--text-main); }
+    .skt-key-box ul { margin: 0; padding-left: 20px; }
+    .skt-key-box li { margin-bottom: 8px; line-height: 1.65; color: var(--text-main); }
+    .skt-key-box li:last-child { margin-bottom: 0; }
     .skt-post-tags { margin-top: 26px; padding-top: 18px; border-top: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
     .skt-tag-pill { display: inline-block; padding: 5px 12px; border-radius: 999px; font-size: 0.82rem; font-weight: 600; background: #f1f5f9; border: 1px solid var(--border); color: var(--text-muted); transition: 0.2s; }
     .skt-tag-pill:hover { background: #ede9fe; border-color: #c4b5fd; color: var(--primary); }

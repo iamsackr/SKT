@@ -709,7 +709,86 @@ Return JSON only:
     return article
 
 
-def write_humanized_article(topic_plan: dict, recent_formats: List[str] | None = None) -> dict:
+_SUMMARY_BOX_FORMATS = {
+    "deep news report",
+    "detailed explainer",
+    "feature breakdown",
+    "industry analysis",
+    "comparison analysis",
+}
+
+_SUMMARY_LABELS = [
+    "Key Takeaways",
+    "At a Glance",
+    "What Changed",
+    "The Essentials",
+    "Fast Facts",
+    "In Brief",
+    "Key Points",
+    "Need to Know",
+    "Quick Overview",
+    "Core Summary",
+    "Main Shifts",
+    "Highlights",
+]
+
+
+def _maybe_insert_key_box(
+    html: str,
+    fmt_name: str,
+    source_text: str,
+    recent_labels: List[str] | None = None,
+) -> Tuple[str, str]:
+    """Insert a rotated-title summary box after the 1st <p> only for complex formats."""
+    if fmt_name not in _SUMMARY_BOX_FORMATS:
+        return html, ""
+    plain_words = len(re.sub(r"<[^>]+>", " ", html or "").split())
+    if plain_words < 420:
+        return html, ""
+    first_p_end = re.search(r"</p>", html or "", flags=re.I)
+    if not first_p_end:
+        return html, ""
+
+    recent = {lbl.strip().lower() for lbl in (recent_labels or [])[-6:] if lbl}
+    available = [lbl for lbl in _SUMMARY_LABELS if lbl.lower() not in recent]
+    chosen_label = random.choice(available or _SUMMARY_LABELS)
+
+    prompt = f"""Extract 3 to 4 concise, factual bullet points summarizing the article below.
+Rules:
+- Every bullet must be strictly supported by the ARTICLE and REFERENCE.
+- Keep each bullet 1-2 sentences, clear and specific.
+- Return valid JSON only: {{"bullets": ["point 1", "point 2", "point 3"]}}
+
+REFERENCE:
+{source_text[:4000]}
+
+ARTICLE:
+{re.sub(r"<[^>]+>", " ", html)[:5000]}"""
+
+    try:
+        raw = generate_text(
+            prompt,
+            system_instruction="You extract strictly verified summary bullets. Return JSON only.",
+            temperature=0.2,
+            response_mime_type="application/json",
+        )
+        data = extract_json(raw)
+        bullets = [str(b).strip() for b in (data.get("bullets") or []) if str(b).strip()][:4]
+        if len(bullets) < 3:
+            return html, ""
+        lis = "".join(f"<li>{b.replace('<', '&lt;').replace('>', '&gt;')}</li>" for b in bullets)
+        box = f'\n<div class="skt-key-box"><p><strong>{chosen_label}</strong></p><ul>{lis}</ul></div>'
+        pos = first_p_end.end()
+        return html[:pos] + box + html[pos:], chosen_label
+    except Exception:
+        return html, ""
+
+
+def write_humanized_article(
+    topic_plan: dict,
+    recent_formats: List[str] | None = None,
+    recent_summary_labels: List[str] | None = None,
+) -> dict:
     """Write one source-grounded article.
 
     Raises TopicSkipped when source retrieval fails or the generated article is
@@ -828,7 +907,14 @@ def write_humanized_article(topic_plan: dict, recent_formats: List[str] | None =
         or ""
     ).strip()
     html = _ensure_intro_paragraph(html, article["search_description"])
+    html, summary_label = _maybe_insert_key_box(
+        html,
+        fmt["name"],
+        source_text,
+        recent_labels=recent_summary_labels,
+    )
     article["html_body"] = html
+    article["summary_label"] = summary_label
     article["style_problems_left"] = _style_problems(html)
     article["has_source"] = True
     article["source_url"] = source_url
