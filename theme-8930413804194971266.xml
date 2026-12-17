@@ -357,6 +357,10 @@
     .skt-topic-pill { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6d28d9; background: #ede9fe; border: 1px solid #ddd6fe; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
     .skt-share-bar { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 22px 0; }
     .skt-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 8px; font-family: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1.2; border: 1px solid var(--border); background: #f8fafc; color: var(--text-main); cursor: pointer; text-decoration: none; box-sizing: border-box; transition: 0.2s; }
+    .skt-save-btn { background:none; border:none; cursor:pointer; padding:2px 6px; border-radius:6px; color:var(--text-main); font-size:0.78rem; display:inline-flex; align-items:center; height:24px; line-height:1; font-weight:600; transition:0.2s; }
+    .skt-save-btn:hover { color:var(--primary); background:#f8fafc; }
+    .skt-save-btn.saved { color:var(--primary); }
+    .skt-save-btn i { margin-right:4px; font-size:0.85rem; }
     .skt-share-btn:hover { border-color: var(--primary); background: #f5f3ff; color: var(--primary); }
     .skt-toc { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 16px 20px; margin: 22px 0; }
     .skt-toc-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1rem; color: var(--text-main); cursor: pointer; }
@@ -1628,18 +1632,16 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                     </b:if>
                     <div class='blog-card-content'>
                       <h3><a expr:href='data:post.url' style='color:inherit;text-decoration:none;'><data:post.title/></a></h3>
-                      <div class='blog-card-meta' style='display:flex;align-items:center;gap:6px;flex-wrap:wrap;'>
-                        <span><i class='fa-regular fa-calendar' style='margin-right:4px;'/> <data:post.timestamp/></span>
-                        <span>&#8226;</span>
-                        <span><i class='fa-regular fa-clock' style='margin-right:4px;'/> <span class='skt-card-read'></span> min read</span>
-                        <span>&#8226;</span>
-
+                    <div class='blog-card-meta' style='display:flex;align-items:center;gap:6px;flex-wrap:wrap;'>
+                         <span><i class='fa-regular fa-calendar' style='margin-right:4px;'/> <data:post.timestamp/></span>
+                         <span>&#8226;</span>
+                         <span><i class='fa-regular fa-clock' style='margin-right:4px;'/> <span class='skt-card-read'></span> min read</span>
+                         <span>&#8226;</span>
                          <a expr:href='data:post.url + "#comments"' style='color:inherit;display:inline-flex;align-items:center;'><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/></a>
                          <span>&#8226;</span>
                          <span style='display:inline-flex;align-items:center;'><i class='fa-regular fa-eye' style='margin-right:4px;'/> <span class='skt-card-views'>0</span></span>
                          <span>&#8226;</span>
                          <button class='skt-save-btn' expr:data-post='data:post.id' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:6px;color:var(--text-main);font-size:0.78rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:2px;'/>Save</button>
-                      </div>
                       </div>
                       <p class='skt-card-snip' expr:data-snip='snippet(data:post.body, { length: 110, links: false, linebreaks: false, ellipsis: true })'></p>
                     </div>
@@ -4005,15 +4007,31 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         }
       })();
 
-      // Save button toggle
+      // Save button toggle (persisted in cookies)
       (function(){
+        function setCookie(name, value, days) {
+          var d = new Date();
+          d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
+          var expires = "expires=" + d.toUTCString();
+          document.cookie = name + "=" + (value || "") + "; " + expires + "; path=/";
+        }
+        function getCookie(name) {
+          var nameEQ = name + "=";
+          var ca = document.cookie.split(';');
+          for (var i = 0; i < ca.length; i++) {
+            var c = ca[i];
+            while (c.charAt(0) == ' ') c = c.substring(1, c.length);
+            if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+          }
+          return null;
+        }
         document.querySelectorAll('.skt-save-btn').forEach(function(btn){
           var postId = btn.getAttribute('data-post');
           var key = 'skt_saved_' + postId;
-          if (localStorage.getItem(key) === '1') btn.classList.add('saved');
+          if (getCookie(key) === '1') btn.classList.add('saved');
           btn.onclick = function(){
             var saved = btn.classList.toggle('saved');
-            localStorage.setItem(key, saved ? '1' : '');
+            setCookie(key, saved ? '1' : '', 365);
             btn.title = saved ? 'Saved' : 'Save for later';
           };
         });
