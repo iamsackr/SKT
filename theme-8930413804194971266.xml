@@ -1486,15 +1486,16 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                </script>
                <a class='skt-topic-pill' id='skt-topic-pill' style='display:none;' href='https://www.socialkittools.com/search?max-results=12'/>
                <h1 id='skt-article-title' style='color: var(--text-main); font-size: 2.15rem; line-height: 1.28; margin-bottom: 12px; border-bottom: none;'><data:post.title/></h1>
-               <div expr:data-date='data:post.date.iso8601 ? data:post.date.iso8601 : data:post.timestampISO8601' id='skt-post-meta'>
+               <div expr:data-date='data:post.date.iso8601 ? data:post.date.iso8601 : data:post.timestampISO8601' id='skt-post-meta' style='font-size:0.82rem;color:var(--text-muted);display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px;'>
                  <span>By <a href='https://www.socialkittools.com/p/sachin-gupta.html' style='color: var(--primary); font-weight: 600;'>Sachin Kumar</a></span>
                  <span id='skt-date-wrap'>&#8226; <i class='fa-regular fa-calendar' style='margin-right:4px;'/> <span id='skt-post-date'/></span>
-                 <span id='skt-read-wrap'>&#8226; <i class='fa-regular fa-clock' style='margin-right:4px;'/> <span id='skt-read-time'/></span> min read
-                  <span>&#8226;</span>
-                  <span><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/> comments</span>
-                  <span>&#8226;</span>
-                  <button class='skt-save-btn' expr:data-post='data:post.id' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 8px;border-radius:6px;color:var(--text-main);font-size:1.1rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:2px;'/>Save</button>
-                  <span id='skt-post-views-meta'><i class='fa-regular fa-eye' style='margin-right:4px;'/> <span class='skt-view-count'/> visitors</span>
+                 <span id='skt-read-wrap'>&#8226; <i class='fa-regular fa-clock' style='margin-right:4px;'/> <span id='skt-read-time'/></span> min read</span>
+                 <span>&#8226;</span>
+                 <a expr:href='data:post.url + "#comments"' style='color:inherit;display:inline-flex;align-items:center;'><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/></a>
+                 <span>&#8226;</span>
+                 <span id='skt-post-views-meta' style='display:inline-flex;align-items:center;'><i class='fa-regular fa-eye' style='margin-right:4px;'/> <span class='skt-view-count'>0</span></span>
+                 <span>&#8226;</span>
+                 <button class='skt-save-btn' expr:data-post='data:post.id' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 8px;border-radius:6px;color:var(--text-main);font-size:1rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:4px;'/>Save</button>
                </div>
                <div class='skt-share-bar' id='skt-share-bar'>
                  <button class='skt-share-btn' id='share-toggle-btn' onclick='var s=document.getElementById("skt-share-menu"),a=document.getElementById("skt-addus-menu");if(a)a.style.display="none";if(s)s.style.display=(s.style.display==="none"||!s.style.display)?"flex":"none";' type='button'><i class='fa-solid fa-share-nodes' style='color:var(--primary);'/> Share</button>
@@ -1632,7 +1633,13 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                         <span>&#8226;</span>
                         <span><i class='fa-regular fa-clock' style='margin-right:4px;'/> <span class='skt-card-read'></span> min read</span>
                         <span>&#8226;</span>
-                        <span><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/> comments</span>
+
+                         <a expr:href='data:post.url + "#comments"' style='color:inherit;display:inline-flex;align-items:center;'><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/></a>
+                         <span>&#8226;</span>
+                         <span style='display:inline-flex;align-items:center;'><i class='fa-regular fa-eye' style='margin-right:4px;'/> <span class='skt-card-views'>0</span></span>
+                         <span>&#8226;</span>
+                         <button class='skt-save-btn' expr:data-post='data:post.id' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:6px;color:var(--text-main);font-size:0.78rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:2px;'/>Save</button>
+                      </div>
                       </div>
                       <p class='skt-card-snip' expr:data-snip='snippet(data:post.body, { length: 110, links: false, linebreaks: false, ellipsis: true })'></p>
                     </div>
@@ -1709,7 +1716,6 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
   <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
     <b:if cond='data:post.numberOfComments &gt; 0'>
       <b:message name='messages.numberOfComments'>
-        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
       </b:message>
     <b:else/>
       <data:messages.postAComment/>
@@ -4049,15 +4055,6 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         }
         viewCount.textContent = count;
         viewsMeta.style.display = 'inline';
-      }
-      // Move alerts box after the first paragraph of the post body
-      var alertsBox = document.getElementById('skt-alerts-box');
-      var postBody = document.querySelector('.post-body.entry-content');
-      if (alertsBox && postBody){
-        var firstP = postBody.querySelector('p');
-        if (firstP) firstP.after(alertsBox);
-        else postBody.appendChild(alertsBox);
-        alertsBox.style.display = 'block';
       }
     });
     //]]>
