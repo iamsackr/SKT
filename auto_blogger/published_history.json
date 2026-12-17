@@ -752,6 +752,30 @@
       "image": "auto_blogger/images/20261217-0122-why-snap-says-ad-impressions-are-losing-ground-to-experience.jpg",
       "format": "industry analysis",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T06:48:40.281484+00:00",
+      "title": "How Higgsfield Scaled to $333M by Prioritizing Professional Control",
+      "category": "AI Tools",
+      "source_title": "How Higgsfield built a fast-growing business around AI video",
+      "source_url": "https://techcrunch.com/2026/12/16/how-higgsfield-built-a-fast-growing-business-around-ai-video/",
+      "fingerprint": "f8c13bcdca6658a8",
+      "url": "https://www.socialkittools.com/2026/12/how-higgsfield-scaled-to-333m-by.html",
+      "image": "auto_blogger/images/20261217-0626-how-higgsfield-scaled-to-333m-by-prioritizing-professional-c.jpg",
+      "format": "news report",
+      "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T06:51:24.365163+00:00",
+      "title": "Snapchat Debuts AI Study Tools With Accuracy Warnings for Students",
+      "category": "AI Tools",
+      "source_title": "Snapchat adds AI-generated study tool",
+      "source_url": "https://www.socialmediatoday.com/news/snapchat-adds-ai-generated-study-tool/886126/",
+      "fingerprint": "9b1c19bd2283a561",
+      "url": "https://www.socialkittools.com/2026/12/snapchat-debuts-ai-study-tools-with.html",
+      "image": "auto_blogger/images/20261217-0650-snapchat-debuts-ai-study-tools-with-accuracy-warnings-for-st.jpg",
+      "format": "feature breakdown",
+      "x_shared": true
     }
   ]
 }
