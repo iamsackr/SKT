@@ -815,6 +815,19 @@
       "format": "straight news brief",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T09:57:52.682887+00:00",
+      "title": "AI-Driven Retail Traffic Jumped 91% This Cyber Monday",
+      "category": "AI Tools",
+      "source_title": "Meta shares early holiday shopping data from Adobe Analytics",
+      "source_url": "https://www.socialmediatoday.com/news/meta-shares-early-holiday-shopping-data-from-adobe-analytics/886127/",
+      "fingerprint": "a0e9eefcf719ea74",
+      "url": "https://www.socialkittools.com/2026/12/ai-driven-retail-traffic-jumped-91-this.html",
+      "image": "auto_blogger/images/20261217-0957-ai-driven-retail-traffic-jumped-91-this-cyber-monday.jpg",
+      "format": "q&a breakdown",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
