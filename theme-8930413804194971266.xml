@@ -2099,6 +2099,183 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       }
     };
 
+    function toggleDesktopSearch(e) {
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      const pop = document.getElementById('skt-desktop-search-pop');
+      if (!pop) return;
+      pop.classList.toggle('open');
+      if (pop.classList.contains('open')) {
+        const inp = pop.querySelector('input');
+        if (inp) setTimeout(() => inp.focus(), 40);
+      }
+    }
+
+    document.addEventListener('click', function(e) {
+      const wrap = document.getElementById('skt-desktop-search-wrap');
+      const pop = document.getElementById('skt-desktop-search-pop');
+      if (wrap && pop && !wrap.contains(e.target)) pop.classList.remove('open');
+    });
+
+    function toggleLangMenu(e) { 
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const langWrapper = document.getElementById('lang-wrapper');
+      if (langWrapper) langWrapper.classList.toggle('active'); 
+    }
+    
+    function toggleDropdown(e, id) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      document.querySelectorAll('.dropdown').forEach(d => {
+        if (d.id !== id) d.classList.remove('active');
+      });
+      const langWrapper = document.getElementById('lang-wrapper');
+      if (langWrapper) langWrapper.classList.remove('active');
+      const dropdown = document.getElementById(id);
+      if (dropdown) dropdown.classList.toggle('active');
+    }
+    
+    function toggleAccordion(e, contentId) {
+      if (e) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      const btn = e ? e.currentTarget : null;
+      if (btn) btn.classList.toggle('active');
+      const content = document.getElementById(contentId);
+      if (content) {
+        content.classList.toggle('active');
+        const wrapper = content.previousElementSibling;
+        if (wrapper && wrapper.classList.contains('nested-acc-wrapper')) {
+          wrapper.classList.toggle('active', content.classList.contains('active'));
+        }
+      }
+    }
+
+    function closeMobileMenu() {
+        const navMenu = document.querySelector('.nav-menu');
+        const mobileToggleInput = document.getElementById('mobile-toggle');
+        if(navMenu) navMenu.classList.remove('active');
+        if(mobileToggleInput) mobileToggleInput.checked = false;
+        
+        const toolsDropdown = document.getElementById('tools-dropdown');
+        if(toolsDropdown) toolsDropdown.classList.remove('active');
+        const blogDropdown = document.getElementById('blog-dropdown');
+        if(blogDropdown) blogDropdown.classList.remove('active');
+
+        const langWrapper = document.getElementById('lang-wrapper');
+        if(langWrapper) langWrapper.classList.remove('active');
+    }
+    
+    function changeLang(code, name) {
+      const cur = document.getElementById('current-lang');
+      if (cur) cur.innerText = name;
+      
+      const langWrapper = document.getElementById('lang-wrapper');
+      if (langWrapper) langWrapper.classList.remove('active');
+      
+      const items = document.querySelectorAll('#lang-dropdown li');
+      items.forEach(item => {
+        if (item.textContent.trim().toLowerCase().includes(name.toLowerCase())) {
+          item.classList.add('active');
+        } else {
+          item.classList.remove('active');
+        }
+      });
+
+      // Set cookie for Google Translate (host and domain)
+      const cookieVal = '/en/' + code;
+      document.cookie = 'googtrans=' + cookieVal + '; path=/;';
+      try {
+        document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=' + window.location.hostname + ';';
+        const hostParts = window.location.hostname.split('.');
+        if (hostParts.length > 2) {
+          const rootDomain = hostParts.slice(-2).join('.');
+          document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=.' + rootDomain + ';';
+        }
+      } catch(err) {}
+
+      // Dispatch change event to Google Translate combo
+      const selectField = document.querySelector('select.goog-te-combo');
+      if (selectField) {
+        selectField.value = code;
+        selectField.dispatchEvent(new Event('change', { bubbles: true }));
+      }
+
+      // Close mobile/tab navigation menu so user immediately sees translated page
+      closeMobileMenu();
+    }
+
+    // Burger Menu & Language Persistence Initialization
+    document.addEventListener("DOMContentLoaded", function() {
+        // Restore active language from googtrans cookie
+        const match = document.cookie.match(/googtrans=\/en\/([a-z]{2})/i);
+        if (match && match[1]) {
+          const langMap = { en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', hi: 'हिन्दी' };
+          const langName = langMap[match[1].toLowerCase()];
+          if (langName) {
+            const cur = document.getElementById('current-lang');
+            if (cur) cur.innerText = langName;
+            const items = document.querySelectorAll('#lang-dropdown li');
+            items.forEach(item => {
+              if (item.textContent.trim().toLowerCase().includes(langName.toLowerCase())) {
+                item.classList.add('active');
+              } else {
+                item.classList.remove('active');
+              }
+            });
+          }
+        }
+
+        const menuToggle = document.querySelector('.menu-toggle');
+        const navMenu = document.querySelector('.nav-menu');
+        const mobileToggleInput = document.getElementById('mobile-toggle');
+
+        if(menuToggle && navMenu) {
+            menuToggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                navMenu.classList.toggle('active');
+                if (mobileToggleInput) mobileToggleInput.checked = navMenu.classList.contains('active');
+            });
+        }
+    });
+
+    function handleOutsideMenuTap(e) {
+      const navMenu = document.querySelector('.nav-menu');
+      const menuToggle = document.querySelector('.menu-toggle');
+      const mobileToggleInput = document.getElementById('mobile-toggle');
+      
+      // Close hamburger menu if clicking/tapping outside of it and its toggle button
+      if (navMenu && navMenu.classList.contains('active')) {
+        if (!navMenu.contains(e.target) && (!menuToggle || !menuToggle.contains(e.target))) {
+          navMenu.classList.remove('active');
+          if (mobileToggleInput) mobileToggleInput.checked = false;
+        }
+      }
+
+      const langWrapper = document.getElementById('lang-wrapper');
+      if (langWrapper) {
+        const langBtn = langWrapper.querySelector('.lang-btn');
+        const langDrop = document.getElementById('lang-dropdown');
+        if ((!langBtn || !langBtn.contains(e.target)) && (!langDrop || !langDrop.contains(e.target))) {
+          langWrapper.classList.remove('active');
+        }
+      }
+      
+      const toolsDropdown = document.getElementById('tools-dropdown');
+      if (toolsDropdown && !toolsDropdown.contains(e.target)) toolsDropdown.classList.remove('active');
+      const blogDropdown = document.getElementById('blog-dropdown');
+      if (blogDropdown && !blogDropdown.contains(e.target)) blogDropdown.classList.remove('active');
+    }
+    document.addEventListener('click', handleOutsideMenuTap);
+    document.addEventListener('touchstart', handleOutsideMenuTap, { passive: true });
+
+
     function generateRelatedTools(path) {
       const container = document.getElementById('blog-post-container') || document.getElementById('tool-content-container');
       if (!container) return;
