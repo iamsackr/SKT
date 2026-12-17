@@ -89,6 +89,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-17T23:23:05.389112+00:00",
+      "title": "Tesla Cybercab Crashes Into Barrier in New Texas Expansion Zone",
+      "category": "Latest Tech",
+      "source_title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+      "source_url": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/",
+      "fingerprint": "ab9edacedb910398",
+      "url": "https://www.socialkittools.com/2026/12/tesla-cybercab-crashes-into-barrier-in.html",
+      "image": "auto_blogger/images/20261217-2322-tesla-cybercab-crashes-into-barrier-in-new-texas-expansion-z.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
