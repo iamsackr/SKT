@@ -1,0 +1,50 @@
+{
+  "stage": "written",
+  "plan": {
+    "chosen_index": 1,
+    "topic": "Muse AI Upgrades Video Generation and Editing Tools for Longer Clips",
+    "category": "AI Tools",
+    "platform": "ai",
+    "discover_angle": "Creators can now produce and fine-tune longer AI-generated videos with upgraded image controls in the latest Muse AI update.",
+    "primary_keyword": "Muse AI video generator",
+    "secondary_keywords": [
+      "Muse AI video editing",
+      "AI video tools",
+      "Muse AI image generator",
+      "AI content creation tools"
+    ],
+    "labels": [
+      "AI Tools",
+      "AI Video",
+      "Content Creation"
+    ],
+    "key_facts": [
+      "Muse AI has expanded its capabilities to allow users to create and edit longer video sequences.",
+      "The platform's image generation tools received a major upgrade alongside the video feature updates.",
+      "The new features provide creators with higher precision and control over generated media assets."
+    ],
+    "source_title": "Muse can now create and edit longer videos",
+    "source_url": "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
+    "fingerprint": "19110a1087e06785",
+    "max_source_age_hours": 8.0
+  },
+  "article": {
+    "title": "Meta Unveils Muse Video 2 and Muse Image 2 for Extended AI Clips",
+    "search_description": "Meta launches Muse Video 2 and Muse Image 2, enabling 30-second AI video clips, multi-turn editing, and improved realism across its app ecosystem.",
+    "image_prompt": "An abstract editorial composition representing digital video generation and editing tools on a creator workspace desk, featuring glowing multi-layer timeline waveforms on a sleek monitor screen reflecting soft ambient studio lighting, a neutral gray and deep slate color palette, cinematic depth of field, sharp focus, professional technology photography style.",
+    "image_alt": "A professional desk setup showing digital video timeline tools on a modern monitor screen.",
+    "html_body": "<p>Meta has expanded its artificial intelligence suite with new models designed to handle longer video sequences and detailed image adjustments. Announced in December 2026, the update introduces the Muse Video 2 and Muse Image 2 models, providing users with expanded capabilities for generating and fine-tuning visual media.</p><p>The rollout brings changes to how the underlying technology handles multi-turn generation and editing across Meta platforms and APIs.</p>\n<div class=\"skt-embed-tweet\" style=\"margin:24px auto;max-width:550px;\"><blockquote class=\"twitter-tweet\" data-dnt=\"true\"><p lang=\"en\" dir=\"ltr\">Introducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today. <a href=\"https://t.co/RI3qFL21l1\">pic.twitter.com/RI3qFL21l1</a></p>&mdash; Mark Zuckerberg (@finkd) <a href=\"https://x.com/finkd/status/2133321305361613137?ref_src=twsrc%5Etfw\">December 16, 2026</a></blockquote>\n<script async src=\"https://platform.x.com/widgets.js\" charset=\"utf-8\"></script></div><h2>Muse Video 2 Capabilities</h2><p>The new Muse Video 2 model allows users to generate individual video clips up to 30 seconds long using natural language prompts, complete with synchronized audio. The original Muse Video model never made it to general release, but has been in preview since July.</p><p>Beyond standalone clip generation, the updated system supports multi-turn editing. Users can request specific modifications to existing results, and the tool can stitch multiple clips together to form a longer video sequence. These video creation and editing features are also beginning to power new effects within the Edits program for customizing videos.</p><h2>Upgraded Image Generation and App Integration</h2><p>Alongside video updates, Meta introduced Muse Image 2 to improve creation and editing tasks for portraits, products, posters, places, and illustrations with improved realism. Chief Executive Officer Mark Zuckerberg shared creations made with the updated tools upon the rollout.</p><p>The updated Muse models are also powering new features across several Meta applications:</p><ul><li><strong>Instagram:</strong> Photos can be transformed into animated videos for a Story with the Restyle option.</li><li><strong>WhatsApp:</strong> Enhanced image generation and editing are supported directly inside a user's Meta AI chat window.</li><li><strong>Meta API:</strong> The new models are beginning their rollout in the Meta API.</li></ul><p>Meta confirmed that the Content Seal watermark will be applied to any images or videos made with Muse or Meta AI. This deployment follows earlier controversy surrounding the initial image generation rollout with Muse, which allowed people to tag public Instagram accounts and create content using that person as a prompt without their consent or knowledge. Meta deactivated that feature a few days later in response to backlash, including from Hollywood agency CAA, over being able to make unauthorized deepfakes of people.</p>\n<div class=\"skt-embed-video\" style=\"margin:26px 0;\"><div style=\"position:relative;padding-bottom:56.25%;height:0;overflow:hidden;border-radius:12px;border:1px solid #e2e8f0;\"><iframe src=\"https://www.youtube.com/embed/bneyafInHyg\" title=\"Official Related Video\" style=\"position:absolute;top:0;left:0;width:100%;height:100%;border:0;\" loading=\"lazy\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen></iframe></div></div>\n<p><strong>Source:</strong> <a href=\"https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
+    "style_problems_left": [],
+    "has_source": true,
+    "source_url": "https://www.engadget.com/2348799/muse-can-now-create-and-edit-longer-videos/",
+    "source_title": "Muse can now create and edit longer videos",
+    "official_source_url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "official_source_label": "Official Announcement",
+    "reference_text": "Muse can now create and edit longer videos\nThe AI agent\u2019s image generation tools have also gotten an upgrade.\nMeta is adding more visual capabilities to its AI suite. The company has announced two new models that its Muse AI agent and other Meta apps can use to handle queries about video and images. Its new Muse Video 2 model can create individual video clips up to 30 seconds long with synced audio from a natural language prompt. A user can ask for modifications and edits to the results, and Muse will also be able to stitch multiple clips together into a longer video. The original Muse Video model never made it to general release, but has been in preview since July.\nThe newest image model, Muse Image 2, also promises better results for its creation and editing tasks. Meta says it can \"create portraits, products, posters, places and illustrations\" with \"improved realism.\" The Content Seal watermark will be applied to any images or videos made with Muse or Meta AI. The new models are beginning their rollout today, and Mark Zuckerberg shared his own creation with the Muse tools.\nIntroducing Muse Video 2 and Muse Image 2. Major advances in longer and multi-turn generation and editing. Starting to roll out in Muse and the Meta API today. pic.twitter.com/RI3qFL21l1\n\u2014 Mark Zuckerberg (@finkd) December 16, 2026\nThe updated Muse models are also powering new features across several of Meta's apps. Photos on Instagram can be transformed into animated videos for a Story with the Restyle option. WhatsApp now supports enhanced image generation and editing from a user's Meta AI chat window. There are also new effects available in the Edits program for customizing videos.\nMeta's first model launch for image generation with Muse sparked controversy earlier this year for allowing people to tag a public Instagram accounts and create content using that person as a prompt without their consent or knowledge. The company deactivated that feature a few days later in response to the backlash, including from Hollywood agency CAA, over being able to make unauthorized deepfakes of people.",
+    "format_used": "feature breakdown",
+    "editorial_review_required": true
+  },
+  "slug": "20261217-0051-meta-unveils-muse-video-2-and-muse-image-2-for-extended-ai-c",
+  "rel_img": "",
+  "attempts": 0
+}
