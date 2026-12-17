@@ -1036,6 +1036,19 @@
       "format": "news report",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T18:49:33.021251+00:00",
+      "title": "Claude Desktop App Adds Direct AI Dictation via Quick Write",
+      "category": "AI Tools",
+      "source_title": "You can use Claude to dictate text in other apps and websites now",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058421/anthropic-claude-quick-write-dictation",
+      "fingerprint": "834da446318b7321",
+      "url": "https://www.socialkittools.com/2026/12/claude-desktop-app-adds-direct-ai.html",
+      "image": "auto_blogger/images/20261217-1848-claude-desktop-app-adds-direct-ai-dictation-via-quick-write.jpg",
+      "format": "q&a breakdown",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
