@@ -1493,7 +1493,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <span>&#8226;</span>
                   <span><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/> comments</span>
                   <span>&#8226;</span>
-                  <button class='skt-save-btn' data-post='<data:post.id/>' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 8px;border-radius:6px;color:var(--text-main);font-size:1.1rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:2px;'/>Save</button>
+                  <button class='skt-save-btn' expr:data-post='data:post.id' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 8px;border-radius:6px;color:var(--text-main);font-size:1.1rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:2px;'/>Save</button>
                   <span id='skt-post-views-meta'><i class='fa-regular fa-eye' style='margin-right:4px;'/> <span class='skt-view-count'/> visitors</span>
                </div>
                <div class='skt-share-bar' id='skt-share-bar'>
