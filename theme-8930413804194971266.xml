@@ -3729,12 +3729,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         };
       }
 
-      if (guideBox && toolMeta) {
-        if (slug === 'instagram-caption-copy' || slug === 'facebook-caption-copy') {
-          guideBox.innerHTML = '';
-        } else {
-          guideBox.innerHTML = sktBuildRichToolGuide(slug, toolMeta);
-        }
+      if (guideBox && toolMeta && slug !== 'instagram-caption-copy' && slug !== 'facebook-caption-copy') {
+        guideBox.innerHTML = sktBuildRichToolGuide(slug, toolMeta);
       }
     }
 
@@ -3746,27 +3742,11 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     }
 
     function sktBuildRichToolGuide(slug, toolMeta) {
-      const cdnBase = 'https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/step-images';
-      const isCaptionCopy = slug === 'instagram-caption-copy' || slug === 'facebook-caption-copy';
       const isImageTool = slug.includes('preview') || slug.includes('splitter') || slug.includes('resizer');
       const isCalcTool = slug.includes('calculator');
 
       let steps = [];
-      if (slug === 'instagram-caption-copy') {
-        steps = [
-          { img: `${cdnBase}/step_instagram_copy_link.jpg`, title: 'Copy Instagram Link', text: 'Open the public Instagram post or Reel, tap the share/menu icon, and copy its link.' },
-          { img: `${cdnBase}/step_paste_link.jpg`, title: 'Paste Post URL', text: 'Paste the copied Instagram URL into the input box above.' },
-          { svg: sktStepSvg(3, 'Extract Text', 'fa-solid fa-closed-captioning'), title: 'Click Extract Caption', text: 'Click Extract Caption to retrieve the post caption and hashtags cleanly.' },
-          { img: `${cdnBase}/step_copy_text.jpg`, title: 'Copy & Reuse', text: 'Click Copy Caption to copy the full formatted text and hashtags to your clipboard.' }
-        ];
-      } else if (slug === 'facebook-caption-copy') {
-        steps = [
-          { img: `${cdnBase}/step_facebook_copy_link.jpg`, title: 'Copy Facebook Link', text: 'Open the public Facebook post or Reel and copy its share URL.' },
-          { img: `${cdnBase}/step_paste_link.jpg`, title: 'Paste Post URL', text: 'Paste the Facebook link into the input field above.' },
-          { svg: sktStepSvg(3, 'Extract Text', 'fa-solid fa-closed-captioning'), title: 'Click Extract Caption', text: 'Click Extract Caption to load the post description and hashtags.' },
-          { img: `${cdnBase}/step_copy_text.jpg`, title: 'Copy & Reuse', text: 'Click Copy Caption to copy the extracted text in one click.' }
-        ];
-      } else if (isImageTool) {
+      if (isImageTool) {
         steps = [
           { svg: sktStepSvg(1, 'Select File', 'fa-regular fa-image'), title: 'Choose Local Image', text: 'Click Choose File and select an image from your phone or computer. It never leaves your device.' },
           { svg: sktStepSvg(2, 'Configure View', 'fa-solid fa-sliders'), title: 'Adjust Options', text: 'Enter your preview title, grid layout (3x1/3x3), or target width and format.' },
@@ -3790,20 +3770,15 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       }
 
       const stepCardsHtml = steps.map((st, idx) => {
-        const media = st.img
-          ? `<img src="${st.img}" alt="${st.title}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin-bottom:12px;display:block;"/>`
-          : st.svg;
-        return `<div class="step-card" style="text-align:left;">${media}<div class="step-icon" style="margin:0 0 10px 0;">${idx + 1}</div><h4 style="margin-bottom:6px;">${st.title}</h4><p style="margin:0;font-size:0.9rem;color:var(--text-muted);line-height:1.55;">${st.text}</p></div>`;
+        return `<div class="step-card" style="text-align:left;">${st.svg}<div class="step-icon" style="margin:0 0 10px 0;">${idx + 1}</div><h4 style="margin-bottom:6px;">${st.title}</h4><p style="margin:0;font-size:0.9rem;color:var(--text-muted);line-height:1.55;">${st.text}</p></div>`;
       }).join('');
 
-      const privacyNote = isCaptionCopy
-        ? `Only submit public post URLs you have permission to reference or repurpose. No extracted text is stored or logged on our servers.`
-        : `This utility executes <strong>100% client-side inside your web browser</strong>. Your drafts, numbers, and local image files never leave your device and are never uploaded to any external server.`;
+      const privacyNote = `This utility executes <strong>100% client-side inside your web browser</strong>. Your drafts, numbers, and local image files never leave your device and are never uploaded to any external server.`;
 
       const faqs = [
         { q: `What does ${toolMeta.title} do?`, a: `${toolMeta.desc} It is built to help creators save time, avoid formatting mistakes, and publish cleaner content across social platforms.` },
         { q: `Is ${toolMeta.title} free to use?`, a: `Yes, ${toolMeta.title} is 100% free with unlimited usage and no account or sign-up required.` },
-        { q: isCaptionCopy ? `Does this tool store the captions I extract?` : `Are my files or text uploaded to a server?`, a: isCaptionCopy ? `No. Caption extraction happens in real time and we do not store or archive any extracted text.` : `No. Everything runs locally in your browser memory using JavaScript and HTML5 Canvas, so your files and text stay completely private.` },
+        { q: `Are my files or text uploaded to a server?`, a: `No. Everything runs locally in your browser memory using JavaScript and HTML5 Canvas, so your files and text stay completely private.` },
         { q: `Does ${toolMeta.title} work on mobile phones?`, a: `Yes. The tool interface is fully responsive and works smoothly on Android, iPhone, tablets, and desktop browsers.` },
         { q: `Who is this tool designed for?`, a: `Content creators, YouTubers, social media managers, marketers, and anyone preparing posts, thumbnails, or campaign links.` }
       ];
@@ -3826,7 +3801,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <ul style="color:var(--text-main);line-height:1.85;padding-left:20px;margin-bottom:30px;">
             <li><strong>Zero Registration:</strong> Open the page and start using the utility immediately.</li>
             <li><strong>Creator-Focused Output:</strong> Tuned for real platform limits, truncation points, and aspect ratios.</li>
-            <li><strong>Privacy-First Design:</strong> ${isCaptionCopy ? 'Real-time processing with zero history tracking.' : '100% browser-based execution with zero server uploads.'}</li>
+            <li><strong>Privacy-First Design:</strong> 100% browser-based execution with zero server uploads.</li>
             <li><strong>Cross-Device Ready:</strong> Works on Chrome, Safari, Edge, and Firefox on mobile and desktop.</li>
           </ul>
 
