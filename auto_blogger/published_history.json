@@ -958,6 +958,19 @@
       "format": "industry analysis",
       "summary_label": "In Brief",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T15:52:02.021306+00:00",
+      "title": "Signal President Warns AI Agents Could Break Encrypted Messaging",
+      "category": "Latest Tech",
+      "source_title": "Signal\u2019s Meredith Whittaker warns AI could end private messaging within two years",
+      "source_url": "https://www.theverge.com/podcast/1057751/signal-meredith-whittaker-privacy-ai-cybersecurity-post-quantum-encryption",
+      "fingerprint": "44caec0caefd08fd",
+      "url": "https://www.socialkittools.com/2026/12/signal-president-warns-ai-agents-could.html",
+      "image": "auto_blogger/images/20261217-1551-signal-president-warns-ai-agents-could-break-encrypted-messa.jpg",
+      "format": "q&a breakdown",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
