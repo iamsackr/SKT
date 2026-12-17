@@ -906,6 +906,19 @@
       "format": "straight news brief",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T13:52:57.048187+00:00",
+      "title": "Science Corp. Develops Biohybrid Implant to Treat Parkinson's",
+      "category": "Latest Tech",
+      "source_title": "Science Corp. is making a \"living\" brain implant",
+      "source_url": "https://arstechnica.com/science/2026/12/science-corp-is-making-a-living-brain-implant/",
+      "fingerprint": "513b656f63db5b28",
+      "url": "https://www.socialkittools.com/2026/12/science-corp-develops-biohybrid-implant.html",
+      "image": "auto_blogger/images/20261217-1351-science-corp-develops-biohybrid-implant-to-treat-parkinson-s.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
