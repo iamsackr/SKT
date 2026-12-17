@@ -984,6 +984,19 @@
       "format": "feature breakdown",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T16:53:18.329927+00:00",
+      "title": "OpenAI's First Hardware Device Delayed to Spring 2027",
+      "category": "Latest Tech",
+      "source_title": "New details on OpenAI hardware product include release timing, software, more",
+      "source_url": "https://9to5mac.com/2026/12/17/new-details-on-openai-hardware-product-include-release-timing-software-more/",
+      "fingerprint": "8cdb4bfcaf9dcac2",
+      "url": "https://www.socialkittools.com/2026/12/openais-first-hardware-device-delayed.html",
+      "image": "auto_blogger/images/20261217-1652-openai-s-first-hardware-device-delayed-to-spring-2027.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
