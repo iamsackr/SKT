@@ -1,0 +1,208 @@
+<style>
+  .sitemap-card {
+    background: var(--bg-card, #1e293b);
+    border: 1px solid var(--border, #334155);
+    border-radius: 12px;
+    padding: 25px;
+    transition: 0.3s;
+    box-shadow: var(--shadow-sm, 0 4px 6px -1px rgba(0,0,0,0.3));
+  }
+  .sitemap-card:hover {
+    box-shadow: var(--shadow-md, 0 10px 25px rgba(0,0,0,0.5));
+    transform: translateY(-3px);
+    border-color: var(--primary, #a855f7);
+  }
+  .sitemap-card h3 {
+    color: var(--text-main, #ffffff);
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--border, #334155);
+    padding-bottom: 12px;
+    margin-bottom: 15px;
+    margin-top: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 600;
+  }
+  .sitemap-card h3 i {
+    color: var(--primary, #a855f7);
+    font-size: 1.4rem;
+  }
+  .sitemap-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .sitemap-list li {
+    margin-bottom: 6px;
+  }
+  .sitemap-list a {
+    color: var(--text-muted, #cbd5e1);
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: 0.2s;
+    display: block;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border-left: 2px solid transparent;
+  }
+  .sitemap-list a:hover {
+    color: var(--primary, #a855f7);
+    background-color: var(--bg-hover, #334155);
+    border-left-color: var(--primary, #a855f7);
+    padding-left: 18px;
+  }
+</style>
+
+<div id="sitemap-page-content" style="display:none; text-align: left; padding: 20px 0; background: transparent; box-shadow: none; border: none;">
+  <h2 style="text-align: center; margin-bottom: 10px; color: var(--text-main, #ffffff); border: none; font-size: 2rem;">Social Kit Tools Index</h2>
+  <p style="text-align: center; margin-bottom: 40px; color: var(--text-muted, #cbd5e1);">Browse our Tech &amp; AI articles, creator guides, and free browser utilities.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px;">
+
+    <!-- Tech & AI Blog Categories -->
+    <div class="sitemap-card">
+      <h3><i class="fa-solid fa-microchip"></i> Tech &amp; AI Articles</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/search?max-results=20">All Articles</a></li>
+        <li><a href="https://www.socialkittools.com/search/label/AI%20Models">AI Models</a></li>
+        <li><a href="https://www.socialkittools.com/search/label/AI%20Tools">AI Tools</a></li>
+        <li><a href="https://www.socialkittools.com/search/label/Latest%20Tech">Latest Tech</a></li>
+        <li><a href="https://www.socialkittools.com/search/label/Social%20Media">Social Media</a></li>
+        <li><a href="https://www.socialkittools.com/search/label/Creator%20Tips">Creator Tips</a></li>
+      </ul>
+    </div>
+
+    <!-- YouTube -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-youtube"></i> YouTube Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/youtube-video-downloader.html">YouTube Video Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-shorts-downloader.html">YouTube Shorts Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-audio-downloader.html">YouTube Audio Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-thumbnail-downloader.html">YouTube Thumbnail Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-video-trimmer.html">YouTube Video Trimmer</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-audio-trimmer.html">YouTube Audio Trimmer</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-caption-extractor.html">YouTube Caption Extractor</a></li>
+        <li><a href="https://www.socialkittools.com/p/youtube-title-and-description-copy.html">YouTube Title &amp; Description Copy</a></li>
+      </ul>
+    </div>
+
+    <!-- TikTok -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-tiktok"></i> TikTok Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/tiktok-video-downloader.html">TikTok Video Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/tiktok-audio-downloader.html">TikTok Audio Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/tiktok-image-downloader.html">TikTok Image Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/tiktok-thumbnail-downloader.html">TikTok Thumbnail Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/tiktok-caption-copy.html">TikTok Caption Copy</a></li>
+      </ul>
+    </div>
+
+    <!-- Instagram -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-instagram"></i> Instagram Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/instagram-caption-copy.html">Instagram Caption Copy</a></li>
+        <li><a href="https://www.socialkittools.com/p/instagram-reel-downloader.html">Instagram Reel Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/instagram-photo-download.html">Instagram Photo Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/instagram-thumbnail-download.html">Instagram Thumbnail Download</a></li>
+        <li><a href="https://www.socialkittools.com/p/instagram-audio-download.html">Instagram Audio Download</a></li>
+      </ul>
+    </div>
+
+    <!-- Facebook -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-facebook"></i> Facebook Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/facebook-caption-copy.html">Facebook Caption Copy</a></li>
+        <li><a href="https://www.socialkittools.com/p/facebook-video-reel-downloader.html">Facebook Reel Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/facebook-video-thumbnail.html">Facebook Video Thumbnail</a></li>
+        <li><a href="https://www.socialkittools.com/p/facebook-audio-downloader.html">Facebook Audio Downloader</a></li>
+      </ul>
+    </div>
+
+    <!-- Douyin -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-tiktok"></i> Douyin Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/douyin-video-downloader.html">Douyin Video Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/douyin-audio-downloader.html">Douyin Audio Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/douyin-image-downloader.html">Douyin Image Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/douyin-thumbnail-downloader.html">Douyin Thumbnail Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/douyin-caption-copy.html">Douyin Caption Copy</a></li>
+      </ul>
+    </div>
+
+    <!-- Snapchat -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-snapchat"></i> Snapchat Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/snapchat-video-downloader.html">Snapchat Video Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/snapchat-video-thumbnail.html">Snapchat Video Thumbnail</a></li>
+        <li><a href="https://www.socialkittools.com/p/snapchat-audio-downloader.html">Snapchat Audio Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/snapchat-dp-download.html">Snapchat DP Download</a></li>
+      </ul>
+    </div>
+
+    <!-- Twitter -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-x-twitter"></i> Twitter / X Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/twitter-video-downloader.html">Twitter Video Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-video-thumbnail.html">Twitter Video Thumbnail</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-audio-downloader.html">Twitter Audio Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-gif-downloader.html">Twitter GIF Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-photo-downloader.html">Twitter Photo Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-viewer.html">X / Twitter Viewer</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-profile-picture-downloader.html">Twitter Profile Picture</a></li>
+        <li><a href="https://www.socialkittools.com/p/twitter-id-finder.html">Twitter ID Finder</a></li>
+      </ul>
+    </div>
+
+    <!-- Pinterest -->
+    <div class="sitemap-card">
+      <h3><i class="fa-brands fa-pinterest"></i> Pinterest Tools</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/p/pinterest-video-downloader.html">Pinterest Video Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/pinterest-image-downloader.html">Pinterest Image Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/pinterest-gif-downloader.html">Pinterest GIF Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/pinterest-thumbnail-downloader.html">Pinterest Thumbnail Downloader</a></li>
+        <li><a href="https://www.socialkittools.com/p/pinterest-caption-copy.html">Pinterest Caption Copy</a></li>
+        <li><a href="https://www.socialkittools.com/p/pinterest-audio-downloader.html">Pinterest Audio Downloader</a></li>
+      </ul>
+    </div>
+
+    <!-- Main Pages -->
+    <div class="sitemap-card">
+      <h3><i class="fa-solid fa-shield-halved"></i> Main Pages</h3>
+      <ul class="sitemap-list">
+        <li><a href="https://www.socialkittools.com/">Home</a></li>
+        <li><a href="https://www.socialkittools.com/search?max-results=20">All Articles &amp; Guides</a></li>
+        <li><a href="https://www.socialkittools.com/p/about.html">About Us</a></li>
+        <li><a href="https://www.socialkittools.com/p/contact.html">Contact Us</a></li>
+        <li><a href="https://www.socialkittools.com/p/privacy.html">Privacy Policy</a></li>
+        <li><a href="https://www.socialkittools.com/p/terms.html">Terms of Service</a></li>
+        <li><a href="https://www.socialkittools.com/p/disclaimer.html">Disclaimer</a></li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  setTimeout(() => {
+    const sitemapContent = document.getElementById('sitemap-page-content');
+    if (sitemapContent) {
+      sitemapContent.style.display = 'block';
+      const mainTitle = document.getElementById('dynamic-title');
+      const desc = document.getElementById('dynamic-desc');
+      const downloaderUi = document.getElementById('downloader-ui');
+      if (mainTitle) mainTitle.innerHTML = '<i class="fa-solid fa-sitemap" style="color: var(--primary);"></i> Website Sitemap';
+      if (desc) desc.innerText = 'Navigate through all articles, categories, tools, and pages on Social Kit Tools.';
+      if (downloaderUi) downloaderUi.style.display = 'none';
+    }
+  }, 100);
+</script>

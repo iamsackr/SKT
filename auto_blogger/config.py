@@ -96,52 +96,49 @@ REDDIT_JSON_FEEDS = [
     "https://www.reddit.com/r/TikTok/hot.json?limit=15",
 ]
 
-# Verified tool URLs on socialkittools.com for natural internal linking
+# Verified AdSense-safe client-side creator tool URLs on socialkittools.com
 SOCIAL_KIT_TOOLS = {
     "youtube": [
-        ("YouTube Video Downloader", f"{SITE_URL}/p/youtube-video-downloader.html"),
-        ("YouTube Shorts Downloader", f"{SITE_URL}/p/youtube-shorts-downloader.html"),
-        ("YouTube Thumbnail Downloader", f"{SITE_URL}/p/youtube-thumbnail-downloader.html"),
-        ("YouTube Caption Extractor", f"{SITE_URL}/p/youtube-caption-extractor.html"),
-        ("YouTube Title & Description Copy", f"{SITE_URL}/p/youtube-title-and-description-copy.html"),
-        ("YouTube Audio Downloader", f"{SITE_URL}/p/youtube-audio-downloader.html"),
-        ("YouTube Video Trimmer", f"{SITE_URL}/p/youtube-video-trimmer.html"),
+        ("YouTube Title & Hook Analyzer", f"{SITE_URL}/p/youtube-title-generator.html"),
+        ("YouTube Description & Timestamp Formatter", f"{SITE_URL}/p/youtube-description-formatter.html"),
+        ("YouTube Tag & Keyword Formatter", f"{SITE_URL}/p/youtube-tag-formatter.html"),
+        ("YouTube AdSense & RPM Calculator", f"{SITE_URL}/p/youtube-revenue-calculator.html"),
+        ("YouTube Thumbnail Previewer", f"{SITE_URL}/p/youtube-thumbnail-previewer.html"),
     ],
     "tiktok": [
-        ("TikTok Video Downloader", f"{SITE_URL}/p/tiktok-video-downloader.html"),
-        ("TikTok Audio Downloader", f"{SITE_URL}/p/tiktok-audio-downloader.html"),
-        ("TikTok Caption Copy", f"{SITE_URL}/p/tiktok-caption-copy.html"),
-        ("TikTok Thumbnail Downloader", f"{SITE_URL}/p/tiktok-thumbnail-downloader.html"),
+        ("TikTok Caption & Line-Break Formatter", f"{SITE_URL}/p/tiktok-caption-formatter.html"),
+        ("TikTok Niche Hashtag Generator", f"{SITE_URL}/p/tiktok-hashtag-generator.html"),
+        ("TikTok Engagement Rate Calculator", f"{SITE_URL}/p/tiktok-engagement-calculator.html"),
+        ("TikTok 9:16 Safe Zone Previewer", f"{SITE_URL}/p/tiktok-safe-zone-preview.html"),
     ],
     "instagram": [
-        ("Instagram Reel Downloader", f"{SITE_URL}/p/instagram-reel-downloader.html"),
-        ("Instagram Photo Download", f"{SITE_URL}/p/instagram-photo-download.html"),
-        ("Instagram Audio Download", f"{SITE_URL}/p/instagram-audio-download.html"),
-        ("Instagram Caption Copy", f"{SITE_URL}/p/instagram-caption-copy.html"),
-        ("Instagram Thumbnail Download", f"{SITE_URL}/p/instagram-thumbnail-download.html"),
+        ("Instagram Caption Line-Break Formatter", f"{SITE_URL}/p/instagram-caption-formatter.html"),
+        ("Instagram Bio & Font Styler", f"{SITE_URL}/p/instagram-bio-generator.html"),
+        ("Instagram Engagement Calculator", f"{SITE_URL}/p/instagram-engagement-calculator.html"),
+        ("Instagram Grid & Carousel Splitter", f"{SITE_URL}/p/instagram-grid-splitter.html"),
     ],
     "facebook": [
-        ("Facebook Video & Reel Downloader", f"{SITE_URL}/p/facebook-video-reel-downloader.html"),
-        ("Facebook Audio Downloader", f"{SITE_URL}/p/facebook-audio-downloader.html"),
-        ("Facebook Caption Copy", f"{SITE_URL}/p/facebook-caption-copy.html"),
+        ("Facebook Post & Text Formatter", f"{SITE_URL}/p/facebook-post-formatter.html"),
+        ("Facebook Engagement Calculator", f"{SITE_URL}/p/facebook-engagement-calculator.html"),
+        ("Facebook UTM Link Builder", f"{SITE_URL}/p/facebook-utm-builder.html"),
     ],
     "twitter": [
-        ("Twitter Video Downloader", f"{SITE_URL}/p/twitter-video-downloader.html"),
-        ("Twitter GIF Downloader", f"{SITE_URL}/p/twitter-gif-downloader.html"),
-        ("Twitter Viewer", f"{SITE_URL}/p/twitter-viewer.html"),
+        ("X / Twitter Thread Splitter", f"{SITE_URL}/p/twitter-thread-splitter.html"),
+        ("X / Twitter Character Counter", f"{SITE_URL}/p/twitter-character-counter.html"),
+        ("X / Twitter Engagement Calculator", f"{SITE_URL}/p/twitter-engagement-calculator.html"),
     ],
     "pinterest": [
-        ("Pinterest Video Downloader", f"{SITE_URL}/p/pinterest-video-downloader.html"),
-        ("Pinterest Image Downloader", f"{SITE_URL}/p/pinterest-image-downloader.html"),
-        ("Pinterest GIF Downloader", f"{SITE_URL}/p/pinterest-gif-downloader.html"),
+        ("Pinterest Pin SEO Checker", f"{SITE_URL}/p/pinterest-pin-title-formatter.html"),
+        ("Pinterest 2:3 Pin Image Resizer", f"{SITE_URL}/p/pinterest-aspect-ratio-resizer.html"),
     ],
     "snapchat": [
-        ("Snapchat Video Downloader", f"{SITE_URL}/p/snapchat-video-downloader.html"),
-        ("Snapchat DP Download", f"{SITE_URL}/p/snapchat-dp-download.html"),
+        ("Snapchat Spotlight Caption Counter", f"{SITE_URL}/p/snapchat-caption-counter.html"),
+        ("Snapchat 9:16 Safe Zone Previewer", f"{SITE_URL}/p/snapchat-safe-zone-preview.html"),
     ],
-    "douyin": [
-        ("Douyin Video Downloader", f"{SITE_URL}/p/douyin-video-downloader.html"),
-        ("Douyin Audio Downloader", f"{SITE_URL}/p/douyin-audio-downloader.html"),
+    "creator": [
+        ("Caption & Transcript Cleaner (SRT/VTT)", f"{SITE_URL}/p/caption-transcript-cleaner.html"),
+        ("UTM Link & QR Code Generator", f"{SITE_URL}/p/utm-qr-code-generator.html"),
+        ("Creator Image Resizer & Converter", f"{SITE_URL}/p/image-compressor-resizer.html"),
     ],
 }
 
