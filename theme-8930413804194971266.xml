@@ -83,8 +83,8 @@
   }
   </script>
   
-  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%23db2777'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M49.5 26.2A14.5 14.5 0 0 0 21.8 22a11 11 0 0 0-1.3 21.9H49a10 10 0 0 0 .5-17.7z'/%3E%3Cpath fill='%23ffffff' d='M32 41l-7-7h4.5v-8h5v8H39l-7 7z'/%3E%3C/svg%3E" rel='icon' type='image/svg+xml'/>
-  <link href='https://blogger.googleusercontent.com/img/a/AVvXsEjL5VAButeRu1YW7S-tqf4k91L2Zb5zP7ej6mRrxDLX896ZLvKTr677UggEsl7_IqEz4A2HC6lHfnpkzUurIZ64XMNJPqsxShJO0LVD_xrbfFVnbZrXblWUjThSBs7JWILeXdEMC6UGMhpCqgbeGk0L7EhWZhvvujz9xvMEW4NvWnjHW7k1QKYe76KeQsU' rel='apple-touch-icon'/>
+  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 48 L40 24' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M34 30 L40 24' stroke='%23fde047' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M44 13 L46 18 L51 20 L46 22 L44 27 L42 22 L37 20 L42 18 Z' fill='%23ffffff'/%3E%3Cpath d='M26 14 L27.5 17.5 L31 19 L27.5 20.5 L26 24 L24.5 20.5 L21 19 L24.5 17.5 Z' fill='%23ffffff' opacity='0.92'/%3E%3C/svg%3E" rel='icon' type='image/svg+xml'/>
+  <link href='https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/assets/logo-512.png' rel='apple-touch-icon'/>
 
   <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' rel='stylesheet'/>
   <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@700&amp;display=swap' rel='stylesheet'/>
@@ -1159,6 +1159,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             <a aria-label='Facebook' class='skt-social-round' href='https://www.facebook.com/socialkittoolscom/' rel='noopener noreferrer' target='_blank' style='color:#1877f2;'><i class='fa-brands fa-facebook-f'/></a>
             <a aria-label='X Twitter' class='skt-social-round' href='https://x.com/SocialKitTools' rel='noopener noreferrer' target='_blank' style='color:#0f172a;'><i class='fa-brands fa-x-twitter'/></a>
             <a aria-label='YouTube' class='skt-social-round' href='https://www.youtube.com/@SocialKitTools' rel='noopener noreferrer' target='_blank' style='color:#ff0000;'><i class='fa-brands fa-youtube'/></a>
+            <a aria-label='Telegram' class='skt-social-round' href='https://t.me/SocialKitTools' rel='noopener noreferrer' target='_blank' style='color:#229ED9;'><i class='fa-brands fa-telegram'/></a>
+            <a aria-label='WhatsApp Channel' class='skt-social-round' href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' target='_blank' style='color:#25D366;'><i class='fa-brands fa-whatsapp'/></a>
           </div>
           <div class='skt-drawer-trust'>
             <a href='https://www.socialkittools.com/p/sachin-gupta.html' onclick='closeMobileMenu()'>Editorial Team</a>
@@ -1846,6 +1848,25 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
   </b:section>
 
   <footer>
+  <b:section class='google-news-preferred-section' id='google-news-preferred-section' maxwidgets='1' name='Google News Preferred Source (Enable in Layout after approval)' showaddelement='yes'>
+    <b:widget id='HTML94' locked='false' title='Google News Preferred Source' type='HTML' version='2' visible='false'>
+      <b:widget-settings>
+        <b:widget-setting name='content'><![CDATA[<div style='max-width:1200px;margin:0 auto 24px auto;padding:14px 20px;border-radius:14px;border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;'>
+  <div style='display:flex;align-items:center;gap:12px;'>
+    <i class='fa-solid fa-newspaper' style='font-size:22px;color:#4285F4;'></i>
+    <div>
+      <div style='font-weight:700;color:var(--text-main);font-size:15px;'>Follow Social Kit Tools on Google News</div>
+      <div style='font-size:13px;color:var(--text-muted);'>Add us as a Preferred Source for daily Tech, AI &amp; Creator updates.</div>
+    </div>
+  </div>
+  <a href='https://news.google.com/publications/REPLACE_WITH_YOUR_PUBLICATION_ID' target='_blank' rel='noopener noreferrer' style='background:#4285F4;color:#ffffff;padding:9px 18px;border-radius:50px;font-weight:600;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;'><i class='fa-solid fa-star'></i> Follow on Google News</a>
+</div>]]></b:widget-setting>
+      </b:widget-settings>
+      <b:includable id='main'>
+        <data:content/>
+      </b:includable>
+    </b:widget>
+  </b:section>
   <b:section class='footer-main-section' id='footer-main-widget' maxwidgets='1' showaddelement='no'>
     <b:widget id='HTML91' locked='false' title='Footer Columns' type='HTML' version='2' visible='true'>
       <b:widget-settings>
@@ -1860,6 +1881,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <a aria-label='Facebook' href='https://www.facebook.com/socialkittoolscom/' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#1877f2;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-facebook-f'></i></a>
           <a aria-label='X Twitter' href='https://x.com/SocialKitTools' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#0f172a;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-x-twitter'></i></a>
           <a aria-label='YouTube' href='https://www.youtube.com/@SocialKitTools' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#ff0000;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-youtube'></i></a>
+          <a aria-label='Telegram' href='https://t.me/SocialKitTools' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#229ED9;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-telegram'></i></a>
+          <a aria-label='WhatsApp Channel' href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#25D366;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-whatsapp'></i></a>
         </div>
       </div>
       <div class='footer-col'>
