@@ -1023,6 +1023,19 @@
       "format": "feature breakdown",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T18:19:54.448812+00:00",
+      "title": "Lovable Adds Native iOS and Android App Building to AI Platform",
+      "category": "AI Tools",
+      "source_title": "Lovable now lets you vibe-code native iOS and Android apps",
+      "source_url": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/",
+      "fingerprint": "958af53d8238cad0",
+      "url": "https://www.socialkittools.com/2026/12/lovable-adds-native-ios-and-android-app.html",
+      "image": "auto_blogger/images/20261217-1818-lovable-adds-native-ios-and-android-app-building-to-ai-platf.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
