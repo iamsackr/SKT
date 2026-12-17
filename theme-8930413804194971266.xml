@@ -3730,7 +3730,11 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       }
 
       if (guideBox && toolMeta) {
-        guideBox.innerHTML = sktBuildRichToolGuide(slug, toolMeta);
+        if (slug === 'instagram-caption-copy' || slug === 'facebook-caption-copy') {
+          guideBox.innerHTML = '';
+        } else {
+          guideBox.innerHTML = sktBuildRichToolGuide(slug, toolMeta);
+        }
       }
     }
 
