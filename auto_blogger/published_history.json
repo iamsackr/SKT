@@ -1,3 +1,22 @@
 {
-  "posts": []
+  "posts": [
+    {
+      "published_at": "2026-12-17T20:50:48.446830+00:00",
+      "title": "Why 2027 AI Shopping Assistants Will Route Buyers Straight to YouTube",
+      "category": "AI Models",
+      "source_title": "In 2027, buyers are expected to ask AI for advice \u2014 and the AI models are expected to ask YouTube",
+      "source_url": "https://www.tubefilter.com/2026/12/17/precisify-insights-2027-predictions-ai-referral-youtube/",
+      "fingerprint": "38b4ab157d7bfe5b",
+      "url": "https://www.socialkittools.com/2026/12/why-2027-ai-shopping-assistants-will.html",
+      "image": "auto_blogger/images/20261217-2049-why-2027-ai-shopping-assistants-will-route-buyers-straight-t.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
+    }
+  ]
 }
