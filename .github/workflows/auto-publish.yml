@@ -98,7 +98,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A auto_blogger/images auto_blogger/published_history.json
+          git add -A
           if [ -f auto_blogger/pending_checkpoint.json ]; then
             git add auto_blogger/pending_checkpoint.json
           else
@@ -106,6 +106,6 @@ jobs:
           fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish trending article & Full HD image"
-            git pull --rebase origin main || true
-            git push
           fi
+          git pull --rebase origin main || true
+          git push || true
