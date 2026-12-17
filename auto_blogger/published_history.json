@@ -1010,6 +1010,19 @@
       "format": "q&a breakdown",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T17:50:36.986878+00:00",
+      "title": "Suno Launches Spin Feature to Remix AI Music Without Text Prompts",
+      "category": "AI Tools",
+      "source_title": "Suno\u2019s new Spin feature lets users remix AI music without writing prompts",
+      "source_url": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/",
+      "fingerprint": "092a2bb1aa74d150",
+      "url": "https://www.socialkittools.com/2026/12/suno-launches-spin-feature-to-remix-ai.html",
+      "image": "auto_blogger/images/20261217-1749-suno-launches-spin-feature-to-remix-ai-music-without-text-pr.jpg",
+      "format": "feature breakdown",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
