@@ -789,6 +789,19 @@
       "format": "q&a breakdown",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T07:52:59.452746+00:00",
+      "title": "Tech Giants Disrupt Russian AI-Powered Military Recruitment Scheme",
+      "category": "AI Models",
+      "source_title": "Russia lured foreigners to fight in Ukraine using Silicon Valley's AI tools",
+      "source_url": "https://arstechnica.com/ai/2026/12/russia-used-anthropic-openai-and-meta-tools-to-recruit-foreigners-for-putins-war/",
+      "fingerprint": "23a090e873e2e803",
+      "url": "https://www.socialkittools.com/2026/12/tech-giants-disrupt-russian-ai-powered.html",
+      "image": "auto_blogger/images/20261217-0752-tech-giants-disrupt-russian-ai-powered-military-recruitment.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
