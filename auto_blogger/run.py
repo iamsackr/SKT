@@ -336,41 +336,63 @@ def main() -> None:
     chosen_plan = None
     chosen_article = None
     recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
-    max_attempts = min(5, len(candidates))
 
-    for attempt in range(1, max_attempts + 1):
-        if not candidates:
+    # Build category fallback order: start with target_category, then rotate through others
+    category_order = [target_category] + [c for c in MENU_CATEGORIES if c != target_category]
+    attempts_per_category = 2
+    total_attempt = 0
+
+    for cat in category_order:
+        if chosen_article or not candidates:
             break
-        topic_plan = pick_best_discover_topic(
-            candidates,
-            target_category=target_category,
-            recent_titles=recent_titles,
-        )
-        print(f"[run] Attempt {attempt}/{max_attempts}: {topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})")
-
-        try:
-            article = write_humanized_article(topic_plan, recent_formats=recent_formats)
-        except TopicSkipped as exc:
-            print(f"[run] Skipping topic: {exc}")
-            candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
-            continue
-
-        verdict = evaluate_quality(article, published_titles=list(excluded_titles))
-        print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
-        for rw in range(1, 3):
-            if verdict["decision"] == "publish":
+        print(f"[run] Searching category: {cat}")
+        for cat_try in range(1, attempts_per_category + 1):
+            if not candidates:
                 break
-            print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
-            article = rewrite_to_pass_gate(article, verdict["reasons"])
+            total_attempt += 1
+            topic_plan = pick_best_discover_topic(
+                candidates,
+                target_category=cat,
+                recent_titles=recent_titles,
+            )
+            print(
+                f"[run] Attempt {total_attempt} ({cat} {cat_try}/{attempts_per_category}): "
+                f"{topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})"
+            )
+
+            try:
+                article = write_humanized_article(topic_plan, recent_formats=recent_formats)
+            except TopicSkipped as exc:
+                if "older than" in str(exc).lower() and float(topic_plan.get("max_source_age_hours") or 8.0) < 24.0:
+                    print(f"[run] Retrying {cat} topic with 24h freshness fallback...")
+                    topic_plan["max_source_age_hours"] = 24.0
+                    try:
+                        article = write_humanized_article(topic_plan, recent_formats=recent_formats)
+                    except TopicSkipped as retry_exc:
+                        print(f"[run] Skipping topic: {retry_exc}")
+                        candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                        continue
+                else:
+                    print(f"[run] Skipping topic: {exc}")
+                    candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                    continue
+
             verdict = evaluate_quality(article, published_titles=list(excluded_titles))
-            print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            for rw in range(1, 3):
+                if verdict["decision"] == "publish":
+                    break
+                print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
+                article = rewrite_to_pass_gate(article, verdict["reasons"])
+                verdict = evaluate_quality(article, published_titles=list(excluded_titles))
+                print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
 
-        if verdict["decision"] == "publish":
-            chosen_plan = topic_plan
-            chosen_article = article
-            break
+            if verdict["decision"] == "publish":
+                chosen_plan = topic_plan
+                chosen_article = article
+                break
 
-        candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+            candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
 
     if not chosen_article or not chosen_plan:
         raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")

@@ -434,17 +434,20 @@ def pick_best_discover_topic(
 
     direct_pool = [c for c in candidates if "news.google.com" not in c.url]
     if target_category:
-        # Keep category-matching candidates even if they come via Google News RSS,
-        # otherwise Social Media / Creator Tips Google News items get dropped.
-        cat_matches = [c for c in candidates if _category_match_score(c, target_category) > 0]
-        seen_fp = {c.fingerprint for c in cat_matches}
-        pool = cat_matches + [c for c in direct_pool if c.fingerprint not in seen_fp]
-        if len(pool) < 3:
-            pool = list(candidates)
+        direct_cat = [c for c in direct_pool if _category_match_score(c, target_category) > 0]
+        if len(direct_cat) >= 3:
+            # Prefer direct crawlable URLs for this category so source extraction succeeds
+            pool = direct_cat + [c for c in direct_pool if c not in direct_cat]
+        else:
+            cat_matches = [c for c in candidates if _category_match_score(c, target_category) > 0]
+            seen_fp = {c.fingerprint for c in cat_matches}
+            pool = cat_matches + [c for c in direct_pool if c.fingerprint not in seen_fp]
+            if len(pool) < 3:
+                pool = list(candidates)
         pool.sort(
             key=lambda c: (
-                _category_match_score(c, target_category) > 0,
                 0 if "news.google.com" in c.url else 1,
+                _category_match_score(c, target_category) > 0,
                 _category_match_score(c, target_category),
                 c.score,
             ),
