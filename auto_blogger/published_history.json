@@ -716,6 +716,18 @@
       "image": "auto_blogger/images/20261216-2351-microsoft-prepares-pc-to-phone-task-handoff-for-android.jpg",
       "format": "news report",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T00:20:14.518436+00:00",
+      "title": "Strava adds a conversational AI chat feature for workout data in beta",
+      "category": "AI Tools",
+      "source_title": "Strava\u2019s new chatbot will discuss your fitness data with you",
+      "source_url": "https://www.zdnet.com/health/ask-strava-beta-chat-data-insights/",
+      "fingerprint": "a0f60825cc796169",
+      "url": "https://www.socialkittools.com/2026/12/strava-adds-conversational-ai-chat.html",
+      "image": "auto_blogger/images/20261217-0019-strava-adds-a-conversational-ai-chat-feature-for-workout-dat.jpg",
+      "format": "key shifts brief",
+      "x_shared": true
     }
   ]
 }
