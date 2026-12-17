@@ -939,10 +939,10 @@
       <b:section class='hidden-ad-section' id='ad-settings-widget-section' maxwidgets='1' showaddelement='yes'>
         <b:widget id='HTML100' locked='false' title='Master Ad Switch (Turn OFF to Disable All Ads for AdSense)' type='HTML' version='2' visible='true'>
           <b:widget-settings>
-            <b:widget-setting name='content'>SHOW_ALL_ADS=YES
+            <b:widget-setting name='content'>SHOW_ALL_ADS=NO
 ENABLE_FAKE_BUTTONS=NO
-FIRST_CLICK_ADS=YES
-DIRECT_AD_LINK=https://asiafilm.org/4/68dc2f375e634ca4e0e1e65f888d3717
+FIRST_CLICK_ADS=NO
+DIRECT_AD_LINK=
 DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'><data:content/></b:includable>
@@ -968,7 +968,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     </script>
 
     <b:section class='hidden-ad-section' id='vignette-ad-widget' maxwidgets='1' showaddelement='yes'>
-      <b:widget id='HTML96' locked='false' title='Site-wide Ads (e.g. Vignette)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML96' locked='false' title='Site-wide Ads (e.g. Vignette)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script data-cfasync="false" src="https://bellnewyork.org/14/ddc61ae4267608936b2043ac96a1895c"></script>]]></b:widget-setting>
         </b:widget-settings>
@@ -1048,6 +1048,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle Instagram Tools' onclick='toggleAccordion(event, "ig-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='ig-tools-acc'>
+                   <a href='https://www.socialkittools.com/p/instagram-caption-copy.html' onclick='closeMobileMenu()'>Instagram Caption Copy</a>
                    <a href='https://www.socialkittools.com/p/instagram-caption-formatter.html' onclick='closeMobileMenu()'>Instagram Caption Line-Break Formatter</a>
                    <a href='https://www.socialkittools.com/p/instagram-bio-generator.html' onclick='closeMobileMenu()'>Instagram Bio &amp; Font Styler</a>
                    <a href='https://www.socialkittools.com/p/instagram-engagement-calculator.html' onclick='closeMobileMenu()'>Instagram Engagement Calculator</a>
@@ -1059,6 +1060,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle Facebook Tools' onclick='toggleAccordion(event, "fb-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='fb-tools-acc'>
+                   <a href='https://www.socialkittools.com/p/facebook-caption-copy.html' onclick='closeMobileMenu()'>Facebook Caption Copy</a>
                    <a href='https://www.socialkittools.com/p/facebook-post-formatter.html' onclick='closeMobileMenu()'>Facebook Post &amp; Text Formatter</a>
                    <a href='https://www.socialkittools.com/p/facebook-engagement-calculator.html' onclick='closeMobileMenu()'>Facebook Engagement Calculator</a>
                    <a href='https://www.socialkittools.com/p/facebook-utm-builder.html' onclick='closeMobileMenu()'>Facebook UTM Link Builder</a>
@@ -1201,28 +1203,28 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
   <div class='tools-page-ads-wrapper' id='tools-page-ads-wrap'>
     <p class='ad-slot-label' style='font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); text-align: center; margin: 0 0 6px 0; font-weight: 600;'>Advertisement</p>
     <b:section class='ad-slot-section' id='ad-slot-above-related-tools' maxwidgets='4' name='Ads Above Related Tools (4 Rows)' showaddelement='yes'>
-      <b:widget id='HTML101' locked='false' title='Above Related Tools - Ad Row 1 (4:1)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML101' locked='false' title='Above Related Tools - Ad Row 1 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/562052ccc80f38d1b9eae8e7e51bde17"></script>
 <div id="container-562052ccc80f38d1b9eae8e7e51bde17"></div>]]></b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
-      <b:widget id='HTML102' locked='false' title='Above Related Tools - Ad Row 2 (4:1)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML102' locked='false' title='Above Related Tools - Ad Row 2 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bicea.org/21/a36ad069dec14fdbea688afb95f71fdb"></script>
 <div id="container-a36ad069dec14fdbea688afb95f71fdb"></div>]]></b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
-      <b:widget id='HTML103' locked='false' title='Above Related Tools - Ad Row 3 (4:1)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML103' locked='false' title='Above Related Tools - Ad Row 3 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/22d21901dfcc7e04d083242d2c8eb73e"></script>
 <div id="container-22d21901dfcc7e04d083242d2c8eb73e"></div>]]></b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
-      <b:widget id='HTML104' locked='false' title='Above Related Tools - Ad Row 4 (4:1)' type='HTML' version='2' visible='true'>
+      <b:widget id='HTML104' locked='false' title='Above Related Tools - Ad Row 4 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
           <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/eb334bc971381120f4bae851e751fee4"></script>
 <div id="container-eb334bc971381120f4bae851e751fee4"></div>]]></b:widget-setting>
@@ -1242,14 +1244,14 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     <div class='result-ad-box' id='ad-gate-result-box'>
       <p class='ad-slot-label' style='font-size: 10px; text-transform: uppercase; letter-spacing: 1.5px; color: var(--text-muted); margin: 0 0 6px 0; font-weight: 600;'>Advertisement</p>
       <b:section class='ad-slot-section' id='ad-slot-above-results' maxwidgets='4' name='Ads Above Download/Copy Button (4 Rows)' showaddelement='yes'>
-        <b:widget id='HTML105' locked='false' title='Above Download Button - Ad Row 1 (4:1)' type='HTML' version='2' visible='true'>
+        <b:widget id='HTML105' locked='false' title='Above Download Button - Ad Row 1 (4:1)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bellnewyork.org/21/b1e64ce22db2a6eadbd615bf17d9bd08"></script>
 <div id="container-b1e64ce22db2a6eadbd615bf17d9bd08"></div>]]></b:widget-setting>
           </b:widget-settings>
           <b:includable id='main'><data:content/></b:includable>
         </b:widget>
-        <b:widget id='HTML106' locked='false' title='Above Download Button - Ad Row 2 (4:1)' type='HTML' version='2' visible='true'>
+        <b:widget id='HTML106' locked='false' title='Above Download Button - Ad Row 2 (4:1)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/52df2453eec80e32c48b6fb062a4c44c"></script>
 <div id="container-52df2453eec80e32c48b6fb062a4c44c"></div>]]></b:widget-setting>
@@ -1296,6 +1298,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       <h2 class='section-title'>Featured Creator Tools</h2>
       <p class='section-desc'>100% browser-based utilities to format posts, preview thumbnails, and plan content.</p>
       <div class='tools-grid'>
+        <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-caption-copy.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-closed-captioning' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Caption Copy</h3></a>
+        <a class='tool-card fb' href='https://www.socialkittools.com/p/facebook-caption-copy.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-closed-captioning' style='font-size: 28px; color:#1877f2;'/><h3 style='font-size: 1rem;'>Facebook Caption Copy</h3></a>
         <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-title-generator.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-youtube' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube Title &amp; Hook Analyzer</h3></a>
         <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-thumbnail-previewer.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-eye' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube Thumbnail Previewer</h3></a>
         <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-revenue-calculator.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-calculator' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube RPM &amp; AdSense Calculator</h3></a>
@@ -2064,8 +2068,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       instagram: {
         title: "Instagram Creator Tools",
         icon: "fa-brands fa-instagram",
-        desc: "Preserve clean caption line breaks, style 150-char bios, calculate engagement, and split images into 3x1/3x3 grids locally.",
+        desc: "Copy Instagram captions, preserve clean line breaks, style 150-char bios, calculate engagement, and split images into 3x1/3x3 grids.",
         tools: [
+          { url: 'instagram-caption-copy.html', title: 'Instagram Caption Copy', icon: 'fa-solid fa-closed-captioning', cls: 'ig', desc: 'Extract and copy captions and hashtags from any public Instagram post or Reel.' },
           { url: 'instagram-caption-formatter.html', title: 'Instagram Caption Line-Break Formatter', icon: 'fa-solid fa-closed-captioning', cls: 'ig', desc: 'Add clean invisible line breaks so Instagram never collapses your paragraphs.' },
           { url: 'instagram-bio-generator.html', title: 'Instagram Bio & Font Styler', icon: 'fa-solid fa-user-pen', cls: 'ig', desc: 'Format 150-character bios with clean Unicode styles and CTA templates.' },
           { url: 'instagram-engagement-calculator.html', title: 'Instagram Engagement Calculator', icon: 'fa-solid fa-chart-pie', cls: 'ig', desc: 'Measure post and Reel engagement rate by followers or reach.' },
@@ -2075,8 +2080,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       facebook: {
         title: "Facebook Creator Tools",
         icon: "fa-brands fa-facebook",
-        desc: "Format Facebook posts with bold/italic text, calculate Page engagement, and build campaign UTM tracking links.",
+        desc: "Copy Facebook captions, format posts with bold/italic text, calculate Page engagement, and build campaign UTM tracking links.",
         tools: [
+          { url: 'facebook-caption-copy.html', title: 'Facebook Caption Copy', icon: 'fa-solid fa-closed-captioning', cls: 'fb', desc: 'Extract and copy full text, descriptions, and hashtags from public Facebook posts and Reels.' },
           { url: 'facebook-post-formatter.html', title: 'Facebook Post & Text Formatter', icon: 'fa-solid fa-bold', cls: 'fb', desc: 'Apply clean Unicode bold/italic formatting and check See More truncation.' },
           { url: 'facebook-engagement-calculator.html', title: 'Facebook Engagement Calculator', icon: 'fa-solid fa-chart-bar', cls: 'fb', desc: 'Calculate Page post engagement rate and link click-through rate.' },
           { url: 'facebook-utm-builder.html', title: 'Facebook UTM Link Builder', icon: 'fa-solid fa-link', cls: 'fb', desc: 'Generate clean UTM tracking links for Facebook posts and ads.' }
@@ -3262,7 +3268,49 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
 
       let ui = '';
 
-      if (slug === 'youtube-title-generator') {
+      if (slug === 'instagram-caption-copy' || slug === 'facebook-caption-copy') {
+        const isIg = slug === 'instagram-caption-copy';
+        const netName = isIg ? 'Instagram' : 'Facebook';
+        const apiBase = 'https://social-kit-tools-8dlu.onrender.com';
+        ui = `<div style="${cardStyle}">
+          <label style="font-weight:600;">Paste a public ${netName} post or Reel URL:</label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <input id="cap-url-in" type="url" placeholder="https://www.${isIg ? 'instagram.com/reel/...' : 'facebook.com/...'}" style="${inputStyle}flex:1;min-width:220px;" />
+            <button type="button" id="cap-url-run" style="${btnStyle}"><i class="fa-solid fa-closed-captioning"></i> Extract Caption</button>
+          </div>
+          <div id="cap-url-status" style="display:none;color:var(--text-muted);font-size:14px;"><i class="fa-solid fa-circle-notch fa-spin"></i> Extracting ${netName} caption, please wait...</div>
+          <textarea id="cap-url-out" rows="6" readonly style="${inputStyle}display:none;"></textarea>
+          <button type="button" id="cap-url-copy" style="${btnStyle}display:none;"><i class="fa-solid fa-copy"></i> Copy Caption</button>
+        </div>`;
+        ws.innerHTML = ui;
+        document.getElementById('cap-url-run').onclick = async () => {
+          const raw = (document.getElementById('cap-url-in').value || '').trim();
+          const st = document.getElementById('cap-url-status');
+          const out = document.getElementById('cap-url-out');
+          const cp = document.getElementById('cap-url-copy');
+          if (!raw) return;
+          const low = raw.toLowerCase();
+          const okDomain = isIg ? (low.includes('instagram.com') || low.includes('instagr.am')) : (low.includes('facebook.com') || low.includes('fb.watch') || low.includes('fb.com'));
+          if (!okDomain) { alert(`Please paste a valid ${netName} URL.`); return; }
+          st.style.display = 'block'; out.style.display = 'none'; cp.style.display = 'none';
+          try {
+            const r = await fetch(`${apiBase}/extract?url=${encodeURIComponent(raw)}&type=text`);
+            const data = await r.json();
+            st.style.display = 'none';
+            const txt = (data && (data.caption || data.text || data.title)) || '';
+            if (data && data.status === 'success' && txt) {
+              out.value = txt; out.style.display = 'block';
+              cp.style.display = 'inline-flex';
+              cp.onclick = () => sktCopyText(txt, cp);
+            } else {
+              alert('Could not extract caption. Ensure the post is public and try again.');
+            }
+          } catch (e) {
+            st.style.display = 'none';
+            alert('Failed to reach extraction service. Please try again in a moment.');
+          }
+        };
+      } else if (slug === 'youtube-title-generator') {
         ui = `<div style="${cardStyle}">
           <label style="font-weight:600;">Enter your video topic or draft YouTube title:</label>
           <input id="yt-title-in" type="text" placeholder="e.g. How to edit YouTube Shorts faster in 2026" style="${inputStyle}" />
@@ -3665,8 +3713,108 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       }
 
       if (guideBox && toolMeta) {
-        guideBox.innerHTML = `<div class="container" style="margin-top: 25px;"><div class="seo-content" style="border-radius:16px;background:var(--bg-card);border:1px solid var(--border);padding:25px;"><h2>About ${toolMeta.title}</h2><p>${toolMeta.desc} This utility runs 100% locally in your web browser without sending your text or local images to any external server.</p></div></div>`;
+        guideBox.innerHTML = sktBuildRichToolGuide(slug, toolMeta);
       }
+    }
+
+    function sktStepSvg(stepNum, label, iconClass) {
+      return `<div style="width:100%;aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,rgba(109,40,217,0.10),rgba(236,72,153,0.10));border:1px solid var(--border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;margin-bottom:12px;">
+        <div style="width:42px;height:42px;border-radius:12px;background:linear-gradient(135deg,#6d28d9,#ec4899);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px;"><i class="${iconClass}"></i></div>
+        <span style="font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;color:var(--primary);">Step ${stepNum} — ${label}</span>
+      </div>`;
+    }
+
+    function sktBuildRichToolGuide(slug, toolMeta) {
+      const cdnBase = 'https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/step-images';
+      const isCaptionCopy = slug === 'instagram-caption-copy' || slug === 'facebook-caption-copy';
+      const isImageTool = slug.includes('preview') || slug.includes('splitter') || slug.includes('resizer');
+      const isCalcTool = slug.includes('calculator');
+
+      let steps = [];
+      if (slug === 'instagram-caption-copy') {
+        steps = [
+          { img: `${cdnBase}/step_instagram_copy_link.jpg`, title: 'Copy Instagram Link', text: 'Open the public Instagram post or Reel, tap the share/menu icon, and copy its link.' },
+          { img: `${cdnBase}/step_paste_link.jpg`, title: 'Paste Post URL', text: 'Paste the copied Instagram URL into the input box above.' },
+          { svg: sktStepSvg(3, 'Extract Text', 'fa-solid fa-closed-captioning'), title: 'Click Extract Caption', text: 'Click Extract Caption to retrieve the post caption and hashtags cleanly.' },
+          { img: `${cdnBase}/step_copy_text.jpg`, title: 'Copy & Reuse', text: 'Click Copy Caption to copy the full formatted text and hashtags to your clipboard.' }
+        ];
+      } else if (slug === 'facebook-caption-copy') {
+        steps = [
+          { img: `${cdnBase}/step_facebook_copy_link.jpg`, title: 'Copy Facebook Link', text: 'Open the public Facebook post or Reel and copy its share URL.' },
+          { img: `${cdnBase}/step_paste_link.jpg`, title: 'Paste Post URL', text: 'Paste the Facebook link into the input field above.' },
+          { svg: sktStepSvg(3, 'Extract Text', 'fa-solid fa-closed-captioning'), title: 'Click Extract Caption', text: 'Click Extract Caption to load the post description and hashtags.' },
+          { img: `${cdnBase}/step_copy_text.jpg`, title: 'Copy & Reuse', text: 'Click Copy Caption to copy the extracted text in one click.' }
+        ];
+      } else if (isImageTool) {
+        steps = [
+          { svg: sktStepSvg(1, 'Select File', 'fa-regular fa-image'), title: 'Choose Local Image', text: 'Click Choose File and select an image from your phone or computer. It never leaves your device.' },
+          { svg: sktStepSvg(2, 'Configure View', 'fa-solid fa-sliders'), title: 'Adjust Options', text: 'Enter your preview title, grid layout (3x1/3x3), or target width and format.' },
+          { svg: sktStepSvg(3, 'Preview Locally', 'fa-solid fa-eye'), title: 'Inspect Result', text: 'Review how your thumbnail, safe zones, or cropped tiles look immediately in the browser.' },
+          { svg: sktStepSvg(4, 'Save Output', 'fa-solid fa-download'), title: 'Download Clean File', text: 'Save the processed PNG/JPG/WebP tiles or resized image directly to your device.' }
+        ];
+      } else if (isCalcTool) {
+        steps = [
+          { svg: sktStepSvg(1, 'Gather Metrics', 'fa-solid fa-chart-line'), title: 'Check Your Analytics', text: 'Grab your recent views, followers, likes, comments, or estimated RPM from your creator dashboard.' },
+          { svg: sktStepSvg(2, 'Enter Numbers', 'fa-solid fa-keyboard'), title: 'Input Your Figures', text: 'Type your numbers into the calculator fields above.' },
+          { svg: sktStepSvg(3, 'Calculate', 'fa-solid fa-calculator'), title: 'Run Instant Estimate', text: 'Click Calculate to compute exact percentages or daily/monthly/yearly projections.' },
+          { svg: sktStepSvg(4, 'Compare & Plan', 'fa-solid fa-bullseye'), title: 'Benchmark Performance', text: 'Test different RPM or engagement scenarios to plan sponsorships and content goals.' }
+        ];
+      } else {
+        steps = [
+          { svg: sktStepSvg(1, 'Draft Content', 'fa-solid fa-pen-to-square'), title: 'Prepare Your Text', text: 'Write or paste your draft title, caption, tags, or transcript into the input area.' },
+          { svg: sktStepSvg(2, 'Apply Rules', 'fa-solid fa-wand-magic-sparkles'), title: 'Click Process', text: 'Click the action button to format line breaks, split threads, strip timestamps, or score length.' },
+          { svg: sktStepSvg(3, 'Check Limits', 'fa-solid fa-ruler-horizontal'), title: 'Verify Platform Limits', text: 'Review character counts, truncation warnings, and hashtag counts before publishing.' },
+          { svg: sktStepSvg(4, 'Copy & Publish', 'fa-solid fa-copy'), title: 'Copy Clean Output', text: 'Use the one-click Copy button and paste directly into your social media composer.' }
+        ];
+      }
+
+      const stepCardsHtml = steps.map((st, idx) => {
+        const media = st.img
+          ? `<img src="${st.img}" alt="${st.title}" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--border);margin-bottom:12px;display:block;"/>`
+          : st.svg;
+        return `<div class="step-card" style="text-align:left;">${media}<div class="step-icon" style="margin:0 0 10px 0;">${idx + 1}</div><h4 style="margin-bottom:6px;">${st.title}</h4><p style="margin:0;font-size:0.9rem;color:var(--text-muted);line-height:1.55;">${st.text}</p></div>`;
+      }).join('');
+
+      const privacyNote = isCaptionCopy
+        ? `Only submit public post URLs you have permission to reference or repurpose. No extracted text is stored or logged on our servers.`
+        : `This utility executes <strong>100% client-side inside your web browser</strong>. Your drafts, numbers, and local image files never leave your device and are never uploaded to any external server.`;
+
+      const faqs = [
+        { q: `What does ${toolMeta.title} do?`, a: `${toolMeta.desc} It is built to help creators save time, avoid formatting mistakes, and publish cleaner content across social platforms.` },
+        { q: `Is ${toolMeta.title} free to use?`, a: `Yes, ${toolMeta.title} is 100% free with unlimited usage and no account or sign-up required.` },
+        { q: isCaptionCopy ? `Does this tool store the captions I extract?` : `Are my files or text uploaded to a server?`, a: isCaptionCopy ? `No. Caption extraction happens in real time and we do not store or archive any extracted text.` : `No. Everything runs locally in your browser memory using JavaScript and HTML5 Canvas, so your files and text stay completely private.` },
+        { q: `Does ${toolMeta.title} work on mobile phones?`, a: `Yes. The tool interface is fully responsive and works smoothly on Android, iPhone, tablets, and desktop browsers.` },
+        { q: `Who is this tool designed for?`, a: `Content creators, YouTubers, social media managers, marketers, and anyone preparing posts, thumbnails, or campaign links.` }
+      ];
+
+      const faqHtml = faqs.map(f => `<details class="faq-item"><summary class="faq-summary">${f.q} <i class="fa-solid fa-chevron-down"></i></summary><div class="faq-content">${f.a}</div></details>`).join('');
+
+      return `
+      <div class="container" style="margin-top: 30px;">
+        <div class="seo-content" style="border-radius:16px;background:var(--bg-card);border:1px solid var(--border);padding:28px;">
+          <h2 style="color:var(--text-main);margin-top:0;">About ${toolMeta.title}</h2>
+          <p style="line-height:1.75;color:var(--text-main);">${toolMeta.desc} Whether you publish daily short-form clips, long-form videos, or multi-platform campaigns, consistent formatting and accurate previews directly improve click-through rates and readability.</p>
+          <p style="line-height:1.75;color:var(--text-muted);">${privacyNote}</p>
+
+          <h2 style="color:var(--text-main);margin-top:34px;border-bottom:2px solid var(--border);padding-bottom:10px;">How to Use ${toolMeta.title} (Step-by-Step)</h2>
+          <div class="how-to-grid" style="margin-top:20px;margin-bottom:34px;">
+            ${stepCardsHtml}
+          </div>
+
+          <h2 style="color:var(--text-main);margin-top:28px;border-bottom:2px solid var(--border);padding-bottom:10px;">Key Highlights</h2>
+          <ul style="color:var(--text-main);line-height:1.85;padding-left:20px;margin-bottom:30px;">
+            <li><strong>Zero Registration:</strong> Open the page and start using the utility immediately.</li>
+            <li><strong>Creator-Focused Output:</strong> Tuned for real platform limits, truncation points, and aspect ratios.</li>
+            <li><strong>Privacy-First Design:</strong> ${isCaptionCopy ? 'Real-time processing with zero history tracking.' : '100% browser-based execution with zero server uploads.'}</li>
+            <li><strong>Cross-Device Ready:</strong> Works on Chrome, Safari, Edge, and Firefox on mobile and desktop.</li>
+          </ul>
+
+          <h2 style="color:var(--text-main);margin-top:28px;border-bottom:2px solid var(--border);padding-bottom:10px;">Frequently Asked Questions</h2>
+          <div class="faq-accordion" style="margin-top:16px;">
+            ${faqHtml}
+          </div>
+        </div>
+      </div>`;
     }
     //]]>
   </script>

@@ -112,12 +112,14 @@ SOCIAL_KIT_TOOLS = {
         ("TikTok 9:16 Safe Zone Previewer", f"{SITE_URL}/p/tiktok-safe-zone-preview.html"),
     ],
     "instagram": [
+        ("Instagram Caption Copy", f"{SITE_URL}/p/instagram-caption-copy.html"),
         ("Instagram Caption Line-Break Formatter", f"{SITE_URL}/p/instagram-caption-formatter.html"),
         ("Instagram Bio & Font Styler", f"{SITE_URL}/p/instagram-bio-generator.html"),
         ("Instagram Engagement Calculator", f"{SITE_URL}/p/instagram-engagement-calculator.html"),
         ("Instagram Grid & Carousel Splitter", f"{SITE_URL}/p/instagram-grid-splitter.html"),
     ],
     "facebook": [
+        ("Facebook Caption Copy", f"{SITE_URL}/p/facebook-caption-copy.html"),
         ("Facebook Post & Text Formatter", f"{SITE_URL}/p/facebook-post-formatter.html"),
         ("Facebook Engagement Calculator", f"{SITE_URL}/p/facebook-engagement-calculator.html"),
         ("Facebook UTM Link Builder", f"{SITE_URL}/p/facebook-utm-builder.html"),
