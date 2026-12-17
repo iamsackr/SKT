@@ -919,6 +919,19 @@
       "format": "news report",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T14:24:57.459856+00:00",
+      "title": "Govee Security Flaw Could Have Exposed 37 Million Smart Devices",
+      "category": "Latest Tech",
+      "source_title": "\u2018Accidental hacker\u2019 took over Govee devices, could have controlled 37M of them",
+      "source_url": "https://9to5mac.com/2026/12/17/accidental-hacker-took-over-govee-devices-could-have-controlled-37m-of-them/",
+      "fingerprint": "c65109f26cd6d5a8",
+      "url": "https://www.socialkittools.com/2026/12/govee-security-flaw-could-have-exposed.html",
+      "image": "auto_blogger/images/20261217-1424-govee-security-flaw-could-have-exposed-37-million-smart-devi.jpg",
+      "format": "q&a breakdown",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
