@@ -1049,6 +1049,19 @@
       "format": "q&a breakdown",
       "summary_label": "",
       "x_shared": true
+    },
+    {
+      "published_at": "2026-12-17T19:21:39.718536+00:00",
+      "title": "Mistral Releases Nano and Flash 5 to Compete on Efficiency",
+      "category": "AI Models",
+      "source_title": "Mistral takes aim at China\u2019s open AI dominance with two new models",
+      "source_url": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/",
+      "fingerprint": "917a4d6e59be72aa",
+      "url": "https://www.socialkittools.com/2026/12/mistral-releases-nano-and-flash-5-to.html",
+      "image": "auto_blogger/images/20261217-1920-mistral-releases-nano-and-flash-5-to-compete-on-efficiency.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true
     }
   ]
 }
