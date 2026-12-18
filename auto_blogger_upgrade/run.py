@@ -421,9 +421,12 @@ def main() -> None:
             )
             plan_category = topic_plan.get("category") or cat
             if plan_category != cat:
-                print(f"[run] Skipping off-category topic: plan is {plan_category}, target is {cat}.")
-                candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
-                continue
+                # Never throw away the best story over the mix target. The
+                # picker already hard-filters to the target category when
+                # enough matching stories exist; a mismatch here means it
+                # did not, so publish under the story's true category and
+                # let the deficit calculation rebalance on later runs.
+                print(f"[run] Accepting best available story under its true category {plan_category} (target was {cat}).")
 
             try:
                 article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)

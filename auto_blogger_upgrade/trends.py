@@ -400,8 +400,11 @@ def _category_match_score(c: TrendCandidate, category: str) -> int:
     kws = _CATEGORY_KEYWORDS.get(category, [])
     if not kws:
         return 0
-    blob = f"{c.title} {c.summary} {c.source} {c.url}".lower()
-    return sum(1 for kw in kws if kw in blob)
+    title = c.title.lower()
+    rest = f"{c.summary} {c.source} {c.url}".lower()
+    # Title matches count triple: a passing mention in the summary should
+    # not make an AI story count as Social Media or Latest Tech.
+    return sum(3 for kw in kws if kw in title) + sum(1 for kw in kws if kw in rest)
 
 
 def pick_best_discover_topic(
@@ -415,7 +418,17 @@ def pick_best_discover_topic(
 
     direct_pool = [c for c in candidates if "news.google.com" not in c.url]
     pool = direct_pool if len(direct_pool) >= 3 else list(candidates)
+    category_fallback = False
     if target_category:
+        # Hard filter: when enough stories genuinely fit the target
+        # category, the editor may only choose among those. Sorting alone
+        # let it keep picking the best overall story from another category,
+        # and the caller then threw that best article away.
+        matches = [c for c in pool if _category_match_score(c, target_category) >= 3]
+        if len(matches) >= 3:
+            pool = matches
+        else:
+            category_fallback = True
         pool.sort(
             key=lambda c: (
                 _category_match_score(c, target_category) > 0,
@@ -435,13 +448,19 @@ def pick_best_discover_topic(
     )
 
     categories_list = ", ".join(f'"{c}"' for c in MENU_CATEGORIES)
-    cat_hint = (
-        f'\nMANDATORY CATEGORY ROTATION: Prefer a story that genuinely fits "{target_category}". '
-        f'NEVER force a non-social-media story into "Social Media" or "Creator Tips", and NEVER put non-tech stories into "Latest Tech". '
-        f'If none of the top items truly fit "{target_category}", pick the best story and assign its TRUE category from {categories_list}.\n'
-        if target_category
-        else ""
-    )
+    if target_category and not category_fallback:
+        cat_hint = (
+            f'\nMANDATORY CATEGORY: Every story below was pre-filtered to fit "{target_category}". '
+            f'Pick the best one and set "category" to exactly "{target_category}".\n'
+        )
+    elif target_category:
+        cat_hint = (
+            f'\nCATEGORY NOTE: Too few stories genuinely fit "{target_category}" right now. '
+            f'Pick the single best story overall and assign its TRUE category from {categories_list}. '
+            f'NEVER force a story into a category it does not belong to.\n'
+        )
+    else:
+        cat_hint = ""
     recent_block = ""
     if recent_titles:
         recent_lines = "\n".join(f"- {t}" for t in recent_titles[-25:] if t)
@@ -481,6 +500,9 @@ Return valid JSON only with these exact keys:
     choice["source_title"] = picked.title
     choice["source_url"] = picked.url
     choice["fingerprint"] = picked.fingerprint
+    choice["category_fallback"] = category_fallback
+    if target_category and not category_fallback:
+        choice["category"] = target_category
 
     # Guard against mismatched category labels
     chosen_cat = (choice.get("category") or "").strip()
