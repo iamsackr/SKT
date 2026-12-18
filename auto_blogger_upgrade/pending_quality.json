@@ -46,9 +46,56 @@
       "editorial_review_required": true
     },
     "reasons": [
-      "judge failed: All LLM providers failed. Gemini: None. Check GROQ_API_KEY / NVIDIA_API_KEY / OPENROUTER_API_KEY in GitHub Secrets."
+      "padded beyond thin source: 632 words from a 256-word source",
+      "unsupported claims: ['The specific timeline breakdown (Early 2025, Spring 2025, Mid-2025, Late 2025, Early 2026) is not supported by the reference, which only mentions 2025 generally.', \"The claim that the lawsuit was filed on 'Wednesday, 2026-12-??' is not supported; the reference says it was filed on Wednesday, but does not specify the date or year as 2026.\", \"The claim that the second runaway incident occurred in 'Early 2026' is not in the reference.\"]",
+      "usefulness score 6",
+      "originality score 5",
+      "repetition score 4",
+      "generic heading: ['What Should Parents and Schools Do?', 'Consequences and Who Gains or Loses?']",
+      "judge says it reads like a template"
+    ],
+    "attempts": 1,
+    "saved_at": "2026-12-18T22:03:23.037861+00:00",
+    "next_retry_at": "2026-12-19T00:44:17.156278+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 6,
+      "topic": "X AI's Grok experiences outage, users report service disruption",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "A sudden Grok outage is affecting thousands of users right now\u2014read the latest on the cause, real\u2011time status, and when the service might be restored, so you can plan your AI workflows.",
+      "primary_keyword": "Grok outage",
+      "secondary_keywords": [
+        "X AI Grok down",
+        "Grok status",
+        "AI bot outage",
+        "X AI service disruption"
+      ],
+      "labels": [
+        "AI Tools",
+        "AI Bot Outage",
+        "X AI"
+      ],
+      "key_facts": [
+        "Down Detector logged a Grok service disruption on Friday afternoon.",
+        "Multiple users reported being unable to access the X AI bot.",
+        "The outage coincides with increased traffic after the latest Gemini model release."
+      ],
+      "source_title": "Is Grok down? Users report outage with X AI bot",
+      "source_url": "https://mashable.com/tech/is-grok-down-december-2026",
+      "fingerprint": "80ab2ceaae8b4de6",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "X AI's Grok experiences outage, users report service disruption",
+      "html_body": "",
+      "plan_only": true
+    },
+    "reasons": [
+      "judge failed: providers exhausted before drafting: All LLM providers failed. Gemini: Model gemini-3.5-flash returned 429. Check GROQ_API_KEY / NVIDIA_API_KEY / OPENROUTER_API_KEY in GitHub Secrets."
     ],
     "attempts": 0,
-    "saved_at": "2026-12-18T22:03:23.037861+00:00"
+    "saved_at": "2026-12-18T22:46:43.369769+00:00"
   }
 ]
