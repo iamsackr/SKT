@@ -28,14 +28,12 @@ jobs:
     steps:
       - name: Checkout repository
         id: checkout
-        uses: actions/setup-python@v7
+        uses: actions/checkout@v7
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: "3.11"
-          cache: pip
-          cache-dependency-path: auto_blogger_upgrade/requirements.txt
 
       - name: Install auto_blogger_upgrade dependencies
         run: pip install -r auto_blogger_upgrade/requirements.txt
