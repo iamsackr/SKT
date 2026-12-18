@@ -1,4 +1,8 @@
-"""Shared Google Gemini REST API helper with automatic model fallback."""
+"""Shared text generation helper.
+
+Order: Gemini first, then 【entity-NVIDIA¦canonical_name=NVIDIA】 NIM, Groq, and OpenRouter fallback.
+All other modules keep calling generate_text() exactly as before.
+"""
 
 import json
 import os
@@ -8,20 +12,30 @@ import requests
 
 from .config import GEMINI_TEXT_FALLBACKS, GEMINI_TEXT_MODEL
 
+try:
+    from .config import GROQ_TEXT_MODELS, NVIDIA_TEXT_MODELS, OPENROUTER_TEXT_MODELS
+except ImportError:
+    NVIDIA_TEXT_MODELS = ["meta/llama-3.3-70b-instruct", "deepseek-ai/deepseek-v4-flash"]
+    GROQ_TEXT_MODELS = ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.8-27b"]
+    OPENROUTER_TEXT_MODELS = ["openrouter/free"]
+
+try:
+    from .config import SITE_URL
+except ImportError:
+    SITE_URL = "https://www.socialkittools.com"
+
 _BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 _DISCOVERED_MODEL: str | None = None
 _DISCOVERED_MODELS_CACHE: list[str] | None = None
-
 
 def get_api_key() -> str:
     key = (os.environ.get("GEMINI_API_KEY") or "").strip()
     if not key:
         raise RuntimeError(
             "GEMINI_API_KEY environment variable is not set. "
-            "Add it to GitHub Secrets or your local environment."
+            "Add it to 【entity-GitHub¦canonical_name=GitHub】 Secrets or your local environment."
         )
     return key
-
 
 def _discover_text_models(api_key: str) -> list[str]:
     """Query ListModels once per run to find all available generateContent Gemini models."""
@@ -55,8 +69,7 @@ def _discover_text_models(api_key: str) -> list[str]:
     except Exception:
         return []
 
-
-def generate_text(
+def _generate_with_gemini(
     prompt: str,
     *,
     system_instruction: str = "",
@@ -138,6 +151,175 @@ def generate_text(
 
     raise RuntimeError(f"Gemini text generation failed: {last_err}")
 
+def _clean_fallback_text(text: str) -> str:
+    """Remove one outer markdown fence if a fallback model adds it."""
+    cleaned = (text or "").strip()
+    fence = re.fullmatch(r"```(?:html|json|text)?\s*([\s\S]*?)```", cleaned, flags=re.I)
+    if fence:
+        return fence.group(1).strip()
+    return cleaned
+
+def _generate_openai_compatible(
+    *,
+    provider_name: str,
+    env_name: str,
+    base_url: str,
+    models: list[str],
+    prompt: str,
+    system_instruction: str,
+    temperature: float,
+    response_mime_type: str,
+    max_tokens: int,
+    extra_headers: dict | None = None,
+) -> str:
+    """Call one OpenAI-compatible provider: NVIDIA, Groq, or OpenRouter."""
+    api_key = (os.environ.get(env_name) or "").strip()
+    if not api_key:
+        raise RuntimeError(f"{env_name} is not set, skipping {provider_name}")
+
+    system_text = system_instruction.strip()
+    if response_mime_type == "application/json":
+        json_rule = "Return only valid JSON. No markdown fence, no explanation before or after the JSON."
+        system_text = f"{system_text}\n{json_rule}".strip()
+
+    messages = []
+    if system_text:
+        messages.append({"role": "system", "content": system_text})
+    messages.append({"role": "user", "content": prompt})
+
+    headers = {
+        "Authorization": f"Bearer {api_key}",
+        "Content-Type": "application/json",
+    }
+    if extra_headers:
+        headers.update(extra_headers)
+
+    errors = []
+    for model in models:
+        for attempt in range(1, 3):
+            try:
+                print(f"[{provider_name}] Trying model {model}...")
+                resp = requests.post(
+                    f"{base_url}/chat/completions",
+                    headers=headers,
+                    json={
+                        "model": model,
+                        "messages": messages,
+                        "temperature": temperature,
+                        "max_tokens": max_tokens,
+                    },
+                    timeout=(15, 180),
+                )
+                if resp.status_code == 200:
+                    data = resp.json()
+                    if data.get("error"):
+                        errors.append(f"{model}: {str(data['error'])[:200]}")
+                        print(f"[{provider_name}] Model {model} returned error: {str(data['error'])[:200]}")
+                        break
+                    choices = data.get("choices") or []
+                    message = (choices[0].get("message") or {}) if choices else {}
+                    content = message.get("content") or ""
+                    if isinstance(content, list):
+                        content = "".join(
+                            part.get("text", "") if isinstance(part, dict) else str(part)
+                            for part in content
+                        )
+                    text = _clean_fallback_text(content)
+                    if text:
+                        print(f"[{provider_name}] Success with model {model}")
+                        return text
+                    errors.append(f"{model}: empty response")
+                    print(f"[{provider_name}] Model {model} returned empty text, trying next...")
+                    break
+
+                print(f"[{provider_name}] Model {model} returned {resp.status_code}: {resp.text[:200]}")
+                errors.append(f"{model}: HTTP {resp.status_code}")
+                if resp.status_code in (401, 403):
+                    raise RuntimeError(
+                        f"{provider_name} key rejected with HTTP {resp.status_code}. "
+                        f"Check {env_name} secret value."
+                    )
+                if resp.status_code in (500, 502, 503, 504) and attempt == 1:
+                    time.sleep(3)
+                    continue
+                break
+            except requests.RequestException as exc:
+                errors.append(f"{model}: {exc}")
+                print(f"[{provider_name}] Model {model} request failed: {exc}")
+                if attempt == 1:
+                    time.sleep(3)
+                    continue
+                break
+
+    raise RuntimeError(f"{provider_name} failed: {'; '.join(errors)}")
+
+def generate_text(
+    prompt: str,
+    *,
+    system_instruction: str = "",
+    temperature: float = 0.8,
+    response_mime_type: str = "text/plain",
+    model: str = GEMINI_TEXT_MODEL,
+    max_retries: int = 2,
+) -> str:
+    """Generate text: Gemini first, then NVIDIA, Groq, OpenRouter fallback."""
+    errors = []
+
+    try:
+        return _generate_with_gemini(
+            prompt,
+            system_instruction=system_instruction,
+            temperature=temperature,
+            response_mime_type=response_mime_type,
+            model=model,
+            max_retries=max_retries,
+        )
+    except Exception as exc:
+        print(f"[fallback] Gemini failed, trying NVIDIA / Groq / OpenRouter: {exc}")
+        errors.append(f"gemini: {exc}")
+
+    providers = [
+        {
+            "provider_name": "nvidia",
+            "env_name": "NVIDIA_API_KEY",
+            "base_url": "https://integrate.api.nvidia.com/v1",
+            "models": NVIDIA_TEXT_MODELS,
+            "max_tokens": 8192,
+        },
+        {
+            "provider_name": "groq",
+            "env_name": "GROQ_API_KEY",
+            "base_url": "https://api.groq.com/openai/v1",
+            "models": GROQ_TEXT_MODELS,
+            "max_tokens": 4096,
+        },
+        {
+            "provider_name": "openrouter",
+            "env_name": "OPENROUTER_API_KEY",
+            "base_url": "https://openrouter.ai/api/v1",
+            "models": OPENROUTER_TEXT_MODELS,
+            "max_tokens": 8192,
+            "extra_headers": {
+                "HTTP-Referer": SITE_URL,
+                "X-Title": "Social Kit Tools Auto Blogger",
+            },
+        },
+    ]
+
+    for provider in providers:
+        try:
+            return _generate_openai_compatible(
+                prompt=prompt,
+                system_instruction=system_instruction,
+                temperature=temperature,
+                response_mime_type=response_mime_type,
+                **provider,
+            )
+        except Exception as exc:
+            print(f"[fallback] {provider['provider_name']} failed: {exc}")
+            errors.append(str(exc))
+
+    raise RuntimeError("All text providers failed: " + " | ".join(errors))
 
 def extract_json(raw_text: str) -> dict:
     """Parse JSON from model output, stripping optional markdown fences."""

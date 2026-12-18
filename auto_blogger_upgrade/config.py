@@ -1,19 +1,33 @@
-"""Configuration, niche feeds, internal tool URLs, and anti-AI-cliché rules."""
+"""Configuration, niche feeds, internal tool URLs, and anti-AI-cliche rules."""
 
 SITE_NAME = "Social Kit Tools"
 SITE_URL = "https://www.socialkittools.com"
 
-# Gemini models (tried in order; gemini_client also auto-discovers available models on 404)
+# Gemini models (tried first; gemini_client also auto-discovers live models)
 GEMINI_TEXT_MODEL = "gemini-flash-latest"
 GEMINI_TEXT_FALLBACKS = [
     "gemini-flash-latest",
-    "gemini-2.5-flash",
-    "gemini-2.0-flash",
 ]
+
+# Fallback text providers, tried in this order when Gemini fails
+NVIDIA_TEXT_MODELS = [
+    "meta/llama-3.3-70b-instruct",
+    "deepseek-ai/deepseek-v4-flash",
+]
+GROQ_TEXT_MODELS = [
+    "openai/gpt-oss-120b",
+    "openai/gpt-oss-20b",
+    "qwen/qwen3.8-27b",
+]
+OPENROUTER_TEXT_MODELS = [
+    "openrouter/free",
+]
+
+# Only one Gemini image model here. Dead models removed.
+# image_gen.py also auto-discovers live image models, and stops the
+# whole Gemini image tier on first 429 because quota is shared by key.
 GEMINI_IMAGE_MODELS = [
     "gemini-2.5-flash-image",
-    "gemini-2.0-flash-exp-image-generation",
-    "imagen-3.0-generate-002",
 ]
 
 # Full HD 16:9 Google Discover image dimensions (1920x1080)
@@ -36,11 +50,11 @@ NICHE_KEYWORDS = [
     "anthropic", "llama", "grok", "deepseek", "mistral", "sora", "veo", "midjourney",
     "llm", "ai model", "ai agent", "ai video", "ai image", "copilot", "perplexity",
     # Latest Tech
-    "google", "apple", "iphone", "ios", "android", "samsung", "microsoft", "windows",
-    "nvidia", "chip", "app update", "cybersecurity", "browser", "chrome", "pixel",
+    "google", "apple", "iphone", "ios", "android", "samsung", "【entity-microsoft¦canonical_name=Microsoft】", "windows",
+    "【entity-nvidia¦canonical_name=NVIDIA】", "chip", "app update", "cybersecurity", "browser", "chrome", "pixel",
     "smartphone", "tech", "software", "cloud", "meta",
     # Social Media & Creators
-    "youtube", "youtu.be", "shorts", "tiktok", "instagram", "reels",
+    "youtube", "youtu.be", "shorts", "tiktok", "【entity-instagram¦canonical_name=Instagram】", "reels",
     "facebook", "twitter", "x.com", "pinterest", "snapchat", "douyin",
     "creator", "youtuber", "influencer", "monetization", "algorithm",
     "viral", "video editing", "thumbnail", "caption", "transcript",
@@ -91,6 +105,8 @@ REDDIT_JSON_FEEDS = [
 ]
 
 # Verified tool URLs on socialkittools.com for natural internal linking
+# NOTE: pinterest/twitter entries below are YOUR OWN tool pages for internal
+# linking. They are not Pinterest/Twitter API posting. Do not delete them.
 SOCIAL_KIT_TOOLS = {
     "youtube": [
         ("YouTube Video Downloader", f"{SITE_URL}/p/youtube-video-downloader.html"),
@@ -107,12 +123,12 @@ SOCIAL_KIT_TOOLS = {
         ("TikTok Caption Copy", f"{SITE_URL}/p/tiktok-caption-copy.html"),
         ("TikTok Thumbnail Downloader", f"{SITE_URL}/p/tiktok-thumbnail-downloader.html"),
     ],
-    "instagram": [
-        ("Instagram Reel Downloader", f"{SITE_URL}/p/instagram-reel-downloader.html"),
-        ("Instagram Photo Download", f"{SITE_URL}/p/instagram-photo-download.html"),
-        ("Instagram Audio Download", f"{SITE_URL}/p/instagram-audio-download.html"),
-        ("Instagram Caption Copy", f"{SITE_URL}/p/instagram-caption-copy.html"),
-        ("Instagram Thumbnail Download", f"{SITE_URL}/p/instagram-thumbnail-download.html"),
+    "【entity-instagram¦canonical_name=Instagram】": [
+        ("【entity-Instagram¦canonical_name=Instagram】 Reel Downloader", f"{SITE_URL}/p/【entity-instagram¦canonical_name=Instagram】-reel-downloader.html"),
+        ("【entity-Instagram¦canonical_name=Instagram】 Photo Download", f"{SITE_URL}/p/【entity-instagram¦canonical_name=Instagram】-photo-download.html"),
+        ("【entity-Instagram¦canonical_name=Instagram】 Audio Download", f"{SITE_URL}/p/【entity-instagram¦canonical_name=Instagram】-audio-download.html"),
+        ("【entity-Instagram¦canonical_name=Instagram】 Caption Copy", f"{SITE_URL}/p/【entity-instagram¦canonical_name=Instagram】-caption-copy.html"),
+        ("【entity-Instagram¦canonical_name=Instagram】 Thumbnail Download", f"{SITE_URL}/p/【entity-instagram¦canonical_name=Instagram】-thumbnail-download.html"),
     ],
     "facebook": [
         ("Facebook Video & Reel Downloader", f"{SITE_URL}/p/facebook-video-reel-downloader.html"),
@@ -139,7 +155,7 @@ SOCIAL_KIT_TOOLS = {
     ],
 }
 
-# Cliché AI phrases & detector-trigger words that must never appear in published articles
+# Cliche AI phrases & detector-trigger words that must never appear in published articles
 BANNED_AI_PHRASES = [
     "in today's fast-paced",
     "in today's digital",

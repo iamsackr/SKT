@@ -1,4 +1,4 @@
-"""Auto-share published Blogger articles to Facebook, Instagram, Pinterest, and X."""
+"""Auto-share published Blogger articles to Facebook, Instagram, and X (browser only, no paid APIs)."""
 
 import os
 import re
@@ -8,13 +8,10 @@ import requests
 from .x_browser import has_x_browser_credentials, post_x_via_browser
 
 _GRAPH_BASE = "https://graph.facebook.com/v21.0"
-_PINTEREST_API = "https://api.pinterest.com/v5/pins"
-_X_TWEETS_URL = "https://api.twitter.com/2/tweets"
 
 _X_DAILY_LIMIT = int(
-    os.environ.get("X_DAILY_LIMIT") or ("50" if has_x_browser_credentials() else "15")
+    os.environ.get("X_DAILY_LIMIT") or "50"
 )
-
 
 def _hashtags(category: str, labels: list[str] | None = None) -> str:
     tags = []
@@ -25,7 +22,6 @@ def _hashtags(category: str, labels: list[str] | None = None) -> str:
         if len(tags) >= 4:
             break
     return " ".join(tags)
-
 
 def _post_facebook(title: str, description: str, post_url: str, tags: str) -> bool:
     page_id = (os.environ.get("FB_PAGE_ID") or "").strip()
@@ -53,7 +49,6 @@ def _post_facebook(title: str, description: str, post_url: str, tags: str) -> bo
     except Exception as exc:
         print(f"[social_poster] Facebook error: {exc}")
     return False
-
 
 def _post_instagram(title: str, description: str, post_url: str, image_url: str, tags: str) -> bool:
     ig_user_id = (os.environ.get("IG_USER_ID") or "").strip()
@@ -112,83 +107,6 @@ def _post_instagram(title: str, description: str, post_url: str, image_url: str,
         print(f"[social_poster] Instagram error: {exc}")
     return False
 
-
-_PINTEREST_CATEGORY_BOARD_ENV = {
-    "ai models": "PINTEREST_BOARD_AI_MODELS",
-    "ai tools": "PINTEREST_BOARD_AI_TOOLS",
-    "latest tech": "PINTEREST_BOARD_LATEST_TECH",
-    "social media": "PINTEREST_BOARD_SOCIAL_MEDIA",
-    "creator tips": "PINTEREST_BOARD_CREATOR_TIPS",
-}
-
-
-def _resolve_pinterest_board_id(category: str) -> str:
-    env_name = _PINTEREST_CATEGORY_BOARD_ENV.get((category or "").strip().lower())
-    if env_name:
-        val = (os.environ.get(env_name) or "").strip()
-        if val:
-            return val
-    return (os.environ.get("PINTEREST_BOARD_ID") or "").strip()
-
-
-def _post_pinterest(title: str, description: str, post_url: str, image_url: str, category: str, tags: str) -> bool:
-    token = (os.environ.get("PINTEREST_ACCESS_TOKEN") or "").strip()
-    board_id = _resolve_pinterest_board_id(category)
-    if not token or not board_id or not image_url.startswith("http"):
-        return False
-
-    desc = " ".join(p for p in [description, tags] if p).strip()[:500]
-    payload = {
-        "board_id": board_id,
-        "title": title[:100],
-        "description": desc or title[:100],
-        "link": post_url,
-        "media_source": {"source_type": "image_url", "url": image_url},
-    }
-    try:
-        resp = requests.post(
-            _PINTEREST_API,
-            headers={"Authorization": f"Bearer {token}", "Content-Type": "application/json"},
-            json=payload,
-            timeout=25,
-        )
-        if resp.status_code in (200, 201):
-            print(f"[social_poster] Pinterest pinned: {resp.json().get('id')}")
-            return True
-        print(f"[social_poster] Pinterest warning {resp.status_code}: {resp.text[:200]}")
-    except Exception as exc:
-        print(f"[social_poster] Pinterest error: {exc}")
-    return False
-
-
-def _get_x_oauth2_access_token() -> str | None:
-    client_id = (os.environ.get("X_CLIENT_ID") or "").strip()
-    client_secret = (os.environ.get("X_CLIENT_SECRET") or "").strip()
-    refresh_token = (os.environ.get("X_REFRESH_TOKEN") or "").strip()
-    if not (client_id and refresh_token):
-        return None
-    data = {
-        "grant_type": "refresh_token",
-        "refresh_token": refresh_token,
-        "client_id": client_id,
-    }
-    auth = (client_id, client_secret) if client_secret else None
-    try:
-        resp = requests.post(
-            "https://api.x.com/2/oauth2/token",
-            data=data,
-            auth=auth,
-            headers={"Content-Type": "application/x-www-form-urlencoded"},
-            timeout=20,
-        )
-        if resp.status_code == 200:
-            return (resp.json() or {}).get("access_token")
-        print(f"[social_poster] X OAuth2 token refresh warning {resp.status_code}: {resp.text[:200]}")
-    except Exception as exc:
-        print(f"[social_poster] X OAuth2 token refresh error: {exc}")
-    return None
-
-
 def _post_x(title: str, post_url: str, tags: str, today_x_count: int) -> bool:
     if today_x_count >= _X_DAILY_LIMIT:
         print(f"[social_poster] X daily limit ({_X_DAILY_LIMIT}) reached; skipping to protect quota.")
@@ -200,57 +118,14 @@ def _post_x(title: str, post_url: str, tags: str, today_x_count: int) -> bool:
     headline = title if len(title) <= max_title_len else title[: max_title_len - 1].rstrip() + "…"
     tweet_text = "\n\n".join(p for p in [headline, post_url, short_tags] if p)
 
-    # Prefer free Playwright browser automation when X session cookies are configured
-    if has_x_browser_credentials():
-        if post_x_via_browser(tweet_text):
-            return True
-        print("[social_poster] Browser X post failed; checking API fallback if configured.")
-
-    # Prefer OAuth 2.0 (required for X apps created on/after Dec 1, 2026)
-    bearer_user_token = _get_x_oauth2_access_token()
-    if bearer_user_token:
-        try:
-            resp = requests.post(
-                _X_TWEETS_URL,
-                headers={"Authorization": f"Bearer {bearer_user_token}", "Content-Type": "application/json"},
-                json={"text": tweet_text},
-                timeout=20,
-            )
-            if resp.status_code in (200, 201):
-                tid = ((resp.json() or {}).get("data") or {}).get("id")
-                print(f"[social_poster] X posted (OAuth2): {tid}")
-                return True
-            print(f"[social_poster] X OAuth2 warning {resp.status_code}: {resp.text[:200]}")
-        except Exception as exc:
-            print(f"[social_poster] X OAuth2 error: {exc}")
+    # Free Playwright browser automation only. Twitter/X paid API removed.
+    if not has_x_browser_credentials():
+        print("[social_poster] X browser credentials not configured; skipping X.")
         return False
-
-    # Legacy OAuth 1.0a fallback
-    api_key = (os.environ.get("X_API_KEY") or "").strip()
-    api_secret = (os.environ.get("X_API_SECRET") or "").strip()
-    access_token = (os.environ.get("X_ACCESS_TOKEN") or "").strip()
-    access_secret = (os.environ.get("X_ACCESS_TOKEN_SECRET") or "").strip()
-    if not (api_key and api_secret and access_token and access_secret):
-        return False
-
-    try:
-        from requests_oauthlib import OAuth1
-    except ImportError:
-        print("[social_poster] requests-oauthlib not installed; skipping X.")
-        return False
-
-    try:
-        auth = OAuth1(api_key, api_secret, access_token, access_secret)
-        resp = requests.post(_X_TWEETS_URL, auth=auth, json={"text": tweet_text}, timeout=20)
-        if resp.status_code in (200, 201):
-            tid = ((resp.json() or {}).get("data") or {}).get("id")
-            print(f"[social_poster] X posted (OAuth1): {tid}")
-            return True
-        print(f"[social_poster] X warning {resp.status_code}: {resp.text[:200]}")
-    except Exception as exc:
-        print(f"[social_poster] X error: {exc}")
+    if post_x_via_browser(tweet_text):
+        return True
+    print("[social_poster] Browser X post failed; skipping (no API fallback).")
     return False
-
 
 def _post_telegram(title: str, description: str, post_url: str, tags: str) -> bool:
     """Auto-publish to a Telegram channel via bot (best-effort)."""
@@ -279,7 +154,6 @@ def _post_telegram(title: str, description: str, post_url: str, tags: str) -> bo
         print(f"[social_poster] Telegram error: {exc}")
     return False
 
-
 def _post_whatsapp(title: str, description: str, post_url: str, tags: str) -> bool:
     """Auto-publish to WhatsApp via WhatsApp Cloud API (best-effort)."""
     token = (os.environ.get("WHATSAPP_TOKEN") or "").strip()
@@ -304,7 +178,6 @@ def _post_whatsapp(title: str, description: str, post_url: str, tags: str) -> bo
         print(f"[social_poster] WhatsApp error: {exc}")
     return False
 
-
 def _post_reddit(title: str, description: str, post_url: str, tags: str) -> bool:
     """Post to Reddit (socialkittools). Requires OAuth2 credentials; best-effort."""
     client_id = (os.environ.get("REDDIT_CLIENT_ID") or "").strip()
@@ -315,7 +188,6 @@ def _post_reddit(title: str, description: str, post_url: str, tags: str) -> bool
     print("[social_poster] Reddit OAuth2 posting not fully wired; skipping.")
     return False
 
-
 def _post_tumblr(title: str, description: str, post_url: str, tags: str) -> bool:
     """Post to Tumblr (socialkittools). Requires API keys; best-effort."""
     if not (os.environ.get("TUMBLR_CONSUMER_KEY") or "").strip():
@@ -324,7 +196,6 @@ def _post_tumblr(title: str, description: str, post_url: str, tags: str) -> bool
     print("[social_poster] Tumblr posting not fully wired; skipping.")
     return False
 
-
 def _post_threads(title: str, description: str, post_url: str, tags: str) -> bool:
     """Post to Threads (social.kit.tools). Requires Instagram/Threads OAuth; best-effort."""
     if not (os.environ.get("THREADS_ACCESS_TOKEN") or "").strip():
@@ -332,7 +203,6 @@ def _post_threads(title: str, description: str, post_url: str, tags: str) -> boo
         return False
     print("[social_poster] Threads posting not fully wired; skipping.")
     return False
-
 
 def publish_to_social_media(
     *,
@@ -351,7 +221,6 @@ def publish_to_social_media(
     return {
         "facebook": _post_facebook(title, description, post_url, tags),
         "instagram": _post_instagram(title, description, post_url, image_url, tags),
-        "pinterest": _post_pinterest(title, description, post_url, image_url, category, tags),
         "x": _post_x(title, post_url, tags, today_x_count),
         "telegram": _post_telegram(title, description, post_url, tags),
         "whatsapp": _post_whatsapp(title, description, post_url, tags),

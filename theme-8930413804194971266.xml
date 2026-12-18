@@ -2,6 +2,27 @@
 <!DOCTYPE html>
 <html b:css='false' b:defaultwidgetversion='2' b:layoutsVersion='3' b:responsive='true' expr:dir='data:blog.languageDirection' expr:lang='data:blog.locale' xmlns='http://www.w3.org/1999/xhtml' xmlns:b='http://www.google.com/2005/gml/b' xmlns:data='http://www.google.com/2005/gml/data' xmlns:expr='http://www.google.com/2005/gml/expr'>
 <head>
+  
+  <meta content='V4znhVaALqAZTNvp2coFSEhtWetVBXfkvsFx9nJhvaU' name='google-site-verification'/>
+  
+  <meta content='11c219454280ae7164647450ce7c4fa3' name='p:domain_verify'/>
+  
+  
+  <script async='async' src='https://news.google.com/swg/js/v1/swg-basic.js' type='application/javascript'/>
+<script>
+  (self.SWG_BASIC = self.SWG_BASIC || []).push( basicSubscriptions =&gt; {
+    basicSubscriptions.init({
+      type: &quot;NewsArticle&quot;,
+      isPartOfType: [&quot;Product&quot;],
+      isPartOfProductId: &quot;CAow3s_IDA:openaccess&quot;,
+      clientOptions: { theme: &quot;light&quot;, lang: &quot;en&quot; },
+    });
+  });
+</script>
+  
+  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4991084459603875'/>
+  
+  
   <script type='text/javascript'>
     //<![CDATA[
     (function() {
@@ -23,6 +44,16 @@
     //]]>
   </script>
 
+  <b:if cond='!data:view.isPost'>
+    <meta content='https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/assets/logo-512.png' property='og:image'/>
+    <meta content='512' property='og:image:width'/>
+    <meta content='512' property='og:image:height'/>
+    <meta content='https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/assets/logo-512.png' name='twitter:image'/>
+    <meta content='summary' name='twitter:card'/>
+    <meta content='website' property='og:type'/>
+    <meta expr:content='data:view.title' property='og:title'/>
+    <meta expr:content='data:view.url.canonical' property='og:url'/>
+  </b:if>
   <b:include data='blog' name='all-head-content'/>
   <title><data:blog.pageTitle/></title>
   
@@ -65,23 +96,7 @@
 
   gtag(&#39;config&#39;, &#39;G-ET1PN396XB&#39;);
   </script>
-
-  <meta name="google-site-verification" content="V4znhVaALqAZTNvp2coFSEhtWetVBXfkvsFx9nJhvaU" />
-  <meta name="p:domain_verify" content="11c219454280ae7164647450ce7c4fa3"/>
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4991084459603875"
-     crossorigin="anonymous"></script>
-  <script async type="application/javascript" src="https://news.google.com/swg/js/v1/swg-basic.js"></script>
-  <script>
-    (self.SWG_BASIC = self.SWG_BASIC || []).push( basicSubscriptions => {
-      basicSubscriptions.init({
-        type: "NewsArticle",
-        isPartOfType: ["Product"],
-        isPartOfProductId: "CAow3s_IDA:openaccess",
-        clientOptions: { theme: "light", lang: "en" },
-      });
-    });
-  </script>
-
+  
   <script type='application/ld+json'>
   {
     &quot;@context&quot;: &quot;https://schema.org&quot;,
@@ -99,7 +114,7 @@
   }
   </script>
   
-  <link href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Cpath d='M16 48 L40 24' stroke='%23ffffff' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M34 30 L40 24' stroke='%23fde047' stroke-width='4.5' stroke-linecap='round'/%3E%3Cpath d='M44 13 L46 18 L51 20 L46 22 L44 27 L42 22 L37 20 L42 18 Z' fill='%23ffffff'/%3E%3Cpath d='M26 14 L27.5 17.5 L31 19 L27.5 20.5 L26 24 L24.5 20.5 L21 19 L24.5 17.5 Z' fill='%23ffffff' opacity='0.92'/%3E%3C/svg%3E" rel='icon' type='image/svg+xml'/>
+  <link href='data:image/svg+xml,%3Csvg xmlns=&apos;http://www.w3.org/2000/svg&apos; viewBox=&apos;0 0 64 64&apos;%3E%3Cdefs%3E%3ClinearGradient id=&apos;g&apos; x1=&apos;0&apos; y1=&apos;0&apos; x2=&apos;1&apos; y2=&apos;1&apos;%3E%3Cstop offset=&apos;0%25&apos; stop-color=&apos;%236d28d9&apos;/%3E%3Cstop offset=&apos;100%25&apos; stop-color=&apos;%23ec4899&apos;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&apos;64&apos; height=&apos;64&apos; rx=&apos;14&apos; fill=&apos;url(%23g)&apos;/%3E%3Cpath d=&apos;M16 48 L40 24&apos; stroke=&apos;%23ffffff&apos; stroke-width=&apos;4.5&apos; stroke-linecap=&apos;round&apos;/%3E%3Cpath d=&apos;M34 30 L40 24&apos; stroke=&apos;%23fde047&apos; stroke-width=&apos;4.5&apos; stroke-linecap=&apos;round&apos;/%3E%3Cpath d=&apos;M44 13 L46 18 L51 20 L46 22 L44 27 L42 22 L37 20 L42 18 Z&apos; fill=&apos;%23ffffff&apos;/%3E%3Cpath d=&apos;M26 14 L27.5 17.5 L31 19 L27.5 20.5 L26 24 L24.5 20.5 L21 19 L24.5 17.5 Z&apos; fill=&apos;%23ffffff&apos; opacity=&apos;0.92&apos;/%3E%3C/svg%3E' rel='icon' type='image/svg+xml'/>
   <link href='https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/assets/logo-512.png' rel='apple-touch-icon'/>
 
   <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' rel='stylesheet'/>
@@ -147,7 +162,7 @@
     .navbar { background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 1px 12px rgba(15, 23, 42, 0.06); position: sticky; top: 0; z-index: 1000; padding: 0 5%; border-bottom: 1px solid rgba(15, 23, 42, 0.08); }
     .nav-container { display: flex; justify-content: space-between; align-items: center; height: 80px; max-width: 1200px; margin: 0 auto; position: relative; }
     .nav-brand { font-size: 24px; font-weight: 700; color: var(--text-main); display: flex; align-items: center; gap: 10px; cursor: pointer; z-index: 1002; }
-    .nav-brand img.nav-logo-img { width: 28px; height: 28px; border-radius: 6px; object-fit: contain; display: block; }
+    .nav-brand i.logo-icon { background: linear-gradient(135deg, var(--primary), var(--secondary)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-size: 28px; }
     
     .nav-menu { display: flex; align-items: center; gap: 30px; }
     .nav-links { display: flex; gap: 25px; align-items: center; }
@@ -194,7 +209,7 @@
     .lang-wrapper { position: relative; }
     .lang-btn { background: var(--bg-main); border: 1px solid var(--border); color: var(--text-main); padding: 10px 20px; border-radius: 50px; font-family: inherit; font-size: 14px; font-weight: 500; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: 0.3s; }
     .lang-btn:hover { border-color: var(--primary); }
-    .lang-dropdown { position: absolute; top: calc(100% + 10px); right: 0; background: var(--bg-card); min-width: 160px; border-radius: 12px; box-shadow: var(--shadow-md); display: none; z-index: 1002; padding: 10px 0; border: 1px solid var(--border); }
+    .lang-dropdown { position: absolute; top: calc(100% + 10px); right: 0; background: var(--bg-card); min-width: 160px; max-height: 70vh; overflow-y: auto; border-radius: 12px; box-shadow: var(--shadow-md); display: none; z-index: 1002; padding: 10px 0; border: 1px solid var(--border); }
     .lang-wrapper.active .lang-dropdown { display: block; }
     .lang-dropdown li { list-style: none; padding: 10px 20px; color: var(--text-main); font-size: 14px; cursor: pointer; transition: 0.2s; font-weight: 500; }
     .lang-dropdown li:hover { background: var(--bg-hover); color: var(--primary); }
@@ -302,9 +317,9 @@
     .blog-card:hover { box-shadow: var(--shadow-md); transform: translateY(-3px); border-color: var(--primary); }
     .blog-card img { width: 100%; height: 200px; object-fit: cover; }
     .blog-card-content { padding: 25px; display: flex; flex-direction: column; flex-grow: 1; }
-    .blog-card-content h3 { font-size: 1.05rem; color: var(--text-main); margin-bottom: 8px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-    .blog-card-meta { color: var(--text-muted); font-size: 0.78rem; font-weight: 500; margin-bottom: 10px; display: block; gap: 6px; align-items: center; flex-wrap: wrap; }
-    .blog-card-content p { color: var(--text-main); font-size: 0.9rem; line-height: 1.5; margin-bottom: 16px; flex-grow: 1; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+    .blog-card-content h3 { font-size: 1.25rem; color: var(--text-main); margin-bottom: 10px; font-weight: 600; }
+    .blog-card-meta { color: var(--text-muted); font-size: 0.82rem; font-weight: 500; margin-bottom: 12px; display: block; }
+    .blog-card-content p { color: var(--text-main); font-size: 0.95rem; line-height: 1.6; margin-bottom: 20px; flex-grow: 1; }
     .blog-read-more { color: var(--primary); font-weight: 600; font-size: 0.95rem; display: flex; align-items: center; gap: 5px; margin-top: auto; }
     .skt-compact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
     .skt-compact-card { display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 12px; background: var(--bg-card); border: 1px solid var(--border); border-radius: 12px; padding: 11px 12px; text-decoration: none; box-shadow: var(--shadow-sm); transition: 0.2s; overflow: hidden; }
@@ -357,10 +372,6 @@
     .skt-topic-pill { display: inline-block; font-size: 0.78rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #6d28d9; background: #ede9fe; border: 1px solid #ddd6fe; padding: 4px 12px; border-radius: 999px; margin-bottom: 12px; }
     .skt-share-bar { position: relative; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 0 0 22px 0; }
     .skt-share-btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 34px; padding: 0 13px; border-radius: 8px; font-family: inherit; font-size: 0.82rem; font-weight: 600; line-height: 1.2; border: 1px solid var(--border); background: #f8fafc; color: var(--text-main); cursor: pointer; text-decoration: none; box-sizing: border-box; transition: 0.2s; }
-    .skt-save-btn { background:none; border:none; cursor:pointer; padding:2px 6px; border-radius:6px; color:var(--text-main); font-size:0.78rem; display:inline-flex; align-items:center; height:24px; line-height:1; font-weight:600; transition:0.2s; }
-    .skt-save-btn:hover { color:var(--primary); background:#f8fafc; }
-    .skt-save-btn.saved { color:var(--primary); }
-    .skt-save-btn i { margin-right:4px; font-size:0.85rem; }
     .skt-share-btn:hover { border-color: var(--primary); background: #f5f3ff; color: var(--primary); }
     .skt-toc { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 10px; padding: 16px 20px; margin: 22px 0; }
     .skt-toc-header { display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 1rem; color: var(--text-main); cursor: pointer; }
@@ -942,6 +953,21 @@
       color: #c084fc;
       margin-bottom: 10px;
     }
+
+    /* SKT update: smaller cards, one line meta, hide Learn More */
+    .blog-card-content { padding: 18px; }
+    .blog-card-content h3 { font-size: 1.05rem; line-height: 1.35; margin-bottom: 7px; }
+    .blog-card-content p { font-size: 0.88rem; line-height: 1.55; margin-bottom: 10px; }
+    .blog-read-more { display: none !important; }
+    .blog-card-meta, .skt-compact-meta, .skt-featured-meta, #skt-post-meta { display: flex; flex-wrap: nowrap; align-items: center; gap: 5px; white-space: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .blog-card-meta::-webkit-scrollbar, .skt-compact-meta::-webkit-scrollbar, .skt-featured-meta::-webkit-scrollbar, #skt-post-meta::-webkit-scrollbar { display: none; }
+    .skt-featured-body h2 { font-size: clamp(1.15rem, 2.2vw, 1.55rem); }
+    .skt-featured-excerpt { font-size: 0.9rem; }
+    .skt-save-btn { border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 2px 3px; font-size: 0.85rem; line-height: 1; flex-shrink: 0; }
+    .skt-save-btn.saved { color: var(--primary); }
+    .skt-comment-count { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    #skt-latest-comments .dsq-widget-list { list-style: none; padding: 0; margin: 0; }
+    #skt-latest-comments .dsq-widget-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
   ]]></b:skin>
   
   <script type='text/javascript'>
@@ -962,7 +988,7 @@
   <div class='hidden-frontend'>
     <div id='ad-settings-source'>
       <b:section class='hidden-ad-section' id='ad-settings-widget-section' maxwidgets='1' showaddelement='yes'>
-        <b:widget id='HTML100' locked='false' title='Master Ad Switch (Turn OFF to Disable All Ads for AdSense)' type='HTML' version='2' visible='true'>
+        <b:widget id='HTML100' locked='false' title='Master Ad Switch (Turn OFF to Disable All Ads for AdSense)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
             <b:widget-setting name='content'>SHOW_ALL_ADS=NO
 ENABLE_FAKE_BUTTONS=NO
@@ -1007,7 +1033,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         <b:section class='header-section' id='site-header-widget' maxwidgets='1' showaddelement='no'>
           <b:widget id='HTML90' locked='false' title='Site Logo &amp;amp; Name' type='HTML' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[<a class='nav-brand' href='https://www.socialkittools.com/'><img class='nav-logo-img' src='https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/assets/logo.svg' alt='Social Kit Tools logo'/> Social Kit Tools</a>]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[<a class='nav-brand' href='https://www.socialkittools.com/'><i class='fa-solid fa-wand-magic-sparkles logo-icon'></i> Social Kit Tools</a>]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
         <data:content/>
@@ -1158,7 +1184,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           </b:widget>
         </b:section>
         
-        <a aria-label='Add on Google' class='skt-nav-google-btn' href='https://www.google.com/preferences/source?q=socialkittools.com' rel='noopener noreferrer' target='_blank' style='display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);font-size:0.82rem;font-weight:600;text-decoration:none;white-space:nowrap;'><svg height='15' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><path d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='#4285F4'/><path d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='#34A853'/><path d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='#FBBC05'/><path d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='#EA4335'/></svg><span>Add on Google</span></a>
+        <a aria-label='Add on Google' class='skt-nav-google-btn' href='https://www.google.com/preferences/source?q=socialkittools.com' rel='noopener noreferrer' style='display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-main);font-size:0.82rem;font-weight:600;text-decoration:none;white-space:nowrap;' target='_blank'><svg height='15' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><path d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='#4285F4'/><path d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='#34A853'/><path d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='#FBBC05'/><path d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='#EA4335'/></svg><span>Add on Google</span></a>
         <div class='skt-desktop-search' id='skt-desktop-search-wrap'>
           <button aria-label='Search articles' class='skt-search-icon-btn' onclick='toggleDesktopSearch(event)' type='button'><i class='fa-solid fa-magnifying-glass'/></button>
           <form action='/search' class='skt-desktop-search-pop' id='skt-desktop-search-pop' method='get'>
@@ -1177,32 +1203,43 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             <li onclick='changeLang(&quot;de&quot;, &quot;Deutsch&quot;)'>Deutsch</li>
             <li onclick='changeLang(&quot;es&quot;, &quot;Español&quot;)'>Español</li>
             <li onclick='changeLang(&quot;hi&quot;, &quot;हिन्दी&quot;)'>ह&#2367;न&#2381;द&#2368;</li>
-            <li onclick='changeLang(&quot;ar&quot;, &quot;العربية&quot;)'>العربية</li>
             <li onclick='changeLang(&quot;bn&quot;, &quot;বাংলা&quot;)'>বাংলা</li>
-            <li onclick='changeLang(&quot;zh&quot;, &quot;中文&quot;)'>中文</li>
-            <li onclick='changeLang(&quot;ja&quot;, &quot;日本語&quot;)'>日本語</li>
-            <li onclick='changeLang(&quot;ko&quot;, &quot;한국어&quot;)'>한국어</li>
-            <li onclick='changeLang(&quot;pt&quot;, &quot;Português&quot;)'>Português</li>
-            <li onclick='changeLang(&quot;ru&quot;, &quot;Русский&quot;)'>Русский</li>
-            <li onclick='changeLang(&quot;tr&quot;, &quot;Türkçe&quot;)'>Türkçe</li>
             <li onclick='changeLang(&quot;ur&quot;, &quot;اردو&quot;)'>اردو</li>
-            <li onclick='changeLang(&quot;id&quot;, &quot;Bahasa Indonesia&quot;)'>Bahasa Indonesia</li>
-            <li onclick='changeLang(&quot;th&quot;, &quot;ไทย&quot;)'>ไทย</li>
-            <li onclick='changeLang(&quot;vi&quot;, &quot;Tiếng Việt&quot;)'>Tiếng Việt</li>
+            <li onclick='changeLang(&quot;mr&quot;, &quot;मराठी&quot;)'>मराठी</li>
+            <li onclick='changeLang(&quot;ta&quot;, &quot;தமிழ்&quot;)'>தமிழ்</li>
+            <li onclick='changeLang(&quot;te&quot;, &quot;తెలుగు&quot;)'>తెలుగు</li>
+            <li onclick='changeLang(&quot;gu&quot;, &quot;ગુજરાતી&quot;)'>ગુજરાતી</li>
+            <li onclick='changeLang(&quot;pa&quot;, &quot;ਪੰਜਾਬੀ&quot;)'>ਪੰਜਾਬੀ</li>
+            <li onclick='changeLang(&quot;ml&quot;, &quot;മലയാളം&quot;)'>മലയാളം</li>
+            <li onclick='changeLang(&quot;kn&quot;, &quot;ಕನ್ನಡ&quot;)'>ಕನ್ನಡ</li>
+            <li onclick='changeLang(&quot;pt&quot;, &quot;Português&quot;)'>Português</li>
             <li onclick='changeLang(&quot;it&quot;, &quot;Italiano&quot;)'>Italiano</li>
             <li onclick='changeLang(&quot;nl&quot;, &quot;Nederlands&quot;)'>Nederlands</li>
+            <li onclick='changeLang(&quot;ru&quot;, &quot;Русский&quot;)'>Русский</li>
+            <li onclick='changeLang(&quot;ar&quot;, &quot;العربية&quot;)'>العربية</li>
+            <li onclick='changeLang(&quot;id&quot;, &quot;Bahasa Indonesia&quot;)'>Bahasa Indonesia</li>
+            <li onclick='changeLang(&quot;ms&quot;, &quot;Bahasa Melayu&quot;)'>Bahasa Melayu</li>
+            <li onclick='changeLang(&quot;tr&quot;, &quot;Türkçe&quot;)'>Türkçe</li>
+            <li onclick='changeLang(&quot;vi&quot;, &quot;Tiếng Việt&quot;)'>Tiếng Việt</li>
+            <li onclick='changeLang(&quot;th&quot;, &quot;ไทย&quot;)'>ไทย</li>
+            <li onclick='changeLang(&quot;ja&quot;, &quot;日本語&quot;)'>日本語</li>
+            <li onclick='changeLang(&quot;ko&quot;, &quot;한국어&quot;)'>한국어</li>
+            <li onclick='changeLang(&quot;zh-CN&quot;, &quot;中文&quot;)'>中文</li>
           </ul>
         </div>
         <div id='google_translate_element'/>
         <div class='skt-drawer-footer' style='display:none;'>
           <div class='skt-drawer-follow-lbl'>Follow Us</div>
           <div class='skt-drawer-socials'>
-            <a aria-label='Instagram' class='skt-social-round' href='https://www.instagram.com/social.kit.tools/' rel='noopener noreferrer' target='_blank' style='color:#e1306c;'><i class='fa-brands fa-instagram'/></a>
-            <a aria-label='Facebook' class='skt-social-round' href='https://www.facebook.com/socialkittoolscom/' rel='noopener noreferrer' target='_blank' style='color:#1877f2;'><i class='fa-brands fa-facebook-f'/></a>
-            <a aria-label='X Twitter' class='skt-social-round' href='https://x.com/SocialKitTools' rel='noopener noreferrer' target='_blank' style='color:#0f172a;'><i class='fa-brands fa-x-twitter'/></a>
-            <a aria-label='YouTube' class='skt-social-round' href='https://www.youtube.com/@SocialKitTools' rel='noopener noreferrer' target='_blank' style='color:#ff0000;'><i class='fa-brands fa-youtube'/></a>
-            <a aria-label='Telegram' class='skt-social-round' href='https://t.me/SocialKitTools' rel='noopener noreferrer' target='_blank' style='color:#229ED9;'><i class='fa-brands fa-telegram'/></a>
-            <a aria-label='WhatsApp Channel' class='skt-social-round' href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' target='_blank' style='color:#25D366;'><i class='fa-brands fa-whatsapp'/></a>
+            <a aria-label='Instagram' class='skt-social-round' href='https://www.instagram.com/social.kit.tools/' rel='noopener noreferrer' style='color:#e1306c;' target='_blank'><i class='fa-brands fa-instagram'/></a>
+            <a aria-label='Facebook' class='skt-social-round' href='https://www.facebook.com/socialkittoolscom/' rel='noopener noreferrer' style='color:#1877f2;' target='_blank'><i class='fa-brands fa-facebook-f'/></a>
+            <a aria-label='X Twitter' class='skt-social-round' href='https://x.com/SocialKitTools' rel='noopener noreferrer' style='color:#0f172a;' target='_blank'><i class='fa-brands fa-x-twitter'/></a>
+            <a aria-label='YouTube' class='skt-social-round' href='https://www.youtube.com/@SocialKitTools' rel='noopener noreferrer' style='color:#ff0000;' target='_blank'><i class='fa-brands fa-youtube'/></a>
+            <a aria-label='Telegram' class='skt-social-round' href='https://t.me/SocialKitTools' rel='noopener noreferrer' style='color:#229ED9;' target='_blank'><i class='fa-brands fa-telegram'/></a>
+            <a aria-label='WhatsApp Channel' class='skt-social-round' href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' style='color:#25D366;' target='_blank'><i class='fa-brands fa-whatsapp'/></a>
+            <a aria-label='Reddit' class='skt-social-round' href='https://www.reddit.com/user/socialkittools/' rel='noopener noreferrer' style='color:#ff4500;' target='_blank'><i class='fa-brands fa-reddit'/></a>
+            <a aria-label='Tumblr' class='skt-social-round' href='https://socialkittools.tumblr.com/' rel='noopener noreferrer' style='color:#35465c;' target='_blank'><i class='fa-brands fa-tumblr'/></a>
+            <a aria-label='Threads' class='skt-social-round' href='https://www.threads.net/@social.kit.tools' rel='noopener noreferrer' style='color:#0f172a;' target='_blank'><i class='fa-brands fa-threads'/></a>
           </div>
           <div class='skt-drawer-trust'>
             <a href='https://www.socialkittools.com/p/sachin-gupta.html' onclick='closeMobileMenu()'>Editorial Team</a>
@@ -1219,7 +1256,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
   <b:if cond='data:view.isHomepage'>
     <section class='hero' id='home-hero'>
       <h1 id='dynamic-title'>The Ultimate Creator &amp; Tech Toolkit</h1>
-      <p id='dynamic-desc'>Format captions, split X threads, preview thumbnails, calculate earnings, and explore daily AI &amp; Tech guides — 100% free in your browser.</p>
+      <p id='dynamic-desc'>Format captions, split X threads, preview thumbnails, calculate earnings, and explore daily AI &amp; Tech guides &#8212; 100% free in your browser.</p>
     </section>
   <b:elseif cond='data:view.isPage'/>
     <section class='hero' id='tool-hero'>
@@ -1228,8 +1265,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     </section>
   <b:else/>
     <section class='hero' id='tool-hero' style='display:none;'>
-      <h1 id='dynamic-title'></h1>
-      <p id='dynamic-desc'></p>
+      <h1 id='dynamic-title'/>
+      <p id='dynamic-desc'/>
     </section>
   </b:if>
 
@@ -1366,7 +1403,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       </div>
 
       <h2 class='section-title'>How SocialKitTools Works</h2>
-      <p class='section-desc'>Every utility runs directly inside your browser — no sign-up, no server uploads, and instant results.</p>
+      <p class='section-desc'>Every utility runs directly inside your browser &#8212; no sign-up, no server uploads, and instant results.</p>
       <div class='how-to-grid'>
         <div class='step-card'><div class='step-icon'>1</div><h4>Choose Your Tool</h4><p>Select a creator utility for YouTube, TikTok, Instagram, X, Facebook, Pinterest, or Snapchat.</p></div>
         <div class='step-card'><div class='step-icon'>2</div><h4>Add Your Content</h4><p>Type or paste your own draft text, numbers, or select a local image from your device.</p></div>
@@ -1461,6 +1498,12 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             <div style='text-align: center; margin-top: 40px;'>
                 <a href='https://www.socialkittools.com/search?max-results=12' style='background: var(--primary); color: white; padding: 12px 25px; border-radius: 50px; font-weight: 600; font-size: 15px; text-decoration: none;'>View All Articles</a>
             </div>
+            <div id='skt-latest-comments-wrap' style='margin-top: 50px;'>
+              <h2 class='section-title' style='margin-top: 0;'>Latest Comments</h2>
+              <div id='skt-latest-comments' style='background:#ffffff;border:1px solid var(--border);border-radius:16px;padding:6px 18px;'>
+                <script type='text/javascript' src='https://social-kit-tools.disqus.com/recent_comments_widget.js?num_items=12&amp;hide_avatars=0&amp;avatar_size=40&amp;excerpt_length=180'/>
+              </div>
+            </div>
           </div>
         <b:elseif cond='data:view.isPost'/>
           <div class='seo-content' id='blog-post-container' style='display:block; max-width: 1000px; margin: 14px auto 32px auto; background: var(--bg-card); border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border); text-align: left;'>
@@ -1488,37 +1531,31 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                  }
                }
                </script>
-               <a class='skt-topic-pill' expr:href='&quot;https://www.socialkittools.com/search?max-results=12&quot;' id='skt-topic-pill' style='display:none;'><b:text/></a>
+               <a class='skt-topic-pill' href='https://www.socialkittools.com/search?max-results=12' id='skt-topic-pill' style='display:none;'/>
                <h1 id='skt-article-title' style='color: var(--text-main); font-size: 2.15rem; line-height: 1.28; margin-bottom: 12px; border-bottom: none;'><data:post.title/></h1>
-               <div expr:data-date='data:post.date.iso8601 ? data:post.date.iso8601 : data:post.timestampISO8601' id='skt-post-meta' style='font-size:0.82rem;color:var(--text-muted);display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:18px;'>
+               <div expr:data-date='data:post.date.iso8601 ? data:post.date.iso8601 : data:post.timestampISO8601' id='skt-post-meta'>
                  <span>By <a href='https://www.socialkittools.com/p/sachin-gupta.html' style='color: var(--primary); font-weight: 600;'>Sachin Kumar</a></span>
-                 <span id='skt-date-wrap'>&#8226; <i class='fa-regular fa-calendar' style='margin-right:4px;'></i><span id='skt-post-date'></span></span>
-                 <span id='skt-read-wrap'>&#8226; <i class='fa-regular fa-clock' style='margin-right:4px;'></i><span id='skt-read-time'></span> min read</span>
-                 <span>&#8226;</span>
-                 <a expr:href='data:post.url + "#comments"' style='color:inherit;display:inline-flex;align-items:center;'><i class='fa-regular fa-comment' style='margin-right:4px;'></i> <data:post.numberOfComments/></a>
-                 <span>&#8226;</span>
-                 <span id='skt-post-views-meta' style='display:inline-flex;align-items:center;'><i class='fa-regular fa-eye' style='margin-right:4px;'></i><span class='skt-view-count'>0</span></span>
-                 <span>&#8226;</span>
-                 <button class='skt-save-btn' expr:data-post='data:post.id' style='background:none;border:none;cursor:pointer;padding:0;color:var(--text-main);font-size:0.82rem;display:inline-flex;align-items:center;font-weight:600;' title='Save for later'><i class='fa-regular fa-bookmark' style='margin-right:4px;'></i>Save</button>
+                 <span id='skt-date-wrap' style='display:none;'>&#8226; <i class='fa-regular fa-calendar' style='margin-right:4px;'/> <span id='skt-post-date'/></span>
+                 <span id='skt-read-wrap' style='display:none;'>&#8226; <i class='fa-regular fa-clock' style='margin-right:4px;'/> <span id='skt-read-time'/></span>
                </div>
                <div class='skt-share-bar' id='skt-share-bar'>
-                 <button class='skt-share-btn' id='share-toggle-btn' onclick='var s=document.getElementById("skt-share-menu"),a=document.getElementById("skt-addus-menu");if(a)a.style.display="none";if(s)s.style.display=(s.style.display==="none"||!s.style.display)?"flex":"none";' type='button'><i class='fa-solid fa-share-nodes' style='color:var(--primary);'/> Share</button>
-                 <button class='skt-share-btn' id='addus-toggle-btn' onclick='var a=document.getElementById("skt-addus-menu"),s=document.getElementById("skt-share-menu");if(s)s.style.display="none";if(a)a.style.display=(a.style.display==="none"||!a.style.display)?"flex":"none";' type='button'><svg height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='#4285F4'/><path d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='#34A853'/><path d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='#FBBC05'/><path d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='#EA4335'/></svg> Add Us</button>
+                 <button class='skt-share-btn' id='share-toggle-btn' onclick='var s=document.getElementById(&quot;skt-share-menu&quot;),a=document.getElementById(&quot;skt-addus-menu&quot;);if(a)a.style.display=&quot;none&quot;;if(s)s.style.display=(s.style.display===&quot;none&quot;||!s.style.display)?&quot;flex&quot;:&quot;none&quot;;' type='button'><i class='fa-solid fa-share-nodes' style='color:var(--primary);'/> Share</button>
+                 <button class='skt-share-btn' id='addus-toggle-btn' onclick='var a=document.getElementById(&quot;skt-addus-menu&quot;),s=document.getElementById(&quot;skt-share-menu&quot;);if(s)s.style.display=&quot;none&quot;;if(a)a.style.display=(a.style.display===&quot;none&quot;||!a.style.display)?&quot;flex&quot;:&quot;none&quot;;' type='button'><svg height='14' viewBox='0 0 24 24' width='14' xmlns='http://www.w3.org/2000/svg'><path d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='#4285F4'/><path d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='#34A853'/><path d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='#FBBC05'/><path d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='#EA4335'/></svg> Add Us</button>
                  <div id='skt-share-menu' style='display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;flex-wrap:nowrap;justify-content:center;align-items:center;gap:6px;width:min(94vw,360px);padding:10px;border-radius:12px;border:1px solid var(--border);background:#ffffff;box-shadow:0 12px 28px rgba(15,23,42,0.14);box-sizing:border-box;'>
                    <a aria-label='Share on X' class='skt-share-btn' id='share-x' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on X'><i class='fa-brands fa-x-twitter'/></a>
                    <a aria-label='Share on Facebook' class='skt-share-btn' id='share-fb' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on Facebook'><i class='fa-brands fa-facebook' style='color:#1877f2;'/></a>
                    <a aria-label='Share on LinkedIn' class='skt-share-btn' id='share-li' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on LinkedIn'><i class='fa-brands fa-linkedin' style='color:#0a66c2;'/></a>
                    <a aria-label='Share on WhatsApp' class='skt-share-btn' id='share-wa' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on WhatsApp'><i class='fa-brands fa-whatsapp' style='color:#16a34a;'/></a>
                    <a aria-label='Share on Reddit' class='skt-share-btn' id='share-rd' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on Reddit'><i class='fa-brands fa-reddit' style='color:#ea580c;'/></a>
-                   <a aria-label='Share on Telegram' class='skt-share-btn' id='share-tg' onclick='this.href="https://t.me/share/url?url="+encodeURIComponent(location.href)+"&amp;text="+encodeURIComponent(document.title);' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on Telegram'><i class='fa-brands fa-telegram' style='color:#229ED9;'/></a>
+                   <a aria-label='Share on Telegram' class='skt-share-btn' id='share-tg' onclick='this.href=&quot;https://t.me/share/url?url=&quot;+encodeURIComponent(location.href)+&quot;&amp;text=&quot;+encodeURIComponent(document.title);' rel='noopener noreferrer' style='width:36px;height:36px;padding:0;' target='_blank' title='Share on Telegram'><i class='fa-brands fa-telegram' style='color:#229ED9;'/></a>
                    <button aria-label='Copy Link' class='skt-share-btn' id='share-copy' style='width:36px;height:36px;padding:0;' title='Copy Link' type='button'><i class='fa-regular fa-copy'/></button>
                  </div>
                  <div id='skt-addus-menu' style='display:none;position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);z-index:60;flex-direction:column;align-items:center;gap:10px;width:min(94vw,430px);padding:12px;border-radius:12px;border:1px solid var(--border);background:#ffffff;box-shadow:0 12px 28px rgba(15,23,42,0.14);text-align:center;box-sizing:border-box;'>
                    <div style='font-size:0.86rem;font-weight:700;color:var(--text-main);'>Add Social Kit Tools on Google</div>
                    <div style='display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;width:100%;'>
                      <a class='skt-share-btn' href='https://www.google.com/preferences/source?q=socialkittools.com' rel='noopener noreferrer' style='background:#f8fafc;height:auto;min-height:38px;padding:6px 5px;font-size:0.72rem;line-height:1.15;gap:5px;text-align:left;' target='_blank'><svg height='15' style='flex-shrink:0;' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><path d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='#4285F4'/><path d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='#34A853'/><path d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='#FBBC05'/><path d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='#EA4335'/></svg><span>Preferred<br/>Source</span></a>
-                     <a class='skt-share-btn' href='https://www.socialkittools.com/feeds/posts/default' rel='noopener noreferrer' style='background:#f8fafc;height:auto;min-height:38px;padding:6px 5px;font-size:0.72rem;line-height:1.15;gap:5px;text-align:left;' target='_blank'><svg height='15' style='flex-shrink:0;' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><path d='M12 2v8M12 14v8' stroke='#EA4335' stroke-width='2.6' stroke-linecap='round'/><path d='M2 12h8M14 12h8' stroke='#34A853' stroke-width='2.6' stroke-linecap='round'/><path d='M4.93 4.93l5.66 5.66M13.41 13.41l5.66 5.66' stroke='#FBBC05' stroke-width='2.6' stroke-linecap='round'/><path d='M19.07 4.93l-5.66 5.66M10.59 13.41l-5.66 5.66' stroke='#4285F4' stroke-width='2.6' stroke-linecap='round'/></svg><span>Google<br/>Discover</span></a>
-                     <a class='skt-share-btn' href='https://news.google.com/' rel='noopener noreferrer' style='background:#f8fafc;height:auto;min-height:38px;padding:6px 5px;font-size:0.72rem;line-height:1.15;gap:5px;text-align:left;' target='_blank'><svg height='15' style='flex-shrink:0;' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='4' width='20' height='16' rx='2.5' fill='#4285F4'/><rect x='4.5' y='7' width='7' height='10' rx='1' fill='#ffffff'/><rect x='13.5' y='7' width='6' height='2.2' rx='0.6' fill='#FBBC05'/><rect x='13.5' y='11' width='6' height='2.2' rx='0.6' fill='#34A853'/><rect x='13.5' y='15' width='6' height='2.2' rx='0.6' fill='#EA4335'/></svg><span>Google<br/>News</span></a>
+                     <a class='skt-share-btn' href='https://www.socialkittools.com/feeds/posts/default' rel='noopener noreferrer' style='background:#f8fafc;height:auto;min-height:38px;padding:6px 5px;font-size:0.72rem;line-height:1.15;gap:5px;text-align:left;' target='_blank'><svg height='15' style='flex-shrink:0;' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><path d='M12 2v8M12 14v8' stroke='#EA4335' stroke-linecap='round' stroke-width='2.6'/><path d='M2 12h8M14 12h8' stroke='#34A853' stroke-linecap='round' stroke-width='2.6'/><path d='M4.93 4.93l5.66 5.66M13.41 13.41l5.66 5.66' stroke='#FBBC05' stroke-linecap='round' stroke-width='2.6'/><path d='M19.07 4.93l-5.66 5.66M10.59 13.41l-5.66 5.66' stroke='#4285F4' stroke-linecap='round' stroke-width='2.6'/></svg><span>Google<br/>Discover</span></a>
+                     <a class='skt-share-btn' href='https://news.google.com/' rel='noopener noreferrer' style='background:#f8fafc;height:auto;min-height:38px;padding:6px 5px;font-size:0.72rem;line-height:1.15;gap:5px;text-align:left;' target='_blank'><svg height='15' style='flex-shrink:0;' viewBox='0 0 24 24' width='15' xmlns='http://www.w3.org/2000/svg'><rect fill='#4285F4' height='16' rx='2.5' width='20' x='2' y='4'/><rect fill='#ffffff' height='10' rx='1' width='7' x='4.5' y='7'/><rect fill='#FBBC05' height='2.2' rx='0.6' width='6' x='13.5' y='7'/><rect fill='#34A853' height='2.2' rx='0.6' width='6' x='13.5' y='11'/><rect fill='#EA4335' height='2.2' rx='0.6' width='6' x='13.5' y='15'/></svg><span>Google<br/>News</span></a>
                    </div>
                  </div>
                </div>
@@ -1536,23 +1573,23 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                <div class='skt-author-box'>
                  <a aria-label='Sachin Kumar Author Profile' class='skt-author-avatar' href='https://www.socialkittools.com/p/sachin-gupta.html'><img alt='Sachin Kumar' height='60' src='https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhaiCu_4Ld9f1E_DDV66thZPm3REjL3HBWQIbwCP1QZAO8m_NP06EuU2MZqtiLgAoCN_de1qZEwJXQWxcJ9NqNtp3K2Y3XCjMObxTXHtAvttb0QUG-TrkZz2Itvv6G815OTWoL5c6dh2jPDsRWSYV278rhi-A9-X5O7dnu3Tr0aCYhJ9OAKihHWY5390DU/s1600/image.png' title='Sachin Kumar' width='60'/></a>
                  <div style='flex: 1; min-width: 220px;'>
-                   <div style='font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;'><a href='https://www.socialkittools.com/p/sachin-gupta.html' style='color: var(--text-main);'>Sachin Kumar</a> <span class='skt-author-badge'>Data Engineer &#8226; Web &amp; AI Enthusiast</span> <a aria-label='Sachin Kumar on LinkedIn' href='https://www.linkedin.com/in/sachin567kr/' rel='noopener noreferrer me' target='_blank' style='display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:600;color:#0a66c2;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 9px;border-radius:999px;text-decoration:none;'><i class='fa-brands fa-linkedin'/> LinkedIn</a></div>
+                   <div style='font-size: 1rem; font-weight: 700; color: var(--text-main); margin-bottom: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px;'><a href='https://www.socialkittools.com/p/sachin-gupta.html' style='color: var(--text-main);'>Sachin Kumar</a> <span class='skt-author-badge'>Data Engineer &#8226; Web &amp; AI Enthusiast</span> <a aria-label='Sachin Kumar on LinkedIn' href='https://www.linkedin.com/in/sachin567kr/' rel='noopener noreferrer me' style='display:inline-flex;align-items:center;gap:4px;font-size:0.75rem;font-weight:600;color:#0a66c2;background:#eff6ff;border:1px solid #bfdbfe;padding:2px 9px;border-radius:999px;text-decoration:none;' target='_blank'><i class='fa-brands fa-linkedin'/> LinkedIn</a></div>
                    <p style='margin: 0; font-size: 0.93rem; line-height: 1.6; color: var(--text-muted);'>Data engineer by profession and an enthusiastic learner in web and AI development, sharing AI model updates, practical tools, and creator workflows at <a href='https://www.socialkittools.com/p/about.html' style='color: var(--primary); font-weight: 600;'>Social Kit Tools</a>.</p>
                  </div>
                </div>
                <div class='skt-google-add-box' id='skt-google-add-box' style='margin-top: 22px; padding: 16px 14px; border-radius: 14px; border: 1px solid var(--border); background: #f8fafc; text-align: center;'>
                  <div style='font-size: 0.94rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;'>Add Social Kit Tools on Google</div>
                  <div style='display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;'>
-                   <a href='https://www.google.com/preferences/source?q=socialkittools.com' rel='noopener noreferrer' target='_blank' style='display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.74rem; line-height: 1.2; font-weight: 600; text-decoration: none; text-align: left;'>
+                   <a href='https://www.google.com/preferences/source?q=socialkittools.com' rel='noopener noreferrer' style='display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.74rem; line-height: 1.2; font-weight: 600; text-decoration: none; text-align: left;' target='_blank'>
                      <svg height='16' style='flex-shrink:0;' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92a5.06 5.06 0 0 1-2.2 3.32v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.1z' fill='#4285F4'/><path d='M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z' fill='#34A853'/><path d='M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z' fill='#FBBC05'/><path d='M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z' fill='#EA4335'/></svg>
                      <span>Preferred<br/>Source</span>
                    </a>
-                   <a href='https://www.socialkittools.com/feeds/posts/default' rel='noopener noreferrer' target='_blank' style='display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.74rem; line-height: 1.2; font-weight: 600; text-decoration: none; text-align: left;'>
-                     <svg height='16' style='flex-shrink:0;' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M12 2v8M12 14v8' stroke='#EA4335' stroke-width='2.6' stroke-linecap='round'/><path d='M2 12h8M14 12h8' stroke='#34A853' stroke-width='2.6' stroke-linecap='round'/><path d='M4.93 4.93l5.66 5.66M13.41 13.41l5.66 5.66' stroke='#FBBC05' stroke-width='2.6' stroke-linecap='round'/><path d='M19.07 4.93l-5.66 5.66M10.59 13.41l-5.66 5.66' stroke='#4285F4' stroke-width='2.6' stroke-linecap='round'/></svg>
+                   <a href='https://www.socialkittools.com/feeds/posts/default' rel='noopener noreferrer' style='display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.74rem; line-height: 1.2; font-weight: 600; text-decoration: none; text-align: left;' target='_blank'>
+                     <svg height='16' style='flex-shrink:0;' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><path d='M12 2v8M12 14v8' stroke='#EA4335' stroke-linecap='round' stroke-width='2.6'/><path d='M2 12h8M14 12h8' stroke='#34A853' stroke-linecap='round' stroke-width='2.6'/><path d='M4.93 4.93l5.66 5.66M13.41 13.41l5.66 5.66' stroke='#FBBC05' stroke-linecap='round' stroke-width='2.6'/><path d='M19.07 4.93l-5.66 5.66M10.59 13.41l-5.66 5.66' stroke='#4285F4' stroke-linecap='round' stroke-width='2.6'/></svg>
                      <span>Google<br/>Discover</span>
                    </a>
-                   <a href='https://news.google.com/' rel='noopener noreferrer' target='_blank' style='display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.74rem; line-height: 1.2; font-weight: 600; text-decoration: none; text-align: left;'>
-                     <svg height='16' style='flex-shrink:0;' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><rect x='2' y='4' width='20' height='16' rx='2.5' fill='#4285F4'/><rect x='4.5' y='7' width='7' height='10' rx='1' fill='#ffffff'/><rect x='13.5' y='7' width='6' height='2.2' rx='0.6' fill='#FBBC05'/><rect x='13.5' y='11' width='6' height='2.2' rx='0.6' fill='#34A853'/><rect x='13.5' y='15' width='6' height='2.2' rx='0.6' fill='#EA4335'/></svg>
+                   <a href='https://news.google.com/' rel='noopener noreferrer' style='display: flex; align-items: center; justify-content: center; gap: 6px; padding: 8px 6px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.74rem; line-height: 1.2; font-weight: 600; text-decoration: none; text-align: left;' target='_blank'>
+                     <svg height='16' style='flex-shrink:0;' viewBox='0 0 24 24' width='16' xmlns='http://www.w3.org/2000/svg'><rect fill='#4285F4' height='16' rx='2.5' width='20' x='2' y='4'/><rect fill='#ffffff' height='10' rx='1' width='7' x='4.5' y='7'/><rect fill='#FBBC05' height='2.2' rx='0.6' width='6' x='13.5' y='7'/><rect fill='#34A853' height='2.2' rx='0.6' width='6' x='13.5' y='11'/><rect fill='#EA4335' height='2.2' rx='0.6' width='6' x='13.5' y='15'/></svg>
                      <span>Google<br/>News</span>
                    </a>
                  </div>
@@ -1560,11 +1597,11 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                <div class='skt-alerts-box' id='skt-alerts-box' style='margin-top: 14px; padding: 16px 14px; border-radius: 14px; border: 1px solid var(--border); background: #f8fafc; text-align: center;'>
                  <div style='font-size: 0.94rem; font-weight: 700; color: var(--text-main); margin-bottom: 12px;'>Get Latest Post Alerts for WhatsApp and Telegram</div>
                  <div style='display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px;'>
-                   <a href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' target='_blank' style='display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.84rem; font-weight: 600; text-decoration: none; white-space: nowrap;'>
+                   <a href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' style='display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.84rem; font-weight: 600; text-decoration: none; white-space: nowrap;' target='_blank'>
                      <i class='fa-brands fa-whatsapp' style='font-size: 18px; color: #25D366;'/>
                      <span>WhatsApp</span>
                    </a>
-                   <a href='https://t.me/SocialKitTools' rel='noopener noreferrer' target='_blank' style='display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.84rem; font-weight: 600; text-decoration: none; white-space: nowrap;'>
+                   <a href='https://t.me/SocialKitTools' rel='noopener noreferrer' style='display: flex; align-items: center; justify-content: center; gap: 7px; padding: 10px 8px; border-radius: 10px; border: 1px solid var(--border); background: #ffffff; color: var(--text-main); font-size: 0.84rem; font-weight: 600; text-decoration: none; white-space: nowrap;' target='_blank'>
                      <i class='fa-brands fa-telegram' style='font-size: 18px; color: #229ED9;'/>
                      <span>Telegram</span>
                    </a>
@@ -1581,7 +1618,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                  </b:if>
                </div>
                <div id='skt-comments-wrap' style='margin-top: 32px; padding-top: 22px; border-top: 1px solid var(--border); text-align: center;'>
-                 <button id='skt-read-comments-btn' type='button' style='padding: 12px 24px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; color: var(--text-main); font-weight: 600; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;'>
+                 <button id='skt-read-comments-btn' style='padding: 12px 24px; border-radius: 10px; border: 1px solid var(--border); background: #f8fafc; color: var(--text-main); font-weight: 600; font-size: 0.95rem; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; transition: 0.2s;' type='button'>
                    <i class='fa-regular fa-comments' style='color: var(--primary);'/> Read Comments
                  </button>
                  <div id='disqus_thread' style='display:none; margin-top: 20px; text-align: left;'/>
@@ -1632,18 +1669,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                     </b:if>
                     <div class='blog-card-content'>
                       <h3><a expr:href='data:post.url' style='color:inherit;text-decoration:none;'><data:post.title/></a></h3>
-                    <div class='blog-card-meta' style='display:flex;align-items:center;gap:6px;flex-wrap:wrap;'>
-                         <span><i class='fa-regular fa-calendar' style='margin-right:4px;'/> <data:post.timestamp/></span>
-                         <span>&#8226;</span>
-                         <span><i class='fa-regular fa-clock' style='margin-right:4px;'/> <span class='skt-card-read'></span> min read</span>
-                         <span>&#8226;</span>
-                         <a expr:href='data:post.url + "#comments"' style='color:inherit;display:inline-flex;align-items:center;'><i class='fa-regular fa-comment' style='margin-right:4px;'/> <data:post.numberOfComments/></a>
-                         <span>&#8226;</span>
-                         <span style='display:inline-flex;align-items:center;'><i class='fa-regular fa-eye' style='margin-right:4px;'/> <span class='skt-card-views'>0</span></span>
-                         <span>&#8226;</span>
-                         <button class='skt-save-btn' expr:data-post='data:post.id' title='Save for later' style='background:none;border:none;cursor:pointer;padding:2px 6px;border-radius:6px;color:var(--text-main);font-size:0.78rem;display:inline-flex;align-items:center;'><i class='fa-regular fa-bookmark' style='margin-right:2px;'/>Save</button>
-                      </div>
-                      <p class='skt-card-snip' expr:data-snip='snippet(data:post.body, { length: 110, links: false, linebreaks: false, ellipsis: true })'></p>
+                      <div class='blog-card-meta'><data:post.timestamp/></div>
+                      <p class='skt-card-snip' expr:data-snip='snippet(data:post.body, { length: 140, links: false, linebreaks: false, ellipsis: true })'/>
+                      <a class='blog-read-more' expr:href='data:post.url'>Learn More <i class='fa-solid fa-arrow-right'/></a>
                     </div>
                   </div>
                 </b:loop>
@@ -1718,6 +1746,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
   <a class='comment-link' expr:href='data:post.commentsUrl' expr:onclick='data:post.commentsUrlOnclick'>
     <b:if cond='data:post.numberOfComments &gt; 0'>
       <b:message name='messages.numberOfComments'>
+        <b:param expr:value='data:post.numberOfComments' name='numComments'/>
       </b:message>
     <b:else/>
       <data:messages.postAComment/>
@@ -1950,7 +1979,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
 
   <footer>
   <b:section class='google-news-preferred-section' id='google-news-preferred-section' maxwidgets='1' name='Google News Preferred Source (Enable in Layout after approval)' showaddelement='yes'>
-    <b:widget id='HTML94' locked='false' title='Google News Preferred Source' type='HTML' version='2' visible='false'>
+    <b:widget id='HTML94' locked='false' title='Google News Preferred Source' type='HTML' version='2' visible='true'>
       <b:widget-settings>
         <b:widget-setting name='content'><![CDATA[<div style='max-width:1200px;margin:0 auto 24px auto;padding:14px 20px;border-radius:14px;border:1px solid var(--border);background:var(--bg-card);display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;'>
   <div style='display:flex;align-items:center;gap:12px;'>
@@ -1984,6 +2013,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <a aria-label='YouTube' href='https://www.youtube.com/@SocialKitTools' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#ff0000;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-youtube'></i></a>
           <a aria-label='Telegram' href='https://t.me/SocialKitTools' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#229ED9;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-telegram'></i></a>
           <a aria-label='WhatsApp Channel' href='https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#25D366;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-whatsapp'></i></a>
+          <a aria-label='Reddit' href='https://www.reddit.com/user/socialkittools/' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#ff4500;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-reddit'></i></a>
+          <a aria-label='Tumblr' href='https://socialkittools.tumblr.com/' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#35465c;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-tumblr'></i></a>
+          <a aria-label='Threads' href='https://www.threads.net/@social.kit.tools' rel='noopener noreferrer' target='_blank' style='width:36px;height:36px;border-radius:50%;border:1px solid var(--border);background:#f8fafc;color:#0f172a;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;'><i class='fa-brands fa-threads'></i></a>
         </div>
       </div>
       <div class='footer-col'>
@@ -2242,22 +2274,6 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       if (wrap && pop && !wrap.contains(e.target)) pop.classList.remove('open');
     });
 
-    // Close dropdowns, language menu and share/add-us menus when clicking outside
-    document.addEventListener('click', function(e) {
-      const isDropBtn = e.target.closest('.dropbtn');
-      const isLangBtn = e.target.closest('.lang-btn');
-      const isShareToggle = e.target.closest('#share-toggle-btn,#skt-share-menu,#addus-toggle-btn,#skt-addus-menu');
-      if (!isDropBtn && !isLangBtn && !isShareToggle) {
-        document.querySelectorAll('.dropdown.active').forEach(d => d.classList.remove('active'));
-        const langWrapper = document.getElementById('lang-wrapper');
-        if (langWrapper) langWrapper.classList.remove('active');
-        const shareMenu = document.getElementById('skt-share-menu');
-        if (shareMenu) shareMenu.style.display = 'none';
-        const addusMenu = document.getElementById('skt-addus-menu');
-        if (addusMenu) addusMenu.style.display = 'none';
-      }
-    });
-
     function toggleLangMenu(e) { 
       if (e) {
         e.preventDefault();
@@ -2473,7 +2489,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         html += `<a class='tool-card' href='https://www.socialkittools.com/p/${pInfo.url}' style='padding: 20px; text-decoration: none;'><i class='${pInfo.icon}' style='font-size: 28px; color: ${pInfo.color};'></i><h3 style='font-size: 1rem;'>${pInfo.title}</h3></a>`;
       });
       html += `</div></div></div>`;
-      container.insertAdjacentHTML('afterbegin', html);
+      container.insertAdjacentHTML('beforeend', html);
     }
 
     function renderCategoryPage(platformKey) {
@@ -2806,8 +2822,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             if (firstPara && !document.getElementById('skt-inline-alerts')) {
               var inlineBox = document.createElement('div');
               inlineBox.id = 'skt-inline-alerts';
-              inlineBox.style.cssText = 'margin:16px 0 20px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:nowrap;white-space:nowrap;';
-              inlineBox.innerHTML = '<span style="font-size:0.8rem;font-weight:700;color:var(--text-main);">Alerts:</span>' +
+              inlineBox.style.cssText = 'margin:16px 0 20px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;white-space:normal;text-align:center;';
+              inlineBox.innerHTML = '<span style="font-size:0.8rem;font-weight:700;color:var(--text-main);">Get Latest Post Alerts for WhatsApp and Telegram</span>' +
                 '<a class="skt-share-btn" href="https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S" target="_blank" rel="noopener noreferrer" style="background:#ffffff;padding:0 10px;height:32px;font-size:0.78rem;"><i class="fa-brands fa-whatsapp" style="color:#25D366;font-size:14px;"></i> WhatsApp</a>' +
                 '<a class="skt-share-btn" href="https://t.me/SocialKitTools" target="_blank" rel="noopener noreferrer" style="background:#ffffff;padding:0 10px;height:32px;font-size:0.78rem;"><i class="fa-brands fa-telegram" style="color:#229ED9;font-size:14px;"></i> Telegram</a>';
               firstPara.insertAdjacentElement('afterend', inlineBox);
@@ -3049,9 +3065,6 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           var words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
           if (words > 0) metaParts.push(Math.max(1, Math.ceil(words / 200)) + ' min read');
         }
-        var comments = (e.thr$total && e.thr$total.$t) ? parseInt(e.thr$total.$t, 10) : 0;
-        if (comments > 0) metaParts.push('<i class="fa-regular fa-comment" style="margin-right:4px;"></i>' + comments + ' comments');
-
         var metaHtml = metaParts.length ? '<span class="skt-compact-meta">' + metaParts.join(' • ') + '</span>' : '';
         var imgHtml = thumb ? '<img src="' + thumb + '" alt="' + title.replace(/"/g, '&quot;') + '"/>' : '';
         var catsAttr = terms.join('|').toLowerCase().replace(/"/g, '');
@@ -3335,12 +3348,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   var fTxt = (topPost.content && topPost.content.$t) ? topPost.content.$t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
                   var fWords = fTxt ? fTxt.split(' ').filter(Boolean).length : 0;
                   if (fWords > 0) fParts.push(Math.max(1, Math.ceil(fWords / 200)) + ' min read');
-                  var fComments = (topPost.thr$total && topPost.thr$total.$t) ? parseInt(topPost.thr$total.$t, 10) : 0;
-                  if (fComments > 0) fParts.push('<i class="fa-regular fa-comment" style="margin-right:4px;"></i>' + fComments + ' comments');
-
                   var fImg = fThumb ? '<img class="skt-featured-img" src="' + fThumb + '" alt="' + fTitle.replace(/"/g, '&quot;') + '"/>' : '';
                   var fCatBadge = fCat ? '<span class="skt-card-cat">' + fCat.replace(/</g, '&lt;') + '</span>' : '';
-                  var fExcerpt = fTxt ? '<p class="skt-featured-excerpt">' + fTxt.slice(0, 150).replace(/</g, '&lt;') + '...</p>' : '';
+                  var fExcerpt = fTxt ? '<p class="skt-featured-excerpt">' + fTxt.slice(0, 200).replace(/</g, '&lt;') + '...</p>' : '';
                   featWrap.innerHTML = '<a class="skt-featured-card" href="' + fl.href + '">' + fImg + '<div class="skt-featured-body"><div class="skt-featured-badges"><span class="skt-featured-tag">Trending #1 Today</span>' + fCatBadge + '</div><h2>' + fTitle + '</h2>' + fExcerpt + '<div class="skt-featured-meta">' + fParts.join(' • ') + '</div></div></a>';
                   featWrap.style.display = 'block';
                 }
@@ -3941,141 +3951,109 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     //]]>
   </script>
 
-  <script>
-    //<![CDATA[
-    document.addEventListener('DOMContentLoaded', function(){
-      // Read time for compact card read-time spans
-      document.querySelectorAll('.skt-card-read').forEach(function(el){
-        var p = el.closest('.blog-card-content');
-        var snip = p ? p.querySelector('.skt-card-snip') : null;
-        var text = snip ? snip.getAttribute('data-snip') || '' : '';
-        var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
-        el.textContent = Math.max(1, Math.ceil(words / 200));
-      });
+  <script id='dsq-count-scr' src='//social-kit-tools.disqus.com/count.js' async='async'/>
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    // Close Share / Add Us dropdown on outside click and Escape
+    document.addEventListener('click', function(e) {
+      var bar = document.getElementById('skt-share-bar');
+      if (bar && !bar.contains(e.target)) {
+        var s = document.getElementById('skt-share-menu');
+        var a = document.getElementById('skt-addus-menu');
+        if (s) s.style.display = 'none';
+        if (a) a.style.display = 'none';
+      }
+    });
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') {
+        var s = document.getElementById('skt-share-menu');
+        var a = document.getElementById('skt-addus-menu');
+        if (s) s.style.display = 'none';
+        if (a) a.style.display = 'none';
+      }
+    });
 
-      // View counter (unique visitors per device via localStorage)
-      function renderViews(){
-        var meta = document.getElementById('skt-post-meta');
-        if (!meta) return;
-        var path = location.pathname;
-        var key = 'skt_views_' + path.replace(/[^a-z0-9]/gi,'_');
-        var stored = localStorage.getItem(key);
-        var count = stored ? parseInt(stored,10) : 0;
-        var sessionKey = 'skt_viewed_' + path;
-        if (!sessionStorage.getItem(sessionKey)){
-          count += 1;
-          localStorage.setItem(key, String(count));
-          sessionStorage.setItem(sessionKey,'1');
-        }
-        var viewsSpan = document.getElementById('skt-post-views');
-        var html = '<i class="fa-regular fa-eye" style="margin-right:4px;"></i> <span>' + count + '</span> visitors';
-        if (!viewsSpan){
-          viewsSpan = document.createElement('span');
-          viewsSpan.id = 'skt-post-views';
-          viewsSpan.innerHTML = html;
-          meta.appendChild(viewsSpan);
+    // Comment count + Save button in one line meta
+    function savedPosts() {
+      try { return JSON.parse(localStorage.getItem('skt_saved_posts') || '[]'); } catch(e) { return []; }
+    }
+    function makeSaveBtn(url, title) {
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'skt-save-btn';
+      btn.title = 'Save for later';
+      btn.setAttribute('aria-label', 'Save for later');
+      function paint() {
+        var exists = savedPosts().some(function(x) { return x.url === url; });
+        btn.classList.toggle('saved', exists);
+        btn.innerHTML = exists ? '<i class="fa-solid fa-bookmark"></i>' : '<i class="fa-regular fa-bookmark"></i>';
+      }
+      paint();
+      btn.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var items = savedPosts();
+        if (items.some(function(x) { return x.url === url; })) {
+          items = items.filter(function(x) { return x.url !== url; });
         } else {
-          viewsSpan.innerHTML = html;
+          items.push({ url: url, title: title || document.title, saved_at: new Date().toISOString() });
         }
+        localStorage.setItem('skt_saved_posts', JSON.stringify(items));
+        paint();
+      });
+      return btn;
+    }
+    function addMeta(metaEl, url, title) {
+      if (!metaEl || !url || metaEl.getAttribute('data-skt-meta-done')) return;
+      metaEl.setAttribute('data-skt-meta-done', '1');
+      var cleanUrl = url.split('#')[0];
+      var sep = document.createElement('span');
+      sep.textContent = '•';
+      var comment = document.createElement('span');
+      comment.className = 'skt-comment-count';
+      comment.innerHTML = '<i class="fa-regular fa-comments"></i> <span class="disqus-comment-count" data-disqus-url="' + cleanUrl + '">0</span>';
+      metaEl.appendChild(sep);
+      metaEl.appendChild(comment);
+      metaEl.appendChild(makeSaveBtn(cleanUrl, title));
+      if (window.DISQUSWIDGETS) window.DISQUSWIDGETS.getCount({ reset: true });
+    }
+    function scanCards() {
+      document.querySelectorAll('.blog-card, .skt-compact-card, .skt-featured-card').forEach(function(card) {
+        var link = card.tagName === 'A' ? card : card.querySelector('a[href]');
+        if (!link) return;
+        var meta = card.querySelector('.blog-card-meta, .skt-compact-meta, .skt-featured-meta');
+        var titleEl = card.querySelector('h2, h3');
+        addMeta(meta, link.href, titleEl ? titleEl.textContent.trim() : '');
+      });
+      var postMeta = document.getElementById('skt-post-meta');
+      if (postMeta && document.querySelector('.post-body')) {
+        addMeta(postMeta, window.location.href, document.title);
       }
-      renderViews();
-
-      // Notification popup for new users on posts
-      (function(){
-        var subscribed = localStorage.getItem('skt_notify_subscribed') === '1';
-        var asked = localStorage.getItem('skt_notify_asked') === '1';
-        if (!subscribed && !asked && document.querySelector('.post-body.entry-content')){
-          var popup = document.createElement('div');
-          popup.id = 'skt-notify-popup';
-          popup.style.cssText = 'position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text-main);color:#fff;padding:16px 24px;border-radius:50px;box-shadow:var(--shadow-md);z-index:2000;display:flex;align-items:center;gap:16px;font-size:0.95rem;font-weight:500;max-width:92vw;';
-          popup.innerHTML = '<span style="flex:1;">Get notified when we publish a new article?</span>' +
-            '<button id="skt-notify-allow" style="background:var(--primary);color:#fff;border:none;padding:8px 16px;border-radius:999px;font-weight:700;cursor:pointer;">Allow</button>' +
-            '<button id="skt-notify-no" style="background:transparent;color:#fff;border:1px solid rgba(255,255,255,0.6);padding:8px 16px;border-radius:999px;font-weight:500;cursor:pointer;">No thanks</button>' +
-            '<button id="skt-notify-close" style="background:none;border:none;color:rgba(255,255,255,0.7);margin-left:auto;cursor:default;">&times;</button>';
-          document.body.appendChild(popup);
-          document.getElementById('skt-notify-allow').onclick = function(){
-            localStorage.setItem('skt_notify_subscribed','1');
-            localStorage.setItem('skt_notify_asked','1');
-            popup.remove();
-            alert('Subscribed! You will be notified when a new article is published.');
-          };
-          document.getElementById('skt-notify-no').onclick = function(){
-            localStorage.setItem('skt_notify_asked','1');
-            popup.remove();
-          };
-          document.getElementById('skt-notify-close').onclick = function(){ popup.remove(); };
-        }
-      })();
-
-      // Save button toggle (persisted in cookies)
-      (function(){
-        function setCookie(name, value, days) {
-          var d = new Date();
-          d.setTime(d.getTime() + (days * 24 * 60 * 60 * 1000));
-          var expires = "expires=" + d.toUTCString();
-          document.cookie = name + "=" + (value || "") + "; " + expires + "; path=/";
-        }
-        function getCookie(name) {
-          var nameEQ = name + "=";
-          var ca = document.cookie.split(';');
-          for (var i = 0; i < ca.length; i++) {
-            var c = ca[i];
-            while (c.charAt(0) == ' ') c = c.substring(1, c.length);
-            if (c.indexOf(nameEQ) == 0) return c.substring(nameEQ.length, c.length);
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      scanCards();
+      // Related Tools / Our Other Free Tools above About This Tool
+      var headings = Array.prototype.slice.call(document.querySelectorAll('h2, h3'));
+      var about = headings.find(function(h) { return h.textContent.trim().toLowerCase() === 'about this tool'; });
+      if (about && about.parentElement) {
+        ['related tools', 'our other free tools'].forEach(function(name) {
+          var heading = headings.find(function(h) { return h.textContent.trim().toLowerCase() === name; });
+          if (heading && heading.parentElement) {
+            about.parentElement.insertBefore(heading.parentElement, about);
           }
-          return null;
-        }
-        document.querySelectorAll('.skt-save-btn').forEach(function(btn){
-          var postId = btn.getAttribute('data-post');
-          var key = 'skt_saved_' + postId;
-          if (getCookie(key) === '1') btn.classList.add('saved');
-          btn.onclick = function(){
-            var saved = btn.classList.toggle('saved');
-            setCookie(key, saved ? '1' : '', 365);
-            btn.title = saved ? 'Saved' : 'Save for later';
-          };
         });
-      })();
-    });
-    //]]>
-  </script>
-
-  <script>
-    //<![CDATA[
-    document.addEventListener('DOMContentLoaded', function(){
-      var readWrap = document.getElementById('skt-read-wrap');
-      var readTimeEl = document.getElementById('skt-read-time');
-      var dateWrap = document.getElementById('skt-date-wrap');
-      var postDateEl = document.getElementById('skt-post-date');
-      if (readTimeEl || postDateEl){
-        var body = document.querySelector('.post-body.entry-content');
-        var text = body ? body.innerText || body.textContent : '';
-        var words = text ? text.split(/\s+/).filter(Boolean).length : 0;
-        var mins = Math.max(1, Math.ceil(words / 200));
-        if (readTimeEl) readTimeEl.textContent = mins;
-        var iso = document.getElementById('skt-post-meta') ? document.getElementById('skt-post-meta').getAttribute('data-date') : '';
-        if (postDateEl && iso) postDateEl.textContent = new Date(iso).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' }) + ' UTC';
-        if (readWrap) readWrap.style.display = 'inline';
-        if (dateWrap) dateWrap.style.display = 'inline';
-      }
-      var viewCount = document.querySelector('.skt-view-count');
-      var viewsMeta = document.getElementById('skt-post-views-meta');
-      if (viewCount && viewsMeta){
-        var path = location.pathname;
-        var key = 'skt_views_' + path.replace(/[^a-z0-9]/gi,'_');
-        var stored = localStorage.getItem(key);
-        var count = stored ? parseInt(stored,10) : 0;
-        var sessionKey = 'skt_viewed_' + path;
-        if (!sessionStorage.getItem(sessionKey)){
-          count += 1;
-          localStorage.setItem(key, String(count));
-          sessionStorage.setItem(sessionKey,'1');
-        }
-        viewCount.textContent = count;
-        viewsMeta.style.display = 'inline';
       }
     });
-    //]]>
+    setTimeout(scanCards, 1200);
+    setTimeout(scanCards, 3000);
+    var scanTimer = null;
+    new MutationObserver(function() {
+      clearTimeout(scanTimer);
+      scanTimer = setTimeout(scanCards, 400);
+    }).observe(document.body, { childList: true, subtree: true });
+  })();
+  //]]>
   </script>
 
 </body>
