@@ -24,6 +24,7 @@ _DEAD_MODELS: set[str] = set()
 _EXHAUSTED_MODELS: set[str] = set()
 _DEAD_PROVIDER_MODELS: set[tuple[str, str]] = set()
 _PROVIDER_COOLDOWN: dict[tuple[str, str], float] = {}
+_PROVIDER_MODELS_CACHE: dict[str, list[str]] = {}
 _WARNED_NO_FALLBACK = False
 
 
@@ -108,6 +109,71 @@ def _discover_text_models(api_key: str) -> list[str]:
         return []
 
 
+_PROVIDER_MODELS_URL = {
+    "NVIDIA": "https://integrate.api.nvidia.com/v1/models",
+    "OpenRouter": "https://openrouter.ai/api/v1/models",
+}
+_NON_CHAT_TERMS = (
+    "embed", "rerank", "vision", "audio", "tts", "speech", "image",
+    "guard", "safety", "clip", "parse", "reward", "detector", "ocr",
+    "translate", "code-embed", "nv-embed", "whisper", "diffusion",
+)
+_PREFERRED_FAMILIES = ("llama", "nemotron", "qwen", "deepseek", "glm", "kimi", "mistral", "gpt-oss", "gemma")
+
+
+def _discover_provider_models(provider: str, api_key: str) -> list[str]:
+    """Ask the provider which chat models exist right now.
+
+    Hardcoded NVIDIA names keep returning 410 Gone as models retire
+    (three in a row on 19-Dec-2026). The /models list is free to query
+    and always current, same trick already used for Gemini.
+    """
+    if provider in _PROVIDER_MODELS_CACHE:
+        return _PROVIDER_MODELS_CACHE[provider]
+    url = _PROVIDER_MODELS_URL.get(provider)
+    found: list[str] = []
+    if url:
+        try:
+            resp = requests.get(
+                url,
+                headers={"Authorization": f"Bearer {api_key}"},
+                timeout=20,
+            )
+            if resp.status_code == 200:
+                scored = []
+                for item in resp.json().get("data") or []:
+                    model_id = (item.get("id") or "").strip()
+                    low = model_id.lower()
+                    if not model_id or any(t in low for t in _NON_CHAT_TERMS):
+                        continue
+                    if provider == "OpenRouter":
+                        pricing = item.get("pricing") or {}
+                        try:
+                            free = float(pricing.get("prompt") or 0) == 0 and float(pricing.get("completion") or 0) == 0
+                        except (TypeError, ValueError):
+                            free = low.endswith(":free")
+                        if not free:
+                            continue
+                    size_match = re.search(r"(\d+(?:\.\d+)?)b\b", low)
+                    size = float(size_match.group(1)) if size_match else 30.0
+                    if size < 7:
+                        continue
+                    score = min(size, 120.0)
+                    if any(f in low for f in _PREFERRED_FAMILIES):
+                        score += 40
+                    if "instruct" in low or "chat" in low:
+                        score += 15
+                    scored.append((score, model_id))
+                scored.sort(reverse=True)
+                found = [m for _, m in scored[:6]]
+                if found:
+                    print(f"[llm] {provider} live models: {found[:3]}")
+        except Exception as exc:
+            print(f"[llm] {provider} model discovery failed ({exc}); using defaults.")
+    _PROVIDER_MODELS_CACHE[provider] = found
+    return found
+
+
 def _retry_after_seconds(resp) -> float | None:
     """Seconds to wait from Retry-After / rate-limit reset headers, if present."""
     raw = resp.headers.get("retry-after") or resp.headers.get("Retry-After")
@@ -152,9 +218,12 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
         env_model = (os.environ.get(model_env) or "").strip()
         if env_model:
             models.append(env_model)
-        for m in default_models:
+        # Live-discovered models first (hardcoded names retire -> 410),
+        # defaults only as a safety net. Cap attempts per provider.
+        for m in _discover_provider_models(provider, api_key) + list(default_models):
             if m not in models:
                 models.append(m)
+        models = models[:5]
 
         provider_capped = False
         for model in models:
