@@ -10,7 +10,7 @@ from pathlib import Path
 from .blogger_client import get_access_token, get_recent_post_titles, publish_post
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
-from .gemini_client import LLMProvidersExhausted
+from .gemini_client import LLMProvidersExhausted, providers_degraded
 from .indexer import submit_for_indexing
 from .quality_gate import evaluate as evaluate_quality
 from .social_embeds import inject_embeds_into_html
@@ -87,7 +87,13 @@ def _save_quality_queue(queue: list) -> None:
 def _enqueue_quality(plan: dict, article: dict, reasons: list) -> None:
     queue = _load_quality_queue()
     fp = plan.get("fingerprint")
-    if any(q.get("plan", {}).get("fingerprint") == fp for q in queue):
+    url = (plan.get("source_url") or "").strip()
+    if any(
+        q.get("plan", {}).get("fingerprint") == fp
+        or (url and (q.get("plan", {}).get("source_url") or "").strip() == url)
+        for q in queue
+    ):
+        print("[run] Same story already in quality queue; not queueing twice.")
         return
     queue.append({
         "plan": plan,
@@ -332,6 +338,27 @@ def main() -> None:
     excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
     excluded_urls = {p.get("source_url", "") for p in past_posts if p.get("source_url")}
     recent_titles = [p.get("title", "") for p in past_posts[-25:] if p.get("title")]
+    # A story already in the quality queue / checkpoint must not be picked
+    # again as a "fresh" topic in the same run (that burned a full write +
+    # rewrite + judge cycle on the Gemini teen lawsuit story).
+    for _item in _load_quality_queue():
+        _plan = _item.get("plan", {})
+        _art = _item.get("article", {})
+        for _t in (_art.get("title"), _plan.get("topic"), _plan.get("source_title")):
+            if _t:
+                excluded_titles.add(_t)
+                recent_titles.append(_t)
+        if _plan.get("fingerprint"):
+            excluded_hashes.add(_plan["fingerprint"])
+        if _plan.get("source_url"):
+            excluded_urls.add(_plan["source_url"])
+    _pending = _load_checkpoint()
+    if _pending:
+        _plan = _pending.get("plan", {})
+        if _plan.get("fingerprint"):
+            excluded_hashes.add(_plan["fingerprint"])
+        if _plan.get("source_url"):
+            excluded_urls.add(_plan["source_url"])
 
     if not args.dry_run:
         pending = _load_checkpoint()
@@ -624,6 +651,10 @@ def main() -> None:
     # not on every rejected candidate. Its output must pass the gate again;
     # if it does not, the original passed version is published instead.
     try:
+        if providers_degraded():
+            # Fact-check pass already did human editing; a separate
+            # humanizer + re-judge costs 2 calls we do not have.
+            raise RuntimeError("providers degraded, quota saved")
         from .article_humanizer import humanize_article
 
         humanized = humanize_article(chosen_article)
