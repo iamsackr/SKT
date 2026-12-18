@@ -539,6 +539,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T18:01:18.473476+00:00",
+      "title": "Ingestible Battery Noodles Could Power Medical Implants",
+      "category": "Latest Tech",
+      "source_title": "Edible \"battery noodles\" used to power implants",
+      "source_url": "https://arstechnica.com/science/2026/12/edible-battery-noodles-used-to-power-implants/",
+      "fingerprint": "cf87fa0d32944464",
+      "url": "https://www.socialkittools.com/2026/12/ingestible-battery-noodles-could-power.html",
+      "image": "auto_blogger/images/20261218-1800-ingestible-battery-noodles-could-power-medical-implants.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
