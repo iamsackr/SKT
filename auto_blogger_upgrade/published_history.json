@@ -611,6 +611,42 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T19:41:32.435280+00:00",
+      "title": "Raycast Agents Mac App Combines Claude Code and Codex",
+      "category": "AI Tools",
+      "source_title": "Raycast\u2019s new Mac app works with the Claude or ChatGPT subscription you already have",
+      "source_url": "https://9to5mac.com/2026/12/18/raycast-agents-mac-claude-code-codex/",
+      "fingerprint": "90617b6cd4a78311",
+      "url": "https://www.socialkittools.com/2026/12/raycast-agents-mac-app-combines-claude.html",
+      "image": "auto_blogger/images/20261218-1940-raycast-agents-mac-app-combines-claude-code-and-codex.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T19:50:13.091682+00:00",
+      "title": "Google Launches Gemini Helium to Replace Hydrogen Model",
+      "category": "AI Models",
+      "source_title": "Google introduces Gemini Helium, the faster and more efficient model replacing Hydrogen",
+      "source_url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/",
+      "fingerprint": "743d4799f02f808e",
+      "url": "https://www.socialkittools.com/2026/12/google-launches-gemini-helium-to.html",
+      "image": "auto_blogger/images/20261218-1949-google-launches-gemini-helium-to-replace-hydrogen-model.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
