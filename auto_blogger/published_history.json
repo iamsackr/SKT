@@ -575,6 +575,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T18:53:27.550570+00:00",
+      "title": "Greyshark Drones Use Dolphin-Like Acoustics to Mask Subsea Patrols",
+      "category": "Latest Tech",
+      "source_title": "Drone swarm talks like dolphins to hide military comms while hunting subs",
+      "source_url": "https://arstechnica.com/ai/2026/12/drone-swarm-talks-like-dolphins-to-hide-military-comms-while-hunting-subs/",
+      "fingerprint": "0dec25f439fb083b",
+      "url": "https://www.socialkittools.com/2026/12/greyshark-drones-use-dolphin-like.html",
+      "image": "auto_blogger/images/20261218-1852-greyshark-drones-use-dolphin-like-acoustics-to-mask-subsea-p.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
