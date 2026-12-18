@@ -41,10 +41,13 @@ jobs:
 
       - name: Install Playwright Chromium for X browser posting
         if: env.X_COOKIES_JSON != '' || env.X_AUTH_TOKEN != ''
+        continue-on-error: true
         env:
           X_COOKIES_JSON: ${{ secrets.X_COOKIES_JSON }}
           X_AUTH_TOKEN: ${{ secrets.X_AUTH_TOKEN }}
-        run: python -m playwright install chromium --with-deps
+        run: |
+          pip install playwright
+          python -m playwright install chromium --with-deps
 
       - name: Run auto-blogger pipeline
         env:
@@ -104,8 +107,18 @@ jobs:
           else
             git rm -f --ignore-unmatch auto_blogger_upgrade/pending_checkpoint.json
           fi
+          committed=0
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish trending article & Full HD image"
+            committed=1
           fi
-          git pull --rebase --autostash origin main
-          git push origin main
+          if [ "$committed" -eq 1 ]; then
+            for attempt in 1 2 3; do
+              if git pull --rebase --autostash origin main && git push origin main; then
+                exit 0
+              fi
+              echo "[workflow] Push attempt $attempt failed; retrying in 15s..."
+              sleep 15
+            done
+            exit 1
+          fi
