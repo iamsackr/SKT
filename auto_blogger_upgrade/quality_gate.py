@@ -72,15 +72,16 @@ Scoring calibration:
 - Usefulness 7 means a reader learns the key facts plus who is affected and what to do next.
 
 REFERENCE:
-{reference[:9000]}
+{reference[:7000]}
 
 ARTICLE:
-{article_text[:9000]}"""
+{article_text[:7000]}"""
     raw = generate_text(
         prompt,
         system_instruction="You are a precise, skeptical fact-checker. Output JSON only.",
         temperature=0.1,
         response_mime_type="application/json",
+        max_output_tokens=1024,
     )
     return extract_json(raw)
 
