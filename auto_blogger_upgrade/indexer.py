@@ -28,7 +28,12 @@ def notify_indexnow(post_url: str, site_url: str = SITE_URL) -> None:
         return
     base = site_url.rstrip("/")
     host = base.replace("https://", "").replace("http://", "").split("/")[0]
-    key_location = (os.environ.get("INDEXNOW_KEY_LOCATION") or f"{base}/.well-known/{key}.txt").strip()
+    key_location = (os.environ.get("INDEXNOW_KEY_LOCATION") or "").strip()
+    if not key_location:
+        # Blogger cannot host /.well-known/<key>.txt, so IndexNow returns 422.
+        # Only submit when a real key file URL is configured.
+        print("[indexer] IndexNow skipped: INDEXNOW_KEY_LOCATION not set (Blogger cannot host the key file).")
+        return
 
     payload = {
         "host": host,

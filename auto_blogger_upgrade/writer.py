@@ -83,10 +83,13 @@ adapt it when the subject needs a different structure. Do not force highlights,
 FAQs, tables, lists, headings or conclusions into every article.
 
 IMAGES:
-The hero-image prompt must describe a visual that directly represents this
-specific story. Avoid generic tech imagery, invented product interfaces,
-unrelated devices, fake logos, readable text and visual claims unsupported
-by the article.
+The hero-image prompt must describe the exact scenario in the headline, not a
+random device or person. If a company or app is named (TikTok, ChatGPT,
+OpenAI, Google Cloud, Gemini, Facebook, Instagram, YouTube, X, WhatsApp and
+similar), its official logo must be clearly visible in the scene, large on a
+screen, sign or product. Avoid generic tech imagery, invented product
+interfaces, unrelated devices, readable body text and visual claims
+unsupported by the article.
 
 Return only the format requested by the drafting prompt.
 """
@@ -228,11 +231,12 @@ def _check_article_freshness(raw_html: str, max_hours: float = 6.0) -> None:
         pass
 
 
-def _fetch_source_text(url: str, limit: int = 10000) -> str:
+def _fetch_source_text(url: str, limit: int = 10000, max_hours: float = 6.0) -> str:
     """Fetch readable source text. Return an empty string if retrieval fails."""
     if not url:
         return ""
     url = _resolve_google_news_url(url)
+    best = ""
 
     browser_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -253,15 +257,17 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
 
             downloaded = raw_html or trafilatura.fetch_url(url)
             if downloaded:
-                _check_article_freshness(downloaded)
+                _check_article_freshness(downloaded, max_hours=max_hours)
                 extracted = trafilatura.extract(
                     downloaded,
                     include_comments=False,
                     include_tables=True,
                     favor_precision=True,
                 )
-                if extracted and len(extracted.strip()) >= 280:
-                    return extracted.strip()[:limit]
+                if extracted and len(extracted.strip()) > len(best):
+                    best = extracted.strip()
+                    if len(best) >= 800:
+                        return best[:limit]
         except TopicSkipped:
             raise
         except ImportError:
@@ -274,7 +280,7 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
             response.raise_for_status()
             raw_html = response.text
 
-        _check_article_freshness(raw_html)
+        _check_article_freshness(raw_html, max_hours=max_hours)
         raw = raw_html
         raw = re.sub(
             r"(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>",
@@ -288,22 +294,24 @@ def _fetch_source_text(url: str, limit: int = 10000) -> str:
         raw = re.sub(r"&amp;", "&", raw, flags=re.I)
         raw = re.sub(r"&quot;", '"', raw, flags=re.I)
         raw = re.sub(r"\s+", " ", raw).strip()
-        if len(raw) >= 280:
-            return raw[:limit]
+        if len(raw) > len(best):
+            best = raw
+            if len(best) >= 800:
+                return best[:limit]
     except TopicSkipped:
         raise
     except Exception:
         pass
 
     # Fallback: Jina Reader (cleanly extracts text when sites block datacenter IPs)
-    if url and "news.google.com" not in url:
+    if url:
         try:
             jr = requests.get(f"https://r.jina.ai/{url}", timeout=20, headers={"User-Agent": "Mozilla/5.0"})
-            if jr.status_code == 200 and len(jr.text.strip()) >= 280:
-                return jr.text.strip()[:limit]
+            if jr.status_code == 200 and len(jr.text.strip()) > len(best):
+                best = jr.text.strip()
         except Exception:
             pass
-    return ""
+    return best[:limit] if len(best) >= 280 else ""
 
 
 def _normalize(text: str) -> str:
@@ -401,6 +409,36 @@ def _source_line(source_url: str, source_title: str) -> str:
     )
 
 
+_SUMMARY_FORMATS = {
+    "deep news report",
+    "detailed explainer",
+    "practical guide",
+    "feature breakdown",
+    "comparison analysis",
+    "industry analysis",
+    "myth versus fact",
+}
+_SUMMARY_LABELS = [
+    "Quick takeaway",
+    "Key points",
+    "What to know",
+    "In short",
+    "The short version",
+]
+
+
+def _choose_summary_label(fmt_name: str, recent_summary_labels=None) -> str:
+    """Summary box only for formats where it helps; label rotates so
+    consecutive posts do not all carry the same heading."""
+    if (fmt_name or "").strip().lower() not in _SUMMARY_FORMATS:
+        return ""
+    recent = {str(x).strip().lower() for x in (recent_summary_labels or []) if x}
+    for label in _SUMMARY_LABELS:
+        if label.lower() not in recent:
+            return label
+    return _SUMMARY_LABELS[0]
+
+
 def _choose_format(
     source_text: str,
     requested_format: str = "",
@@ -438,7 +476,7 @@ def _choose_format(
     return next(item for item in _FORMATS if item["name"] == "news report")
 
 
-def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str) -> str:
+def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str, summary_label: str = "") -> str:
     platform = topic_plan.get("platform", "general")
     tools = _select_internal_tools(platform)
 
@@ -453,6 +491,21 @@ def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str
             "Use at most one, only when it directly helps the reader. "
             "Never force an internal link.\n"
         )
+
+    summary_block = ""
+    if summary_label:
+        summary_block = f"""
+SUMMARY BOX (required for this format)
+After the introductory paragraph(s) and before the first H2, add exactly one
+summary box using this structure and label:
+<div class="skt-quick-takeaway" style="background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;"><p style="margin:0 0 8px;"><strong>{summary_label}</strong></p><ul style="margin:0;padding-left:20px;"><li>First point</li><li>Second point</li><li>Third point</li></ul></div>
+- Use 3 bullets, or 4 only when the story genuinely has four separate points.
+- Each bullet is one short sentence with only facts supported by the source.
+- Cover what happened, who it affects or what changes, and one limitation or
+  unknown where the source supports it.
+- Do not repeat the intro wording, add new claims, or use the box as a
+  conclusion. The body must still explain everything in full.
+"""
 
     return f"""Create one publication-ready article for {SITE_NAME}.
 
@@ -511,8 +564,11 @@ framing, depth, lighting, color contrast, textures and realistic details.
 Aim for premium technology-publication art direction, not generic stock art.
 Do not automatically use a phone, laptop, circuit board, server rack or orb.
 Do not depict unconfirmed product features as real.
-No readable text, wordmarks, watermarks, garbled letters, tiny UI screenshots
-or inaccurate logos. Avoid recognizable faces unless essential to the story.
+If the headline names a company or app, explicitly ask for its official logo
+clearly visible in the scene (large on a screen, sign or product) and describe
+the exact situation from the headline. No readable body text, watermarks,
+garbled letters or tiny UI screenshots. Avoid recognizable faces unless
+essential to the story.
 
 IMAGE ALT
 Write natural 8-14 word alt text describing the actual image and topic.
@@ -526,20 +582,29 @@ Target length: {fmt['words'][0]}-{fmt['words'][1]} words.
 The selected format is guidance, not a rigid template. Adapt the structure
 when the story clearly requires it. A shorter complete article is better
 than a longer padded one.
+{summary_block}
 
 ARTICLE BODY
 Return clean Blogger-compatible HTML using only:
-h2, h3, p, ul, ol, li, strong, a.
+h2, h3, p, ul, ol, li, strong, a, and div only for the summary box when instructed.
 
 - Begin with 1-2 introductory <p> paragraphs before any heading.
 - Put the actual development or reader problem in the opening, not generic
   background about technology.
-- Explain who did what, when, and according to whom.
+- First paragraph must answer who did what, when, and according to whom,
+  with the date or timing context from the source. Attribute in the body
+  naturally (for example, the company said in its announcement), not only in
+  a footer.
+- Add original value a copy of the source would not have: what changes for
+  the reader, who is affected, what is still unknown, and what to watch next,
+  only where the evidence supports it.
+- Use the primary keyword naturally in the headline, opening and at most one
+  H2. Never keyword-stuff or repeat the same phrase in every section.
 - Explain the practical meaning when the evidence supports it.
 - Use descriptive, story-specific H2 headings only when useful.
 - Use lists for genuine steps, options or grouped facts, not decoration.
 - Use FAQs only when there are real unanswered reader questions.
-- Do not force highlights, takeaways, tables or conclusions into every post.
+- Do not add highlights, takeaways, tables or conclusions except the summary box when instructed above.
 - Do not repeat facts in multiple sections.
 - Keep allegations and uncertain reports attributed.
 - Do not invent quotes, dates, figures, product features, legal claims,
@@ -599,6 +664,7 @@ EDITORIAL EDITING
 - Do not rewrite merely to change words when the existing sentence is clear.
 - Do not use em dashes or stock transitions.
 - Keep the opening intro paragraph(s), the article's existing structure (do not force headings or FAQ onto a straight news brief), and valid HTML.
+- If a summary box (div with class skt-quick-takeaway) is present, keep it in the same place with the same label and structure; only fix a bullet if the reference does not support it.
 
 The final source attribution must remain present and point to the supplied source:
 {source_line}
@@ -676,7 +742,7 @@ Return JSON only:
     return article
 
 
-def write_humanized_article(topic_plan: dict) -> dict:
+def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summary_labels=None) -> dict:
     """Write one source-grounded article.
 
     Raises TopicSkipped when source retrieval fails or the generated article is
@@ -685,15 +751,21 @@ def write_humanized_article(topic_plan: dict) -> dict:
     source_url = (topic_plan.get("source_url") or "").strip()
     source_title = (topic_plan.get("source_title") or "Original source").strip()
 
-    source_text = _fetch_source_text(source_url)
-    if len(source_text) < 800:
+    source_text = _fetch_source_text(source_url, max_hours=float(topic_plan.get("max_source_age_hours") or 6.0))
+    if len(source_text) < 450:
         raise TopicSkipped("Could not retrieve enough readable source text.")
 
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
     fmt = _choose_format(source_text, topic_plan.get("format", ""), topic_plan)
+    if recent_formats and fmt["name"] in recent_formats:
+        alt = next((f for f in _FORMATS if f["name"] not in recent_formats
+                    and f["name"] in ("news report", "deep news report", "detailed explainer")), None)
+        if alt:
+            fmt = alt
 
+    summary_label = _choose_summary_label(fmt["name"], recent_summary_labels)
     raw = generate_text(
-        _make_draft_prompt(topic_plan, source_text, fmt, today),
+        _make_draft_prompt(topic_plan, source_text, fmt, today, summary_label),
         system_instruction=_WRITER_SYSTEM,
         temperature=0.65,
         response_mime_type="application/json",
@@ -798,6 +870,7 @@ def write_humanized_article(topic_plan: dict) -> dict:
     article["official_source_label"] = official_label or ""
     article["reference_text"] = source_text
     article["format_used"] = fmt["name"]
+    article["summary_label"] = summary_label if "skt-quick-takeaway" in html else ""
     article["editorial_review_required"] = True
     article = _review_headline(article, topic_plan, source_text, today)
     return article
@@ -836,7 +909,7 @@ REQUIREMENTS
 - Do not mechanically replace words just to make the prose different.
 - Remove repetition, filler, unsupported claims, and generic commentary.
 {length_rule}
-- Keep valid HTML, start with a short intro <p> paragraph before the first <h2> heading, and keep the source attribution at the end.
+- Keep valid HTML, start with a short intro <p> paragraph before the first <h2> heading, keep any skt-quick-takeaway summary box with its label and structure, and keep the source attribution at the end.
 - Do not write for an AI detector or promise a detector score.
 
 REFERENCE:

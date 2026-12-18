@@ -8,7 +8,18 @@
   <meta content='11c219454280ae7164647450ce7c4fa3' name='p:domain_verify'/>
   
   
-  <script async='async' src='https://news.google.com/swg/js/v1/swg-basic.js' type='application/javascript'/>
+  <script type='text/javascript'>
+  //<![CDATA[
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://news.google.com/swg/js/v1/swg-basic.js';
+      document.head.appendChild(s);
+    }, 1500);
+  });
+  //]]>
+  </script>
 <script>
   (self.SWG_BASIC = self.SWG_BASIC || []).push( basicSubscriptions =&gt; {
     basicSubscriptions.init({
@@ -20,7 +31,26 @@
   });
 </script>
   
-  <script async='async' crossorigin='anonymous' src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4991084459603875'/>
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    function loadAdSense() {
+      if (document.getElementById('skt-adsense-js')) return;
+      var s = document.createElement('script');
+      s.id = 'skt-adsense-js';
+      s.async = true;
+      s.crossOrigin = 'anonymous';
+      s.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4991084459603875';
+      document.head.appendChild(s);
+    }
+    if (window.innerWidth <= 850) {
+      window.addEventListener('load', function() { setTimeout(loadAdSense, 400); });
+    } else {
+      loadAdSense();
+    }
+  })();
+  //]]>
+  </script>
   
   
   <script type='text/javascript'>
@@ -88,7 +118,18 @@
   <b:else/>
     <meta content='Free browser-based creator utilities, AI &amp; Tech guides, caption formatters, engagement calculators, and thumbnail previewers on Social Kit Tools.' name='description'/>
   </b:if>
- <script async='async' src='https://www.googletagmanager.com/gtag/js?id=G-ET1PN396XB'/>
+ <script type='text/javascript'>
+  //<![CDATA[
+  window.addEventListener('load', function() {
+    setTimeout(function() {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-ET1PN396XB';
+      document.head.appendChild(s);
+    }, 800);
+  });
+  //]]>
+  </script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -117,8 +158,18 @@
   <link href='data:image/svg+xml,%3Csvg xmlns=&apos;http://www.w3.org/2000/svg&apos; viewBox=&apos;0 0 64 64&apos;%3E%3Cdefs%3E%3ClinearGradient id=&apos;g&apos; x1=&apos;0&apos; y1=&apos;0&apos; x2=&apos;1&apos; y2=&apos;1&apos;%3E%3Cstop offset=&apos;0%25&apos; stop-color=&apos;%236d28d9&apos;/%3E%3Cstop offset=&apos;100%25&apos; stop-color=&apos;%23ec4899&apos;/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width=&apos;64&apos; height=&apos;64&apos; rx=&apos;14&apos; fill=&apos;url(%23g)&apos;/%3E%3Cpath d=&apos;M16 48 L40 24&apos; stroke=&apos;%23ffffff&apos; stroke-width=&apos;4.5&apos; stroke-linecap=&apos;round&apos;/%3E%3Cpath d=&apos;M34 30 L40 24&apos; stroke=&apos;%23fde047&apos; stroke-width=&apos;4.5&apos; stroke-linecap=&apos;round&apos;/%3E%3Cpath d=&apos;M44 13 L46 18 L51 20 L46 22 L44 27 L42 22 L37 20 L42 18 Z&apos; fill=&apos;%23ffffff&apos;/%3E%3Cpath d=&apos;M26 14 L27.5 17.5 L31 19 L27.5 20.5 L26 24 L24.5 20.5 L21 19 L24.5 17.5 Z&apos; fill=&apos;%23ffffff&apos; opacity=&apos;0.92&apos;/%3E%3C/svg%3E' rel='icon' type='image/svg+xml'/>
   <link href='https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/assets/logo-512.png' rel='apple-touch-icon'/>
 
-  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' rel='stylesheet'/>
-  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@700&amp;display=swap' rel='stylesheet'/>
+  <link href='https://cdnjs.cloudflare.com' rel='preconnect'/>
+  <link href='https://fonts.googleapis.com' rel='preconnect'/>
+  <link crossorigin='anonymous' href='https://fonts.gstatic.com' rel='preconnect'/>
+  <link href='https://blogger.googleusercontent.com' rel='preconnect'/>
+  <link href='https://pagead2.googlesyndication.com' rel='preconnect'/>
+  <link href='https://social-kit-tools.disqus.com' rel='preconnect'/>
+    <link href='https://cdn.jsdelivr.net' rel='preconnect'/>
+    <link href='https://translate.google.com' rel='dns-prefetch'/>
+    <link href='https://www.googletagmanager.com' rel='dns-prefetch'/>
+  <link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
+  <link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@700&amp;display=swap' media='print' onload='this.media=&quot;all&quot;' rel='stylesheet'/>
+  <noscript><link href='https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css' rel='stylesheet'/><link href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Libre+Baskerville:wght@700&amp;display=swap' rel='stylesheet'/></noscript>
 
   <b:skin><![CDATA[
     :root {
@@ -1015,7 +1066,9 @@
     #share-toggle-btn:hover, #addus-toggle-btn:hover { transform: translateY(-2px); box-shadow: 0 9px 22px rgba(109,40,217,0.16); background: #faf5ff !important; }
     #skt-share-menu { border-radius: 17px !important; padding: 10px !important; gap: 8px !important; box-shadow: 0 18px 42px rgba(15,23,42,0.18) !important; }
     #skt-share-menu .skt-share-btn { width: 41px !important; height: 41px !important; border-radius: 13px !important; font-size: 1rem; }
-    #skt-addus-menu { border-radius: 17px !important; box-shadow: 0 18px 42px rgba(15,23,42,0.18) !important; }
+    #skt-addus-menu { border-radius: 17px !important; box-shadow: 0 18px 42px rgba(15,23,42,0.18) !important; cursor: pointer; }
+    #skt-share-menu { cursor: pointer; }
+    #skt-addus-menu a, #skt-share-menu a, #skt-share-menu button { cursor: pointer; }
     #skt-inline-alerts { border-radius: 16px !important; background: linear-gradient(135deg,#faf5ff,#eff6ff) !important; box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
     #skt-inline-alerts .skt-share-btn { border-radius: 999px !important; font-weight: 700 !important; }
     .skt-alerts-box { border-radius: 18px !important; background: linear-gradient(135deg,#faf5ff,#eff6ff) !important; }
@@ -1030,6 +1083,244 @@
     #skt-latest-comments .skt-on-label { font-weight: 800; color: var(--primary); text-transform: uppercase; letter-spacing: 0.04em; font-size: 0.68rem; }
     #skt-latest-comments .dsq-widget-meta a { color: var(--primary) !important; font-weight: 750 !important; text-decoration: none !important; }
     #skt-latest-comments .dsq-widget-meta a:hover { text-decoration: underline !important; }
+
+    /* SKT update v3 */
+    .nav-brand { white-space: nowrap !important; }
+    .nav-menu { gap: 18px !important; }
+    .nav-links { gap: 20px !important; }
+    .nav-links > a, .dropbtn { white-space: nowrap !important; }
+    @media (max-width: 1220px) { .skt-nav-google-btn { display: none !important; } }
+    @media (min-width: 901px) {
+      .footer-grid { grid-template-columns: 1.45fr 1fr 1fr 1fr 1fr !important; }
+      .footer-col { min-width: 0; }
+    }
+    .skt-footer-socials { max-width: 100%; justify-content: flex-start !important; }
+    .skt-footer-socials a { width: 31px !important; height: 31px !important; flex: 0 0 31px !important; font-size: 0.9rem; }
+    @media (max-width: 900px) {
+      .skt-saved-nav-btn { display: inline-flex !important; align-self: center; margin: 4px auto 0 !important; }
+    }
+    .skt-compact-meta, .blog-card-meta { overflow: visible !important; }
+    .skt-comment-count { cursor: pointer; }
+    .skt-save-btn { cursor: pointer; display: inline-flex; align-items: center; }
+    .blog-card .skt-save-btn, .skt-compact-card .skt-save-btn, .skt-featured-card .skt-save-btn { display: none !important; }
+    .disqus-comment-count { min-width: 8px; text-align: center; font-size: 0 !important; line-height: 1; }
+    .disqus-comment-count::after { content: attr(data-skt-count); font-size: 0.85rem; font-weight: 700; }
+
+    /* SKT update v4: stable UI after language change */
+    html.translated-ltr, html.translated-rtl { direction: ltr !important; }
+    body { top: 0 !important; direction: ltr !important; }
+    .navbar, .nav-container, .nav-menu, .footer-grid, .skt-share-bar, .skt-cat-bar { direction: ltr !important; }
+    font { font-family: inherit !important; font-size: inherit !important; line-height: inherit !important; vertical-align: baseline !important; }
+    #google_translate_element { position: fixed !important; top: -1000px !important; left: -1000px !important; width: 220px !important; height: 44px !important; opacity: 0 !important; visibility: visible !important; pointer-events: none !important; overflow: hidden !important; z-index: -1 !important; }
+    .goog-te-banner-frame, .goog-te-menu-frame, .goog-te-balloon-frame, #goog-gt-tt, .goog-tooltip, .goog-logo-link, body > .skiptranslate { display: none !important; visibility: hidden !important; opacity: 0 !important; height: 0 !important; width: 0 !important; }
+    .goog-text-highlight { background: none !important; box-shadow: none !important; }
+    .lang-btn { width: 142px; justify-content: center; white-space: nowrap; }
+    #current-lang { max-width: 88px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .skt-saved-nav-btn, .skt-cat-pill, #share-toggle-btn, #addus-toggle-btn { white-space: nowrap !important; }
+    .nav-links > a, .dropbtn { letter-spacing: normal !important; }
+    @media (max-width: 900px) {
+      .lang-btn { width: auto; min-width: 142px; }
+    }
+
+    /* SKT update v5: mobile drawer icon alignment */
+    @media (max-width: 850px) {
+      .nav-menu { width: min(88vw, 380px) !important; min-width: 0 !important; padding: 20px 16px 24px !important; }
+      .mobile-nav-ico { width: 22px !important; min-width: 22px !important; margin-right: 12px !important; justify-content: center !important; text-align: center !important; }
+      .nav-links > a, .dropbtn { min-height: 52px !important; }
+      .skt-nav-google-btn { width: 100% !important; justify-content: flex-start !important; padding: 12px 16px !important; box-sizing: border-box !important; }
+      .skt-saved-nav-btn { width: 100% !important; height: 46px !important; justify-content: center !important; margin: 0 !important; }
+      .lang-wrapper { width: 100% !important; }
+      .lang-btn { width: 100% !important; max-width: none !important; min-width: 0 !important; height: 46px !important; }
+      .lang-dropdown { width: 100% !important; max-width: none !important; }
+      .skt-drawer-footer { width: 100% !important; min-width: 0 !important; box-sizing: border-box !important; }
+      .skt-drawer-socials { display: grid !important; grid-template-columns: repeat(9, minmax(0, 1fr)) !important; gap: 5px !important; width: 100% !important; max-width: 340px !important; margin: 0 auto !important; box-sizing: border-box !important; }
+      .skt-drawer-socials .skt-social-round { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1 !important; max-width: 34px !important; max-height: 34px !important; flex: none !important; margin: 0 auto !important; font-size: 0.92rem !important; box-sizing: border-box !important; }
+      .skt-drawer-trust { width: 100% !important; box-sizing: border-box !important; flex-wrap: wrap !important; justify-content: center !important; gap: 8px 16px !important; padding: 0 4px !important; }
+      .skt-drawer-trust a { white-space: nowrap !important; }
+    }
+
+    /* SKT update v7 */
+    @media (min-width: 851px) {
+      .skt-footer-socials { display: grid !important; grid-template-columns: repeat(5, 36px) !important; gap: 8px !important; justify-content: start !important; max-width: 212px !important; }
+      .skt-footer-socials a { width: 36px !important; height: 36px !important; flex: none !important; font-size: 1rem !important; }
+    }
+    @media (max-width: 850px) {
+      .nav-menu > * { flex-shrink: 0 !important; }
+      .skt-saved-nav-btn { height: 52px !important; min-height: 52px !important; flex: 0 0 auto !important; font-size: 0.95rem !important; border-radius: 999px !important; }
+      .skt-nav-google-btn { min-height: 52px !important; flex: 0 0 auto !important; }
+      .lang-wrapper { flex: 0 0 auto !important; }
+      .lang-btn { height: 52px !important; min-height: 52px !important; }
+    }
+
+    /* SKT update v12: mobile speed */
+    @media (max-width: 850px) {
+      .navbar { background: #ffffff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      .nav-menu { background: #ffffff !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      #skt-saved-overlay { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+      .skt-compact-card, .blog-card, .tool-card { box-shadow: 0 2px 8px rgba(15,23,42,0.05) !important; }
+      .skt-author-avatar { animation: none !important; }
+      footer, #skt-latest-comments-wrap, #skt-home-trending-wrap { content-visibility: auto; contain-intrinsic-size: auto 600px; }
+      img { height: auto; }
+    }
+
+    /* SKT update v14: hover effect on Google / alerts box buttons */
+    #skt-google-add-box a, .skt-alerts-box a, #skt-addus-menu .skt-share-btn, #skt-share-menu .skt-share-btn, #skt-inline-alerts .skt-share-btn {
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease, color 0.2s ease !important;
+    }
+    #skt-google-add-box a i, #skt-google-add-box a svg, .skt-alerts-box a i, .skt-alerts-box a svg {
+      transition: transform 0.2s ease;
+    }
+    #skt-google-add-box a:hover, #skt-addus-menu .skt-share-btn:hover, #skt-share-menu .skt-share-btn:hover, #skt-inline-alerts .skt-share-btn:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary) !important;
+      background: #faf5ff !important;
+      color: var(--primary) !important;
+      box-shadow: 0 10px 24px rgba(109,40,217,0.16);
+    }
+    #skt-google-add-box a:hover svg { transform: scale(1.15); }
+    .skt-alerts-box a:hover { transform: translateY(-3px); }
+    .skt-alerts-box a:hover i { transform: scale(1.15); }
+    .skt-alerts-box a:nth-child(1):hover {
+      border-color: #25D366 !important; background: #f0fdf4 !important; color: #128C4B !important;
+      box-shadow: 0 10px 24px rgba(37,211,102,0.22);
+    }
+    .skt-alerts-box a:nth-child(2):hover {
+      border-color: #229ED9 !important; background: #eff6ff !important; color: #0f7fb8 !important;
+      box-shadow: 0 10px 24px rgba(34,158,217,0.22);
+    }
+    #skt-google-add-box a:active, .skt-alerts-box a:active, #skt-addus-menu .skt-share-btn:active, #skt-share-menu .skt-share-btn:active {
+      transform: translateY(-1px) scale(0.99);
+    }
+    @keyframes sktMenuPop {
+      from { opacity: 0; transform: translateX(-50%) translateY(5px); }
+      to { opacity: 1; transform: translateX(-50%) translateY(0); }
+    }
+    #skt-share-menu, #skt-addus-menu { animation: sktMenuPop 0.18s ease; }
+
+    /* SKT update v16: inline alerts one line on mobile */
+    #skt-inline-alerts { flex-wrap: nowrap !important; }
+    #skt-inline-alerts > span { white-space: nowrap !important; }
+    #skt-inline-alerts .skt-share-btn { white-space: nowrap !important; flex-shrink: 0; }
+    @media (max-width: 560px) {
+      #skt-inline-alerts { gap: 5px !important; padding: 9px 6px !important; }
+      #skt-inline-alerts > span { font-size: 11px !important; letter-spacing: -0.2px; }
+      #skt-inline-alerts .skt-share-btn { padding: 0 7px !important; height: 30px !important; font-size: 11.5px !important; gap: 4px !important; }
+      #skt-inline-alerts .skt-share-btn i { font-size: 13px !important; }
+    }
+    @media (max-width: 380px) {
+      #skt-inline-alerts > span { font-size: 10px !important; }
+      #skt-inline-alerts .skt-share-btn { padding: 0 5px !important; font-size: 10.5px !important; }
+    }
+    /* SKT update v16: click par blue rectangle band */
+    a, button, .lang-dropdown li, .dropbtn { -webkit-tap-highlight-color: transparent !important; }
+    .skt-share-btn, #share-toggle-btn, #addus-toggle-btn, #skt-google-add-box a, .skt-alerts-box a, .lang-btn, .lang-dropdown li {
+      -webkit-user-select: none; user-select: none;
+    }
+    .skt-share-btn:focus, #share-toggle-btn:focus, #addus-toggle-btn:focus, #skt-google-add-box a:focus, .skt-alerts-box a:focus, .lang-btn:focus {
+      outline: none !important;
+    }
+    .skt-share-btn:focus-visible, #share-toggle-btn:focus-visible, #addus-toggle-btn:focus-visible, #skt-google-add-box a:focus-visible, .skt-alerts-box a:focus-visible, .lang-btn:focus-visible {
+      outline: 2px solid var(--primary) !important; outline-offset: 2px;
+    }
+
+    /* SKT update v17: header spacing after language change (brand not touching Home) */
+    .nav-container { gap: 28px !important; }
+    .nav-brand { flex: 0 0 auto !important; margin-right: 4px !important; }
+    .nav-menu { flex: 1 1 auto !important; justify-content: flex-end !important; min-width: 0 !important; }
+    @media (max-width: 1380px) {
+      .nav-container { gap: 20px !important; max-width: 1320px !important; }
+      .nav-links { gap: 16px !important; }
+      .nav-menu { gap: 14px !important; }
+      .nav-brand { font-size: 22px !important; }
+    }
+    @media (max-width: 1100px) {
+      .nav-container { gap: 16px !important; }
+      .nav-brand { font-size: 20px !important; }
+      .nav-links { gap: 13px !important; }
+      .nav-links > a, .dropbtn { font-size: 14px !important; }
+    }
+
+    /* SKT update v18: mobile post meta in two lines, bigger, nothing cut */
+    @media (max-width: 640px) {
+      #skt-post-meta {
+        flex-wrap: wrap !important;
+        white-space: normal !important;
+        overflow-x: visible !important;
+        font-size: 0.95rem !important;
+        line-height: 1.6 !important;
+        gap: 2px 8px !important;
+        margin-bottom: 16px !important;
+      }
+      #skt-post-meta > span { white-space: nowrap !important; }
+      #skt-post-meta .skt-save-btn { font-size: 1rem !important; padding: 2px 4px !important; }
+      #skt-post-meta .skt-comment-count { font-size: 0.95rem !important; }
+    }
+
+    /* SKT update v19: speed pack, below-fold sections render only when near screen */
+    .home-section, #skt-related-posts, #skt-latest-comments, footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 600px;
+    }
+    @media (max-width: 900px) {
+      .navbar, .nav-menu { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+    }
+    img { max-width: 100%; }
+
+    /* SKT update v20: quick takeaway / summary box in articles */
+    .post-body .skt-quick-takeaway { background: #f5f3ff !important; border: 1px solid #ddd6fe !important; border-left: 4px solid #6d28d9 !important; border-radius: 12px !important; padding: 14px 18px !important; margin: 18px 0 !important; }
+    .post-body .skt-quick-takeaway p { margin: 0 0 8px !important; font-weight: 700; color: #4c1d95; }
+    .post-body .skt-quick-takeaway ul { margin: 0 !important; padding-left: 20px !important; }
+    .post-body .skt-quick-takeaway li { margin: 4px 0 !important; line-height: 1.55; }
+
+    /* SKT update v21: header fits after translation (longer menu words) */
+    .navbar { padding: 0 28px !important; }
+    .nav-container { max-width: 1560px !important; gap: 24px !important; }
+    .header-section { flex: 0 0 auto !important; }
+    .nav-brand { flex: 0 0 auto !important; white-space: nowrap !important; }
+    .nav-menu { flex: 1 1 auto !important; min-width: 0 !important; justify-content: flex-end !important; }
+    .nav-links-section { flex: 0 1 auto !important; min-width: 0 !important; }
+    .lang-btn { width: auto !important; min-width: 142px !important; white-space: nowrap !important; padding-left: 16px !important; padding-right: 16px !important; }
+    @media (max-width: 1600px) {
+      .nav-menu { gap: 14px !important; }
+      .nav-links { gap: 16px !important; }
+      .nav-brand { font-size: 22px !important; }
+    }
+    @media (max-width: 1500px) {
+      .skt-nav-google-btn { display: none !important; }
+    }
+    @media (max-width: 1350px) {
+      .nav-container { gap: 16px !important; }
+      .nav-menu { gap: 11px !important; }
+      .nav-links { gap: 13px !important; }
+      .nav-links > a, .dropbtn { font-size: 14px !important; }
+      .nav-brand { font-size: 20px !important; }
+      .lang-btn { min-width: 128px !important; }
+    }
+    @media (max-width: 1180px) {
+      .navbar { padding: 0 20px !important; }
+      .nav-links { gap: 10px !important; }
+      .nav-links > a, .dropbtn { font-size: 13px !important; }
+      .nav-brand { font-size: 18px !important; }
+      .skt-saved-nav-btn { padding: 0 10px !important; }
+      .lang-btn { min-width: 118px !important; padding-left: 12px !important; padding-right: 12px !important; }
+    }
+    @media (max-width: 1080px) {
+      .nav-links > a[href*="#faq"], .nav-links > a[href*="/p/about"], .nav-links > a[href*="/p/contact"] { display: none !important; }
+    }
+    @media (min-width: 851px) and (max-width: 960px) {
+      .nav-brand { font-size: 17px !important; }
+      .lang-btn { min-width: 110px !important; }
+      .skt-saved-nav-btn { font-size: 0.8rem !important; }
+    }
+
+    /* SKT update v22: balance header, no big empty gap after site name */
+    @media (min-width: 851px) {
+      .nav-links-section { margin-left: auto !important; margin-right: auto !important; }
+    }
+    @media (min-width: 1501px) {
+      .nav-links { gap: 24px !important; }
+      .nav-menu { gap: 16px !important; }
+    }
   ]]></b:skin>
   
   <script type='text/javascript'>
@@ -1042,6 +1333,41 @@
       var clean_url = url.substring(0, url.indexOf("&m=1")) + (window.location.hash || "");
       window.history.replaceState({}, document.title, clean_url);
   }
+  //]]>
+  </script>
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    function cleanGoogleTranslateUI() {
+      document.querySelectorAll('.nav-brand').forEach(function(el) {
+        el.classList.add('notranslate');
+        el.setAttribute('translate', 'no');
+      });
+      if (document.documentElement.getAttribute('dir') !== 'ltr') {
+        document.documentElement.setAttribute('dir', 'ltr');
+      }
+      if (document.body && document.body.style.top && document.body.style.top !== '0px') {
+        document.body.style.top = '0px';
+        document.body.style.position = '';
+      }
+      document.querySelectorAll('.goog-te-banner-frame, .goog-te-menu-frame, .goog-te-balloon-frame, #goog-gt-tt').forEach(function(el) {
+        el.style.display = 'none';
+      });
+    }
+    document.addEventListener('DOMContentLoaded', cleanGoogleTranslateUI);
+    var cleanScheduled = false;
+    new MutationObserver(function() {
+      if (cleanScheduled) return;
+      cleanScheduled = true;
+      requestAnimationFrame(function() {
+        cleanScheduled = false;
+        cleanGoogleTranslateUI();
+      });
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['style', 'class', 'dir'] });
+    setInterval(function() {
+      if (document.querySelector('.goog-te-banner-frame, body > .skiptranslate')) cleanGoogleTranslateUI();
+    }, 2000);
+  })();
   //]]>
   </script>
 </head>
@@ -1083,7 +1409,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     <b:section class='hidden-ad-section' id='vignette-ad-widget' maxwidgets='1' showaddelement='yes'>
       <b:widget id='HTML96' locked='false' title='Site-wide Ads (e.g. Vignette)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<script data-cfasync="false" src="https://bellnewyork.org/14/ddc61ae4267608936b2043ac96a1895c"></script>]]></b:widget-setting>
+          <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bellnewyork.org/14/ddc61ae4267608936b2043ac96a1895c"></script>]]></b:widget-setting>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
@@ -1095,7 +1421,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         <b:section class='header-section' id='site-header-widget' maxwidgets='1' showaddelement='no'>
           <b:widget id='HTML90' locked='false' title='Site Logo &amp;amp; Name' type='HTML' version='2' visible='true'>
             <b:widget-settings>
-              <b:widget-setting name='content'><![CDATA[<a class='nav-brand' href='https://www.socialkittools.com/'><i class='fa-solid fa-wand-magic-sparkles logo-icon'></i> Social Kit Tools</a>]]></b:widget-setting>
+              <b:widget-setting name='content'><![CDATA[<a class='nav-brand notranslate' translate='no' href='https://www.socialkittools.com/'><i class='fa-solid fa-wand-magic-sparkles logo-icon'></i> Social Kit Tools</a>]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
         <data:content/>
@@ -1238,7 +1564,6 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <a href='https://www.socialkittools.com/#faq' onclick='closeMobileMenu()'><i class='fa-solid fa-circle-question mobile-nav-ico'></i>FAQ</a>
           <a href='https://www.socialkittools.com/p/about.html' onclick='closeMobileMenu()'><i class='fa-solid fa-circle-info mobile-nav-ico'></i>About</a>
           <a href='https://www.socialkittools.com/p/contact.html' onclick='closeMobileMenu()'><i class='fa-solid fa-envelope mobile-nav-ico'></i>Contact</a>
-          <a href='javascript:void(0)' onclick='closeMobileMenu(); if(window.sktOpenSaved) window.sktOpenSaved(); return false;'><i class='fa-regular fa-bookmark mobile-nav-ico'></i>Saved Articles <span class='skt-saved-count'/></a>
         </div>]]></b:widget-setting>
             </b:widget-settings>
             <b:includable id='main'>
@@ -1256,7 +1581,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           </form>
         </div>
 
-        <button class='skt-saved-nav-btn' onclick='if(window.sktOpenSaved) window.sktOpenSaved();' type='button'><i class='fa-regular fa-bookmark'/> Saved <span class='skt-saved-count'/></button>
+        <button class='skt-saved-nav-btn' onclick='if(window.sktOpenSaved) window.sktOpenSaved();' type='button'><i class='fa-regular fa-bookmark'/> <span class='skt-saved-label'>Saved</span> <span class='skt-saved-count'/></button>
         <div class='lang-wrapper' id='lang-wrapper'>
           <button class='lang-btn notranslate' onclick='toggleLangMenu(event)'>
             <i class='fa-solid fa-globe'/> <span id='current-lang'>English</span> <i class='fa-solid fa-chevron-down'/>
@@ -1267,15 +1592,15 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             <li onclick='changeLang(&quot;de&quot;, &quot;Deutsch&quot;)'>Deutsch</li>
             <li onclick='changeLang(&quot;es&quot;, &quot;Español&quot;)'>Español</li>
             <li onclick='changeLang(&quot;hi&quot;, &quot;हिन्दी&quot;)'>ह&#2367;न&#2381;द&#2368;</li>
-            <li onclick='changeLang(&quot;bn&quot;, &quot;বাংলা&quot;)'>বাংলা</li>
+            <li onclick='changeLang(&quot;bn&quot;, &quot;বাংলা&quot;)'>ব&#2494;&#2434;ল&#2494;</li>
             <li onclick='changeLang(&quot;ur&quot;, &quot;اردو&quot;)'>اردو</li>
-            <li onclick='changeLang(&quot;mr&quot;, &quot;मराठी&quot;)'>मराठी</li>
-            <li onclick='changeLang(&quot;ta&quot;, &quot;தமிழ்&quot;)'>தமிழ்</li>
-            <li onclick='changeLang(&quot;te&quot;, &quot;తెలుగు&quot;)'>తెలుగు</li>
-            <li onclick='changeLang(&quot;gu&quot;, &quot;ગુજરાતી&quot;)'>ગુજરાતી</li>
-            <li onclick='changeLang(&quot;pa&quot;, &quot;ਪੰਜਾਬੀ&quot;)'>ਪੰਜਾਬੀ</li>
-            <li onclick='changeLang(&quot;ml&quot;, &quot;മലയാളം&quot;)'>മലയാളം</li>
-            <li onclick='changeLang(&quot;kn&quot;, &quot;ಕನ್ನಡ&quot;)'>ಕನ್ನಡ</li>
+            <li onclick='changeLang(&quot;mr&quot;, &quot;मराठी&quot;)'>मर&#2366;ठ&#2368;</li>
+            <li onclick='changeLang(&quot;ta&quot;, &quot;தமிழ்&quot;)'>தம&#3007;ழ&#3021;</li>
+            <li onclick='changeLang(&quot;te&quot;, &quot;తెలుగు&quot;)'>త&#3142;ల&#3137;గ&#3137;</li>
+            <li onclick='changeLang(&quot;gu&quot;, &quot;ગુજરાતી&quot;)'>ગ&#2753;જર&#2750;ત&#2752;</li>
+            <li onclick='changeLang(&quot;pa&quot;, &quot;ਪੰਜਾਬੀ&quot;)'>ਪ&#2672;ਜ&#2622;ਬ&#2624;</li>
+            <li onclick='changeLang(&quot;ml&quot;, &quot;മലയാളം&quot;)'>മലയ&#3390;ള&#3330;</li>
+            <li onclick='changeLang(&quot;kn&quot;, &quot;ಕನ್ನಡ&quot;)'>ಕನ&#3277;ನಡ</li>
             <li onclick='changeLang(&quot;pt&quot;, &quot;Português&quot;)'>Português</li>
             <li onclick='changeLang(&quot;it&quot;, &quot;Italiano&quot;)'>Italiano</li>
             <li onclick='changeLang(&quot;nl&quot;, &quot;Nederlands&quot;)'>Nederlands</li>
@@ -1291,7 +1616,6 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             <li onclick='changeLang(&quot;zh-CN&quot;, &quot;中文&quot;)'>中文</li>
           </ul>
         </div>
-        <div id='google_translate_element'/>
         <div class='skt-drawer-footer' style='display:none;'>
           <div class='skt-drawer-follow-lbl'>Follow Us</div>
           <div class='skt-drawer-socials'>
@@ -1553,7 +1877,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                       <span class='skt-compact-meta'><data:post.timestamp/></span>
                     </div>
                     <b:if cond='data:post.featuredImage'>
-                      <img expr:alt='data:post.title' expr:src='data:post.featuredImage'/>
+                      <img decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 320, &quot;3:2&quot;)' loading='lazy'/>
                     </b:if>
                   </a>
                 </b:if>
@@ -1564,9 +1888,52 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             </div>
             <div id='skt-latest-comments-wrap' style='margin-top: 50px;'>
               <h2 class='section-title' style='margin-top: 0;'>Latest Comments</h2>
-              <div id='skt-latest-comments' style='background:#ffffff;border:1px solid var(--border);border-radius:16px;padding:6px 18px;'>
-                <script type='text/javascript' src='https://social-kit-tools.disqus.com/recent_comments_widget.js?num_items=12&amp;hide_avatars=0&amp;avatar_size=40&amp;excerpt_length=180'/>
+              <div id='skt-latest-comments' style='background:#ffffff;border:1px solid var(--border);border-radius:16px;padding:6px 18px;min-height:120px;'>
+                <p id='skt-latest-comments-loading' style='color:var(--text-muted);font-size:0.9rem;margin:18px 0;'>Loading latest comments...</p>
               </div>
+              <script type='text/javascript'>
+              //<![CDATA[
+              (function() {
+                var box = document.getElementById('skt-latest-comments');
+                if (!box) return;
+                var loaded = false;
+                function loadLatestComments() {
+                  if (loaded) return;
+                  loaded = true;
+                  var originalWrite = document.write;
+                  var originalWriteln = document.writeln;
+                  var html = '';
+                  document.write = function(s) { html += s; };
+                  document.writeln = function(s) { html += s; };
+                  var s = document.createElement('script');
+                  s.src = 'https://social-kit-tools.disqus.com/recent_comments_widget.js?num_items=12&hide_avatars=0&avatar_size=40&excerpt_length=180';
+                  s.onload = s.onerror = function() {
+                    document.write = originalWrite;
+                    document.writeln = originalWriteln;
+                    var loading = document.getElementById('skt-latest-comments-loading');
+                    if (loading) loading.remove();
+                    if (html) box.innerHTML = html;
+                    if (window.sktEnhanceComments) window.sktEnhanceComments();
+                    setTimeout(function() {
+                      if (window.sktEnhanceComments) window.sktEnhanceComments();
+                    }, 600);
+                  };
+                  box.appendChild(s);
+                }
+                if ('IntersectionObserver' in window) {
+                  var observer = new IntersectionObserver(function(entries) {
+                    if (entries[0].isIntersecting) {
+                      loadLatestComments();
+                      observer.disconnect();
+                    }
+                  }, { rootMargin: '600px' });
+                  observer.observe(box);
+                } else {
+                  window.addEventListener('load', loadLatestComments);
+                }
+              })();
+              //]]>
+              </script>
             </div>
           </div>
         <b:elseif cond='data:view.isPost'/>
@@ -1729,7 +2096,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 <b:loop values='data:posts' var='post'>
                   <div class='blog-card'>
                     <b:if cond='data:post.featuredImage'>
-                      <a expr:href='data:post.url' style='display:block;'><img expr:alt='data:post.title' expr:src='data:post.featuredImage'/></a>
+                      <a expr:href='data:post.url' style='display:block;'><img decoding='async' expr:alt='data:post.title' expr:src='resizeImage(data:post.featuredImage, 640, &quot;16:9&quot;)' loading='lazy'/></a>
                     </b:if>
                     <div class='blog-card-content'>
                       <h3><a expr:href='data:post.url' style='color:inherit;text-decoration:none;'><data:post.title/></a></h3>
@@ -2145,10 +2512,82 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
   </b:section>
   </footer>
 
+  <div id='google_translate_element'/>
   <script type='text/javascript'>
-    function googleTranslateElementInit() { new google.translate.TranslateElement({ pageLanguage: &#39;en&#39;, autoDisplay: false }, &#39;google_translate_element&#39;); }
+  //<![CDATA[
+    var sktTranslateLoaded = false;
+    var sktTranslatePending = null;
+    function googleTranslateElementInit() {
+      new google.translate.TranslateElement({
+        pageLanguage: 'en',
+        includedLanguages: 'en,fr,de,es,hi,bn,ur,mr,ta,te,gu,pa,ml,kn,pt,it,nl,ru,ar,id,ms,tr,vi,th,ja,ko,zh-CN',
+        autoDisplay: false
+      }, 'google_translate_element');
+      if (sktTranslatePending) sktApplyTranslate(sktTranslatePending);
+    }
+    var sktApplyTimer = null;
+    function sktApplyTranslate(code) {
+      if (sktApplyTimer) clearInterval(sktApplyTimer);
+      var tries = 0;
+      var dispatched = 0;
+      sktApplyTimer = setInterval(function() {
+        tries++;
+        var done = document.documentElement.classList.contains('translated-ltr') ||
+                   document.documentElement.classList.contains('translated-rtl');
+        if (done && dispatched > 0 && tries > 3) {
+          try { sessionStorage.removeItem('skt_lang_reload'); } catch(e) {}
+          clearInterval(sktApplyTimer);
+          sktApplyTimer = null;
+          return;
+        }
+        var selectField = document.querySelector('select.goog-te-combo');
+        if (selectField && (dispatched === 0 || tries % 20 === 0)) {
+          dispatched++;
+          selectField.value = code;
+          selectField.dispatchEvent(new Event('change', { bubbles: true }));
+          if (typeof selectField.onchange === 'function') {
+            try { selectField.onchange(); } catch(e) {}
+          }
+        }
+        if (tries === 45) {
+          // Slow mobile network: script may not be ready. Reload once, cookie will auto-translate.
+          try {
+            var key = code + '|' + window.location.pathname;
+            if (sessionStorage.getItem('skt_lang_reload') !== key) {
+              sessionStorage.setItem('skt_lang_reload', key);
+              clearInterval(sktApplyTimer);
+              sktApplyTimer = null;
+              window.location.reload();
+              return;
+            }
+          } catch(e) {}
+        }
+        if (tries > 75) { clearInterval(sktApplyTimer); sktApplyTimer = null; }
+      }, 400);
+    }
+    window.sktLoadTranslate = function(code) {
+      sktTranslatePending = code || sktTranslatePending;
+      if (sktTranslateLoaded) {
+        if (code) sktApplyTranslate(code);
+        return;
+      }
+      sktTranslateLoaded = true;
+      var s = document.createElement('script');
+      s.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+      s.onerror = function() {
+        sktTranslateLoaded = false;
+        setTimeout(function() { window.sktLoadTranslate(sktTranslatePending); }, 1000);
+      };
+      document.body.appendChild(s);
+    };
+    (function() {
+      var match = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/i);
+      if (match && match[1] && match[1].toLowerCase() !== 'en') {
+        setTimeout(function() { window.sktLoadTranslate(match[1]); }, 100);
+      }
+    })();
+  //]]>
   </script>
-  <script src='//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit' type='text/javascript'/>
 
   <script type='text/javascript'>
     //<![CDATA[
@@ -2344,7 +2783,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         e.stopPropagation();
       }
       const langWrapper = document.getElementById('lang-wrapper');
-      if (langWrapper) langWrapper.classList.toggle('active'); 
+      if (langWrapper) langWrapper.classList.toggle('active');
+      if (window.sktLoadTranslate) window.sktLoadTranslate();
     }
     
     function toggleDropdown(e, id) {
@@ -2409,24 +2849,40 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         }
       });
 
-      // Set cookie for Google Translate (host and domain)
+      if (code === 'en') {
+        const existing = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/i);
+        closeMobileMenu();
+        if (existing && existing[1].toLowerCase() !== 'en') {
+          document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+          try {
+            document.cookie = 'googtrans=; path=/; domain=' + window.location.hostname + '; expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+            const hostPartsEn = window.location.hostname.split('.');
+            if (hostPartsEn.length > 2) {
+              document.cookie = 'googtrans=; path=/; domain=.' + hostPartsEn.slice(-2).join('.') + '; expires=Thu, 01 Jan 1970 00:00:00 GMT;';
+            }
+          } catch(err) {}
+          window.location.reload();
+        }
+        return;
+      }
+
+      // Set one single cookie for Google Translate (root domain)
       const cookieVal = '/en/' + code;
-      document.cookie = 'googtrans=' + cookieVal + '; path=/;';
       try {
-        document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=' + window.location.hostname + ';';
+        document.cookie = 'googtrans=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT;';
         const hostParts = window.location.hostname.split('.');
         if (hostParts.length > 2) {
           const rootDomain = hostParts.slice(-2).join('.');
-          document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=.' + rootDomain + ';';
+          document.cookie = 'googtrans=' + cookieVal + '; path=/; domain=.' + rootDomain + '; max-age=31536000;';
+        } else {
+          document.cookie = 'googtrans=' + cookieVal + '; path=/; max-age=31536000;';
         }
-      } catch(err) {}
-
-      // Dispatch change event to Google Translate combo
-      const selectField = document.querySelector('select.goog-te-combo');
-      if (selectField) {
-        selectField.value = code;
-        selectField.dispatchEvent(new Event('change', { bubbles: true }));
+      } catch(err) {
+        document.cookie = 'googtrans=' + cookieVal + '; path=/; max-age=31536000;';
       }
+
+      // Load Google Translate only when language is changed
+      if (window.sktLoadTranslate) window.sktLoadTranslate(code);
 
       // Close mobile/tab navigation menu so user immediately sees translated page
       closeMobileMenu();
@@ -2435,9 +2891,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     // Burger Menu & Language Persistence Initialization
     document.addEventListener("DOMContentLoaded", function() {
         // Restore active language from googtrans cookie
-        const match = document.cookie.match(/googtrans=\/en\/([a-z]{2})/i);
+        const match = document.cookie.match(/googtrans=\/en\/([a-zA-Z-]+)/i);
         if (match && match[1]) {
-          const langMap = { en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', hi: 'हिन्दी' };
+          const langMap = { en: 'English', fr: 'Français', de: 'Deutsch', es: 'Español', hi: 'हिन्दी', bn: 'বাংলা', ur: 'اردو', mr: 'मराठी', ta: 'தமிழ்', te: 'తెలుగు', gu: 'ગુજરાતી', pa: 'ਪੰਜਾਬੀ', ml: 'മലയാളം', kn: 'ಕನ್ನಡ', pt: 'Português', it: 'Italiano', nl: 'Nederlands', ru: 'Русский', ar: 'العربية', id: 'Bahasa Indonesia', ms: 'Bahasa Melayu', tr: 'Türkçe', vi: 'Tiếng Việt', th: 'ไทย', ja: '日本語', ko: '한국어', 'zh-cn': '中文' };
           const langName = langMap[match[1].toLowerCase()];
           if (langName) {
             const cur = document.getElementById('current-lang');
@@ -2463,6 +2919,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 e.stopPropagation();
                 navMenu.classList.toggle('active');
                 if (mobileToggleInput) mobileToggleInput.checked = navMenu.classList.contains('active');
+                if (navMenu.classList.contains('active') && window.sktLoadTranslate) window.sktLoadTranslate();
             });
         }
     });
@@ -2526,7 +2983,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       const currentCat = toolsRegistry[currentPlatformKey];
       const otherToolsSamePlatform = currentCat.tools.filter(t => !path.includes(t.url));
 
-      let html = `<div id='related-tools-container' style='margin-top: 35px;'>`;
+      let html = `<div id='related-tools-container' style='margin-top: 35px; padding-left: 20px; padding-right: 20px; box-sizing: border-box;'>`;
       if (otherToolsSamePlatform.length > 0) {
         html += `<h3 style='text-align: center; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 25px;'>Related Tools</h3><div class='tools-grid' style='padding: 0; margin-bottom: 35px;'>`;
         otherToolsSamePlatform.forEach(t => {
@@ -2554,10 +3011,14 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       });
       html += `</div></div></div>`;
       var aboutHeading = Array.prototype.slice.call(container.querySelectorAll('h2, h3')).find(function(h) {
-        return /^about (this|the) tool/i.test(h.textContent.trim());
+        return /^about\s+(?!us\b)/i.test(h.textContent.trim());
       });
       if (aboutHeading) {
-        aboutHeading.insertAdjacentHTML('beforebegin', html);
+        var aboutCard = aboutHeading.closest('.seo-content');
+        var aboutOuter = (aboutCard && aboutCard.parentElement && aboutCard.parentElement.classList.contains('container'))
+          ? aboutCard.parentElement
+          : (aboutCard || aboutHeading);
+        aboutOuter.insertAdjacentHTML('beforebegin', html);
       } else {
         container.insertAdjacentHTML('beforeend', html);
       }
@@ -2893,8 +3354,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             if (firstPara && !document.getElementById('skt-inline-alerts')) {
               var inlineBox = document.createElement('div');
               inlineBox.id = 'skt-inline-alerts';
-              inlineBox.style.cssText = 'margin:16px 0 20px 0;padding:10px 12px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;white-space:normal;text-align:center;';
-              inlineBox.innerHTML = '<span style="font-size:0.8rem;font-weight:700;color:var(--text-main);">Get Latest Post Alerts on WhatsApp and Telegram</span>' +
+              inlineBox.style.cssText = 'margin:16px 0 20px 0;padding:10px 10px;border-radius:12px;border:1px solid var(--border);background:#f8fafc;display:flex;align-items:center;justify-content:center;gap:7px;flex-wrap:nowrap;white-space:nowrap;text-align:center;';
+              inlineBox.innerHTML = '<span style="font-size:0.8rem;font-weight:700;color:var(--text-main);white-space:nowrap;">Get Latest Post Alerts</span>' +
                 '<a class="skt-share-btn" href="https://whatsapp.com/channel/0029VbEGXUU6WaKu9WYsLp2S" target="_blank" rel="noopener noreferrer" style="background:#ffffff;padding:0 10px;height:32px;font-size:0.78rem;"><i class="fa-brands fa-whatsapp" style="color:#25D366;font-size:14px;"></i> WhatsApp</a>' +
                 '<a class="skt-share-btn" href="https://t.me/SocialKitTools" target="_blank" rel="noopener noreferrer" style="background:#ffffff;padding:0 10px;height:32px;font-size:0.78rem;"><i class="fa-brands fa-telegram" style="color:#229ED9;font-size:14px;"></i> Telegram</a>';
               firstPara.insertAdjacentElement('afterend', inlineBox);
@@ -3089,7 +3550,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           function loadPostTrending(cat) {
             var key = cat || 'all';
             if (p7dCache[key]) { grid7d.innerHTML = p7dCache[key]; return; }
-            var u = key === 'all' ? '/feeds/posts/default?alt=json&max-results=25' : '/feeds/posts/default/-/' + encodeURIComponent(key) + '?alt=json&max-results=12';
+            var u = key === 'all' ? '/feeds/posts/default?alt=json&max-results=15' : '/feeds/posts/default/-/' + encodeURIComponent(key) + '?alt=json&max-results=12';
             fetch(u).then(function(r) { return r.json(); }).then(function(data) {
               renderPostTrending((data.feed && data.feed.entry) ? data.feed.entry : [], key);
             }).catch(function() {});
@@ -3111,9 +3572,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       function extractEntryThumb(e) {
         if (e.content && e.content.$t) {
           var m = e.content.$t.match(/<img[^>]+src=["']([^"']+)["']/i);
-          if (m && m[1]) return m[1];
+          if (m && m[1]) return m[1].replace(/\/s\d+(-c)?\//, '/w320-h214-c/').replace(/=s\d+[^"']*$/, '=w320-h214-c');
         }
-        return (e['media$thumbnail'] && e['media$thumbnail'].url) ? e['media$thumbnail'].url.replace(/\/s\d+(-c)?\//, '/w640-h360-c/') : '';
+        return (e['media$thumbnail'] && e['media$thumbnail'].url) ? e['media$thumbnail'].url.replace(/\/s\d+(-c)?\//, '/w320-h214-c/') : '';
       }
 
       function buildCompactArticleCard(e, href) {
@@ -3128,16 +3589,23 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           var d = new Date(e.published.$t);
           if (!isNaN(d.getTime())) {
             var p2 = function(n) { return n < 10 ? '0' + n : '' + n; };
-            metaParts.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ', ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()) + ' UTC');
+            metaParts.push(d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }) + ', ' + p2(d.getUTCHours()) + ':' + p2(d.getUTCMinutes()));
           }
         }
         if (e.content && e.content.$t) {
           var txt = e.content.$t.replace(/<[^>]+>/g, ' ').trim();
           var words = txt ? txt.split(/\s+/).filter(Boolean).length : 0;
-          if (words > 0) metaParts.push(Math.max(1, Math.ceil(words / 200)) + ' min read');
+          if (words > 0) metaParts.push(Math.max(1, Math.ceil(words / 200)) + ' min');
         }
-        var metaHtml = metaParts.length ? '<span class="skt-compact-meta">' + metaParts.join(' • ') + '</span>' : '';
-        var imgHtml = thumb ? '<img src="' + thumb + '" alt="' + title.replace(/"/g, '&quot;') + '"/>' : '';
+        var cleanHref = (href || '').split('#')[0];
+        var cachedCount = 0;
+        try {
+          cachedCount = (JSON.parse(localStorage.getItem('skt_comment_counts') || '{}')[cleanHref]) || 0;
+        } catch(e) {}
+        var metaHtml = '<span class="skt-compact-meta">' + metaParts.join(' • ') + (metaParts.length ? ' • ' : '') +
+          '<span class="skt-comment-count" title="Comments"><i class="fa-regular fa-comments"></i> <span class="disqus-comment-count" data-skt-count="' + cachedCount + '" data-disqus-url="' + cleanHref + '">' + cachedCount + '</span></span>' +
+          '</span>';
+        var imgHtml = thumb ? '<img decoding="async" loading="lazy" src="' + thumb + '" alt="' + title.replace(/"/g, '&quot;') + '"/>' : '';
         var catsAttr = terms.join('|').toLowerCase().replace(/"/g, '');
         return '<a class="skt-compact-card" data-cats="' + catsAttr + '" href="' + href + '"><div class="skt-compact-card-body"><h3>' + title + '</h3>' + metaHtml + '</div>' + imgHtml + '</a>';
       }
@@ -3266,7 +3734,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           window.history.replaceState({ sktListUrl: window.location.href }, '', window.location.href);
         }
         wireListPager(window.location.href);
-        fetch('/feeds/posts/default?alt=json&max-results=50').then(function(r) { return r.json(); }).then(function(data) {
+        var loadListFeed = function() { fetch('/feeds/posts/default?alt=json&max-results=50').then(function(r) { return r.json(); }).then(function(data) {
           var map = {};
           ((data.feed && data.feed.entry) || []).forEach(function(e) {
             var l = (e.link || []).find(function(x) { return x.rel === 'alternate'; });
@@ -3288,7 +3756,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           });
           listFeedMap = map;
           applyListFeedMeta();
-        }).catch(function() {});
+        }).catch(function() {}); };
+        if (window.requestIdleCallback) { requestIdleCallback(loadListFeed, { timeout: 2500 }); }
+        else { setTimeout(loadListFeed, 800); }
       }
 
       // Homepage: Latest Articles (12 per category, no pager) + 12 Trending Articles (no pager)
@@ -3334,7 +3804,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
             loadHomeLatest(btn.getAttribute('data-filter') || 'all');
           });
         }
-        loadHomeLatest('all');
+        if (!homeTrendGrid) loadHomeLatest('all');
 
         if (homeTrendGrid) {
           var trendCache = {};
@@ -3366,7 +3836,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
               return;
             }
             var url = key === 'all'
-              ? '/feeds/posts/default?alt=json&max-results=25'
+              ? '/feeds/posts/default?alt=json&max-results=15'
               : '/feeds/posts/default/-/' + encodeURIComponent(key) + '?alt=json&max-results=12';
             fetch(url).then(function(r) { return r.json(); }).then(function(data) {
               renderTrendEntries((data.feed && data.feed.entry) ? data.feed.entry : [], key);
@@ -3382,8 +3852,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
               loadHomeTrending(btn.getAttribute('data-filter') || 'all');
             });
           }
-          fetch('/feeds/posts/default?alt=json&max-results=25').then(function(r) { return r.json(); }).then(function(data) {
+          fetch('/feeds/posts/default?alt=json&max-results=15').then(function(r) { return r.json(); }).then(function(data) {
             var entries = (data.feed && data.feed.entry) ? data.feed.entry : [];
+            homeCache['all'] = entries;
+            renderHomeLatest(entries);
             var now = Date.now();
             var featWrap = document.getElementById('skt-home-featured-wrap');
             if (featWrap && entries.length > 0) {
@@ -3404,7 +3876,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 var fl = (topPost.link || []).find(function(l) { return l.rel === 'alternate'; });
                 if (fl && fl.href) {
                   var fTitle = (topPost.title && topPost.title.$t) ? topPost.title.$t : '';
-                  var fThumb = extractEntryThumb(topPost);
+                  var fThumb = extractEntryThumb(topPost).replace('/w320-h214-c/', '/w960-h540-c/').replace('=w320-h214-c', '=w960-h540-c');
                   var fMenuCats = ['AI Models', 'AI Tools', 'Latest Tech', 'Social Media', 'Creator Tips'];
                   var fTerms = (topPost.category || []).map(function(c) { return c.term || ''; }).filter(function(t) { return t && t.toLowerCase() !== 'blog'; });
                   var fCat = fTerms.find(function(t) { return fMenuCats.some(function(m) { return m.toLowerCase() === t.toLowerCase(); }); }) || fTerms[0] || '';
@@ -3419,7 +3891,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   var fTxt = (topPost.content && topPost.content.$t) ? topPost.content.$t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim() : '';
                   var fWords = fTxt ? fTxt.split(' ').filter(Boolean).length : 0;
                   if (fWords > 0) fParts.push(Math.max(1, Math.ceil(fWords / 200)) + ' min read');
-                  var fImg = fThumb ? '<img class="skt-featured-img" src="' + fThumb + '" alt="' + fTitle.replace(/"/g, '&quot;') + '"/>' : '';
+                  var fImg = fThumb ? '<img class="skt-featured-img" decoding="async" fetchpriority="high" loading="eager" src="' + fThumb + '" alt="' + fTitle.replace(/"/g, '&quot;') + '"/>' : '';
                   var fCatBadge = fCat ? '<span class="skt-card-cat">' + fCat.replace(/</g, '&lt;') + '</span>' : '';
                   var fExcerpt = fTxt ? '<p class="skt-featured-excerpt">' + fTxt.slice(0, 200).replace(/</g, '&lt;') + '...</p>' : '';
                   featWrap.innerHTML = '<a class="skt-featured-card" href="' + fl.href + '">' + fImg + '<div class="skt-featured-body"><div class="skt-featured-badges"><span class="skt-featured-tag">Trending #1 Today</span>' + fCatBadge + '</div><h2>' + fTitle + '</h2>' + fExcerpt + '<div class="skt-featured-meta">' + fParts.join(' • ') + '</div></div></a>';
@@ -4022,20 +4494,52 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     //]]>
   </script>
 
-  <script id='dsq-count-scr' src='//social-kit-tools.disqus.com/count.js' async='async'/>
   <script type='text/javascript'>
   //<![CDATA[
   (function() {
-    // Close Share / Add Us dropdown on outside click and Escape
+    function loadDisqusCount() {
+      if (document.getElementById('dsq-count-scr')) return;
+      var s = document.createElement('script');
+      s.id = 'dsq-count-scr';
+      s.async = true;
+      s.src = 'https://social-kit-tools.disqus.com/count.js';
+      s.onload = function() {
+        if (window.DISQUSWIDGETS) window.DISQUSWIDGETS.getCount({ reset: true });
+      };
+      document.body.appendChild(s);
+    }
+    if (window.requestIdleCallback) {
+      window.addEventListener('load', function() { requestIdleCallback(loadDisqusCount, { timeout: 2500 }); });
+    } else {
+      window.addEventListener('load', function() { setTimeout(loadDisqusCount, 1200); });
+    }
+  })();
+  //]]>
+  </script>
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    // Close Share / Add Us dropdown on outside click, panel empty area click, and Escape
+    function closeShareMenus() {
+      var s = document.getElementById('skt-share-menu');
+      var a = document.getElementById('skt-addus-menu');
+      if (s) s.style.display = 'none';
+      if (a) a.style.display = 'none';
+    }
     document.addEventListener('click', function(e) {
       var bar = document.getElementById('skt-share-bar');
-      if (bar && !bar.contains(e.target)) {
-        var s = document.getElementById('skt-share-menu');
-        var a = document.getElementById('skt-addus-menu');
-        if (s) s.style.display = 'none';
-        if (a) a.style.display = 'none';
+      if (!bar) return;
+      var s = document.getElementById('skt-share-menu');
+      var a = document.getElementById('skt-addus-menu');
+      var inShareMenu = s && s.contains(e.target);
+      var inAddUsMenu = a && a.contains(e.target);
+      if (inShareMenu || inAddUsMenu) {
+        // Clicking panel empty area or title closes it, links and buttons still work
+        if (!e.target.closest('a, button')) closeShareMenus();
+        return;
       }
-    });
+      if (!bar.contains(e.target)) closeShareMenus();
+    }, true);
     document.addEventListener('keydown', function(e) {
       if (e.key === 'Escape') {
         var s = document.getElementById('skt-share-menu');
@@ -4044,6 +4548,37 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         if (a) a.style.display = 'none';
       }
     });
+
+    // Hover par Share / Add Us menu khulega (sirf mouse wale device par, mobile par tap hi rahega)
+    (function() {
+      var canHover = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (!canHover) return;
+      var bar = document.getElementById('skt-share-bar');
+      var shareBtn = document.getElementById('share-toggle-btn');
+      var addBtn = document.getElementById('addus-toggle-btn');
+      var shareMenu = document.getElementById('skt-share-menu');
+      var addMenu = document.getElementById('skt-addus-menu');
+      if (!bar || !shareBtn || !addBtn || !shareMenu || !addMenu) return;
+      var closeTimer = null;
+      function cancelClose() { if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; } }
+      function show(menu, other) {
+        cancelClose();
+        other.style.display = 'none';
+        menu.style.display = 'flex';
+      }
+      shareBtn.addEventListener('mouseenter', function() { show(shareMenu, addMenu); });
+      addBtn.addEventListener('mouseenter', function() { show(addMenu, shareMenu); });
+      shareBtn.addEventListener('focus', function() { show(shareMenu, addMenu); });
+      addBtn.addEventListener('focus', function() { show(addMenu, shareMenu); });
+      bar.addEventListener('mouseenter', cancelClose);
+      bar.addEventListener('mouseleave', function() {
+        cancelClose();
+        closeTimer = setTimeout(closeShareMenus, 300);
+      });
+      // Hover se khula menu click par band na ho
+      shareBtn.onclick = function() { show(shareMenu, addMenu); };
+      addBtn.onclick = function() { show(addMenu, shareMenu); };
+    })();
 
     // Comment count + Save button in one line meta
     function savedPosts() {
@@ -4055,6 +4590,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       btn.className = 'skt-save-btn';
       btn.title = 'Save for later';
       btn.setAttribute('data-saved-url', url);
+      btn.setAttribute('data-skt-wired', '1');
       btn.setAttribute('aria-label', 'Save for later');
       function paint() {
         var exists = savedPosts().some(function(x) { return x.url === url; });
@@ -4073,10 +4609,11 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         }
         localStorage.setItem('skt_saved_posts', JSON.stringify(items));
         paint();
+        window.dispatchEvent(new CustomEvent('skt-saved-changed'));
       });
       return btn;
     }
-    function addMeta(metaEl, url, title) {
+    function addMeta(metaEl, url, title, showSave) {
       if (!metaEl || !url) return;
       Array.prototype.forEach.call(metaEl.childNodes, function(node) {
         if (node.nodeType === 3) {
@@ -4089,10 +4626,13 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       sep.textContent = '•';
       var comment = document.createElement('span');
       comment.className = 'skt-comment-count';
-      comment.innerHTML = '<i class="fa-regular fa-comments"></i> <span class="disqus-comment-count" data-disqus-url="' + cleanUrl + '">0</span>';
+      var cached = 0;
+      try { cached = (JSON.parse(localStorage.getItem('skt_comment_counts') || '{}')[cleanUrl]) || 0; } catch(e) {}
+      comment.title = 'Comments';
+      comment.innerHTML = '<i class="fa-regular fa-comments"></i> <span class="disqus-comment-count" data-skt-count="' + cached + '" data-disqus-url="' + cleanUrl + '">' + cached + '</span>';
       metaEl.appendChild(sep);
       metaEl.appendChild(comment);
-      metaEl.appendChild(makeSaveBtn(cleanUrl, title));
+      if (showSave) metaEl.appendChild(makeSaveBtn(cleanUrl, title));
       if (window.DISQUSWIDGETS) window.DISQUSWIDGETS.getCount({ reset: true });
     }
     function scanCards() {
@@ -4101,25 +4641,28 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         if (!link) return;
         var meta = card.querySelector('.blog-card-meta, .skt-compact-meta, .skt-featured-meta');
         var titleEl = card.querySelector('h2, h3');
-        addMeta(meta, link.href, titleEl ? titleEl.textContent.trim() : '');
+        addMeta(meta, link.href, titleEl ? titleEl.textContent.trim() : '', false);
       });
       var postMeta = document.getElementById('skt-post-meta');
       if (postMeta && document.querySelector('.post-body')) {
-        addMeta(postMeta, window.location.href, document.title);
+        addMeta(postMeta, window.location.href, document.title, true);
       }
     }
     document.addEventListener('DOMContentLoaded', function() {
       scanCards();
-      // Related Tools / Our Other Free Tools above About This Tool
-      var headings = Array.prototype.slice.call(document.querySelectorAll('h2, h3'));
-      var about = headings.find(function(h) { return h.textContent.trim().toLowerCase() === 'about this tool'; });
-      if (about && about.parentElement) {
-        ['related tools', 'our other free tools'].forEach(function(name) {
-          var heading = headings.find(function(h) { return h.textContent.trim().toLowerCase() === name; });
-          if (heading && heading.parentElement) {
-            about.parentElement.insertBefore(heading.parentElement, about);
-          }
-        });
+      // Related Tools / Our Other Free Tools above About <Tool Name>
+      var relatedBox = document.getElementById('related-tools-container');
+      var aboutHeading2 = Array.prototype.slice.call(document.querySelectorAll('#tool-content-container h2, #tool-content-container h3')).find(function(h) {
+        return /^about\s+(?!us\b)/i.test(h.textContent.trim());
+      });
+      if (relatedBox && aboutHeading2) {
+        var aboutCard2 = aboutHeading2.closest('.seo-content');
+        var aboutOuter2 = (aboutCard2 && aboutCard2.parentElement && aboutCard2.parentElement.classList.contains('container'))
+          ? aboutCard2.parentElement
+          : (aboutCard2 || aboutHeading2);
+        if (aboutOuter2.parentElement && relatedBox.nextElementSibling !== aboutOuter2) {
+          aboutOuter2.parentElement.insertBefore(relatedBox, aboutOuter2);
+        }
       }
     });
     setTimeout(scanCards, 1200);
@@ -4127,7 +4670,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     var scanTimer = null;
     new MutationObserver(function() {
       clearTimeout(scanTimer);
-      scanTimer = setTimeout(scanCards, 400);
+      scanTimer = setTimeout(scanCards, 250);
     }).observe(document.body, { childList: true, subtree: true });
   })();
   //]]>
@@ -4203,7 +4746,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       ensureSavedModal();
       updateSavedCount();
     });
-    setInterval(updateSavedCount, 900);
+    window.addEventListener('skt-saved-changed', updateSavedCount);
 
     function enhanceComments() {
       var palettes = [
@@ -4211,8 +4754,25 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         'linear-gradient(135deg,#0284c7,#06b6d4)',
         'linear-gradient(135deg,#059669,#84cc16)',
         'linear-gradient(135deg,#ea580c,#f59e0b)',
-        'linear-gradient(135deg,#4f46e5,#9333ea)'
+        'linear-gradient(135deg,#4f46e5,#9333ea)',
+        'linear-gradient(135deg,#dc2626,#f97316)',
+        'linear-gradient(135deg,#0d9488,#22c55e)',
+        'linear-gradient(135deg,#2563eb,#7c3aed)',
+        'linear-gradient(135deg,#be185d,#f43f5e)',
+        'linear-gradient(135deg,#b45309,#eab308)',
+        'linear-gradient(135deg,#0891b2,#2563eb)',
+        'linear-gradient(135deg,#65a30d,#059669)'
       ];
+      function nameColor(name) {
+        // Colour from the FULL name: same user always same colour,
+        // different users get different colours (not just first letter).
+        var key = (name || 'Reader').toLowerCase().replace(/\s+/g, ' ').trim();
+        var hash = 0;
+        for (var i = 0; i < key.length; i++) {
+          hash = ((hash << 5) - hash + key.charCodeAt(i)) | 0;
+        }
+        return palettes[Math.abs(hash) % palettes.length];
+      }
       document.querySelectorAll('#skt-latest-comments .dsq-widget-item').forEach(function(item) {
         if (item.getAttribute('data-skt-enhanced')) return;
         var user = item.querySelector('.dsq-widget-user');
@@ -4222,7 +4782,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           var initial = document.createElement('span');
           initial.className = 'skt-comment-initial';
           initial.textContent = (name.charAt(0) || 'R').toUpperCase();
-          initial.style.background = palettes[(name.charCodeAt(0) || 0) % palettes.length];
+          initial.style.background = nameColor(name);
           img.replaceWith(initial);
         }
         var meta = item.querySelector('.dsq-widget-meta');
@@ -4236,14 +4796,20 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         item.setAttribute('data-skt-enhanced', '1');
       });
     }
+    window.sktEnhanceComments = enhanceComments;
     function moveRelatedAboveAbout() {
       var related = document.getElementById('related-tools-container');
       if (!related) return;
-      var about = Array.prototype.slice.call(document.querySelectorAll('h2, h3')).find(function(h) {
-        return /^about (this|the) tool/i.test(h.textContent.trim());
+      var about = Array.prototype.slice.call(document.querySelectorAll('#tool-content-container h2, #tool-content-container h3')).find(function(h) {
+        return /^about\s+(?!us\b)/i.test(h.textContent.trim());
       });
-      if (about && about.parentElement && related.nextElementSibling !== about) {
-        about.parentElement.insertBefore(related, about);
+      if (!about) return;
+      var aboutCard = about.closest('.seo-content');
+      var aboutOuter = (aboutCard && aboutCard.parentElement && aboutCard.parentElement.classList.contains('container'))
+        ? aboutCard.parentElement
+        : (aboutCard || about);
+      if (aboutOuter.parentElement && related.nextElementSibling !== aboutOuter) {
+        aboutOuter.parentElement.insertBefore(related, aboutOuter);
       }
     }
     var tries = 0;
@@ -4251,11 +4817,152 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       tries++;
       enhanceComments();
       moveRelatedAboveAbout();
-      if (tries > 24) clearInterval(timer);
+      if (tries > 12) clearInterval(timer);
     }, 500);
   })();
   //]]>
   </script>
 
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    function savedItems() {
+      try { return JSON.parse(localStorage.getItem('skt_saved_posts') || '[]'); } catch(e) { return []; }
+    }
+    function syncSaveButtons() {
+      var urls = savedItems().map(function(x) { return (x.url || '').replace(/^https?:\/\/[^/]+/, ''); });
+      document.querySelectorAll('.skt-save-btn[data-saved-url]').forEach(function(btn) {
+        var path = (btn.getAttribute('data-saved-url') || '').replace(/^https?:\/\/[^/]+/, '');
+        var exists = urls.indexOf(path) !== -1;
+        btn.classList.toggle('saved', exists);
+        btn.innerHTML = exists ? '<i class="fa-solid fa-bookmark"></i>' : '<i class="fa-regular fa-bookmark"></i>';
+      });
+      var count = savedItems().length;
+      document.querySelectorAll('.skt-saved-count').forEach(function(el) {
+        el.textContent = count;
+        el.classList.toggle('show', count > 0);
+      });
+    }
+    window.addEventListener('skt-saved-changed', syncSaveButtons);
+    window.addEventListener('storage', function(e) {
+      if (e.key === 'skt_saved_posts') syncSaveButtons();
+    });
+
+    // Instant save for cards built with save icon inside card HTML
+    document.addEventListener('click', function(e) {
+      var btn = e.target.closest('.skt-save-btn[data-saved-url]');
+      if (btn && !btn.getAttribute('data-skt-wired')) {
+        e.preventDefault();
+        e.stopPropagation();
+        var url = btn.getAttribute('data-saved-url');
+        var title = btn.getAttribute('data-saved-title') || document.title;
+        var items = savedItems();
+        var path = url.replace(/^https?:\/\/[^/]+/, '');
+        if (items.some(function(x) { return (x.url || '').replace(/^https?:\/\/[^/]+/, '') === path; })) {
+          items = items.filter(function(x) { return (x.url || '').replace(/^https?:\/\/[^/]+/, '') !== path; });
+        } else {
+          items.push({ url: url, title: title, saved_at: new Date().toISOString() });
+        }
+        localStorage.setItem('skt_saved_posts', JSON.stringify(items));
+        syncSaveButtons();
+        return;
+      }
+      var commentEl = e.target.closest('.skt-comment-count');
+      if (commentEl) {
+        var postMeta = document.getElementById('skt-post-meta');
+        if (postMeta && postMeta.contains(commentEl)) {
+          e.preventDefault();
+          openCommentsAndScroll();
+          return;
+        }
+        var card = commentEl.closest('a.skt-compact-card, .blog-card, .skt-featured-card');
+        var link = card ? (card.tagName === 'A' ? card : card.querySelector('a[href]')) : null;
+        if (link) {
+          e.preventDefault();
+          e.stopPropagation();
+          window.location.href = link.href.split('#')[0] + '#skt-comments';
+        }
+      }
+    }, true);
+
+    function openCommentsAndScroll() {
+      // Remove #skt-comments from URL so refresh does not jump to comments again
+      try {
+        if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+        if (window.location.hash === '#skt-comments') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      } catch(e) {}
+      var btn = document.getElementById('skt-read-comments-btn');
+      var thread = document.getElementById('disqus_thread');
+      if (btn && thread && thread.style.display === 'none') btn.click();
+      var target = thread || btn;
+      if (target) {
+        setTimeout(function() {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 120);
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      syncSaveButtons();
+      if (window.location.hash === '#skt-comments') {
+        setTimeout(openCommentsAndScroll, 500);
+      }
+    });
+
+    // Keep Disqus count as only number, cache it for instant show next time
+    function cleanCounts() {
+      var cache = {};
+      try { cache = JSON.parse(localStorage.getItem('skt_comment_counts') || '{}'); } catch(e) {}
+      var changed = false;
+      document.querySelectorAll('.disqus-comment-count').forEach(function(el) {
+        var match = (el.textContent || '').match(/(\d+)/);
+        if (match) {
+          if (el.getAttribute('data-skt-count') !== match[1]) el.setAttribute('data-skt-count', match[1]);
+          if (el.textContent.trim() !== match[1]) el.textContent = match[1];
+          var url = el.getAttribute('data-disqus-url');
+          if (url && cache[url] !== Number(match[1])) {
+            cache[url] = Number(match[1]);
+            changed = true;
+          }
+        }
+      });
+      if (changed) localStorage.setItem('skt_comment_counts', JSON.stringify(cache));
+    }
+    new MutationObserver(function(mutations) {
+      for (var i = 0; i < mutations.length; i++) {
+        var node = mutations[i].target;
+        var el = node.nodeType === 1 ? node : node.parentElement;
+        if (el && el.closest && el.closest('.disqus-comment-count')) {
+          cleanCounts();
+          return;
+        }
+      }
+    }).observe(document.body, { childList: true, subtree: true, characterData: true });
+    setTimeout(cleanCounts, 800);
+    setTimeout(function() {
+      cleanCounts();
+      if (window.DISQUSWIDGETS) window.DISQUSWIDGETS.getCount({ reset: true });
+    }, 2500);
+  })();
+  //]]>
+  </script>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    var imgs = document.querySelectorAll('.post-body img');
+    imgs.forEach(function(img, i) {
+      img.decoding = 'async';
+      if (i === 0) {
+        img.loading = 'eager';
+        try { img.fetchPriority = 'high'; } catch(e) {}
+      } else {
+        img.loading = 'lazy';
+      }
+    });
+  })();
+  //]]>
+  </script>
 </body>
 </html>

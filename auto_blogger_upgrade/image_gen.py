@@ -1,19 +1,6 @@
-"""Generate & format topic-relevant 1920x1080 (16:9) Google Discover featured images.
+"""Generate & format topic-relevant 1200x675 (16:9) Google Discover featured images."""
 
-Tier order:
-    1. Gemini image model (stops whole tier on first 429, quota is shared by key)
-    2. Free FLUX.1-schnell Hugging Face Space (no token first, that worked in logs)
-    3. Pollinations free image
-    4. Free FLUX.1-merged Hugging Face Space
-    5. Local branded title card made with PIL (always works, publish never
-     fails only because every free image service is down)
-
-Removed dead tiers from old code:
-    - Hugging Face InferenceClient (402 Payment Required in logs)
-    - Hugging Face router models (410 deprecated in logs)
-    - Dead Gemini image models gemini-2.0-flash-exp-image-generation and
-    imagen-3.0-generate-002 (404 in logs)
-"""
+from __future__ import annotations
 
 import base64
 import hashlib
@@ -21,24 +8,24 @@ import io
 import os
 import re
 import textwrap
-import time
 import urllib.parse
 from pathlib import Path
-
 import requests
-from PIL import Image, ImageDraw, ImageFont, ImageStat
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, GEMINI_IMAGE_MODELS
 from .gemini_client import get_api_key
 
 _BASE_URL = "https://generativelanguage.googleapis.com/v1beta"
 
+
 def slugify(text: str, max_len: int = 60) -> str:
     slug = re.sub(r"[^a-z0-9]+", "-", (text or "post").lower()).strip("-")
     return (slug[:max_len].strip("-")) or "trending-post"
 
-def _fit_discover_image(img: Image.Image) -> Image.Image:
-    """Center-crop and resize any image to exact Discover size from config."""
+
+def _fit_discover_1200x675(img: Image.Image) -> Image.Image:
+    """Center-crop and resize any image to exact 1200x675 RGB."""
     img = img.convert("RGB")
     target_ratio = DISCOVER_IMAGE_WIDTH / DISCOVER_IMAGE_HEIGHT
     w, h = img.size
@@ -55,88 +42,137 @@ def _fit_discover_image(img: Image.Image) -> Image.Image:
 
     return img.resize((DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), Image.Resampling.LANCZOS)
 
-def _is_valid_image_bytes(data: bytes | None) -> bool:
-    """True only if bytes are a real, reasonably large image."""
-    if not data or len(data) < 15000:
-        return False
-    try:
-        img = Image.open(io.BytesIO(data))
-        img.load()
-        return img.width >= 640 and img.height >= 360
-    except Exception:
-        return False
 
 def _discover_gemini_image_models(api_key: str) -> list[str]:
-    """Find live image-capable Gemini models. Max 3, config model first."""
+    """Find image-capable models on the user's Gemini API key."""
     found = list(GEMINI_IMAGE_MODELS)
-    discovered = []
     try:
         resp = requests.get(f"{_BASE_URL}/models?key={api_key}", timeout=15)
         if resp.status_code == 200:
             for m in resp.json().get("models") or []:
                 name = (m.get("name") or "").replace("models/", "")
                 low = name.lower()
-                methods = m.get("supportedGenerationMethods") or []
-                if "image" not in low:
-                    continue
-                if any(t in low for t in ("imagen", "tts", "audio", "embedding")):
-                    continue
-                if methods and "generateContent" not in methods:
-                    continue
-                if name not in found and name not in discovered:
-                    discovered.append(name)
+                if ("imagen" in low or "image" in low) and name not in found:
+                    found.append(name)
     except Exception:
         pass
-    # Prefer non-preview flash image models first
-    discovered.sort(key=lambda n: ("preview" in n.lower(), "flash" not in n.lower()))
-    for name in discovered:
-        if len(found) >= 3:
-            break
-        found.append(name)
-    return found
+    return found[:2]
 
-def _try_gemini_flash_image(prompt: str, model: str, api_key: str) -> tuple[bytes | None, int]:
-    """Try one Gemini image model. Returns (image_bytes, http_status).
 
-    No retry on 429. Caller stops the whole Gemini tier on 429 because
-    every Gemini image model shares the same API key quota.
-    """
+def _try_imagen_predict(prompt: str, model: str, api_key: str) -> bytes | None:
+    url = f"{_BASE_URL}/models/{model}:predict?key={api_key}"
+    payload = {
+        "instances": [{"prompt": prompt}],
+        "parameters": {"sampleCount": 1, "aspectRatio": "16:9"},
+    }
+    resp = requests.post(url, json=payload, timeout=60)
+    if resp.status_code != 200:
+        print(f"[image_gen] {model} returned {resp.status_code}")
+        return None
+    preds = resp.json().get("predictions") or []
+    if preds and preds[0].get("bytesBase64Encoded"):
+        return base64.b64decode(preds[0]["bytesBase64Encoded"])
+    return None
+
+
+def _try_gemini_flash_image(prompt: str, model: str, api_key: str) -> bytes | None:
+    import time as _time
     url = f"{_BASE_URL}/models/{model}:generateContent?key={api_key}"
     configs = [
         {"responseModalities": ["TEXT", "IMAGE"], "imageConfig": {"aspectRatio": "16:9"}},
         {"responseModalities": ["TEXT", "IMAGE"]},
+        {"responseModalities": ["IMAGE"]},
     ]
-    last_status = 0
     for gen_cfg in configs:
         payload = {
             "contents": [{"parts": [{"text": f"Create a wide 16:9 high-resolution editorial photograph: {prompt}"}]}],
             "generationConfig": gen_cfg,
         }
-        try:
+        for attempt in range(2):
             resp = requests.post(url, json=payload, timeout=60)
-        except requests.RequestException as exc:
-            print(f"[image_gen] {model} request failed: {exc}")
-            return None, 0
-        last_status = resp.status_code
-        if resp.status_code == 200:
-            candidates = resp.json().get("candidates") or []
-            for cand in candidates:
-                for part in cand.get("content", {}).get("parts") or []:
-                    inline = part.get("inlineData") or {}
-                    if inline.get("data"):
-                        return base64.b64decode(inline["data"]), 200
-            print(f"[image_gen] {model} returned 200 but no image data")
-            return None, 200
-        print(f"[image_gen] {model} returned {resp.status_code}: {resp.text[:160]}")
-        if resp.status_code == 400:
-            continue
-        return None, resp.status_code
-    return None, last_status
+            if resp.status_code == 200:
+                candidates = resp.json().get("candidates") or []
+                for cand in candidates:
+                    for part in cand.get("content", {}).get("parts") or []:
+                        inline = part.get("inlineData") or {}
+                        if inline.get("data"):
+                            return base64.b64decode(inline["data"])
+                return None
+            if resp.status_code in (500, 503) and attempt == 0:
+                _time.sleep(3)
+                continue
+            if resp.status_code != 400:
+                print(f"[image_gen] {model} returned {resp.status_code}: {resp.text[:160]}")
+                return None
+            break
+    return None
+
+
+def _try_huggingface_image(prompt: str) -> bytes | None:
+    """Optional Tier: Hugging Face InferenceClient (auto provider) + router fallback."""
+    token = (os.environ.get("HF_TOKEN") or "").strip()
+    if not token:
+        return None
+    hf_models = (
+        "black-forest-labs/FLUX.1-schnell",
+        "stabilityai/stable-diffusion-xl-base-1.0",
+        "black-forest-labs/FLUX.1-dev",
+    )
+    # 1. Official InferenceClient with provider="auto" (routes to active Inference Provider)
+    try:
+        from huggingface_hub import InferenceClient
+
+        client = InferenceClient(provider="auto", api_key=token)
+        for model in hf_models:
+            try:
+                pil_img = client.text_to_image(
+                    prompt[:500],
+                    model=model,
+                    width=1280,
+                    height=720,
+                )
+                if pil_img is not None:
+                    buf = io.BytesIO()
+                    pil_img.convert("RGB").save(buf, format="JPEG", quality=92)
+                    data = buf.getvalue()
+                    if len(data) > 15000:
+                        print(f"[image_gen] Generated via HF InferenceClient ({model})")
+                        return data
+            except Exception as exc:
+                print(f"[image_gen] HF InferenceClient {model} skipped: {str(exc)[:140]}")
+    except ImportError:
+        pass
+
+    # 2. Direct hf-inference router fallback
+    for model in hf_models:
+        url = f"https://router.huggingface.co/hf-inference/models/{model}"
+        for payload in (
+            {"inputs": prompt[:500], "parameters": {"width": 1280, "height": 720}},
+            {"inputs": prompt[:500]},
+        ):
+            try:
+                resp = requests.post(
+                    url,
+                    headers={"Authorization": f"Bearer {token}"},
+                    json=payload,
+                    timeout=60,
+                )
+                if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
+                    return resp.content
+                print(f"[image_gen] HuggingFace {model} returned {resp.status_code}: {resp.text[:140]}")
+                if resp.status_code in (401, 403):
+                    return None
+                if resp.status_code != 400:
+                    break
+            except Exception as exc:
+                print(f"[image_gen] HuggingFace {model} skipped: {exc}")
+                break
+    return None
+
 
 def _call_gradio_image_space(space_base: str, data_payload: list, hf_token: str = "") -> bytes | None:
     """Invoke a Gradio 5 /gradio_api/call/infer Space and download the generated image."""
     import json as _json
-
     headers = {"User-Agent": "Mozilla/5.0", "Content-Type": "application/json"}
     if hf_token:
         headers["Authorization"] = f"Bearer {hf_token}"
@@ -159,17 +195,14 @@ def _call_gradio_image_space(space_base: str, data_payload: list, hf_token: str 
         sse_resp = requests.get(
             f"{space_base}/gradio_api/call/infer/{event_id}",
             headers=sse_headers,
-            timeout=90,
+            timeout=65,
         )
         if sse_resp.status_code != 200:
             print(f"[image_gen] {space_base} SSE returned {sse_resp.status_code}")
             return None
         for line in sse_resp.text.splitlines():
             if line.startswith("data: "):
-                try:
-                    payload = _json.loads(line[6:])
-                except Exception:
-                    continue
+                payload = _json.loads(line[6:])
                 if isinstance(payload, list) and payload and isinstance(payload[0], dict):
                     file_url = payload[0].get("url")
                     if file_url:
@@ -181,55 +214,55 @@ def _call_gradio_image_space(space_base: str, data_payload: list, hf_token: str 
         print(f"[image_gen] {space_base} skipped: {exc}")
     return None
 
-def _tokens_no_token_first() -> list[str]:
-    """No-token first. In logs the Space failed with HF token and worked without."""
-    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
-    return ["", hf_token] if hf_token else [""]
 
 def _try_flux_schnell_space(prompt: str, seed_key: str) -> bytes | None:
     """Free original FLUX.1-schnell AI image via Hugging Face Gradio Space."""
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16) % 2147483647
-    for tok in _tokens_no_token_first():
+    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
+    tokens_to_try = [hf_token, ""] if hf_token else [""]
+    for tok in tokens_to_try:
         img = _call_gradio_image_space(
             "https://black-forest-labs-flux-1-schnell.hf.space",
             [prompt[:450], seed, False, 1280, 720, 4],
             hf_token=tok,
         )
-        if _is_valid_image_bytes(img):
+        if img:
             return img
     return None
+
 
 def _try_flux_merged_space(prompt: str, seed_key: str) -> bytes | None:
     """Backup free FLUX.1-merged AI image via Hugging Face Gradio Space."""
     seed = int(hashlib.sha256((seed_key + "-m").encode("utf-8")).hexdigest()[:8], 16) % 2147483647
-    for tok in _tokens_no_token_first():
+    hf_token = (os.environ.get("HF_TOKEN") or "").strip()
+    tokens_to_try = [hf_token, ""] if hf_token else [""]
+    for tok in tokens_to_try:
         img = _call_gradio_image_space(
             "https://multimodalart-flux-1-merged.hf.space",
             [prompt[:450], seed, False, 1280, 720, 3.5, 8],
             hf_token=tok,
         )
-        if _is_valid_image_bytes(img):
+        if img:
             return img
     return None
 
+
 def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
-    """Free original topic-specific 16:9 AI editorial image."""
+    """Free original topic-specific 16:9 AI editorial image (1280x720 -> 1920x1080)."""
+    import time as _time
     seed = int(hashlib.sha256(seed_key.encode("utf-8")).hexdigest()[:8], 16)
+    # Keep URL-safe prompt concise (<= 300 chars) so Pollinations does not reject long URLs
     short_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()[:300]
     encoded = urllib.parse.quote(short_prompt)
-    for model in ("flux", "turbo"):
+    for model in ("flux", "flux-realism", "turbo"):
         url = (
             f"https://image.pollinations.ai/prompt/{encoded}"
             f"?width=1280&height=760&model={model}&nologo=true&seed={seed}"
         )
-        for attempt in range(2):
+        for attempt in range(3):
             try:
                 resp = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=(10, 45))
-                if (
-                    resp.status_code == 200
-                    and resp.headers.get("content-type", "").startswith("image/")
-                    and _is_valid_image_bytes(resp.content)
-                ):
+                if resp.status_code == 200 and resp.headers.get("content-type", "").startswith("image/") and len(resp.content) > 15000:
                     raw_img = Image.open(io.BytesIO(resp.content)).convert("RGB")
                     if raw_img.height > 400:
                         raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
@@ -237,50 +270,187 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
                     raw_img.save(buf, format="JPEG", quality=92)
                     return buf.getvalue()
                 print(f"[image_gen] Pollinations ({model}) returned {resp.status_code} ({len(resp.content)} bytes)")
-                if resp.status_code in (429, 502, 503, 504) and attempt == 0:
-                    time.sleep(3)
+                if resp.status_code in (429, 502, 503, 504) and attempt < 2:
+                    _time.sleep(2 * (attempt + 1))
                     continue
                 break
             except Exception as exc:
                 print(f"[image_gen] Pollinations ({model}) fallback warning: {exc}")
-                if attempt == 0:
-                    time.sleep(2)
+                if attempt < 2:
+                    _time.sleep(2)
                     continue
                 break
     return None
 
-_BRAND_CONFIG = [
-    ("whatsapp", "WhatsApp", ((8, 28, 22), (37, 211, 102), (18, 140, 126))),
-    ("chatgpt", "ChatGPT", ((12, 24, 24), (16, 163, 127), (52, 211, 153))),
-    ("openai", "OpenAI", ((12, 20, 30), (16, 163, 127), (56, 189, 248))),
-    ("gpt-", "ChatGPT", ((12, 24, 24), (16, 163, 127), (52, 211, 153))),
-    ("gemini", "Gemini_(chatbot)", ((15, 18, 42), (66, 133, 244), (168, 85, 247))),
-    ("youtube", "YouTube", ((24, 12, 18), (255, 0, 0), (220, 38, 38))),
-    ("instagram", "Instagram", ((32, 12, 34), (236, 72, 153), (245, 158, 11))),
-    ("tiktok", "TikTok", ((10, 16, 28), (0, 242, 234), (255, 0, 80))),
-    ("facebook", "Facebook", ((12, 22, 44), (24, 119, 242), (59, 130, 246))),
-    ("snapchat", "Snapchat", ((28, 26, 10), (255, 252, 0), (245, 158, 11))),
-    ("claude", "Claude_(language_model)", ((28, 20, 14), (217, 119, 87), (245, 158, 11))),
-    ("anthropic", "Anthropic", ((28, 20, 14), (217, 119, 87), (245, 158, 11))),
-    ("nvidia", "Nvidia", ((12, 24, 14), (118, 185, 0), (34, 197, 94))),
-    ("apple", "Apple_Inc.", ((18, 20, 26), (148, 163, 184), (56, 189, 248))),
-    ("microsoft", "Microsoft", ((14, 22, 36), (0, 164, 239), (127, 186, 0))),
-    ("google", "Google", ((16, 22, 38), (66, 133, 244), (52, 168, 83))),
-    ("meta ", "Meta_Platforms", ((12, 22, 44), (0, 129, 251), (56, 189, 248))),
-    ("reddit", "Reddit", ((30, 14, 12), (255, 69, 0), (251, 146, 60))),
-    ("telegram", "Telegram_(software)", ((10, 22, 36), (38, 165, 228), (56, 189, 248))),
-    ("【entity-discord¦canonical_name=Discord】", "【entity-Discord¦canonical_name=Discord】", ((18, 18, 42), (88, 101, 242), (139, 92, 246))),
-    ("twitter", "Twitter", ((12, 16, 24), (56, 189, 248), (148, 163, 184))),
+
+# (regex, display name, Wikipedia page for logo, brand colour)
+_BRANDS = [
+    (r"google cloud", "Google Cloud", "Google_Cloud", (66, 133, 244)),
+    (r"chatgpt|gpt-\d", "ChatGPT", "ChatGPT", (16, 163, 127)),
+    (r"openai", "OpenAI", "OpenAI", (0, 0, 0)),
+    (r"gemini", "Gemini", "Gemini_(chatbot)", (66, 133, 244)),
+    (r"tiktok", "TikTok", "TikTok", (0, 0, 0)),
+    (r"youtube", "YouTube", "YouTube", (255, 0, 0)),
+    (r"instagram", "Instagram", "Instagram", (225, 48, 108)),
+    (r"facebook", "Facebook", "Facebook", (24, 119, 242)),
+    (r"threads", "Threads", "Threads_(social_network)", (0, 0, 0)),
+    (r"whatsapp", "WhatsApp", "WhatsApp", (37, 211, 102)),
+    (r"snapchat", "Snapchat", "Snapchat", (200, 180, 0)),
+    (r"pinterest", "Pinterest", "Pinterest", (230, 0, 35)),
+    (r"reddit", "Reddit", "Reddit", (255, 69, 0)),
+    (r"telegram", "Telegram", "Telegram_(software)", (38, 165, 228)),
+    (r"discord", "Discord", "Discord", (88, 101, 242)),
+    (r"spotify", "Spotify", "Spotify", (30, 185, 84)),
+    (r"netflix", "Netflix", "Netflix", (229, 9, 20)),
+    (r"twitch", "Twitch", "Twitch_(service)", (145, 70, 255)),
+    (r"linkedin", "LinkedIn", "LinkedIn", (10, 102, 194)),
+    (r"capcut", "CapCut", "CapCut", (0, 0, 0)),
+    (r"claude", "Claude", "Claude_(language_model)", (217, 119, 87)),
+    (r"anthropic", "Anthropic", "Anthropic", (217, 119, 87)),
+    (r"perplexity", "Perplexity", "Perplexity_AI", (32, 184, 205)),
+    (r"deepseek", "DeepSeek", "DeepSeek", (77, 107, 254)),
+    (r"grok|xai|x\.ai", "Grok", "Grok_(chatbot)", (0, 0, 0)),
+    (r"copilot", "Copilot", "Microsoft_Copilot", (0, 164, 239)),
+    (r"microsoft|windows", "Microsoft", "Microsoft", (0, 164, 239)),
+    (r"nvidia", "NVIDIA", "Nvidia", (118, 185, 0)),
+    (r"apple|iphone|ipad|macbook", "Apple", "Apple_Inc.", (0, 0, 0)),
+    (r"samsung|galaxy", "Samsung", "Samsung", (20, 40, 160)),
+    (r"android", "Android", "Android_(operating_system)", (61, 220, 132)),
+    (r"chrome", "Chrome", "Google_Chrome", (66, 133, 244)),
+    (r"pixel", "Pixel", "Google_Pixel", (66, 133, 244)),
+    (r"google", "Google", "Google", (66, 133, 244)),
+    (r"\bmeta\b", "Meta", "Meta_Platforms", (0, 129, 251)),
+    (r"amazon", "Amazon", "Amazon_(company)", (255, 153, 0)),
+    (r"tesla", "Tesla", "Tesla,_Inc.", (204, 0, 0)),
+    (r"adobe", "Adobe", "Adobe_Inc.", (237, 28, 36)),
+    (r"canva", "Canva", "Canva", (0, 196, 204)),
+    (r"github", "GitHub", "GitHub", (0, 0, 0)),
+    (r"cloudflare", "Cloudflare", "Cloudflare", (243, 128, 32)),
+    (r"xiaomi|redmi", "Xiaomi", "Xiaomi", (255, 105, 0)),
+    (r"oneplus", "OnePlus", "OnePlus", (235, 0, 40)),
+    (r"\bon x\b|\bx\s+(app|update|feature|post|account|premium)\b|x\.com|twitter", "X", "X_(social_network)", (0, 0, 0)),
 ]
 
+
+def _detect_brands(text: str, limit: int = 2) -> list[dict]:
+    """Detect named companies in title/prompt order (max 2 logos per thumbnail)."""
+    low = (text or "").lower()
+    hits = []
+    for pattern, display, wiki_page, colour in _BRANDS:
+        m = re.search(pattern, low)
+        if m:
+            hits.append((m.start(), -len(m.group(0)), display, wiki_page, colour))
+    hits.sort()
+    brands, seen = [], set()
+    for _pos, _neg, display, wiki_page, colour in hits:
+        if display in seen:
+            continue
+        seen.add(display)
+        brands.append({"display": display, "wiki_page": wiki_page, "colour": colour})
+    # Google Cloud / Chrome / Pixel already implies Google; avoid double badge.
+    if any(b["display"] in ("Google Cloud", "Chrome", "Pixel", "Gemini") for b in brands):
+        brands = [b for b in brands if b["display"] != "Google"]
+    return brands[:limit]
+
+
 def _detect_brand_theme(text: str):
-    low = f" {(text or '').lower()} "
-    for key, wiki_page, palette in _BRAND_CONFIG:
-        if key in low:
-            return wiki_page, palette
+    brands = _detect_brands(text, limit=1)
+    if brands:
+        return brands[0]["wiki_page"], ((15, 23, 42), brands[0]["colour"], (56, 189, 248))
     return None, ((15, 23, 42), (139, 92, 246), (56, 189, 248))
 
-def _load_font(size: int, bold: bool = False):
+
+def _fetch_brand_logo(wiki_page: str):
+    """Fetch the real brand logo (PNG thumbnail) from Wikipedia. None on failure."""
+    try:
+        resp = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={
+                "action": "query", "prop": "pageimages", "format": "json",
+                "pithumbsize": 400, "titles": wiki_page,
+            },
+            headers={"User-Agent": "SocialKitTools/1.0 (editorial thumbnail)"},
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            return None
+        pages = (resp.json().get("query") or {}).get("pages") or {}
+        thumb = ""
+        for page in pages.values():
+            thumb = ((page.get("thumbnail") or {}).get("source") or "")
+            if thumb:
+                break
+        if not thumb:
+            return None
+        img_resp = requests.get(
+            thumb, headers={"User-Agent": "SocialKitTools/1.0"}, timeout=15
+        )
+        if img_resp.status_code != 200 or len(img_resp.content) < 500:
+            return None
+        logo = Image.open(io.BytesIO(img_resp.content)).convert("RGBA")
+        bbox = logo.getbbox()
+        if bbox:
+            logo = logo.crop(bbox)
+        return logo
+    except Exception as exc:
+        print(f"[image_gen] Logo fetch skipped for {wiki_page}: {exc}")
+        return None
+
+
+def _overlay_brand_badges(img: Image.Image, brands: list[dict]) -> Image.Image:
+    """Paste clearly visible real logo badge(s) bottom-left, news-thumbnail style.
+
+    AI models often garble logos, so the real logo is composited on top of the
+    generated scene. If the logo download fails, a bold brand-name badge is
+    drawn instead, so the company is still clearly identifiable.
+    """
+    if not brands:
+        return img
+    base = img.convert("RGBA")
+    pad, gap, badge_h = 28, 18, 118
+    x = pad
+    y = base.height - pad - badge_h
+    for brand in brands:
+        logo = _fetch_brand_logo(brand["wiki_page"])
+        if logo is not None:
+            scale = min(84 / logo.height, 300 / logo.width)
+            logo = logo.resize(
+                (max(1, int(logo.width * scale)), max(1, int(logo.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+            badge_w = logo.width + 44
+        else:
+            logo = None
+            font = _load_font(46, bold=True)
+            badge_w = max(int(ImageDraw.Draw(base).textlength(brand["display"], font=font)) + 52, len(brand["display"]) * 34 + 52)
+        overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+        draw.rounded_rectangle(
+            [x + 4, y + 6, x + badge_w + 4, y + badge_h + 6],
+            radius=24, fill=(0, 0, 0, 90),
+        )
+        draw.rounded_rectangle(
+            [x, y, x + badge_w, y + badge_h],
+            radius=24, fill=(255, 255, 255, 238),
+        )
+        base = Image.alpha_composite(base, overlay)
+        if logo is not None:
+            base.alpha_composite(
+                logo, (x + (badge_w - logo.width) // 2, y + (badge_h - logo.height) // 2)
+            )
+        else:
+            draw = ImageDraw.Draw(base)
+            font = _load_font(46, bold=True)
+            draw.text(
+                (x + badge_w / 2, y + badge_h / 2), brand["display"],
+                font=font, fill=brand["colour"] + (255,), anchor="mm",
+            )
+        print(f"[image_gen] Brand logo badge added: {brand['display']}")
+        x += badge_w + gap
+    return base.convert("RGB")
+
+
+def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
     candidates = [
         "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
         "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
@@ -295,17 +465,21 @@ def _load_font(size: int, bold: bool = False):
                 pass
     return ImageFont.load_default()
 
+
 def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     """Ensure the image generator always receives a detailed, title-matched 16:9 editorial prompt."""
     clean_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()
     clean_title = re.sub(r"\s+", " ", (title or "")).strip()
-    wiki_page, _palette = _detect_brand_theme((clean_title + " " + clean_prompt))
+    brands = _detect_brands(clean_title + " " + clean_prompt)
     brand_line = ""
-    if wiki_page:
+    if brands:
+        names = " and ".join(b["display"] for b in brands)
         brand_line = (
-            f" Include the official {wiki_page.replace('_', ' ')} logo clearly and recognizably "
-            f"somewhere in the thumbnail (on a device screen, sign, badge, or product) so the "
-            f"brand is instantly identifiable, as part of the scene rather than a watermark."
+            f" The scene must show the exact situation described in the title, not a random "
+            f"device or person. Include the official {names} logo clearly and recognizably "
+            f"in the thumbnail (large on a device screen, sign, or product) so the brand is "
+            f"instantly identifiable, as part of the scene rather than a watermark. "
+            f"Leave the bottom-left corner relatively clean for a logo badge."
         )
     if clean_prompt and len(clean_prompt) >= 60:
         base = clean_prompt
@@ -323,87 +497,50 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
         "strictly no readable body text, no watermarks."
     )
 
+
 def _is_meaningful_image(img: Image.Image) -> bool:
     """Reject blank, solid-color, or nearly featureless images."""
+    from PIL import ImageStat
     small = img.convert("RGB").resize((64, 36))
     stat = ImageStat.Stat(small)
+    # Require noticeable pixel variance across RGB channels
     return max(stat.stddev) >= 12.0
 
-def _make_local_title_card(title: str, prompt: str, platform: str) -> bytes:
-    """Last-resort branded title card. Always works, no API needed."""
-    width, height = DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT
-    _wiki, palette = _detect_brand_theme(f"{title} {prompt}")
-    dark = (8, 12, 26)
-    end = tuple(int(v * 0.5) for v in palette[1])
-
-    img = Image.new("RGB", (width, height), dark)
-    draw = ImageDraw.Draw(img)
-    for x in range(width):
-        t = x / max(1, width - 1)
-        color = tuple(int(dark[i] + (end[i] - dark[i]) * t) for i in range(3))
-        draw.line([(x, 0), (x, height)], fill=color)
-
-    # Decorative circles on the right side
-    draw.ellipse([width - 620, -220, width + 220, 620], outline=palette[2], width=8)
-    draw.ellipse([width - 460, -60, width + 60, 460], outline=palette[1], width=5)
-    draw.ellipse([width - 300, height - 320, width + 140, height + 120], outline=palette[2], width=6)
-
-    label = (platform or "Latest Tech").strip().upper()[:40]
-    draw.text((120, 170), label, font=_load_font(44, bold=True), fill=palette[2])
-    draw.rectangle([120, 245, 320, 263], fill=palette[2])
-
-    title_text = re.sub(r"\s+", " ", (title or prompt or "Latest Tech Update")).strip()
-    lines = textwrap.wrap(title_text, width=26)[:5]
-    font_size, line_height = 92, 112
-    if len(lines) > 4:
-        lines = textwrap.wrap(title_text, width=32)[:6]
-        font_size, line_height = 74, 92
-    title_font = _load_font(font_size, bold=True)
-    y = 320
-    for line in lines:
-        draw.text((120, y), line, font=title_font, fill=(255, 255, 255))
-        y += line_height
-
-    draw.text((120, height - 115), "Social Kit Tools", font=_load_font(48, bold=True), fill=(226, 232, 240))
-
-    buf = io.BytesIO()
-    img.save(buf, format="JPEG", quality=92)
-    return buf.getvalue()
 
 def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path, title: str = "") -> Path:
-    """Generate and save a 1920x1080 JPEG image, returning its local file path."""
+    """Generate and save a 1200x675 JPEG image, returning its local file path.
+
+    Fails closed: raises RuntimeError if no real story-specific AI image can be
+    generated, so a random or abstract fallback image is never published.
+    """
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{slug}.jpg"
 
     img_bytes = None
     full_prompt = _build_rich_visual_prompt(prompt, title, platform)
 
-    # Tier 1: Gemini image models. Stop whole tier on first 429.
+    # Tier 1: Gemini Imagen / Image models on user's API key
     try:
         api_key = get_api_key()
         for model in _discover_gemini_image_models(api_key):
-            candidate, status = _try_gemini_flash_image(full_prompt, model, api_key)
-            if _is_valid_image_bytes(candidate):
-                img_bytes = candidate
+            if "imagen" in model.lower():
+                img_bytes = _try_imagen_predict(full_prompt, model, api_key)
+            else:
+                img_bytes = _try_gemini_flash_image(full_prompt, model, api_key)
+            if img_bytes:
                 print(f"[image_gen] Generated via Gemini model: {model}")
-                break
-            if status == 429:
-                print("[image_gen] Gemini image quota finished (429), skipping other Gemini image models")
                 break
     except Exception as exc:
         print(f"[image_gen] Gemini image generation skipped: {exc}")
 
-    # Tier 2: Free FLUX.1-schnell Space (worked in logs)
+    # Tier 2 removed: HF InferenceClient gives 402 Payment Required and
+    # hf-inference models give 410 deprecated. Free FLUX Space below works.
+
+    # Tier 3: Free FLUX.1-schnell AI editorial image (1280x720 -> upscaled to 1920x1080)
     if not img_bytes:
         img_bytes = _try_flux_schnell_space(full_prompt, slug)
         if img_bytes:
             print("[image_gen] Generated original AI image via FLUX.1-schnell Space.")
-
-    # Tier 3: Pollinations free image
-    if not img_bytes:
-        img_bytes = _try_pollinations_image(full_prompt, slug)
-        if img_bytes:
-            print("[image_gen] Generated original Full HD 1920x1080 image via Pollinations.")
 
     # Tier 4: Backup FLUX.1-merged Space
     if not img_bytes:
@@ -411,19 +548,30 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
         if img_bytes:
             print("[image_gen] Generated original AI image via FLUX.1-merged Space.")
 
-    # Tier 5: Local branded title card, always works
+    # Tier 5: Free topic-specific Pollinations Full HD 1920x1080 AI image
     if not img_bytes:
-        print("[image_gen] All AI image tiers failed, using local branded title card")
-        img_bytes = _make_local_title_card(title, prompt, platform)
+        img_bytes = _try_pollinations_image(full_prompt, slug)
+        if img_bytes:
+            print("[image_gen] Generated original Full HD 1920x1080 image via Pollinations.")
+
+    if not img_bytes:
+        raise RuntimeError(
+            "All AI image generation tiers failed; refusing to publish a random or abstract fallback image."
+        )
 
     img = Image.open(io.BytesIO(img_bytes))
-    img = _fit_discover_image(img)
+    img = _fit_discover_1200x675(img)
+    brands = _detect_brands(title + " " + prompt)
+    if brands:
+        img = _overlay_brand_badges(img, brands)
     if not _is_meaningful_image(img):
-        print("[image_gen] Image looked blank, replacing with local branded title card")
-        img = _fit_discover_image(Image.open(io.BytesIO(_make_local_title_card(title, prompt, platform))))
+        raise RuntimeError(
+            "Generated image was blank or low-detail; refusing to publish."
+        )
 
     img.save(out_path, format="JPEG", quality=90, optimize=True)
     return out_path
+
 
 def build_public_image_url(rel_repo_path: str) -> str:
     """Build a public CDN/raw URL for an image committed to the GitHub repository."""

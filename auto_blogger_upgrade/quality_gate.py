@@ -10,10 +10,10 @@ from typing import List
 
 from .gemini_client import extract_json, generate_text
 
-MIN_WORDS = 220
-MAX_SOURCE_OVERLAP = 0.25      # share of 8-word runs copied from the source
-MAX_UNSUPPORTED_NUMBERS = 2    # numbers in the article that appear nowhere in the source
-MIN_JUDGE_SCORE = 7
+MIN_WORDS = 350
+MAX_SOURCE_OVERLAP = 0.12      # share of 8-word runs copied from the source
+MAX_UNSUPPORTED_NUMBERS = 1    # numbers in the article that appear nowhere in the source
+MIN_JUDGE_SCORE = 8
 TITLE_SIMILARITY_LIMIT = 0.75
 
 
@@ -49,21 +49,23 @@ def _numbers(text: str) -> set:
 
 def _judge(article_text: str, reference: str, today: str) -> dict:
     prompt = f"""You are a strict fact-checking editor. Today's date is {today}.
-Compare the ARTICLE to the REFERENCE material.
+Compare the ARTICLE to the REFERENCE material. Ignore any "Source:" attribution line at the end; it is not a claim.
 
 Return JSON only:
 {{
   "unsupported_claims": ["every specific claim, date, number or quote in the article that the reference does not support"],
   "future_stated_as_past": ["any future or unconfirmed event described as if it already happened"],
   "usefulness": <1-10, would a reader learn something real beyond the headline>,
+  "originality": <1-10, original explanation and framing, not a reworded copy of the reference>,
+  "headline_fulfilled": <true or false, does the article fully deliver what its opening promises>,
   "reads_like_template": <true or false>
 }}
 
 REFERENCE:
-{reference[:6000]}
+{reference[:9000]}
 
 ARTICLE:
-{article_text[:7000]}"""
+{article_text[:9000]}"""
     raw = generate_text(
         prompt,
         system_instruction="You are a precise, skeptical fact-checker. Output JSON only.",
@@ -78,6 +80,7 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
     reasons: List[str] = []
     html = article.get("html_body", "")
     text = _plain(html)
+    judge_text = re.sub(r"\bSource:\s*.*$", "", text, flags=re.I).strip()
     reference = article.get("reference_text", "") or ""
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
 
@@ -130,19 +133,23 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
 
     # 6. Numbers that appear nowhere in the source (deterministic fact check)
     if reference:
-        unsupported = _numbers(text) - _numbers(reference)
+        unsupported = _numbers(judge_text) - _numbers(reference)
         if len(unsupported) > MAX_UNSUPPORTED_NUMBERS:
             reasons.append(f"numbers not found in source: {sorted(unsupported)[:5]}")
 
     # 7. LLM judge (fails closed)
     try:
-        verdict = _judge(text, reference, today)
+        verdict = _judge(judge_text, reference, today)
         if verdict.get("unsupported_claims"):
             reasons.append(f"unsupported claims: {verdict['unsupported_claims'][:3]}")
         if verdict.get("future_stated_as_past"):
             reasons.append(f"future event stated as past: {verdict['future_stated_as_past'][:2]}")
         if float(verdict.get("usefulness", 0)) < MIN_JUDGE_SCORE:
             reasons.append(f"usefulness score {verdict.get('usefulness')}")
+        if float(verdict.get("originality", 0)) < 7:
+            reasons.append(f"originality score {verdict.get('originality')}")
+        if verdict.get("headline_fulfilled") is False:
+            reasons.append("headline promise not fulfilled by article")
         if verdict.get("reads_like_template"):
             reasons.append("judge says it reads like a template")
     except Exception as exc:

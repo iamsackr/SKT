@@ -50,6 +50,7 @@ def _load_checkpoint() -> dict | None:
 
 
 def _save_checkpoint(data: dict) -> None:
+    data = {**data, "saved_at": dt.datetime.now(dt.timezone.utc).isoformat()}
     _CHECKPOINT_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
@@ -96,6 +97,8 @@ def _finalize_and_publish(
         )
 
     img_path = (_REPO_ROOT / rel_img) if rel_img else None
+    if (not img_path or not img_path.is_file()) and attempts > 0:
+        print("[run] Image-only retry: article is unchanged, only the image is regenerated.")
     if not img_path or not img_path.is_file():
         print(f"[run] Generating {DISCOVER_IMAGE_WIDTH}x{DISCOVER_IMAGE_HEIGHT} Google Discover image...")
         img_bytes_path = None
@@ -140,7 +143,7 @@ def _finalize_and_publish(
             diff_res = _sp.run(["git", "diff", "--cached", "--quiet"], cwd=str(_REPO_ROOT))
             if diff_res.returncode != 0:
                 _sp.run(["git", "commit", "-m", f"chore: upload image {slug}"], cwd=str(_REPO_ROOT), check=False)
-                _sp.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
+                _sp.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
                 _sp.run(["git", "push", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
                 print(f"[run] Pushed image to GitHub before publishing: {rel_img}")
         except Exception as git_exc:
@@ -206,16 +209,6 @@ def _finalize_and_publish(
         1 for p in history.get("posts", [])
         if p.get("x_shared") and str(p.get("published_at", "")).startswith(today_prefix)
     )
-    social_results = publish_to_social_media(
-        title=title,
-        description=chosen_article.get("search_description") or "",
-        post_url=post_url,
-        image_url=public_img_url,
-        category=matched_cat,
-        labels=post_labels,
-        today_x_count=today_x_count,
-    )
-
     history.setdefault("posts", []).append(
         {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -228,16 +221,34 @@ def _finalize_and_publish(
             "image": rel_img,
             "format": chosen_article.get("format_used", ""),
             "summary_label": chosen_article.get("summary_label", ""),
-            "x_shared": bool(social_results.get("x")),
-            "telegram_shared": bool(social_results.get("telegram")),
-            "whatsapp_shared": bool(social_results.get("whatsapp")),
-            "reddit_shared": bool(social_results.get("reddit")),
-            "tumblr_shared": bool(social_results.get("tumblr")),
-            "threads_shared": bool(social_results.get("threads")),
+            "x_shared": False,
+            "telegram_shared": False,
+            "whatsapp_shared": False,
+            "reddit_shared": False,
+            "tumblr_shared": False,
+            "threads_shared": False,
         }
     )
     _save_history(history)
     _clear_checkpoint()
+
+    social_results = publish_to_social_media(
+        title=title,
+        description=chosen_article.get("search_description") or "",
+        post_url=post_url,
+        image_url=public_img_url,
+        category=matched_cat,
+        labels=post_labels,
+        today_x_count=today_x_count,
+    )
+    last = history["posts"][-1]
+    last["x_shared"] = bool(social_results.get("x"))
+    last["telegram_shared"] = bool(social_results.get("telegram"))
+    last["whatsapp_shared"] = bool(social_results.get("whatsapp"))
+    last["reddit_shared"] = bool(social_results.get("reddit"))
+    last["tumblr_shared"] = bool(social_results.get("tumblr"))
+    last["threads_shared"] = bool(social_results.get("threads"))
+    _save_history(history)
     return result
 
 
@@ -288,16 +299,27 @@ def main() -> None:
         pending = _load_checkpoint()
         if pending:
             attempts = int(pending.get("attempts") or 0)
-            if attempts >= 5:
-                print("[run] Clearing stale checkpoint after 5 failed resume attempts.")
+            if attempts >= 3:
+                print("[run] Clearing checkpoint after 3 failed resume attempts (article too stale to keep blocking new posts).")
                 _clear_checkpoint()
             else:
                 p_plan = pending["plan"]
                 p_article = pending["article"]
                 p_title = (p_article.get("title") or "").strip()
-                print(f"[run] Resuming pending post from checkpoint (stage={pending.get('stage')}): {p_title}")
+                stage = pending.get("stage", "written")
+                print(f"[run] Resuming SAME pending article first (stage={stage}, attempt {attempts + 1}/3): {p_title}")
                 try:
                     _save_checkpoint({**pending, "attempts": attempts + 1})
+                    if stage == "quality_failed":
+                        print(f"[run] Fixing quality issues on same article: {pending.get('reasons')}")
+                        p_article = rewrite_to_pass_gate(p_article, pending.get("reasons") or [])
+                        verdict = evaluate_quality(p_article, published_titles=recent_titles)
+                        print(f"[quality_gate] Resume re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+                        if verdict["decision"] != "publish":
+                            _save_checkpoint({**pending, "article": p_article,
+                                              "reasons": verdict["reasons"],
+                                              "attempts": attempts + 1})
+                            raise RuntimeError(f"Quality gate still failing: {verdict['reasons']}")
                     _finalize_and_publish(
                         p_plan,
                         p_article,
@@ -308,14 +330,15 @@ def main() -> None:
                         attempts=attempts + 1,
                         embeds_done=True,
                     )
-                    if p_title:
-                        excluded_titles.add(p_title)
-                    if p_plan.get("source_title"):
-                        excluded_titles.add(p_plan["source_title"])
-                    if p_plan.get("fingerprint"):
-                        excluded_hashes.add(p_plan["fingerprint"])
+                    print("[run] Pending article published. One post per run, stopping here.")
+                    return
                 except Exception as exc:
-                    print(f"[run] Resume of pending post failed (will retry next run): {exc}")
+                    # Do NOT move to a new topic: that would overwrite and lose
+                    # this article. Fail the run so the next attempt/run
+                    # retries the same article (image-only if stage=written).
+                    raise RuntimeError(
+                        f"Pending article retry failed, will retry same article next run: {exc}"
+                    ) from exc
 
     if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
         try:
@@ -335,34 +358,50 @@ def main() -> None:
     # Prioritize direct publisher URLs so full source text is available for grounding
     candidates.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
 
-    # Rotate strictly round-robin across all 5 MENU_CATEGORIES each run
-    recent_cats = [p.get("category") for p in past_posts if p.get("category") in MENU_CATEGORIES]
-    # Weighted category rotation: prioritize Social Media, Latest Tech & Creator Tips
-    weighted_cycle = [
-        "Social Media",
-        "Latest Tech",
-        "Creator Tips",
-        "AI Tools",
-        "Social Media",
-        "Latest Tech",
-        "Creator Tips",
-        "AI Models",
-    ]
-    target_category = weighted_cycle[len(past_posts) % len(weighted_cycle)]
-    print(f"[run] Target category for rotation: {target_category}")
+    # Ideal category mix for Social Kit Tools (tools-first website).
+    # Deficit-based: whichever category is furthest below its target share
+    # in the last 100 published posts becomes the next target, so the real
+    # published mix stays at 30/25/20/15/10 even when a fallback category
+    # had to be used in an earlier run.
+    category_mix = {
+        "Social Media": 30,
+        "Creator Tips": 25,
+        "AI Tools": 20,
+        "Latest Tech": 15,
+        "AI Models": 10,
+    }
+    recent_cats = [
+        p.get("category") for p in past_posts if p.get("category") in category_mix
+    ][-100:]
+    category_counts = {cat: recent_cats.count(cat) for cat in category_mix}
+    next_total = len(recent_cats) + 1
+    category_order = sorted(
+        category_mix,
+        key=lambda cat: (
+            category_mix[cat] / 100 * next_total - category_counts[cat],
+            category_mix[cat],
+        ),
+        reverse=True,
+    )
+    target_category = category_order[0]
+    print(
+        f"[run] Target category for mix: {target_category} "
+        f"(last {len(recent_cats)} posts: {category_counts})"
+    )
 
     chosen_plan = None
     chosen_article = None
     recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
     recent_summary_labels = [p.get("summary_label", "") for p in past_posts[-6:] if p.get("summary_label")]
 
-    # Build category fallback order: start with target_category, then rotate through others
-    category_order = [target_category] + [c for c in MENU_CATEGORIES if c != target_category]
+    quality_checkpoint_saved = False
+    # Fallback order follows the same mix deficit: if the target category
+    # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
     total_attempt = 0
 
     for cat in category_order:
-        if chosen_article or not candidates:
+        if chosen_article or quality_checkpoint_saved or not candidates:
             break
         print(f"[run] Searching category: {cat}")
         for cat_try in range(1, attempts_per_category + 1):
@@ -411,9 +450,32 @@ def main() -> None:
                 chosen_article = article
                 break
 
+            # Quality gate failed after rewrites. Save THIS article to the
+            # checkpoint and retry/fix the same article next run, instead of
+            # losing the latest story. Duplicate/no-source failures are not
+            # fixable by rewriting, so those topics are dropped as before.
+            reasons_low = " ".join(verdict["reasons"]).lower()
+            fixable = not any(k in reasons_low for k in
+                              ("too similar", "same event", "no full source"))
+            if fixable and not args.dry_run:
+                _save_checkpoint({
+                    "stage": "quality_failed",
+                    "plan": topic_plan,
+                    "article": article,
+                    "slug": "",
+                    "rel_img": "",
+                    "attempts": 0,
+                    "reasons": verdict["reasons"],
+                })
+                quality_checkpoint_saved = True
+                print("[run] Article saved to checkpoint; same article will be fixed and retried next run.")
+                break
+
             candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
 
     if not chosen_article or not chosen_plan:
+        if quality_checkpoint_saved:
+            raise RuntimeError("Article saved to checkpoint after quality gate failure; next run retries the same article.")
         raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")
 
     _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
