@@ -503,6 +503,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T16:57:50.348249+00:00",
+      "title": "Google Keeps 'Send as' in Gmail but Will Still Sunset POP and Gmailify",
+      "category": "Latest Tech",
+      "source_title": "Gmail won\u2019t kill \u2018Send as\u2019 after all \u2013 but Gmailify and POP still end in 2027",
+      "source_url": "https://www.zdnet.com/tech/google-keeps-gmail-send-as-ends-gmailify-pop/",
+      "fingerprint": "1a31c6861ed9af57",
+      "url": "https://www.socialkittools.com/2026/12/google-keeps-send-as-in-gmail-but-will.html",
+      "image": "auto_blogger/images/20261218-1656-google-keeps-send-as-in-gmail-but-will-still-sunset-pop-and.jpg",
+      "format": "feature breakdown",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
