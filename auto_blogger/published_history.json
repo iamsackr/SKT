@@ -161,6 +161,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T01:23:02.502454+00:00",
+      "title": "AI Retail Traffic Surged 91% on Cyber Monday, Adobe Data Shows",
+      "category": "Social Media",
+      "source_title": "Meta shares early holiday shopping data from Adobe Analytics",
+      "source_url": "https://www.socialmediatoday.com/news/meta-shares-early-holiday-shopping-data-from-adobe-analytics/886127/",
+      "fingerprint": "a0e9eefcf719ea74",
+      "url": "https://www.socialkittools.com/2026/12/ai-retail-traffic-surged-91-on-cyber.html",
+      "image": "auto_blogger/images/20261218-0122-ai-retail-traffic-surged-91-on-cyber-monday-adobe-data-shows.jpg",
+      "format": "q&a breakdown",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
