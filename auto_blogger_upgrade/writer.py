@@ -99,7 +99,7 @@ _FORMATS = [
     {
         "name": "straight news brief",
         "brief": "A concise news-desk report. Lead with the confirmed development, attribute it, explain its immediate significance and state the important unknowns. Use 5-9 strong paragraphs and no headings or lists.",
-        "words": (300, 500),
+        "words": (400, 550),
     },
     {
         "name": "news report",
@@ -608,7 +608,16 @@ h2, h3, p, ul, ol, li, strong, a, and div only for the summary box when instruct
 - Do not repeat facts in multiple sections.
 - Keep allegations and uncertain reports attributed.
 - Do not invent quotes, dates, figures, product features, legal claims,
-  firsthand testing or availability.
+  firsthand testing or availability. Every number in the article must appear
+  in the source material.
+- Do not add checklists, steps, guidance, warnings or advice unless the source
+  itself gives them. Never present your own advice as the company or agency
+  guidance.
+- Do not speculate about who is watching, searching or affected. State only
+  audience or impact the source supports.
+- Reorganise around the reader question, not the source paragraph order, and
+  explain terms and context in your own words. This is what makes the article
+  original instead of a reworded copy.
 - Do not copy source sentences or reproduce the source paragraph sequence.
 - Do not add a generic conclusion or "Source:" footer; source attribution
   is handled separately by the publishing code.
@@ -660,6 +669,10 @@ FACT-CHECKING
 EDITORIAL EDITING
 - Replace vague or inflated wording with clear, specific language.
 - Remove repeated points and generic conclusions.
+- Delete any checklist, step, guidance or advice the reference does not give,
+  and any number that does not appear in the reference.
+- Vary sentence length and paragraph openings so it reads like a human editor
+  wrote it, without changing facts.
 - Keep sentence flow natural; do not make every paragraph the same length.
 - Do not rewrite merely to change words when the existing sentence is clear.
 - Do not use em dashes or stock transitions.
@@ -805,40 +818,9 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
     if checked and "<p" in checked.lower():
         html = checked
 
-    # The humanizer is an editorial line-edit, not an AI-detector bypass.
-    # Re-check its output against the source because any rewrite can alter meaning.
-    try:
-        from .article_humanizer import humanize_article
-
-        interim_article = {
-            "title": (article.get("title") or topic_plan.get("topic") or "").strip(),
-            "search_description": (article.get("search_description") or "").strip(),
-            "html_body": html,
-            "reference_text": source_text,
-            "source_url": source_url,
-        }
-        humanized = humanize_article(interim_article)
-        humanized_html = _strip_fences(humanized.get("html_body", ""))
-        if humanized_html and "<p" in humanized_html.lower():
-            html = humanized_html
-
-            final_check = generate_text(
-                _fact_check_prompt(
-                    html,
-                    source_text,
-                    today,
-                    "(Do NOT add a source line; source attribution is appended separately.)",
-                ),
-                system_instruction=_WRITER_SYSTEM,
-                temperature=0.1,
-                response_mime_type="text/plain",
-            )
-            final_check = _strip_fences(final_check)
-            if final_check and "<p" in final_check.lower():
-                html = final_check
-    except Exception as exc:
-        print(f"[writer] Humanizer/final verification skipped; retaining fact-checked draft: {exc}")
-
+    # Human editing is merged into the fact-check pass above. A separate
+    # humanizer + re-verification cost 2 extra LLM calls per article and
+    # exhausted free-tier quota before the quality gate even ran.
     html = (
         html.replace("\u2014", ", ")
         .replace("&mdash;", ", ")
