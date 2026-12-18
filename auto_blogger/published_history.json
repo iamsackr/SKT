@@ -485,6 +485,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T16:20:45.893271+00:00",
+      "title": "ChatGPT Gains Live Video and Screen Sharing via GPT-Live-1.2",
+      "category": "AI Tools",
+      "source_title": "OpenAI adds live video chat to ChatGPT",
+      "source_url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "fingerprint": "25ef21e79b829329",
+      "url": "https://www.socialkittools.com/2026/12/chatgpt-gains-live-video-and-screen.html",
+      "image": "auto_blogger/images/20261218-1619-chatgpt-gains-live-video-and-screen-sharing-via-gpt-live-1-2.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
