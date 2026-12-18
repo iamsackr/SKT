@@ -11,10 +11,8 @@ on:
         options:
           - "false"
           - "true"
-  # Auto run chahiye to neeche wali 2 line uncomment karo.
-  # Ye example har 2 ghante me run karega (UTC time).
-  # schedule:
-  #   - cron: "0 */2 * * *"
+  schedule:
+    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
@@ -36,10 +34,10 @@ jobs:
         with:
           python-version: "3.11"
           cache: pip
-          cache-dependency-path: auto_blogger/requirements.txt
+          cache-dependency-path: auto_blogger_upgrade/requirements.txt
 
-      - name: Install auto_blogger dependencies
-        run: pip install -r auto_blogger/requirements.txt
+      - name: Install auto_blogger_upgrade dependencies
+        run: pip install -r auto_blogger_upgrade/requirements.txt
 
       - name: Install Playwright Chromium for X browser posting
         if: env.X_COOKIES_JSON != '' || env.X_AUTH_TOKEN != ''
@@ -77,12 +75,12 @@ jobs:
           X_DAILY_LIMIT: ${{ secrets.X_DAILY_LIMIT }}
         run: |
           if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
-            python -u -m auto_blogger.run --dry-run
+            python -u -m auto_blogger_upgrade.run --dry-run
           else
             ok=0
             for attempt in 1 2; do
               echo "[workflow] Attempt $attempt/2..."
-              if python -u -m auto_blogger.run; then
+              if python -u -m auto_blogger_upgrade.run; then
                 ok=1
                 break
               fi
@@ -99,11 +97,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add -A auto_blogger/images auto_blogger/published_history.json
-          if [ -f auto_blogger/pending_checkpoint.json ]; then
-            git add auto_blogger/pending_checkpoint.json
+          mkdir -p auto_blogger_upgrade/images
+          git add -A auto_blogger_upgrade/images auto_blogger_upgrade/published_history.json
+          if [ -f auto_blogger_upgrade/pending_checkpoint.json ]; then
+            git add auto_blogger_upgrade/pending_checkpoint.json
           else
-            git rm -f --ignore-unmatch auto_blogger/pending_checkpoint.json
+            git rm -f --ignore-unmatch auto_blogger_upgrade/pending_checkpoint.json
           fi
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish trending article & Full HD image"
