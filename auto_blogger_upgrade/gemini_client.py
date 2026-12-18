@@ -26,6 +26,11 @@ _DEAD_PROVIDER_MODELS: set[tuple[str, str]] = set()
 _PROVIDER_COOLDOWN: dict[tuple[str, str], float] = {}
 _WARNED_NO_FALLBACK = False
 
+
+class LLMProvidersExhausted(RuntimeError):
+    """Every provider is rate-limited/dead right now. Caller should queue and stop,
+    not crash (a crash makes the workflow retry immediately and burn more quota)."""
+
 # Free OpenAI-compatible fallback providers, tried in this order.
 # Model names can be changed from GitHub Secrets / env without code change:
 # GROQ_MODEL, NVIDIA_MODEL, OPENROUTER_MODEL
@@ -42,7 +47,8 @@ _FALLBACK_PROVIDERS = [
         "NVIDIA_API_KEY",
         "https://integrate.api.nvidia.com/v1/chat/completions",
         "NVIDIA_MODEL",
-        ["nvidia/nemotron-3-super-120b-a12b"],
+        # nemotron-3-super-120b-a12b returned 410 Gone (retired) on 19-Dec-2026.
+        ["nvidia/llama-3.1-nemotron-70b-instruct", "openai/gpt-oss-20b", "meta/llama-3.3-70b-instruct"],
     ),
     (
         "OpenRouter",
@@ -76,7 +82,7 @@ def _discover_text_models(api_key: str) -> list[str]:
         models = resp.json().get("models") or []
         flash_candidates = []
         other_candidates = []
-        skip_terms = ("vision", "image", "tts", "audio", "embedding", "deep-research", "robotics", "computer-use")
+        skip_terms = ("vision", "image", "tts", "audio", "embedding", "deep-research", "robotics", "computer-use", "omni", "live")
         for m in models:
             name = (m.get("name") or "").replace("models/", "")
             methods = m.get("supportedGenerationMethods") or []
@@ -88,7 +94,12 @@ def _discover_text_models(api_key: str) -> list[str]:
                 flash_candidates.append(name)
             else:
                 other_candidates.append(name)
-        ordered = list(reversed(flash_candidates)) + other_candidates
+        def _ver(n):
+            m = re.search(r"gemini-(\d+)\.(\d+)", n)
+            return (int(m.group(1)), int(m.group(2))) if m else (0, 0)
+        # Newest full flash first; lite variants last (their quota dies first).
+        flash_candidates.sort(key=lambda n: ("lite" in n, tuple(-x for x in _ver(n))))
+        ordered = flash_candidates + other_candidates
         if ordered:
             print(f"[gemini] Discovered available models: {ordered[:4]}")
         _DISCOVERED_MODELS_CACHE = ordered
@@ -97,8 +108,34 @@ def _discover_text_models(api_key: str) -> list[str]:
         return []
 
 
-def _try_fallback_providers(prompt, system_instruction, temperature, response_mime_type):
-    """Try Groq, then NVIDIA, then OpenRouter. Return text or None."""
+def _retry_after_seconds(resp) -> float | None:
+    """Seconds to wait from Retry-After / rate-limit reset headers, if present."""
+    raw = resp.headers.get("retry-after") or resp.headers.get("Retry-After")
+    if raw:
+        try:
+            return float(raw)
+        except ValueError:
+            pass
+    reset = resp.headers.get("x-ratelimit-reset-tokens") or ""
+    total = 0.0
+    for value, unit in re.findall(r"([0-9.]+)(ms|s|m|h)", reset):
+        total += float(value) * {"ms": 0.001, "s": 1, "m": 60, "h": 3600}[unit]
+    return total or None
+
+
+def providers_degraded() -> bool:
+    """True once any Gemini model has hit quota this run (save optional calls)."""
+    return bool(_EXHAUSTED_MODELS)
+
+
+def _try_fallback_providers(prompt, system_instruction, temperature, response_mime_type, max_output_tokens=3072):
+    """Try Groq, then NVIDIA, then OpenRouter. Return text or None.
+
+    429 handling: Groq free tier is 8K tokens/minute, so most 429s clear in
+    under a minute. Wait out a short Retry-After and retry the SAME model once
+    instead of instantly burning every other provider. OpenRouter free caps
+    are per-account and failed attempts count, so one 429 ends that provider.
+    """
     global _WARNED_NO_FALLBACK
     any_key = False
     messages = []
@@ -119,11 +156,12 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
             if m not in models:
                 models.append(m)
 
+        provider_capped = False
         for model in models:
+            if provider_capped:
+                break
             tag = (provider, model)
             if tag in _DEAD_PROVIDER_MODELS:
-                continue
-            if _PROVIDER_COOLDOWN.get(tag, 0) > time.time():
                 continue
             headers = {"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"}
             if provider == "OpenRouter":
@@ -133,46 +171,63 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
                 "model": model,
                 "messages": messages,
                 "temperature": temperature,
-                "max_tokens": 8192,
+                # Was 8192: prompt + 8192 alone blew Groq's 8K tokens/minute.
+                "max_tokens": max_output_tokens,
             }
             if response_mime_type == "application/json":
                 payload["response_format"] = {"type": "json_object"}
-            try:
-                resp = requests.post(url, json=payload, headers=headers, timeout=(15, 120))
-                if resp.status_code == 400 and "response_format" in payload:
-                    payload.pop("response_format")
+
+            for attempt in (1, 2):
+                remaining = _PROVIDER_COOLDOWN.get(tag, 0) - time.time()
+                if remaining > 75:
+                    break
+                if remaining > 0:
+                    print(f"[llm] {provider} {model} cooling down; waiting {remaining:.0f}s...")
+                    time.sleep(remaining + 1)
+                try:
                     resp = requests.post(url, json=payload, headers=headers, timeout=(15, 120))
-                if resp.status_code == 429:
-                    print(f"[llm] {provider} {model} hit 429, cooldown 25s, trying next provider...")
-                    _PROVIDER_COOLDOWN[tag] = time.time() + 25
-                    continue
-                if resp.status_code in (401, 403, 404, 410):
-                    print(f"[llm] {provider} {model} returned {resp.status_code}, skipping this model for this run.")
-                    _DEAD_PROVIDER_MODELS.add(tag)
-                    continue
-                if resp.status_code != 200:
-                    print(f"[llm] {provider} {model} returned {resp.status_code}: {resp.text[:160]}")
-                    continue
-                choices = resp.json().get("choices") or []
-                text = ""
-                if choices:
-                    msg = choices[0].get("message") or {}
-                    text = (msg.get("content") or "").strip()
-                    if not text and response_mime_type != "application/json":
-                        text = (msg.get("reasoning_content") or "").strip()
-                if text:
-                    print(f"[llm] Generated via {provider} ({model})")
-                    return text
-            except requests.RequestException as exc:
-                print(f"[llm] {provider} {model} warning: {exc}")
-                continue
+                    if resp.status_code == 400 and "response_format" in payload:
+                        payload.pop("response_format")
+                        resp = requests.post(url, json=payload, headers=headers, timeout=(15, 120))
+                    if resp.status_code == 429:
+                        wait = _retry_after_seconds(resp)
+                        wait = 25.0 if wait is None else wait
+                        _PROVIDER_COOLDOWN[tag] = time.time() + wait
+                        if wait <= 75 and attempt == 1:
+                            print(f"[llm] {provider} {model} hit 429; waiting {wait:.0f}s and retrying same model...")
+                            time.sleep(wait + 1)
+                            continue
+                        print(f"[llm] {provider} {model} hit 429 (retry after {wait:.0f}s), trying next provider...")
+                        if provider == "OpenRouter":
+                            provider_capped = True
+                        break
+                    if resp.status_code in (401, 403, 404, 410):
+                        print(f"[llm] {provider} {model} returned {resp.status_code}, skipping this model for this run.")
+                        _DEAD_PROVIDER_MODELS.add(tag)
+                        break
+                    if resp.status_code != 200:
+                        print(f"[llm] {provider} {model} returned {resp.status_code}: {resp.text[:160]}")
+                        break
+                    choices = resp.json().get("choices") or []
+                    text = ""
+                    if choices:
+                        msg = choices[0].get("message") or {}
+                        text = (msg.get("content") or "").strip()
+                        if not text and response_mime_type != "application/json":
+                            text = (msg.get("reasoning_content") or "").strip()
+                    if text:
+                        print(f"[llm] Generated via {provider} ({model})")
+                        return text
+                    break
+                except requests.RequestException as exc:
+                    print(f"[llm] {provider} {model} warning: {exc}")
+                    break
 
     if not any_key and not _WARNED_NO_FALLBACK:
         _WARNED_NO_FALLBACK = True
         print("[llm] WARNING: GROQ_API_KEY / NVIDIA_API_KEY / OPENROUTER_API_KEY not set. "
               "Add at least one free key in GitHub Secrets, otherwise only Gemini quota is available.")
     return None
-
 
 def generate_text(
     prompt: str,
@@ -182,13 +237,20 @@ def generate_text(
     response_mime_type: str = "text/plain",
     model: str = GEMINI_TEXT_MODEL,
     max_retries: int = 2,
+    max_output_tokens: int | None = None,
 ) -> str:
     """Call Gemini with smart fallback, then free Groq/NVIDIA/OpenRouter."""
     global _DISCOVERED_MODEL
     api_key = get_api_key()
+    if max_output_tokens is None:
+        max_output_tokens = 2048 if response_mime_type == "application/json" else 3072
 
+    # Discover first (ListModels costs no generation quota): the newest flash
+    # models often still have quota after lite/latest are exhausted, and they
+    # must be tried BEFORE the free fallback providers, not after them.
+    discovered = _discover_text_models(api_key)
     candidates = []
-    for m in [_DISCOVERED_MODEL, model, *GEMINI_TEXT_FALLBACKS]:
+    for m in [_DISCOVERED_MODEL, model, *discovered[:2], *GEMINI_TEXT_FALLBACKS]:
         if m and m not in candidates and m not in _DEAD_MODELS and m not in _EXHAUSTED_MODELS:
             candidates.append(m)
 
@@ -197,6 +259,7 @@ def generate_text(
         "generationConfig": {
             "temperature": temperature,
             "responseMimeType": response_mime_type,
+            "maxOutputTokens": max_output_tokens,
         },
     }
     if system_instruction:
@@ -218,6 +281,11 @@ def generate_text(
                     last_err = RuntimeError(f"Model {active_model} returned 404")
                     break
                 if resp.status_code == 429:
+                    wait = _retry_after_seconds(resp)
+                    if wait is not None and wait <= 60 and attempt < max_retries:
+                        print(f"[gemini] Model {active_model} hit 429; waiting {wait:.0f}s and retrying...")
+                        time.sleep(wait + 1)
+                        continue
                     print(f"[gemini] Model {active_model} quota exhausted (429), removing it for this run.")
                     _EXHAUSTED_MODELS.add(active_model)
                     last_err = RuntimeError(f"Model {active_model} returned 429")
@@ -245,22 +313,26 @@ def generate_text(
                     time.sleep(2 * attempt)
 
     # Gemini quota finished / models dead: use free fallback providers.
-    text = _try_fallback_providers(prompt, system_instruction, temperature, response_mime_type)
+    text = _try_fallback_providers(prompt, system_instruction, temperature, response_mime_type, max_output_tokens)
     if text:
         return text
 
     # Last chance only if no fallback key worked: try up to 2 discovered models.
-    discovered = [m for m in _discover_text_models(api_key)
+    discovered = [m for m in discovered
                   if m not in _DEAD_MODELS and m not in _EXHAUSTED_MODELS][:2]
     for active_model in discovered:
         url = f"{_BASE_URL}/models/{active_model}:generateContent?key={api_key}"
         try:
             resp = requests.post(url, json=payload, timeout=(15, 120))
             if resp.status_code == 404:
+                print(f"[gemini] Discovered model {active_model} returned 404, removing it for this run.")
                 _DEAD_MODELS.add(active_model)
+                last_err = RuntimeError(f"Model {active_model} returned 404")
                 continue
             if resp.status_code == 429:
+                print(f"[gemini] Discovered model {active_model} quota exhausted (429), removing it for this run.")
                 _EXHAUSTED_MODELS.add(active_model)
+                last_err = RuntimeError(f"Model {active_model} returned 429")
                 continue
             resp.raise_for_status()
             cand = resp.json().get("candidates") or []
@@ -272,7 +344,7 @@ def generate_text(
         except Exception as exc:
             last_err = exc
 
-    raise RuntimeError(
+    raise LLMProvidersExhausted(
         f"All LLM providers failed. Gemini: {last_err}. "
         "Check GROQ_API_KEY / NVIDIA_API_KEY / OPENROUTER_API_KEY in GitHub Secrets."
     )
