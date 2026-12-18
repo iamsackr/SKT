@@ -35,14 +35,14 @@ _FALLBACK_PROVIDERS = [
         "GROQ_API_KEY",
         "https://api.groq.com/openai/v1/chat/completions",
         "GROQ_MODEL",
-        ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.6-27b"],
+        ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
     ),
     (
         "NVIDIA",
         "NVIDIA_API_KEY",
         "https://integrate.api.nvidia.com/v1/chat/completions",
         "NVIDIA_MODEL",
-        ["z-ai/glm-5.3", "google/gemma-4-31b-it"],
+        ["nvidia/nemotron-3-super-120b-a12b"],
     ),
     (
         "OpenRouter",
@@ -143,8 +143,8 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
                     payload.pop("response_format")
                     resp = requests.post(url, json=payload, headers=headers, timeout=(15, 120))
                 if resp.status_code == 429:
-                    print(f"[llm] {provider} {model} hit 429, cooldown 90s, trying next provider...")
-                    _PROVIDER_COOLDOWN[tag] = time.time() + 90
+                    print(f"[llm] {provider} {model} hit 429, cooldown 25s, trying next provider...")
+                    _PROVIDER_COOLDOWN[tag] = time.time() + 25
                     continue
                 if resp.status_code in (401, 403, 404, 410):
                     print(f"[llm] {provider} {model} returned {resp.status_code}, skipping this model for this run.")
