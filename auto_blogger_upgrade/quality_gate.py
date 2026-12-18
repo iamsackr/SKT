@@ -129,7 +129,9 @@ _GENERIC_HEADING = re.compile(
     r"testing( the| this)?( redesign| feature| update| change)?|"
     r"how to (try|test|get) (it|the .+)|"
     r"practical implications.*|what to know|why it matters|what happened|"
-    r"key details|final thoughts|what .+ means for (you|users))$",
+    r"key details|final thoughts|what .+ means for (you|users)|"
+    r"what should .+ do|what .+ should do|consequences.*|who gains.*|"
+    r"the bigger picture|what this means.*|timeline|key takeaways)$",
     flags=re.I,
 )
 
@@ -219,8 +221,17 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
     reference = article.get("reference_text", "") or ""
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
 
-    # 1. Basic structure
-    if len(text.split()) < MIN_WORDS:
+    # 1. Basic structure. Minimum length follows the evidence: a brief
+    # from a 256-word source must not be forced past 350 words, because
+    # that gap can only be filled with padding or invented context.
+    reference_words_early = len(reference.split())
+    if 0 < reference_words_early < 400:
+        min_words = 220
+    elif 0 < reference_words_early < 700:
+        min_words = 300
+    else:
+        min_words = MIN_WORDS
+    if len(text.split()) < min_words:
         reasons.append("article too short")
     if not 35 <= len(article.get("title", "")) <= 78:
         reasons.append("title length out of range")
@@ -277,6 +288,16 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
     generic = _generic_headings(html)
     if generic:
         reasons.append(f"generic heading: {generic[:3]}")
+    # A heading that merely restates the title (the battery-noodles post
+    # did this) adds nothing and reads like a template.
+    _title_low = (article.get("title") or "").lower()
+    for _h in re.findall(r"(?is)<h[23][^>]*>(.*?)</h[23]>", html or ""):
+        _clean_h = re.sub(r"\s+", " ", _plain(_h)).strip()
+        if _clean_h and _title_low and difflib.SequenceMatcher(
+            None, _clean_h.lower(), _title_low
+        ).ratio() > 0.72:
+            reasons.append(f"heading repeats title: {_clean_h}")
+            break
     if _misleading_beta(judge_text, reference):
         reasons.append(
             "misleading beta availability: article tells readers to join a "
@@ -284,13 +305,18 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
         )
     reference_words = len(reference.split())
     article_words = len(judge_text.split())
-    if 0 < reference_words < 700 and article_words > 480:
+    padded_cap = min(560, max(360, int(reference_words * 1.25) + 40))
+    if 0 < reference_words < 700 and article_words > padded_cap:
         reasons.append(
             f"padded beyond thin source: {article_words} words from a "
             f"{reference_words}-word source"
         )
 
-    # 8. LLM judge (fails closed)
+    # 8. LLM judge (fails closed). If deterministic checks already failed,
+    # the article is skipped either way; do not burn a judge call (free
+    # quota) re-confirming it. The rewrite gets the deterministic reasons.
+    if reasons:
+        return {"decision": "skip", "reasons": reasons}
     try:
         verdict = _judge(judge_text, reference, today)
         if verdict.get("unsupported_claims"):
