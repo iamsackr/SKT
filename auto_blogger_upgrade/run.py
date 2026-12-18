@@ -21,6 +21,7 @@ _PKG_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _PKG_DIR.parent
 _HISTORY_FILE = _PKG_DIR / "published_history.json"
 _CHECKPOINT_FILE = _PKG_DIR / "pending_checkpoint.json"
+_QUALITY_QUEUE_FILE = _PKG_DIR / "pending_quality.json"
 _IMAGES_DIR = _PKG_DIR / "images"
 
 
@@ -60,6 +61,42 @@ def _clear_checkpoint() -> None:
             _CHECKPOINT_FILE.unlink()
         except Exception:
             pass
+
+
+def _load_quality_queue() -> list:
+    """Articles that failed the quality gate but must not be lost.
+
+    Separate from the publish checkpoint so a queued article never blocks
+    fresh topics and is never overwritten when another article publishes.
+    """
+    if _QUALITY_QUEUE_FILE.is_file():
+        try:
+            data = json.loads(_QUALITY_QUEUE_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return [q for q in data if isinstance(q, dict) and q.get("article") and q.get("plan")]
+        except Exception:
+            pass
+    return []
+
+
+def _save_quality_queue(queue: list) -> None:
+    _QUALITY_QUEUE_FILE.write_text(json.dumps(queue[-3:], indent=2), encoding="utf-8")
+
+
+def _enqueue_quality(plan: dict, article: dict, reasons: list) -> None:
+    queue = _load_quality_queue()
+    fp = plan.get("fingerprint")
+    if any(q.get("plan", {}).get("fingerprint") == fp for q in queue):
+        return
+    queue.append({
+        "plan": plan,
+        "article": article,
+        "reasons": reasons,
+        "attempts": 0,
+        "saved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+    })
+    _save_quality_queue(queue)
+    print(f"[run] Saved to quality queue ({len(queue[-3:])} pending); will retry next runs, fresh topics not blocked.")
 
 
 def _finalize_and_publish(
@@ -343,6 +380,40 @@ def main() -> None:
                             f"Pending article retry failed, will retry same article next run: {exc}"
                         ) from exc
 
+        # Quality queue: important articles that failed the gate earlier.
+        # Try the oldest once; if it still fails, keep it queued (max 3
+        # attempts / 24h) and move on to fresh topics in the same run.
+        queue = _load_quality_queue()
+        if queue:
+            item = queue[0]
+            q_attempts = int(item.get("attempts") or 0)
+            try:
+                saved_at = dt.datetime.fromisoformat(item.get("saved_at") or "")
+                age_hours = (dt.datetime.now(dt.timezone.utc) - saved_at).total_seconds() / 3600
+            except Exception:
+                age_hours = 0
+            if q_attempts >= 3 or age_hours > 24:
+                print(f"[run] Removing stale queued article after {q_attempts} attempts / {age_hours:.0f}h: {item['article'].get('title')}")
+                _save_quality_queue(queue[1:])
+            else:
+                print(f"[run] Retrying queued article (attempt {q_attempts + 1}/3): {item['article'].get('title')}")
+                try:
+                    q_article = item["article"]
+                    if not any("judge failed" in r.lower() for r in item.get("reasons") or []):
+                        q_article = rewrite_to_pass_gate(q_article, item.get("reasons") or [], pass_no=q_attempts + 1)
+                    verdict = evaluate_quality(q_article, published_titles=list(excluded_titles))
+                    print(f"[quality_gate] Queue re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+                    if verdict["decision"] == "publish":
+                        _save_quality_queue(queue[1:])
+                        _finalize_and_publish(item["plan"], q_article, history, dry_run=False)
+                        print("[run] Queued article published. One post per run, stopping here.")
+                        return
+                    item = {**item, "article": q_article, "reasons": verdict["reasons"], "attempts": q_attempts + 1}
+                    _save_quality_queue([item] + queue[1:] if q_attempts + 1 < 3 else queue[1:])
+                    print("[run] Queued article still failing; keeping it queued and moving to fresh topics.")
+                except Exception as exc:
+                    print(f"[run] Queued article retry failed ({exc}); keeping it queued, moving to fresh topics.")
+
     if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
         try:
             token = get_access_token()
@@ -447,23 +518,47 @@ def main() -> None:
 
             verdict = evaluate_quality(article, published_titles=list(excluded_titles))
             print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            # Reasons a rewrite can never fix: duplicate event, no source,
+            # or the judge itself is down because every LLM provider failed.
+            unfixable = ("same event", "too similar", "no full source", "judge failed")
             for rw in range(1, 3):
                 if verdict["decision"] == "publish":
                     break
+                if any(k in " ".join(verdict["reasons"]).lower() for k in unfixable):
+                    print("[run] Skipping rewrite: reason is not fixable by rewriting.")
+                    break
                 print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
-                article = rewrite_to_pass_gate(article, verdict["reasons"], pass_no=rw)
+                try:
+                    article = rewrite_to_pass_gate(article, verdict["reasons"], pass_no=rw)
+                except Exception as exc:
+                    if not args.dry_run:
+                        _enqueue_quality(topic_plan, article, verdict["reasons"])
+                    print(f"[run] Rewrite failed ({exc}); article queued, stopping this run cleanly.")
+                    return
                 verdict = evaluate_quality(article, published_titles=list(excluded_titles))
                 print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            if any("judge failed" in r.lower() for r in verdict["reasons"]):
+                # Judge down is not the article's fault. Queue it so an
+                # important story is retried next run, never published
+                # unchecked and never lost.
+                if not args.dry_run:
+                    _enqueue_quality(topic_plan, article, verdict["reasons"])
+                print("[run] All LLM providers are down; stopping this run cleanly. Queued article will retry next run.")
+                return
 
             if verdict["decision"] == "publish":
                 chosen_plan = topic_plan
                 chosen_article = article
                 break
 
-            # Quality gate failed after two structural rewrites. Drop this
-            # topic and try the next candidate in the same run. Checkpointing
-            # it would block fresh topics and burn API calls on a stale story.
-            print("[run] Dropping topic after quality gate failure; trying next candidate.")
+            # Quality gate failed after two structural rewrites. Queue the
+            # article for later runs (it may be an important story) and try
+            # the next candidate now. Duplicates and no-source topics are
+            # not queued: rewriting can never fix those.
+            reasons_low = " ".join(verdict["reasons"]).lower()
+            if not args.dry_run and not any(k in reasons_low for k in ("same event", "too similar", "no full source")):
+                _enqueue_quality(topic_plan, article, verdict["reasons"])
+            print("[run] Dropping topic for this run after quality gate failure; trying next candidate.")
             candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
 
     if not chosen_article or not chosen_plan:
