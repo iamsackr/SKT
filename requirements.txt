@@ -6,3 +6,4 @@ certifi
 youtube-transcript-api
 requests
 beautifulsoup4
+playwright
