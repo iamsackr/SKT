@@ -471,14 +471,15 @@ def main() -> None:
     # Fallback order follows the same mix deficit: if the target category
     # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
+    max_total_attempts = 3
     total_attempt = 0
 
     for cat in category_order:
-        if chosen_article or not candidates:
+        if chosen_article or not candidates or total_attempt >= max_total_attempts:
             break
         print(f"[run] Searching category: {cat}")
         for cat_try in range(1, attempts_per_category + 1):
-            if not candidates:
+            if not candidates or total_attempt >= max_total_attempts:
                 break
             total_attempt += 1
             topic_plan = pick_best_discover_topic(
@@ -490,6 +491,11 @@ def main() -> None:
                 f"[run] Attempt {total_attempt} ({cat} {cat_try}/{attempts_per_category}): "
                 f"{topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})"
             )
+            if "trends.google.com" in (topic_plan.get("source_url") or ""):
+                print("[run] Skipping Google Trends candidate: no full source article to ground on.")
+                candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                total_attempt -= 1
+                continue
             plan_category = topic_plan.get("category") or cat
             if plan_category != cat:
                 # Never throw away the best story over the mix target. The
@@ -521,13 +527,13 @@ def main() -> None:
             # Reasons a rewrite can never fix: duplicate event, no source,
             # or the judge itself is down because every LLM provider failed.
             unfixable = ("same event", "too similar", "no full source", "judge failed")
-            for rw in range(1, 3):
+            for rw in range(1, 2):
                 if verdict["decision"] == "publish":
                     break
                 if any(k in " ".join(verdict["reasons"]).lower() for k in unfixable):
                     print("[run] Skipping rewrite: reason is not fixable by rewriting.")
                     break
-                print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
+                print(f"[run] Rewriting article (pass {rw}/1) to fix: {verdict['reasons']}")
                 try:
                     article = rewrite_to_pass_gate(article, verdict["reasons"], pass_no=rw)
                 except Exception as exc:
@@ -566,6 +572,26 @@ def main() -> None:
         # pipeline immediately and burn API quota on the same candidates.
         print("[run] No candidate passed quality checks this run; nothing published. Next scheduled run will try fresh topics.")
         return
+
+    # Humanizer runs only on the ONE article that already passed the gate,
+    # not on every rejected candidate. Its output must pass the gate again;
+    # if it does not, the original passed version is published instead.
+    try:
+        from .article_humanizer import humanize_article
+
+        humanized = humanize_article(chosen_article)
+        h_html = (humanized.get("html_body") or "").strip()
+        if h_html and "<p" in h_html.lower() and h_html != chosen_article.get("html_body"):
+            candidate = {**chosen_article, "html_body": h_html}
+            verdict = evaluate_quality(candidate, published_titles=list(excluded_titles))
+            print(f"[quality_gate] Post-humanizer Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            if verdict["decision"] == "publish":
+                chosen_article = candidate
+                print("[run] Humanized version passed the gate; publishing it.")
+            else:
+                print("[run] Humanized version failed the gate; publishing the original passed version.")
+    except Exception as exc:
+        print(f"[run] Humanizer skipped; publishing gate-passed article as-is: {exc}")
 
     _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
 
