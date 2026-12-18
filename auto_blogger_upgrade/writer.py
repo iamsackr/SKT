@@ -373,6 +373,26 @@ def _style_problems(html_text: str) -> List[str]:
             f"{_MAX_SHORT_PARAGRAPHS} unless the format genuinely needs them"
         )
 
+    # Mechanical rhythm is the clearest AI tell: every sentence the same
+    # length, or the same two-word opening again and again.
+    _plain_text = re.sub(r"<[^>]+>", " ", html_text)
+    _sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", _plain_text) if len(x.split()) >= 4]
+    if len(_sentences) >= 10:
+        _lens = [len(x.split()) for x in _sentences]
+        _mean = sum(_lens) / len(_lens)
+        _var = sum((x - _mean) ** 2 for x in _lens) / len(_lens)
+        if _mean and (_var ** 0.5) / _mean < 0.22:
+            problems.append("uniform sentence length; vary sentence rhythm like a human editor")
+    _openings = {}
+    for _sent in _sentences:
+        _words = re.findall(r"[a-z']+", _sent.lower())
+        if len(_words) >= 2:
+            _key = " ".join(_words[:2])
+            _openings[_key] = _openings.get(_key, 0) + 1
+    _repeated_openings = [k for k, v in _openings.items() if v >= 3]
+    if _repeated_openings:
+        problems.append(f"repeated sentence openings: {_repeated_openings[:3]}")
+
     if re.search(r"(?is)<h1\b", html_text):
         problems.append("article body must not contain an h1 heading")
 

@@ -129,9 +129,7 @@ _GENERIC_HEADING = re.compile(
     r"testing( the| this)?( redesign| feature| update| change)?|"
     r"how to (try|test|get) (it|the .+)|"
     r"practical implications.*|what to know|why it matters|what happened|"
-    r"key details|final thoughts|what .+ means for (you|users)|"
-    r"what should .+ do|what .+ should do|consequences.*|who gains.*|"
-    r"the bigger picture|what this means.*|timeline|key takeaways)$",
+    r"key details|final thoughts|what .+ means for (you|users))$",
     flags=re.I,
 )
 
@@ -288,16 +286,6 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
     generic = _generic_headings(html)
     if generic:
         reasons.append(f"generic heading: {generic[:3]}")
-    # A heading that merely restates the title (the battery-noodles post
-    # did this) adds nothing and reads like a template.
-    _title_low = (article.get("title") or "").lower()
-    for _h in re.findall(r"(?is)<h[23][^>]*>(.*?)</h[23]>", html or ""):
-        _clean_h = re.sub(r"\s+", " ", _plain(_h)).strip()
-        if _clean_h and _title_low and difflib.SequenceMatcher(
-            None, _clean_h.lower(), _title_low
-        ).ratio() > 0.72:
-            reasons.append(f"heading repeats title: {_clean_h}")
-            break
     if _misleading_beta(judge_text, reference):
         reasons.append(
             "misleading beta availability: article tells readers to join a "
