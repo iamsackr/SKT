@@ -395,6 +395,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T13:53:28.653905+00:00",
+      "title": "Sam Altman Suggests 1 Trillion AI Tokens for Universal Basic Income",
+      "category": "AI Models",
+      "source_title": "sam altman",
+      "source_url": "https://trends.google.com/trending/rss?geo=US",
+      "fingerprint": "46b09b212b77b592",
+      "url": "https://www.socialkittools.com/2026/12/sam-altman-suggests-1-trillion-ai.html",
+      "image": "auto_blogger/images/20261218-1352-sam-altman-suggests-1-trillion-ai-tokens-for-universal-basic.jpg",
+      "format": "q&a breakdown",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
