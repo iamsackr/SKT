@@ -109,6 +109,11 @@ jobs:
           else
             git rm -f --ignore-unmatch auto_blogger_upgrade/pending_checkpoint.json
           fi
+          if [ -f auto_blogger_upgrade/pending_quality.json ]; then
+            git add auto_blogger_upgrade/pending_quality.json
+          else
+            git rm -f --ignore-unmatch auto_blogger_upgrade/pending_quality.json
+          fi
           committed=0
           if ! git diff --cached --quiet; then
             git commit -m "chore: publish trending article & Full HD image"
