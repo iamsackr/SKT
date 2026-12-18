@@ -647,6 +647,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T22:17:52.490657+00:00",
+      "title": "WhatsApp Tests Unified Message Composer for iOS",
+      "category": "Social Media",
+      "source_title": "WhatsApp is testing a welcome redesign of its chat bar on iOS",
+      "source_url": "https://9to5mac.com/2026/12/18/whatsapp-is-testing-a-welcome-redesign-of-its-chat-bar-on-ios/",
+      "fingerprint": "2273ab5ed47bc3ee",
+      "url": "https://www.socialkittools.com/2026/12/whatsapp-tests-unified-message-composer.html",
+      "image": "auto_blogger_upgrade/images/20261218-2217-whatsapp-tests-unified-message-composer-for-ios.jpg",
+      "format": "deep news report",
+      "summary_label": "Quick takeaway",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }

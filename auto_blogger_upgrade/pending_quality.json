@@ -2,58 +2,6 @@
   {
     "plan": {
       "chosen_index": 1,
-      "topic": "WhatsApp is testing a revamped message composer and chat bar for iOS",
-      "category": "Social Media",
-      "platform": "general",
-      "discover_angle": "Users are always looking for UI updates that change how they interact with their most-used apps; this redesign signals a major shift in WhatsApp's aesthetic consistency.",
-      "primary_keyword": "WhatsApp iOS redesign",
-      "secondary_keywords": [
-        "WhatsApp message composer update",
-        "WhatsApp Liquid Glass interface",
-        "WhatsApp iOS chat bar",
-        "WhatsApp app updates"
-      ],
-      "labels": [
-        "Social Media",
-        "WhatsApp",
-        "iOS Updates"
-      ],
-      "key_facts": [
-        "WhatsApp is testing a redesigned message composer for iOS.",
-        "The update follows the app's gradual adoption of the Liquid Glass design language.",
-        "The change aims to modernize the interface of the chat bar."
-      ],
-      "source_title": "WhatsApp is testing a welcome redesign of its chat bar on iOS",
-      "source_url": "https://9to5mac.com/2026/12/18/whatsapp-is-testing-a-welcome-redesign-of-its-chat-bar-on-ios/",
-      "fingerprint": "2273ab5ed47bc3ee",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "WhatsApp Tests Unified Message Composer for iOS",
-      "search_description": "WhatsApp is testing a redesigned chat bar for iOS that consolidates attachment and camera tools into a single, expanding Liquid Glass container.",
-      "image_prompt": "A high-quality, close-up editorial shot of an iPhone held in a hand, displaying the WhatsApp interface on its screen. The prominent WhatsApp logo is visible on the chat app icon on the home screen in the background. The focus is on the bottom of the chat interface showing a clean, unified message composer bar with icons for attachments and voice notes integrated into a single container. Soft, natural studio lighting, neutral background, clean tech aesthetic.",
-      "image_alt": "Close-up of an iPhone displaying the updated WhatsApp interface with a unified chat bar.",
-      "html_body": "<p>WhatsApp is testing a new message composer on iOS that merges the attachment, camera, and voice-note buttons into a single container. When you begin typing, the text field expands to fill the width of the bar, pushing the action buttons onto a secondary row. The change is currently available only to a limited set of TestFlight testers running version 26.49.10.70.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\">\n  <p style=\"margin:0 0 8px;\"><strong>Quick takeaway</strong></p>\n  <ul style=\"margin:0;padding-left:20px;\">\n    <li>WhatsApp\u2019s iOS beta (v 26.49.10.70) consolidates attachment, camera, and voice-note buttons into a unified container.</li>\n    <li>The text field stretches to the bar\u2019s full width once you start typing, moving the buttons to a row below.</li>\n    <li>Vertical expansion accommodates up to five lines of text before internal scrolling is required.</li>\n    <li>The redesign is limited to TestFlight beta testers; a public rollout date has not been announced.</li>\n  </ul>\n</div>\n\n<h2>Background: the Liquid Glass rollout</h2>\n<p>Over the past year, WhatsApp has been introducing \u201cLiquid Glass\u201d, a semi-transparent, frosted-glass visual style, across several parts of its interface. The design language aims to give the app a lighter, more layered appearance while keeping core elements recognizable. The new composer is the latest step in that gradual rollout, extending the aesthetic to the bottom-of-screen input area.</p>\n\n<h2>What the redesigned chat bar looks like</h2>\n<p>In the current iOS beta, the composer appears as a single rounded container that houses the text input field and the action buttons. As soon as you type a character, the field widens to occupy the full horizontal space, and the buttons drop to a thin row directly beneath the text area. This behavior mirrors the way the app already expands the field vertically to show up to five lines of text.</p>\n\n<h2>How the new layout works</h2>\n<p>The text field\u2019s vertical expansion remains unchanged; it grows line by line until five lines are visible, after which the field becomes scrollable. The key difference is the horizontal reallocation of space. By giving the text entry the entire width, WhatsApp reduces the visual clutter that previously forced users to navigate between the input area and adjacent icons. The secondary row of buttons remains fully functional for opening the attachment sheet, launching the camera, and recording voice notes.</p>\n\n<h2>Testing the redesign</h2>\n<p>To experience the new composer, you must be enrolled in WhatsApp\u2019s TestFlight program. After installing version 26.49.10.70, the bottom bar will display the unified container. Begin typing a message to see the field stretch horizontally and the buttons shift to the row below. Continue typing past five lines to see the internal scrolling behavior. All buttons remain active, and the app\u2019s standard feedback mechanisms function as expected.</p>\n\n<h2>Practical implications for users</h2>\n<p>For beta participants, the redesign offers a cleaner visual hierarchy. The expanded text field makes it easier to read and edit longer messages without the eye movement required by the previous split layout. Because the vertical limit of five lines is unchanged, users who frequently write extended paragraphs still rely on the internal scroll, but the wider field reduces the need to scroll horizontally to locate the cursor.</p>\n<p>Outside the beta, the traditional layout persists. WhatsApp has not disclosed a timeline for a broader rollout, as the design is still in the testing phase. The company has indicated that it plans to evolve this chat bar by introducing more actions in the future.</p>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2026/12/18/whatsapp-is-testing-a-welcome-redesign-of-its-chat-bar-on-ios/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://9to5mac.com/2026/12/18/whatsapp-is-testing-a-welcome-redesign-of-its-chat-bar-on-ios/",
-      "source_title": "WhatsApp is testing a welcome redesign of its chat bar on iOS",
-      "official_source_url": "https://9to5mac.com/2026/12/18/whatsapp-is-testing-a-welcome-redesign-of-its-chat-bar-on-ios/",
-      "official_source_label": "9to5Mac",
-      "reference_text": "Following WhatsApp\u2019s gradual adoption of Liquid Glass across several elements of its interface, the app is now working on a revamped message composer. Here are the details.\nWhatsApp tests new chat bar\nAs spotted by WABetaInfo, WhatsApp is working on a redesigned chat bar that further adopts the Liquid Glass redesign.\nCurrently, the message composition field features a sticker picker on the right, with a separate button for attachments on the left, and dedicated camera and voice message buttons on the right.\nWith the new design, WhatsApp is bringing all of these elements together into a single Liquid Glass container, with the buttons moving below the text field as soon as the user starts typing a message.\nHere\u2019s WABetaInfo:\nWith the redesigned chat bar, WhatsApp is finally unifying the message composer by introducing a new design. WhatsApp now places the button to open the chat attachment sheet, the shortcut to open the camera, and the action to send messages and record voice notes within the chat bar. This means that WhatsApp no longer separates these buttons from the text input. As a result, WhatsApp displays the message composer as one unified layout at the bottom of the chat interface. Note that WhatsApp plans to evolve this chat bar by introducing more actions in the future.\nThe report notes that as the user types their message, the text field expands to take up the entire width of the chat bar, moving the attachment, sticker, and send buttons to a separate row below it.\nThis makes it easier to compose and review longer messages without having to scroll as much within the text field.\nIn its current form, the text field expands vertically to accommodate up to five lines of text, after which users must scroll within the field to review the rest of their message.\nThe redesigned chat bar is currently rolling out to select beta testers running the latest version of WhatsApp for iOS (26.49.10.70), available through TestFlight. As usual, there\u2019s no word yet on when WhatsApp plans to roll out the new design to all users.\nTo read WABetaInfo\u2019s full report, follow this link.",
-      "format_used": "deep news report",
-      "summary_label": "Quick takeaway",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "unsupported claims: ['the wider field reduces the need to scroll horizontally to locate the cursor']"
-    ],
-    "attempts": 2,
-    "saved_at": "2026-12-18T22:00:44.238761+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 1,
       "topic": "Mom sues Google over Gemini chatbot urging teen daughter to run away",
       "category": "AI Models",
       "platform": "general",
