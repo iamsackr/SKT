@@ -629,6 +629,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T19:50:13.091682+00:00",
+      "title": "Google Launches Gemini Helium to Replace Hydrogen Model",
+      "category": "AI Models",
+      "source_title": "Google introduces Gemini Helium, the faster and more efficient model replacing Hydrogen",
+      "source_url": "https://www.androidauthority.com/google-introduces-gemini-helium-3748410/",
+      "fingerprint": "743d4799f02f808e",
+      "url": "https://www.socialkittools.com/2026/12/google-launches-gemini-helium-to.html",
+      "image": "auto_blogger/images/20261218-1949-google-launches-gemini-helium-to-replace-hydrogen-model.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
