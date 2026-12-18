@@ -19,7 +19,7 @@ from typing import List, Tuple
 import requests
 
 from .config import BANNED_AI_PHRASES, SITE_NAME, SITE_URL, SOCIAL_KIT_TOOLS
-from .gemini_client import extract_json, generate_text
+from .gemini_client import extract_json, generate_text, providers_degraded
 from .social_embeds import find_official_primary_source
 
 
@@ -49,6 +49,13 @@ TRUTH AND ATTRIBUTION:
 - If evidence is incomplete or conflicting, state the limitation plainly.
 - Never make an old development sound new. Respect the supplied current date.
 - Do not add outside facts to fill gaps.
+- Never write generic significance filler: no "broader concerns", "raises
+  questions about", "courts will now decide", "what happens next remains
+  to be seen", or advice sections (what parents/users should do) unless
+  the source itself says exactly that.
+- Never write about what the source does not say ("the filing does not
+  detail...", "the company has not disclosed...") unless the source
+  itself reports that omission. Omit missing details silently.
 
 WRITING:
 - Write in clear, specific, natural English, like an experienced beat reporter.
@@ -445,7 +452,11 @@ def _fit_format_to_source(fmt: dict, source_text: str) -> dict:
     words = _source_word_count(source_text)
     if words < _THIN_SOURCE_WORDS:
         brief = next(item for item in _FORMATS if item["name"] == "straight news brief")
-        return {**brief, "words": (350, 450)}
+        # A 256-word source cannot support a 350-450 word article without
+        # padding or invented context. Length follows evidence.
+        if words < 400:
+            return {**brief, "words": (240, 330)}
+        return {**brief, "words": (320, 440)}
     fitted = dict(fmt)
     if words < 1100:
         low, high = fitted["words"]
@@ -630,8 +641,8 @@ h2, h3, p, ul, ol, li, strong, a, and div only for the summary box when instruct
   naturally (for example, the company said in its announcement), not only in
   a footer.
 - Add original value a copy of the source would not have: what changes for
-  the reader, who is affected, what is still unknown, and what to watch next,
-  only where the evidence supports it.
+  the reader and who is affected, only where the evidence supports it.
+  Do not speculate about what happens next.
 - Use the primary keyword naturally in the headline, opening and at most one
   H2. Never keyword-stuff or repeat the same phrase in every section.
 - Explain the practical meaning when the evidence supports it.
@@ -656,8 +667,9 @@ h2, h3, p, ul, ol, li, strong, a, and div only for the summary box when instruct
   explicitly says enrollment is open to the public. If access is limited
   to selected or existing testers, say exactly that and do not add a
   how-to-try section.
-- If a detail readers would want is not in the source, say the source
-  does not specify it. Never fill the gap with a plausible guess.
+- If a detail readers would want is not in the source, leave it out
+  silently. Never write that the source/filing/company does not specify
+  or disclose something, and never fill the gap with a plausible guess.
 - When you explain an implication, include the obvious trade-off as
   well as the benefit, clearly framed as an implication, only where it
   follows directly from the confirmed change.
@@ -721,6 +733,10 @@ FACT-CHECKING
 - Preserve numbers, dates, names, quotations, and uncertainty accurately.
 - Do not add outside knowledge or new facts.
 - Do not imply that a legal decision settles issues it did not address.
+- Delete generic significance filler ("broader concerns", "raises
+  questions", "courts will evaluate", "remains to be seen"), advice the
+  source does not give, and sentences about what the source does not
+  detail or disclose.
 - Do not invent a quote, source, test, personal experience, or observation.
 
 EDITORIAL EDITING
@@ -759,6 +775,13 @@ ARTICLE:
 
 def _review_headline(article: dict, topic_plan: dict, source_text: str, today: str) -> dict:
     """Generate and select a stronger truthful headline without changing article facts."""
+    if providers_degraded() and 35 <= len(article.get("title") or "") <= 78 \
+            and 100 <= len(article.get("search_description") or "") <= 165:
+        # Draft headline already meets the bar; do not burn the last free
+        # quota on a polish call when Gemini is exhausted. A weak draft
+        # headline still gets the review call below.
+        print("[writer] Headline review skipped (providers degraded); draft headline already in range.")
+        return article
     prompt = f"""You are a strict headline editor for {SITE_NAME}.
 Today's date: {today}
 
@@ -786,10 +809,10 @@ CURRENT TITLE: {article.get('title', '')}
 CURRENT DESCRIPTION: {article.get('search_description', '')}
 
 SOURCE EVIDENCE:
-{source_text[:5000]}
+{source_text[:2500]}
 
 ARTICLE:
-{article.get('html_body', '')[:7000]}
+{article.get('html_body', '')[:4000]}
 
 Return JSON only:
 {{
@@ -950,13 +973,22 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) ->
     official_label = article.get("official_source_label", "Official Announcement")
     source_line = _source_line(official_url, official_label) if official_url else ""
 
-    thin_source = _source_word_count(reference) < _THIN_SOURCE_WORDS
+    reference_words = _source_word_count(reference)
+    thin_source = reference_words < _THIN_SOURCE_WORDS
+    thin_target = "240-330" if reference_words < 400 else "320-440"
     needs_expand = any("too short" in r.lower() for r in (reasons or []))
-    if needs_expand and thin_source:
+    padded = any("padded" in r.lower() for r in (reasons or []))
+    if padded and thin_source:
         length_rule = (
-            "- Expand only to 360-450 words using supported detail already in "
-            "the reference. A thin source means a short article; never pad "
-            "it with repeated facts or invented context."
+            f"- SHORTEN the article to {thin_target} words. Delete invented "
+            "timelines, advice sections, generic significance paragraphs and "
+            "every restated fact. Shorter is the fix, not rewording."
+        )
+    elif needs_expand and thin_source:
+        length_rule = (
+            f"- Expand only to {thin_target} words using supported detail "
+            "already in the reference. A thin source means a short article; "
+            "never pad it with repeated facts or invented context."
         )
     elif needs_expand:
         length_rule = "- Expand the article to 550-750 words by adding concrete background, context, and practical implications supported by the reference."
@@ -983,8 +1015,8 @@ STRUCTURAL REWRITE (required, wording-only changes will fail again)
 """
     elif structural:
         formats = [
-            "a reader-decision guide: who is affected, what changes, what to do, and by when",
-            "a timeline plus checklist: dates in order, then exact steps for the reader",
+            "a reader-impact report: who is affected and what changes for them, using only reference facts",
+            "a claim-versus-evidence report: what is alleged or announced, what evidence the reference gives, and what response it reports",
             "a comparison: before versus after, or option A versus option B, using only reference facts",
         ]
         chosen_format = formats[min(max(pass_no, 1), len(formats)) - 1]
@@ -993,8 +1025,12 @@ STRUCTURAL REWRITE (required, wording-only changes will fail again)
 - Discard the current article's structure, heading order and opening. Do not follow the reference's order either.
 - Rebuild it as {chosen_format}.
 - Open with the single most useful fact for the reader, not background.
-- Add one practical element built only from the reference: a checklist, timeline, comparison table or worked example with the reference's own dates and numbers.
-- Explain consequences in your own words: who gains, who loses, what breaks, what to check.
+- Use only dates, numbers and steps that appear in the reference. Never
+  build a timeline, checklist or advice section the reference does not
+  support, and never invent date ranges to fill one.
+- Explain the direct consequence stated or clearly implied by the
+  reference. No "who gains or loses" section and no generic significance
+  filler.
 - Every heading must be specific to this story. No stock headings like "What Happened" or "Why It Matters" unless followed by story-specific words.
 """
 
