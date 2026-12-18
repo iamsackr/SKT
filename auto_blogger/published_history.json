@@ -233,6 +233,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T03:59:59.812577+00:00",
+      "title": "OpenAI Brings Personalized 'Dot' AI Agents to the Apple Watch",
+      "category": "Latest Tech",
+      "source_title": "OpenAI rolls out its first ChatGPT app for Apple Watch with Dots support",
+      "source_url": "https://9to5mac.com/2026/12/17/chatgpt-apple-watch-dots-mac-menu-bar/",
+      "fingerprint": "68c114b62a1990e9",
+      "url": "https://www.socialkittools.com/2026/12/openai-brings-personalized-dot-ai.html",
+      "image": "auto_blogger/images/20261218-0359-openai-brings-personalized-dot-ai-agents-to-the-apple-watch.jpg",
+      "format": "feature breakdown",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
