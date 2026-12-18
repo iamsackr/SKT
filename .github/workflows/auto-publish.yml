@@ -27,6 +27,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - name: Checkout repository
+        id: checkout
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -96,12 +97,15 @@ jobs:
           fi
 
       - name: Commit generated image, checkpoint, and publish history
-        if: always() && github.event.inputs.dry_run != 'true'
+        if: ${{ !cancelled() && github.event.inputs.dry_run != 'true' && steps.checkout.outcome == 'success' }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           mkdir -p auto_blogger_upgrade/images
-          git add -A auto_blogger_upgrade/images auto_blogger_upgrade/published_history.json
+          git add -A auto_blogger_upgrade/images
+          if [ -f auto_blogger_upgrade/published_history.json ]; then
+            git add auto_blogger_upgrade/published_history.json
+          fi
           if [ -f auto_blogger_upgrade/pending_checkpoint.json ]; then
             git add auto_blogger_upgrade/pending_checkpoint.json
           else
