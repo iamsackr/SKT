@@ -312,14 +312,15 @@ def main() -> None:
                     _save_checkpoint({**pending, "attempts": attempts + 1})
                     if stage == "quality_failed":
                         print(f"[run] Fixing quality issues on same article: {pending.get('reasons')}")
-                        p_article = rewrite_to_pass_gate(p_article, pending.get("reasons") or [])
+                        p_article = rewrite_to_pass_gate(p_article, pending.get("reasons") or [], pass_no=attempts + 1)
                         verdict = evaluate_quality(p_article, published_titles=recent_titles)
                         print(f"[quality_gate] Resume re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
                         if verdict["decision"] != "publish":
-                            _save_checkpoint({**pending, "article": p_article,
-                                              "reasons": verdict["reasons"],
-                                              "attempts": attempts + 1})
-                            raise RuntimeError(f"Quality gate still failing: {verdict['reasons']}")
+                            # A quality-failed article must not block fresh
+                            # topics for days. Drop it and fall through to
+                            # today's candidates in this same run.
+                            _clear_checkpoint()
+                            raise RuntimeError(f"QUALITY_DROP: {verdict['reasons']}")
                     _finalize_and_publish(
                         p_plan,
                         p_article,
@@ -333,12 +334,14 @@ def main() -> None:
                     print("[run] Pending article published. One post per run, stopping here.")
                     return
                 except Exception as exc:
-                    # Do NOT move to a new topic: that would overwrite and lose
-                    # this article. Fail the run so the next attempt/run
-                    # retries the same article (image-only if stage=written).
-                    raise RuntimeError(
-                        f"Pending article retry failed, will retry same article next run: {exc}"
-                    ) from exc
+                    if str(exc).startswith("QUALITY_DROP"):
+                        print("[run] Dropped quality-failed pending article; moving to fresh topics.")
+                    else:
+                        # Publish-stage failures keep the checkpoint so the
+                        # same article is retried, not lost or duplicated.
+                        raise RuntimeError(
+                            f"Pending article retry failed, will retry same article next run: {exc}"
+                        ) from exc
 
     if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
         try:
@@ -394,14 +397,13 @@ def main() -> None:
     recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
     recent_summary_labels = [p.get("summary_label", "") for p in past_posts[-6:] if p.get("summary_label")]
 
-    quality_checkpoint_saved = False
     # Fallback order follows the same mix deficit: if the target category
     # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
     total_attempt = 0
 
     for cat in category_order:
-        if chosen_article or quality_checkpoint_saved or not candidates:
+        if chosen_article or not candidates:
             break
         print(f"[run] Searching category: {cat}")
         for cat_try in range(1, attempts_per_category + 1):
@@ -417,6 +419,11 @@ def main() -> None:
                 f"[run] Attempt {total_attempt} ({cat} {cat_try}/{attempts_per_category}): "
                 f"{topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})"
             )
+            plan_category = topic_plan.get("category") or cat
+            if plan_category != cat:
+                print(f"[run] Skipping off-category topic: plan is {plan_category}, target is {cat}.")
+                candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                continue
 
             try:
                 article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
@@ -441,7 +448,7 @@ def main() -> None:
                 if verdict["decision"] == "publish":
                     break
                 print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
-                article = rewrite_to_pass_gate(article, verdict["reasons"])
+                article = rewrite_to_pass_gate(article, verdict["reasons"], pass_no=rw)
                 verdict = evaluate_quality(article, published_titles=list(excluded_titles))
                 print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
 
@@ -450,33 +457,17 @@ def main() -> None:
                 chosen_article = article
                 break
 
-            # Quality gate failed after rewrites. Save THIS article to the
-            # checkpoint and retry/fix the same article next run, instead of
-            # losing the latest story. Duplicate/no-source failures are not
-            # fixable by rewriting, so those topics are dropped as before.
-            reasons_low = " ".join(verdict["reasons"]).lower()
-            fixable = not any(k in reasons_low for k in
-                              ("too similar", "same event", "no full source"))
-            if fixable and not args.dry_run:
-                _save_checkpoint({
-                    "stage": "quality_failed",
-                    "plan": topic_plan,
-                    "article": article,
-                    "slug": "",
-                    "rel_img": "",
-                    "attempts": 0,
-                    "reasons": verdict["reasons"],
-                })
-                quality_checkpoint_saved = True
-                print("[run] Article saved to checkpoint; same article will be fixed and retried next run.")
-                break
-
+            # Quality gate failed after two structural rewrites. Drop this
+            # topic and try the next candidate in the same run. Checkpointing
+            # it would block fresh topics and burn API calls on a stale story.
+            print("[run] Dropping topic after quality gate failure; trying next candidate.")
             candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
 
     if not chosen_article or not chosen_plan:
-        if quality_checkpoint_saved:
-            raise RuntimeError("Article saved to checkpoint after quality gate failure; next run retries the same article.")
-        raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")
+        # Exit cleanly: failing here makes the workflow retry the whole
+        # pipeline immediately and burn API quota on the same candidates.
+        print("[run] No candidate passed quality checks this run; nothing published. Next scheduled run will try fresh topics.")
+        return
 
     _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
 

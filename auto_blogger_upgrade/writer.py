@@ -876,7 +876,7 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
     return article
 
 
-def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
+def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) -> dict:
     """Targetedly revise quality-gate failures without trying to game detectors."""
     html = article.get("html_body", "")
     reference = article.get("reference_text", "")
@@ -895,6 +895,27 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
         if needs_expand
         else "- Keep the article useful and close to its current length unless it contains padding."
     )
+    structural = any(
+        k in " ".join(reasons or []).lower()
+        for k in ("originality", "template", "usefulness")
+    )
+    structure_rule = ""
+    if structural:
+        formats = [
+            "a reader-decision guide: who is affected, what changes, what to do, and by when",
+            "a timeline plus checklist: dates in order, then exact steps for the reader",
+            "a comparison: before versus after, or option A versus option B, using only reference facts",
+        ]
+        chosen_format = formats[min(max(pass_no, 1), len(formats)) - 1]
+        structure_rule = f"""
+STRUCTURAL REWRITE (required, wording-only changes will fail again)
+- Discard the current article's structure, heading order and opening. Do not follow the reference's order either.
+- Rebuild it as {chosen_format}.
+- Open with the single most useful fact for the reader, not background.
+- Add one practical element built only from the reference: a checklist, timeline, comparison table or worked example with the reference's own dates and numbers.
+- Explain consequences in your own words: who gains, who loses, what breaks, what to check.
+- Every heading must be specific to this story. No stock headings like "What Happened" or "Why It Matters" unless followed by story-specific words.
+"""
 
     prompt = f"""You are a senior technology-news editor revising an article that failed
 an editorial quality check.
@@ -911,7 +932,7 @@ REQUIREMENTS
 {length_rule}
 - Keep valid HTML, start with a short intro <p> paragraph before the first <h2> heading, keep any skt-quick-takeaway summary box with its label and structure, and keep the source attribution at the end.
 - Do not write for an AI detector or promise a detector score.
-
+{structure_rule}
 REFERENCE:
 {reference[:10000]}
 
@@ -923,7 +944,7 @@ Return only the revised HTML body, without markdown fences or commentary."""
     rewritten = generate_text(
         prompt,
         system_instruction=_WRITER_SYSTEM,
-        temperature=0.35,
+        temperature=0.6 if structural else 0.35,
         response_mime_type="text/plain",
     )
     rewritten = _strip_fences(rewritten)

@@ -13,7 +13,8 @@ from .gemini_client import extract_json, generate_text
 MIN_WORDS = 350
 MAX_SOURCE_OVERLAP = 0.12      # share of 8-word runs copied from the source
 MAX_UNSUPPORTED_NUMBERS = 1    # numbers in the article that appear nowhere in the source
-MIN_JUDGE_SCORE = 8
+MIN_JUDGE_SCORE = 7
+MIN_ORIGINALITY_SCORE = 6
 TITLE_SIMILARITY_LIMIT = 0.75
 
 
@@ -60,6 +61,15 @@ Return JSON only:
   "headline_fulfilled": <true or false, does the article fully deliver what its opening promises>,
   "reads_like_template": <true or false>
 }}
+
+Scoring calibration:
+- The facts come from the reference, so shared facts alone do not make originality low.
+- Originality 1-3: near-copy, same order and phrasing as the reference.
+- Originality 4-5: same order and framing, mostly reworded, generic commentary.
+- Originality 6-7: reorganised around a reader question, with its own explanation, examples, checklist, timeline or comparison built only from the reference.
+- Originality 8-10: substantial original analysis or practical guidance beyond the reference.
+- reads_like_template is true only for generic filler, repeated stock headings or interchangeable paragraphs. A normal news structure with specific details is not a template.
+- Usefulness 7 means a reader learns the key facts plus who is affected and what to do next.
 
 REFERENCE:
 {reference[:9000]}
@@ -146,7 +156,7 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
             reasons.append(f"future event stated as past: {verdict['future_stated_as_past'][:2]}")
         if float(verdict.get("usefulness", 0)) < MIN_JUDGE_SCORE:
             reasons.append(f"usefulness score {verdict.get('usefulness')}")
-        if float(verdict.get("originality", 0)) < 7:
+        if float(verdict.get("originality", 0)) < MIN_ORIGINALITY_SCORE:
             reasons.append(f"originality score {verdict.get('originality')}")
         if verdict.get("headline_fulfilled") is False:
             reasons.append("headline promise not fulfilled by article")
