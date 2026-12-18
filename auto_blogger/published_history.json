@@ -215,6 +215,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T02:55:37.423393+00:00",
+      "title": "Meta Data Center Approval Faces Legal Test Over New Federal Energy Law",
+      "category": "Latest Tech",
+      "source_title": "Meta\u2019s massive AI data center is putting Congress\u2019 new permitting law to the test",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1058774/meta-ai-data-center-baaja-permitting-law",
+      "fingerprint": "0ba4357332c0bbb0",
+      "url": "https://www.socialkittools.com/2026/12/meta-data-center-approval-faces-legal.html",
+      "image": "auto_blogger/images/20261218-0254-meta-data-center-approval-faces-legal-test-over-new-federal.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
