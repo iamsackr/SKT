@@ -10,6 +10,7 @@ from pathlib import Path
 from .blogger_client import get_access_token, get_recent_post_titles, publish_post
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
+from .gemini_client import LLMProvidersExhausted
 from .indexer import submit_for_indexing
 from .quality_gate import evaluate as evaluate_quality
 from .social_embeds import inject_embeds_into_html
@@ -392,14 +393,26 @@ def main() -> None:
                 age_hours = (dt.datetime.now(dt.timezone.utc) - saved_at).total_seconds() / 3600
             except Exception:
                 age_hours = 0
-            if q_attempts >= 3 or age_hours > 24:
+            try:
+                next_retry = dt.datetime.fromisoformat(item.get("next_retry_at") or "")
+                queue_not_due = dt.datetime.now(dt.timezone.utc) < next_retry
+            except Exception:
+                queue_not_due = False
+            if queue_not_due:
+                # A queued article must not eat quota on every run. It retries
+                # after its backoff; fresh topics use this run instead.
+                print(f"[run] Queued article backing off until {item.get('next_retry_at')}; trying fresh topics.")
+            elif q_attempts >= 3 or age_hours > 24:
                 print(f"[run] Removing stale queued article after {q_attempts} attempts / {age_hours:.0f}h: {item['article'].get('title')}")
                 _save_quality_queue(queue[1:])
             else:
                 print(f"[run] Retrying queued article (attempt {q_attempts + 1}/3): {item['article'].get('title')}")
                 try:
                     q_article = item["article"]
-                    if not any("judge failed" in r.lower() for r in item.get("reasons") or []):
+                    if not (q_article.get("html_body") or "").strip():
+                        # Plan-only entry saved when providers died before drafting.
+                        q_article = write_humanized_article(item["plan"])
+                    elif not any("judge failed" in r.lower() for r in item.get("reasons") or []):
                         q_article = rewrite_to_pass_gate(q_article, item.get("reasons") or [], pass_no=q_attempts + 1)
                     verdict = evaluate_quality(q_article, published_titles=list(excluded_titles))
                     print(f"[quality_gate] Queue re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
@@ -408,9 +421,18 @@ def main() -> None:
                         _finalize_and_publish(item["plan"], q_article, history, dry_run=False)
                         print("[run] Queued article published. One post per run, stopping here.")
                         return
-                    item = {**item, "article": q_article, "reasons": verdict["reasons"], "attempts": q_attempts + 1}
+                    item = {**item, "article": q_article, "reasons": verdict["reasons"], "attempts": q_attempts + 1,
+                            "next_retry_at": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=2)).isoformat()}
                     _save_quality_queue([item] + queue[1:] if q_attempts + 1 < 3 else queue[1:])
                     print("[run] Queued article still failing; keeping it queued and moving to fresh topics.")
+                except LLMProvidersExhausted as exc:
+                    item = {**item, "next_retry_at": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).isoformat()}
+                    _save_quality_queue([item] + queue[1:])
+                    print(f"[run] All LLM providers rate-limited ({exc}); stopping this run cleanly, queued article retries later.")
+                    return
+                except TopicSkipped as exc:
+                    print(f"[run] Queued topic no longer usable ({exc}); dropping it, moving to fresh topics.")
+                    _save_quality_queue(queue[1:])
                 except Exception as exc:
                     print(f"[run] Queued article retry failed ({exc}); keeping it queued, moving to fresh topics.")
 
@@ -482,11 +504,15 @@ def main() -> None:
             if not candidates or total_attempt >= max_total_attempts:
                 break
             total_attempt += 1
-            topic_plan = pick_best_discover_topic(
-                candidates,
-                target_category=cat,
-                recent_titles=recent_titles,
-            )
+            try:
+                topic_plan = pick_best_discover_topic(
+                    candidates,
+                    target_category=cat,
+                    recent_titles=recent_titles,
+                )
+            except LLMProvidersExhausted as exc:
+                print(f"[run] All LLM providers rate-limited during topic pick ({exc}); stopping this run cleanly.")
+                return
             print(
                 f"[run] Attempt {total_attempt} ({cat} {cat_try}/{attempts_per_category}): "
                 f"{topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})"
@@ -507,12 +533,33 @@ def main() -> None:
 
             try:
                 article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
+            except LLMProvidersExhausted as exc:
+                # Save the chosen topic itself so an important story is not
+                # lost, then stop cleanly. Crashing here made the workflow
+                # retry the whole pipeline 20s later and burn more quota.
+                if not args.dry_run:
+                    _enqueue_quality(
+                        topic_plan,
+                        {"title": topic_plan.get("topic", ""), "html_body": "", "plan_only": True},
+                        [f"judge failed: providers exhausted before drafting: {exc}"],
+                    )
+                print("[run] All LLM providers rate-limited; topic queued, stopping this run cleanly.")
+                return
             except TopicSkipped as exc:
                 if "older than" in str(exc).lower() and float(topic_plan.get("max_source_age_hours") or 8.0) < 24.0:
                     print(f"[run] Retrying {cat} topic with 24h freshness fallback...")
                     topic_plan["max_source_age_hours"] = 24.0
                     try:
                         article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
+                    except LLMProvidersExhausted as exc:
+                        if not args.dry_run:
+                            _enqueue_quality(
+                                topic_plan,
+                                {"title": topic_plan.get("topic", ""), "html_body": "", "plan_only": True},
+                                [f"judge failed: providers exhausted before drafting: {exc}"],
+                            )
+                        print("[run] All LLM providers rate-limited; topic queued, stopping this run cleanly.")
+                        return
                     except TopicSkipped as retry_exc:
                         print(f"[run] Skipping topic: {retry_exc}")
                         candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
