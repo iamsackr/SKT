@@ -359,6 +359,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-18T12:52:17.781789+00:00",
+      "title": "Machlator Brings Apple Silicon Mac Games to Android",
+      "category": "Latest Tech",
+      "source_title": "Machlator lets you play Mac games on Android without emulation, including Cyberpunk 2077",
+      "source_url": "https://www.androidauthority.com/machlator-mac-apple-silicon-games-android-3748059/",
+      "fingerprint": "2a238fafbf4f1ffa",
+      "url": "https://www.socialkittools.com/2026/12/machlator-brings-apple-silicon-mac.html",
+      "image": "auto_blogger/images/20261218-1251-machlator-brings-apple-silicon-mac-games-to-android.jpg",
+      "format": "key shifts brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
