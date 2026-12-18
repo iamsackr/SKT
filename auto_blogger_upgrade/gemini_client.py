@@ -35,21 +35,21 @@ _FALLBACK_PROVIDERS = [
         "GROQ_API_KEY",
         "https://api.groq.com/openai/v1/chat/completions",
         "GROQ_MODEL",
-        ["llama-3.3-70b-versatile", "llama-3.1-8b-instant"],
+        ["openai/gpt-oss-120b", "openai/gpt-oss-20b", "qwen/qwen3.6-27b"],
     ),
     (
         "NVIDIA",
         "NVIDIA_API_KEY",
         "https://integrate.api.nvidia.com/v1/chat/completions",
         "NVIDIA_MODEL",
-        ["meta/llama-3.3-70b-instruct", "meta/llama-3.1-8b-instruct"],
+        ["z-ai/glm-5.3", "google/gemma-4-31b-it"],
     ),
     (
         "OpenRouter",
         "OPENROUTER_API_KEY",
         "https://openrouter.ai/api/v1/chat/completions",
         "OPENROUTER_MODEL",
-        ["meta-llama/llama-3.3-70b-instruct:free", "google/gemma-3-27b-it:free"],
+        ["openrouter/free", "z-ai/glm-5.3:free", "nvidia/nemotron-3-ultra-550b-a55b:free"],
     ),
 ]
 
@@ -133,7 +133,7 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
                 "model": model,
                 "messages": messages,
                 "temperature": temperature,
-                "max_tokens": 6000,
+                "max_tokens": 8192,
             }
             if response_mime_type == "application/json":
                 payload["response_format"] = {"type": "json_object"}
@@ -146,7 +146,7 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
                     print(f"[llm] {provider} {model} hit 429, cooldown 90s, trying next provider...")
                     _PROVIDER_COOLDOWN[tag] = time.time() + 90
                     continue
-                if resp.status_code in (401, 403, 404):
+                if resp.status_code in (401, 403, 404, 410):
                     print(f"[llm] {provider} {model} returned {resp.status_code}, skipping this model for this run.")
                     _DEAD_PROVIDER_MODELS.add(tag)
                     continue
@@ -156,7 +156,10 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
                 choices = resp.json().get("choices") or []
                 text = ""
                 if choices:
-                    text = ((choices[0].get("message") or {}).get("content") or "").strip()
+                    msg = choices[0].get("message") or {}
+                    text = (msg.get("content") or "").strip()
+                    if not text and response_mime_type != "application/json":
+                        text = (msg.get("reasoning_content") or "").strip()
                 if text:
                     print(f"[llm] Generated via {provider} ({model})")
                     return text
