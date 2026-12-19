@@ -1,166 +1,164 @@
 [
   {
     "plan": {
-      "chosen_index": 13,
-      "topic": "FTC Report Reveals 68% of TikTok Rental Listings Show Scam Warning Signs",
-      "category": "Social Media",
-      "platform": "tiktok",
-      "discover_angle": "With rental scams hitting $65 million in losses, users need to know the specific red flags to look for before sending money on social media platforms.",
-      "primary_keyword": "TikTok rental scams",
+      "chosen_index": 1,
+      "topic": "FAA whistleblower warns that the rushed AI SMART system rollout is confusing and frustrating air traffic controllers",
+      "category": "AI Tools",
+      "platform": "general",
+      "discover_angle": "Safety\u2011concerned readers will click to see how a hastily deployed AI system is destabilizing the nation\u2019s air traffic control, raising urgent questions about AI in critical infrastructure.",
+      "primary_keyword": "FAA AI SMART system controversy",
       "secondary_keywords": [
-        "FTC rental scam report",
-        "social media fraud",
-        "how to spot rental scams",
-        "TikTok safety tips"
+        "air traffic control AI",
+        "FAA AI rollout",
+        "SMART system FAA",
+        "AI safety in aviation"
       ],
       "labels": [
-        "Social Media",
-        "Online Safety",
-        "Consumer Protection"
+        "AI Tools",
+        "Aviation",
+        "AI Safety"
       ],
       "key_facts": [
-        "68% of rental posts analyzed on TikTok showed signs of potential scams.",
-        "The FTC reports that total losses from these social media-based rental scams have reached $65 million.",
-        "The report highlights a growing trend of fraudsters using social media platforms to target vulnerable renters."
+        "A federal whistleblower says the AI\u2011driven SMART system is leaving controllers confused and frustrated",
+        "The rollout was described as hasty, with insufficient training and testing",
+        "Concerns are mounting over safety and reliability of AI in critical air traffic operations"
       ],
-      "source_title": "68% of TikTok rental posts show scam warning signs as losses hit $65 million, FTC reports - Yahoo Finance",
-      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5",
-      "fingerprint": "18094c51a88ee9e3",
+      "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers \u2018confused and frustrated\u2019",
+      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "fingerprint": "2dd9d550bb77ec9a",
       "category_fallback": true
     },
     "article": {
-      "title": "FTC Report Flags 68% of TikTok Rental Posts as Potential Scams",
-      "search_description": "A new FTC report finds 68% of rental listings on TikTok show signs of fraud, contributing to $65 million in total losses for social media users.",
-      "image_prompt": "A close-up, high-angle shot of a person's hands holding a smartphone displaying a fake apartment rental advertisement on the TikTok app, with the official TikTok logo clearly visible on the screen. The background is a blurred, dimly lit living room, creating a sense of isolation and caution. The lighting is moody and dramatic, focusing on the screen's glow, with a realistic, high-detail texture on the phone casing and fabric in the background, professional editorial photography style.",
-      "image_alt": "A smartphone screen showing a suspicious apartment rental listing on the TikTok app.",
-      "html_body": "<p>A recent Federal Trade Commission report highlights a significant prevalence of fraudulent activity within rental listings on social media, specifically identifying that 68% of the listings analyzed on TikTok contained indicators of potential scams. These deceptive practices have resulted in $65 million in total reported losses for consumers targeted through social media platforms.</p>\n<h2>Rental Fraud Risks on TikTok</h2>\n<p>The FTC classifies these flagged listings as clear indicators of deceptive practice. Fraudsters are utilizing the broad reach of platforms like TikTok to target individuals actively searching for housing. According to the agency, the core of the issue lies in the nature of these platforms, which are not primarily designed to function as real estate marketplaces. Because these sites lack the standardized verification processes typically found on dedicated housing platforms, malicious actors are able to post listings without oversight.</p>\n<h2>Scale of Social Media Rental Scams</h2>\n<p>The data provided by the FTC quantifies the scale of this fraud, confirming that the prevalence of suspicious posts remains high across the platform. While the report establishes the frequency of these deceptive listings, it does not detail the specific technical mechanisms used by bad actors to bypass existing platform moderation tools. Furthermore, the agency did not disclose the precise methodology used to flag the content beyond the reported percentage of suspicious listings identified during the analysis.</p>",
+      "title": "FAA Whistleblower Alleges AI SMART System Compromises Safety",
+      "search_description": "A federal whistleblower claims the FAA's new AI SMART system is causing confusion and increasing risk for air traffic controllers during critical operations.",
+      "image_prompt": "A professional, dimly lit air traffic control center with multiple glowing radar screens displaying complex flight paths. In the foreground, a stressed air traffic controller looks at a monitor showing a prominent FAA logo next to a technical interface labeled SMART. The scene is captured in a cinematic, realistic style with high contrast, cool blue and green ambient lighting, and sharp focus on the controller's expression and the glowing digital displays.",
+      "image_alt": "An air traffic controller looking at a screen with the FAA logo and SMART system interface.",
+      "html_body": "<p>Michael Rejent, an air traffic controller employed by the Federal Aviation Administration, has filed a formal whistleblower disclosure with Congress. The document alleges that the agency\u2019s recent deployment of an artificial intelligence tool known as the SMART system has created operational friction, leaving staff members feeling confused and frustrated.</p>\n<h2>Contradictory Recommendations and Operational Risks</h2>\n<p>According to the disclosure, the SMART system issued recommendations throughout the fall that directly contradicted the guidance provided by local human experts. Rejent\u2019s legal counsel noted that while the controller does not dispute the potential long-term benefits of AI integration, the current rollout is characterized as a hasty implementation. The filing argues that this approach has increased the workload for controllers in the field and asserts that the resulting confusion introduces unnecessary risks to the flying public.</p>\n<h2>FAA Leadership and AI Integration Plans</h2>\n<p>The whistleblower report emerges as FAA Administrator Bryan Bedford actively pursues a broader strategy to integrate AI into core air traffic control functions. These plans include delegating the supervision of aircraft at high altitudes to automated systems. The push for increased automation follows a significant disruption last month, when the FAA issued a nationwide ground stop that resulted in thousands of flight cancellations and delays.</p>\n<p>While the timing of the ground stop coincided with ongoing discussions regarding agency technology, FAA officials maintained that the event was caused by routine maintenance. Administrator Bedford addressed concerns regarding the incident at the time, stating there was zero evidence of anything nefarious and zero evidence of any connection to AI-related systems.</p>\n<p><strong>Source:</strong> <a href=\"https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/\" rel=\"nofollow noopener\" target=\"_blank\">TechCrunch</a></p>",
       "style_problems_left": [
-        "stock phrase: furthermore,"
+        "uniform sentence length; vary sentence rhythm like a human editor"
       ],
       "has_source": true,
-      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5",
-      "source_title": "68% of TikTok rental posts show scam warning signs as losses hit $65 million, FTC reports - Yahoo Finance",
-      "official_source_url": "",
-      "official_source_label": "",
-      "reference_text": "Title: Google News\n\nURL Source: https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5\n\nFinal URL: https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5&hl=en-US&gl=US&ceid=US:en\n\nMarkdown Content:",
+      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers \u2018confused and frustrated\u2019",
+      "official_source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "official_source_label": "TechCrunch",
+      "reference_text": "An air traffic controller with the Federal Aviation Administration said the \u201chasty integration\u201d of an AI tool called the SMART system has left his colleagues \u201cconfused and frustrated.\u201d\nThe criticism comes from Michael Rejent, who recently made his complaints public in a whistleblower disclosure to Congress. The disclosure describes multiple incidents this fall where the SMART recommendations supposedly contradicted the recommendations of local experts, leading to the aforementioned confusion and frustration.\nRejent\u2019s lawyers wrote that while he does not dispute the SMART system could be \u201cpotentially beneficial,\u201d he alleges it has been \u201chastily implemented in a manner that is causing greater confusion and additional work for air traffic controllers in the field, which increases risk to the flying public.\u201d\nMeanwhile, The New York Times reports that FAA Administrator Bryan Bedford has been pushing for a system where AI could assume some air traffic control duties, including the supervision of aircraft at high altitudes.\nLast month, the FAA imposed a nationwide ground stop, canceling and delaying thousands of flights. Officials blamed routine maintenance and Bedford said there was \u201czero evidence of anything nefarious and zero evidence of anything AI-related.\u201d",
       "format_used": "straight news brief",
-      "source_word_count": 11,
+      "source_word_count": 188,
       "summary_label": "",
       "editorial_review_required": true
     },
     "reasons": [
-      "unresolved style problems: ['stock phrase: furthermore,']",
-      "numbers not found in source: ['65', '68']"
+      "unresolved style problems: ['uniform sentence length; vary sentence rhythm like a human editor']"
     ],
     "attempts": 0,
-    "saved_at": "2026-12-19T19:27:35.547147+00:00"
+    "saved_at": "2026-12-19T21:19:10.372112+00:00"
   },
   {
     "plan": {
-      "chosen_index": 4,
-      "topic": "How to build a functional 3D printer using Lego bricks for under $200",
+      "chosen_index": 2,
+      "topic": "How to mass-delete iCloud emails on iPhone and iPad to free up storage",
       "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "This DIY project combines nostalgia with high-tech utility, offering a viral, budget-friendly engineering challenge that appeals to makers and tech enthusiasts alike.",
-      "primary_keyword": "DIY Lego 3D printer",
+      "platform": "general",
+      "discover_angle": "Most users are unaware of the hidden bulk-delete feature in the native Mail app, making this a high-utility tip for anyone struggling with 'iCloud storage full' notifications.",
+      "primary_keyword": "how to mass delete iCloud emails",
       "secondary_keywords": [
-        "build 3D printer with Lego",
-        "low cost 3D printing",
-        "Adam Turaj 3D printer",
-        "affordable 3D printer project"
+        "clear iCloud storage",
+        "delete all emails iPhone",
+        "free up iCloud space",
+        "iPhone mail app tips"
       ],
       "labels": [
         "Latest Tech",
-        "DIY Projects",
-        "3D Printing"
+        "Apple Tips",
+        "Storage Management"
       ],
       "key_facts": [
-        "University student Adam Turaj successfully built a working 3D printer.",
-        "The total build cost was under $200.",
-        "Only $30 worth of Lego bricks were used to construct the printer's frame."
+        "Mass-deleting emails is a primary method to reclaim iCloud storage space quickly.",
+        "The process can be performed directly within the native Mail app on iPhone and iPad.",
+        "The cleanup requires only a few taps, avoiding the need for third-party tools or desktop access."
       ],
-      "source_title": "You can build a working 3D printer almost entirely from Lego bricks",
-      "source_url": "https://www.engadget.com/2345277/lego-brick-3d-printer-diy-github-project/",
-      "fingerprint": "9d788eeec6bebbed",
+      "source_title": "You can mass-delete all of your iCloud emails in only a few clicks",
+      "source_url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
+      "fingerprint": "a40d539776481b81",
       "category_fallback": true
     },
     "article": {
-      "title": "University Student Builds Functional 3D Printer Using $30 in Lego",
-      "search_description": "A university student has developed a working 3D printer for under $200, utilizing Lego bricks for the frame and standard electronics for the core mechanics.",
-      "image_prompt": "A close-up, high-resolution shot of a custom-built 3D printer constructed primarily from colorful Lego bricks, sitting on a wooden workbench. The printer features a visible print head extruding plastic filament onto a movable bed. In the background, a small Raspberry Pi board is connected to the printer with ribbon cables. The lighting is bright and professional, highlighting the contrast between the classic plastic toy bricks and the precise, functional mechanical components.",
-      "image_alt": "A functional 3D printer built with Lego bricks and a Raspberry Pi on a workbench.",
-      "html_body": "<p>A university student has engineered a functional 3D printer using a frame constructed almost entirely from Lego bricks. Adam Turaj developed the device as part of a university hacking club challenge that tasked participants with building a 3D printer for less than $350.</p>\n<h2>Construction and Component Costs</h2>\n<p>Turaj completed the build for approximately $173. The Lego components, which account for 92% of the printer's physical structure, cost $30. The remaining budget covered essential non-Lego hardware, including a Raspberry Pi to manage the electronics, as well as specialized gear for the kinematics and extruder. Turaj noted that the total cost could be lower for builders who already own a collection of bricks, potentially eliminating the $30 expense entirely.</p>\n<h2>Design and Accessibility</h2>\n<p>The design utilizes Lego bricks for the frame, base, and movable print bed. By leveraging the modular nature of the bricks, the project demonstrates how standard building blocks can be repurposed for mechanical engineering tasks. To support others interested in the project, Turaj has made the schematics available on GitHub. The availability of these plans allows other builders to replicate the device or modify the design to suit their own requirements.</p>\n<p><strong>Source:</strong> <a href=\"https://github.com/AdamTuraj/StudPrint\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
+      "title": "Clear Your iPhone Storage by Mass-Deleting iCloud Emails",
+      "search_description": "Learn how to mass-delete iCloud emails directly in the native Mail app on your iPhone or iPad to quickly reclaim storage space without third-party tools.",
+      "image_prompt": "A clean, minimalist close-up shot of an iPhone held in a hand. On the screen, the Apple Mail app is open, displaying a list of emails with multiple blue checkmarks indicating a bulk selection process. The official Apple Mail app icon is visible on the home screen in the background. The lighting is soft and natural, emphasizing the high-resolution display and the interface's clean, modern aesthetic. Professional editorial photography style, shallow depth of field, neutral color palette.",
+      "image_alt": "The Apple Mail app on an iPhone showing multiple emails selected for deletion.",
+      "html_body": "<p>Managing a cluttered iCloud inbox does not require the tedious task of deleting messages one by one. Apple provides built-in tools within the Mail app on iPhone and iPad that allow users to remove large volumes of emails in a few taps, helping to reclaim storage space occupied by outdated newsletters, shipping notifications, and promotional content.</p>\n<h2>Bulk Deletion Methods in the Mail App</h2>\n<p>To remove multiple emails simultaneously, open the Mail app and locate the More button, represented by three dots in the top right corner of the screen. Selecting the option to edit allows you to tap individual messages to mark them for deletion. For a faster approach, you can swipe down through the checkboxes to select a large group of emails at once. If you prefer to clear your entire inbox, you can use the Select All feature while in List view, which is also accessible through the More menu. After selecting the desired messages, tap the trash button. If the trash icon is not immediately visible, you can touch and hold the Archive button to reveal an option to move the selected messages to the trash.</p>\n<h2>Targeted Cleanup for Specific Senders</h2>\n<p>For users running iOS 18.2 or newer, Apple offers a more granular way to clear clutter by utilizing Category view. This mode automatically organizes your inbox into groups such as Transactions, Updates, and Promotions. By tapping on a message from a specific sender within these categories, you can view every email associated with that sender. From this filtered list, tapping the More button provides a Trash All option, allowing you to remove all communications from a single source without affecting the rest of your inbox.</p>\n<h2>Configuring Deletion and Archive Settings</h2>\n<p>Because the Mail app may default to archiving messages rather than deleting them, it is important to verify your account configuration to ensure storage is actually being freed. You can adjust this behavior by navigating to Settings, selecting Apps, then Mail, and choosing your specific account. Under the Advanced section, you can toggle whether discarded messages are moved to the Deleted Mailbox or the Archive Mailbox. Setting this to the Deleted Mailbox ensures that your bulk-deletion efforts permanently remove the data from your device and iCloud storage.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
       "style_problems_left": [],
       "has_source": true,
-      "source_url": "https://www.engadget.com/2345277/lego-brick-3d-printer-diy-github-project/",
-      "source_title": "You can build a working 3D printer almost entirely from Lego bricks",
-      "official_source_url": "https://github.com/AdamTuraj/StudPrint",
-      "official_source_label": "Official Announcement",
-      "reference_text": "You can build a working 3D printer almost entirely from Lego bricks\nA university student built a functional 3D printer using $30 of Lego bricks.\nLEGO has long been synonymous with creative play. Sure, you can buy all sorts of kits designed to recreate famous pop culture icons, but the bricks shine most when you take them in a more open-ended direction.\nThe bricks can become anything a builder might dream up. 3D printers offer a similar experience. Start with a spool of filament and end with whatever object your heart desires. All you need is an idea to pique your curiosity. Given the similarities between Lego and 3D printing, it was only a matter of time before an enterprising individual combined the two.\nEarlier this year, university student Adam Turaj used Lego as the springboard for a hacking club activity. The design challenge for participants was to construct a 3D printer for less than $350. The result is a functioning 3D printer with a decidedly bricky bent.\nHow to make a Lego 3D printer\nIt's a clever design using Lego to build most of the components any 3D printer would require, such as a frame, base and a movable bed where the items will be printed. This design only uses classic Lego bricks. Costs for those vary. Some lucky people may be able to nix that line item entirely if they have an appropriate stash already squirreled away at home. For his specific purchases, Turaj spent just $30 on bricks.\nBy his analysis, Lego accounts for 92% of the functional 3D printer. The project does require some non-Lego components, such as a Raspberry Pi to run the electronics and specialized gear for the kinematics and extruder. But even with those included, the total price tag for Turaj was just over $173. Having an inexpensive option that you can also build yourself might increase the appeal of a home 3D printer for some.\nHaving an inexpensive option that you can also build yourself might increase the appeal of a home 3D printer for some of the more imaginative and technical folks out there. There are plenty of fun and functional uses for the device.\nHe's made the schematics available on GitHub for any other builders who want to build their own 3D printer. You could also expand on his concept. And since it's Lego, the sky's the limit for innovation.",
+      "source_url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
+      "source_title": "You can mass-delete all of your iCloud emails in only a few clicks",
+      "official_source_url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
+      "official_source_label": "Engadget",
+      "reference_text": "You can mass-delete all of your iCloud emails in only a few clicks\nApple gives you more than one way to wipe out a cluttered inbox.\nIf your inbox has gotten out of control, it's easy to feel like there's no saving it. Newsletters, promotions from retailers, shipping notifications \u2014 much of it is probably useless by now, and it's all piling up. Deleting emails one by one is tedious at best.\nFortunately, if you use an Apple device, you can blast away emails in bulk with just a few taps in the Mail app. You can pick messages individually, select everything at once or, for a more targeted approach, trash all the emails from a specific sender. That last option requires iOS 18.2 or newer and viewing your inbox by category. Whichever you choose, you can make a dent in the wall of email that's eating into your storage. Here's how to mass-delete iCloud emails, or emails from other accounts, in the Mail app on your iPhone or iPad.\nHow to delete multiple emails at once\nIf you're interested in deleting a bunch of emails at the same time, there's a simple way to do it. First, open the Mail app on your iPhone or iPad. Next, look for the More button, which is the three dots in a row in the top right of your screen. Tap it, then tap Select. If you want to skip around and only delete certain emails, you can pick them individually. But if you want to tear through, you can swipe down through the checkboxes (they'll turn blue) to select many at a time.\nIf you want to really go nuclear, hit Select All, but make sure you're using List view, which you can also access by tapping the More button. Finally, tap the trash button. If you don't see the trash button, you can still delete the emails by touching and holding the Archive button, which should bring up other options like Trash Selected Messages.\nHow to delete all emails from one sender\nSometimes you might want to delete a lot of emails at once but still be selective about which ones. For example, maybe you want to get rid of emails from a company or a newsletter that are clogging up your inbox. If so, you can delete emails from a specific sender, as long as you have iOS 18.2 or newer.\nFirst, go to the Mail app and make sure you're looking at Category view, which sorts your inbox into groups like Transactions, Updates and Promotions. Then, tap a message that you'd like to get rid of. You'll see all the emails from that sender in a list. From there, tap the More button, then hit Trash All.\nIf Mail archives your emails instead of trashing them, there's a setting you can change. Go to Settings > Apps > Mail > Mail Accounts. Next, tap your account and then tap Account Settings, followed by Advanced. You can then choose whether Mail moves discarded messages to the Deleted Mailbox or the Archive Mailbox.",
       "format_used": "straight news brief",
-      "source_word_count": 400,
+      "source_word_count": 513,
       "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 6",
+      "generic heading: ['Bulk Deletion Methods in the Mail App', 'Targeted Cleanup for Specific Senders', 'Configuring Deletion and Archive Settings']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T21:19:17.879776+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 1,
+      "topic": "How to customize your Samsung Galaxy Watch quick button for faster access to apps",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Most users don't realize their Galaxy Watch button is programmable; this guide shows how to map it to a flashlight, stopwatch, or specific workout for instant access.",
+      "primary_keyword": "Samsung Galaxy Watch quick button tricks",
+      "secondary_keywords": [
+        "Galaxy Watch customization",
+        "Galaxy Wearable app tips",
+        "Samsung smartwatch shortcuts",
+        "Galaxy Watch workout settings"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Samsung",
+        "Smartwatch Tips"
+      ],
+      "key_facts": [
+        "The Galaxy Watch quick button can be remapped to launch specific apps or tools",
+        "Users can change button behavior directly on the watch or via the Galaxy Wearable app",
+        "Popular shortcuts include the flashlight, stopwatch, and specific workout tracking modes"
+      ],
+      "source_title": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button",
+      "source_url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
+      "fingerprint": "0189c2af94dfe7df",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Program Your Galaxy Watch Quick Button for Instant App Access",
+      "search_description": "Learn how to remap your Samsung Galaxy Watch quick button to launch specific apps, start workouts, or trigger safety features for faster navigation.",
+      "image_prompt": "A close-up, high-resolution shot of a person's wrist wearing a Samsung Galaxy Watch Ultra, focusing on the distinct, bright orange-accented physical quick button on the side of the device. The watch screen is active, displaying a clear settings menu for button customization with the Samsung logo visible on the display. The lighting is soft and professional, highlighting the watch's metallic texture and the button's tactile design against a blurred, neutral athletic background.",
+      "image_alt": "Close-up of a Samsung Galaxy Watch side button used for custom shortcuts.",
+      "html_body": "<p>You can configure the physical quick button on your Samsung Galaxy Watch to trigger specific apps or workout routines, allowing you to bypass screen navigation during exercise. While the button defaults to the Samsung Health exercise menu, you can remap it to tools such as the stopwatch, flashlight, water lock, or camera controller through the Settings app on the watch or the Galaxy Wearable app on your phone.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>Key points</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>The Galaxy Watch quick button can be remapped to launch specific apps or start dedicated workout modes.</li><li>You can configure button settings using either the Galaxy Wearable app on your phone or the Settings menu directly on your watch.</li><li>The quick button also serves as a manual trigger for a high-pitched emergency siren.</li><li>Users can choose between single or double-press activation to minimize accidental inputs during physical activity.</li></ul></div>\n\n<h2>Workout Controls and Customization</h2>\n<p>To assign a specific exercise to the quick button, navigate to the Buttons and gestures menu, select Action, and tap the settings cog next to Samsung Health. Once configured, a single press of the button pauses or resumes your chosen workout. During cardio activities, a double press records a lap split, while in weight lifting, it initiates a new session. Holding the button ends the current workout or advances to the next segment in multisport mode.</p>\n\n<h2>Emergency Siren and Input Sensitivity</h2>\n<p>The quick button on the Galaxy Watch Ultra includes a pre-configured emergency siren that emits a sound reaching up to 86 decibels. Holding the button for five seconds triggers the siren and displays an emergency prompt to dial 911. If you prefer to disable this shortcut, you can do so in the Buttons and gestures menu; the feature remains accessible by swiping down on the screen and selecting Power.</p>\n\n<p>To prevent accidental triggers during intense movement, you can change the activation requirement from a single press to a double press under the Start action with setting in the Buttons and gestures menu. If you wish to disable the quick button entirely, you can select None from the features list.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
+      "source_title": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button",
+      "official_source_url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
+      "official_source_label": "Engadget",
+      "reference_text": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button\nIt\u2019s not as handy as Apple\u2019s shortcuts, but the quick button is still worth using.\nSmartwatches are a great way to keep health tracking and other useful apps handy on the go, but fiddling with a watch interface while you're working out can still be tricky. That's why a shortcut or quick action button can be so useful, letting you access essential functions with a single press. The quick button can make navigating Samsung Galaxy Watch apps much easier, as long as you know how to set it up first. Done right, the button can start a workout, track it without touching the screen and even alert people nearby in an emergency.\nIt's important to note that the quick button on the Galaxy Watch Ultra isn't quite the same as Apple Watch shortcuts. Those are saved to your iPhone, letting you perform customizable, multi-step actions with just one press. The quick button is much more limited, mostly letting you open specific apps rather than carry out more complex instructions, but it can still become an indispensable part of your workout.\nStart a workout with one press\nBy default, the Galaxy Watch quick button is set to open the My exercises screen on Samsung's updated Health app. To swap to something else, you can use either the Galaxy Wearable app on your phone or the watch itself. Using the app, open Watch Settings, or on the watch, open the Settings app. Either way, open Buttons and gestures next, then Action. From here, you can set the quick button to open the stopwatch, flashlight, water lock or camera controller instead of Samsung Health.\nIf you switch up your exercise routine from day to day, opening the main exercises page or the stopwatch with the quick button can be helpful. If you only or primarily want to track one exercise, though, you can set the quick button to automatically start that workout. Next to the Samsung Health option in the Action menu, tap the Settings cog. There, you can choose your favorite workout and have that start whenever you press the quick button.\nControl your workouts without slowing down\nIf you have your quick button set to open a workout, you can use the same button to pause, resume or end it. Having a shortcut to a chosen app with one button press is useful, but the quick button's workout controls are arguably its best feature, letting you track your workout without the need to access the screen at all.\nPressing the quick button once during a workout pauses any exercise. A double press has different uses depending on which workout you're doing. In cardio exercises like running and biking, double-pressing the button records a lap split; during weight lifting, it starts a new session. Holding the quick button down will end the workout if you're doing a single exercise or move on to the next activity in multisport mode. Multisport mode strings together activities like running, biking and swimming for events such as triathlons, so you can switch between them without touching the screen. If you set the quick button to open the stopwatch instead, a single press starts and stops the clock, and a double press records a lap.\nGet help in an emergency\nAlong with its app shortcuts, the quick button on the Galaxy Watch Ultra lets you use a built-in safety feature that you can keep enabled even when another action is registered. Similar to the Apple Watch Ultra 4's action button, the quick button can sound a siren that alerts nearby people in case of an emergency. Once activated, it will play a high-pitched sound that gets louder (up to 86 decibels, about the level of loud city traffic) after 10 seconds. An emergency prompt will also pop up, letting you instantly dial 911 from your watch.\nTo activate the siren, you just need to hold the quick button down for about five seconds. It's also enabled by default. You can turn it off under Buttons and gestures, but you can't change how to activate it.\nEven if you disable the siren, you can always use it by swiping down on the screen, tapping Power and selecting the siren manually. If you tend to work out at night or in places where an accident is more likely, like high-traffic areas, it's probably a good idea to keep it assigned to the quick button. And if you don't use the quick button to start workouts, you might want to consider setting the flashlight as its default app, so you won't need to go searching for it when you really need it.\nPrevent misclicks with a double press\nAs useful as the quick button is, it's not foolproof. Especially during an intense workout, it can be easy to trigger a press by accident. You can always turn off the quick button's action entirely by opening the Buttons and gestures > Action menu and selecting None from the features list, but you can also change how it activates to make accidental presses less likely.\nBack out to the main Buttons and gestures menu, and right under Action you'll see Start action with. Select this option, and you can choose whether the quick button works using a single or double press. The setting applies to whichever action you've chosen, whether that's a favorite workout or the flashlight.",
+      "format_used": "practical guide",
+      "source_word_count": 910,
+      "summary_label": "Key points",
       "editorial_review_required": true
     },
     "reasons": [
       "article too short"
     ],
     "attempts": 0,
-    "saved_at": "2026-12-19T20:18:28.029148+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 1,
-      "topic": "Anthropic's new research restrictions spark controversy over competitive strategy versus safety",
-      "category": "AI Models",
-      "platform": "ai",
-      "discover_angle": "Readers are increasingly concerned about the power dynamics between AI giants and the transparency of their safety protocols; this piece explores whether safety is a genuine goal or a strategic move to limit competition.",
-      "primary_keyword": "Anthropic AI research restrictions",
-      "secondary_keywords": [
-        "Anthropic safety policy",
-        "AI model competition",
-        "AI research transparency",
-        "Anthropic vs competitors"
-      ],
-      "labels": [
-        "AI Models",
-        "AI Ethics",
-        "Tech Industry News"
-      ],
-      "key_facts": [
-        "Anthropic has implemented new restrictions on AI research access",
-        "The company acknowledges that their approach is expected to be unpopular among the research community",
-        "Critics are questioning if the move is intended to 'kneecap' competitors rather than ensure safety"
-      ],
-      "source_title": "Is Anthropic restricting AI research for safety \u2014 or to \u2018kneecap\u2019 its competitors?",
-      "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "fingerprint": "99d63dfd4ca55808",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Anthropic Limits AI Research Access, Citing Safety and 'Compute Multipliers'",
-      "search_description": "Anthropic has introduced new research restrictions on its AI models, sparking debate over whether the move prioritizes safety or limits competition.",
-      "image_prompt": "A high-end, cinematic close-up of a sleek, dark-themed computer monitor displaying a complex code interface with the Anthropic logo prominently visible in the corner. The screen shows a 'Research Access Restricted' warning message. The lighting is moody and professional, with soft blue and purple ambient tones reflecting off a clean, minimalist desk surface. The composition is focused on the screen, creating a sense of serious, high-stakes corporate decision-making in the field of AI development.",
-      "image_alt": "A computer monitor displays a research restriction warning from Anthropic.",
-      "html_body": "<div class=\"skt-quick-takeaway\">\n    <ul>\n        <li>Anthropic is restricting the use of its upcoming Opus model for research into AI pretraining.</li>\n        <li>Co-founder Sam McCandlish cited concerns over \"compute multipliers\" that could accelerate AI development or aid authoritarian regimes.</li>\n        <li>Critics, including Epic Games CEO Tim Sweeney, have labeled the policy anti-competitive rather than a genuine safety measure.</li>\n    </ul>\n</div>\n\n<p>Anthropic will block researchers from using the next version of its Opus model to study pretraining, the initial phase of building large language models. Co-founder Sam McCandlish announced the policy on Friday, acknowledging that the move would likely be unpopular. The company intends to prevent its models from advancing substantially beyond the capabilities of Claude Opus 5.5 in research settings.</p>\n\n<h2>Rationale for Research Restrictions</h2>\n\n<p>McCandlish identified \"compute multipliers\", research findings that allow models to achieve high performance with fewer chips, as a primary concern. He argued that such discoveries could lead to the creation of dangerous models, accelerate AI development beyond human control, or allow authoritarian governments to close the technological gap with democracies. While the company is implementing these blocks voluntarily, McCandlish stated that Anthropic would prefer government-mandated laws that would apply to all frontier developers, including requirements for 60 to 90-day waiting periods for training runs or model releases.</p>\n\n<h2>Industry Response and Anti-Competitive Concerns</h2>\n\n<p>The announcement triggered immediate backlash on social media, where observers characterized the policy as an anti-competitive maneuver. Epic Games CEO Tim Sweeney stated that the decision is \"absolutely not a safety feature\" and compared it to historical corporate tactics used to kneecap competition. David Sacks, a venture capitalist, argued that Anthropic has successfully framed competitive \"racing\" as a safety problem to justify maintaining a monopoly. Biologist Carl T. Bergstrom suggested the move is an attempt to preserve an R&D advantage through regulation, while commentator Mark Krestchmann described the policy as a threat to scientific freedom.</p>\n\n<h2>Internal vs. External Oversight</h2>\n\n<p>McCandlish defended the distinction between internal and external research, noting that Anthropic can guard and test models developed internally, whereas it cannot oversee the findings of external users. He clarified that the company is not blocking all AI research; work related to financial modeling or fraud prevention should remain unaffected. Users will be notified if their work is blocked and will have the option to continue their research using an older model, though McCandlish admitted the blocks may not be perfect and could flag some work unintentionally.</p>\n\n<h2>Transparency and Past Safeguards</h2>\n\n<p>The new restrictions follow public scrutiny regarding Anthropic\u2019s transparency. The company previously faced accusations of sabotaging user work, which a spokesperson denied, insisting that Anthropic does not degrade answers about AI research. McCandlish accepted partial responsibility for past distrust, noting that the company previously launched a safeguard that invisibly weakened Claude\u2019s responses to prioritize speed. He stated that the company has since updated its approach to ensure users are notified when a safeguard is triggered.</p>\n<p><strong>Source:</strong> <a href=\"https://www.anthropic.com/news/expanding-safeguards-ai-research\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
-      "source_title": "Is Anthropic restricting AI research for safety \u2014 or to \u2018kneecap\u2019 its competitors?",
-      "official_source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
-      "official_source_label": "Official Announcement",
-      "reference_text": "When Anthropic co-founder Sam McCandlish announced new restrictions Friday around how the company\u2019s models can be used for AI research, he wrote, \u201cWe expect this approach to be unpopular.\u201d\nHis expectations seem to have been met \u2014 at least judging from the response on social media, where numerous posts accused the company of anti-competitive behavior.\nIn his announcement, McCandlish said that in the next version of Opus \u2014 one of Anthropic\u2019s most advanced models \u2014 the company \u201cwill block research on pretraining, the first stage of building large language models.\u201d\nUsers will be told when their work is blocked, McCandlish said, and they\u2019ll have the option to continue that work on an older model. He also claimed that the company isn\u2019t \u201cblocking all AI research\u201d \u2014 so if you\u2019re trying to build financial models or fraud prevention tools, that shouldn\u2019t be blocked, though he acknowledged, \u201cthe blocks won\u2019t be perfect and may flag some work we didn\u2019t mean to block, especially work related to LLM training.\u201d\nMcCandlish said that with these blocks, along with previously announced restrictions on the training of Claude Fable, the company is hoping to \u201ckeep these models from advancing substantially beyond the capabilities of Claude Opus 5.5\u201d when it comes to AI research.\nWhy is that necessary? McCandlish suggested that AI research could help find \u201ccompute multipliers,\u201d which could make an AI model more powerful, \u201cso that it can do the same work with fewer chips.\u201d In his argument, that could lead to the spread of \u201cdangerous models,\u201d accelerate AI development beyond human control, or allow China to catch up in the AI race.\n\u201cI don\u2019t want Claude to help build dangerous models without safeguards, or to feed an intelligence explosion that humans can\u2019t control,\u201d McCandlish wrote. \u201cI also don\u2019t want Claude to help authoritarian governments such as China\u2019s close the gap with democracies.\u201d\nHe said Anthropic is taking these steps voluntarily, but that the company would \u201cprefer\u201d that the government pass laws \u201cthat would apply to every frontier developer, including us, with waiting periods of perhaps 60\u201390 days and government power to block training runs or model releases.\u201d\nIn many ways, this announcement is in line with Anthropic\u2019s public stance on AI risks and regulation, with CEO Dario Amodei publishing multiple posts about \u201cpacing the frontier\u201d and giving interviews warning of the technology\u2019s dangers. (Saturday Night Live satirized his argument as, \u201cI urge you to urge me to stop.\u201d)\nBut this also comes after viral accusations that Anthropic was sabotaging users\u2019 work led a company spokesperson to respond publicly, insisting that Anthropic does not \u201cdegrade answers about AI research at serving time.\u201d\nIn his new announcement, McCandlish said that while the company doesn\u2019t \u201ctrain Claude to sabotage work, hide its abilities, or mislead people,\u201d there are people who \u201csuspect otherwise.\u201d He acknowledged that this is \u201cpartly\u201d Anthropic\u2019s fault, because it previously \u201claunched a safeguard that weakened Claude\u2019s responses without telling users when it affected their requests.\u201d\n\u201cWe did this so that we could target the safeguard more narrowly and launch more quickly with fewer false positives,\u201d he said. \u201cWe quickly updated it to visibly fall back to an earlier model, but triggering the safeguard invisibly was the wrong choice.\u201d\nMcCandlish\u2019s attempts to preemptively respond to criticism do not appear to have done much to assuage critics concerns.\nFor example, Epic Games CEO Tim Sweeney, whose company has waged a long legal battle over Apple\u2019s App Store restrictions, wrote that this decision is \u201cabsolutely not a safety feature and nobody buys claims that it has anything to do with safety.\u201d\n\u201cWhen Apple made its products shitty to pump up their revenues and kneecap competition, they got away with it for a decade before everyone wised up to what was really happening,\u201d Sweeney posted. \u201cAnthropic won\u2019t have such a grace period. Everyone knows exactly what you\u2019re doing, right now.\u201d\nAnother commentator on X, Mark Krestchmann, was even more scathing, writing that Anthropic is \u201crapidly becoming one of the greatest threats to scientific freedom and technological progress in the world.\u201d\nKrestchmann noted that Anthropic is not imposing similar limitations when it uses these models internally: \u201cRecursive self-improvement is apparently a grave existential threat to humanity, unless it\u2019s happening inside Anthropic\u2019s own offices.\u201d (McCandlish tried to defend this distinction by saying, \u201cWhen our models help us find a compute multiplier, we can guard it, test the models we build with it, and slow down if we need to. When a released model helps someone else find one, we can\u2019t do any of that.\u201d)\nSimilarly, the VC/podcaster/Trump administration official David Sacks (who has long criticized Anthropic as a \u201cwoke\u201d AI company) wrote that \u201cthe greatest trick Anthropic pulled was defining competition (\u2018racing\u2019) as a core safety problem.\u201d\n\u201cOnce that frame is locked in, every anti-competitive move becomes a safety measure by definition,\u201d Sacks said. \u201cTheir monopoly is necessary for your protection.\nAnd on Bluesky, biologist Carl T. Bergstrom wrote that Anthropic\u2019s stance appears to be \u201cobvious anti-competitive activity.\u201d\n\u201cI\u2019ve long suspected that the sudden and extraordinary prophesies of AI-doom from Anthropic and OpenAI are not just the cult of [AI researcher Eliezer] Yudkowsky run amok, but also an attempt to preserve an R&D advantage via governmental regulation,\u201d Bergstrom said. \u201cAnthropic\u2019s most recent announcement does nothing to dispel that view.\u201d",
-      "format_used": "comparison analysis",
-      "source_word_count": 879,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "originality score 6",
-      "repetition score 4",
-      "generic heading: ['Rationale for Research Restrictions', 'Industry Response and Anti-Competitive Concerns', 'Internal vs. External Oversight']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T20:18:38.264960+00:00"
+    "saved_at": "2026-12-19T21:19:26.976907+00:00"
   }
 ]
