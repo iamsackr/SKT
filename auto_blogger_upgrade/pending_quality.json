@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 5,
-      "topic": "How to Record iPad Screen with Audio: Step-by-Step Guide and Troubleshooting",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Essential step-by-step instructions for content creators and iPad users to capture screen footage with crisp microphone audio, plus quick fixes for common silent recording bugs.",
-      "primary_keyword": "how to record ipad screen with audio",
-      "secondary_keywords": [
-        "ipad screen recorder with sound",
-        "turn on microphone ipad screen recording",
-        "ipad screen recording no audio fix",
-        "record ipad screen for tutorials"
-      ],
-      "labels": [
-        "Creator Tips",
-        "iPadOS",
-        "Screen Recording"
-      ],
-      "key_facts": [
-        "iPadOS includes a native built-in screen recorder accessible directly from the Control Center without requiring third-party tools.",
-        "Recording voiceovers alongside screen capture requires long-pressing the record button in Control Center to toggle the microphone on.",
-        "Common audio issues stem from muted control toggles or app-level microphone privacy permissions blocking audio input."
-      ],
-      "source_title": "How to record your screen (with audio) on your iPad",
-      "source_url": "https://www.engadget.com/2345209/how-to-record-screen-with-audio-ipad/",
-      "fingerprint": "e0d15daa546949f1",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Why Your iPad Screen Recordings Are Silent and How to Fix Them",
-      "search_description": "Learn how to record your iPad screen with audio using the built-in recorder, plus how to troubleshoot microphone permissions and hidden settings.",
-      "image_prompt": "A high-quality, close-up shot of an iPad screen in a bright, modern studio setting. The screen clearly shows the Apple iOS Control Center interface with the screen recording icon highlighted. The Apple logo is visible on the back of the device. The lighting is soft and professional, emphasizing the texture of the glass and the metallic finish of the tablet. No text or UI elements are garbled. Cinematic depth of field with a clean, neutral background.",
-      "image_alt": "An iPad screen displaying the Control Center with the screen recording icon visible.",
-      "html_body": "<p>Recording your iPad screen is a straightforward process that relies on a native tool built into iPadOS, yet many users encounter silent video files because of a specific default setting. While the system captures screen activity reliably, the microphone is disabled by default, meaning you must manually toggle audio input before starting your recording session. To enable this, open the Control Center by swiping down from the top-right corner of your screen, then perform a long-press on the gray record button. This action reveals a menu where you can tap the Microphone Off button to activate it, turning the icon red before you tap Start Recording.</p>\n<h2>Adding Screen Recording to Control Center</h2>\n<p>If the recording tool does not appear in your Control Center, you can add it manually. On iPadOS 18 or later, open the Control Center, press and hold the menu below the icons, and select Add a Control to find Screen Recording. On earlier versions of the software, navigate to Settings, select Control Center, and tap the plus icon next to Screen Recording. Once enabled, this tool allows you to capture system activity, though it will also record any notifications or messages that appear during the process. To avoid unwanted interruptions, use the Focus control in the Control Center to enable Do Not Disturb mode before you begin.</p>\n<h2>Recording Restrictions and Compatibility</h2>\n<p>Technical limitations may prevent screen recording in certain environments. Some applications, particularly streaming services, use copy protection that blocks audio and video capture, which may result in a blank screen. Screen recording will not function while screen mirroring is active, so you must disable mirroring before attempting to record. If you are using an iPad provided by a school or employer, device management profiles may restrict access to the recording feature, which can be verified under the VPN and Device Management section in your general settings.</p>\n<h2>Troubleshooting Recording Failures</h2>\n<p>Persistent functional issues often stem from content restrictions. If the recorder remains unresponsive, check the Screen Time settings by navigating to Content &amp; Privacy Restrictions, then to the App Store, Media, Web &amp; Games section. Ensure that Screen Recording is set to allow access within the Game Center menu. If these settings are correctly configured and you still face issues on a personal device, a system restart often resolves temporary software conflicts. On iPadOS 18 or later, this is done by opening the Control Center, pressing and holding the power button icon, and using the shutdown slider.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345209/how-to-record-screen-with-audio-ipad/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345209/how-to-record-screen-with-audio-ipad/",
-      "source_title": "How to record your screen (with audio) on your iPad",
-      "official_source_url": "https://www.engadget.com/2345209/how-to-record-screen-with-audio-ipad/",
-      "official_source_label": "Engadget",
-      "reference_text": "How to record your screen (with audio) on your iPad\nThe built-in recorder is easy to use but has one annoying quirk.\niPads come with a basic screen recording function that does the job without any additional apps. It's great for recording something you want to remember later, but it's less flexible for video production. It records everything that happens on the screen, including the moment you tap to stop recording, so if you're capturing footage for a video, you'll have to trim that section off the end.\nRecording is a fairly straightforward process and works the same way on an iPhone. Swipe down from the top-right corner of the screen to open the Control Center. Tap the gray record button, and recording starts after a brief countdown. Swipe up to close the Control Center. Stop the recording by tapping the red record button in the top-right corner of the screen. Your video will save directly to the Photos app, just like taking a screenshot, and from there you can drop it into your choice of video editor or send it in a text or email.\nRecord audio\nPlenty of screen recordings turn out silent, but that's only because the microphone is off by default. You need to turn it on before you start. Instead of tapping the record button in the Control Center, tap and hold it. This brings up a short drop-down menu, with a Microphone Off button just below it. Tap it, and it will light up bright red. Then tap Start Recording, and the three-second countdown will begin.\nThere are a few limitations, depending on what you're recording. Some apps simply won't allow you to record audio or video, and some may record only a blank screen. Streaming apps are a common example, since they use copy protection to block recordings. You also can't record your screen while screen mirroring is on, so make sure that feature is turned off before you start.\nAnything that pops up on your screen while you're recording will show up in the video, including notifications and messages, and that's more of an irritation than a limitation. Before you hit the record button, put the iPad in Do Not Disturb mode using the Focus control in the Control Center. It's the crescent moon icon.\nWhy doesn't my iPad have a screen recording option?\nMost of the time, this is because the control hasn't been added to your Control Center. On iPadOS 18 or later, open the Control Center, tap and hold the menu just below the icons, tap Add a Control and scroll down until you find Screen Recording. Tap it, and the control will now appear in your Control Center. If you're having trouble spotting it, type Screen Recording in the Search Controls bar at the top of the screen.\nOn older versions of iPadOS, go to Settings > Control Center and tap the + next to Screen Recording. There's still a chance that it won't record anything, even after those steps. The fix, strangely enough, is in the Screen Time menu. Open Settings > Screen Time > Content & Privacy Restrictions > App Store, Media, Web & Games. Scroll down to Game Center and make sure Screen Recording is set to Allow.\nIf you're working with a school- or work-provided iPad, there's a good chance that Screen Recording is locked down by a device management profile. You can check this under Settings > General > VPN & Device Management. Shared iPads can't add or remove Control Center controls at all. As a last resort, if your iPad isn't a work- or school-provided device, there's always the ever-dependable restart. On iPadOS 18 or later, open the Control Center, press and hold the power button icon, drag the slider, wait 30 seconds and turn the iPad back on.",
-      "format_used": "straight news brief",
-      "source_word_count": 637,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "originality score 6",
-      "generic heading: ['Adding Screen Recording to Control Center', 'Recording Restrictions and Compatibility', 'Troubleshooting Recording Failures']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T15:21:36.977642+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 2,
       "topic": "The Evolution of AI in 2026: Analyzing the Year of Technical Progress and Growing Public Backlash",
       "category": "AI Models",
@@ -158,5 +104,58 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-19T15:21:56.526042+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 1,
+      "topic": "The rise of Bluetooth-enabled electric toothbrushes and their actual utility",
+      "category": "Latest Tech",
+      "platform": "general",
+      "discover_angle": "Many consumers are seeing smart toothbrushes on store shelves and wondering if the Bluetooth connectivity is a gimmick or a genuinely useful upgrade for their daily routine.",
+      "primary_keyword": "Bluetooth electric toothbrush benefits",
+      "secondary_keywords": [
+        "smart toothbrush app",
+        "is a smart toothbrush worth it",
+        "electric toothbrush features",
+        "connected health devices"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Smart Home",
+        "Personal Tech"
+      ],
+      "key_facts": [
+        "Bluetooth-enabled toothbrushes sync with companion apps to track brushing habits",
+        "The technology provides real-time feedback on coverage and pressure to improve oral hygiene",
+        "These devices are often marketed as premium health tools for users who want data-driven dental care"
+      ],
+      "source_title": "Why new electric toothbrushes now include Bluetooth",
+      "source_url": "https://www.engadget.com/2345221/why-new-electric-toothbrush-include-bluetooth/",
+      "fingerprint": "772f6252ba9326cb",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Do Bluetooth Electric Toothbrushes Actually Improve Your Dental Health?",
+      "search_description": "Bluetooth-enabled electric toothbrushes use companion apps to track brushing habits. Learn if these connected health devices offer real value for your routine.",
+      "image_prompt": "A high-end electric toothbrush sitting on a clean bathroom vanity, with a smartphone placed next to it displaying a dental hygiene tracking app interface. The screen shows a digital map of teeth with real-time coverage data. The lighting is bright and clinical, emphasizing the sleek textures of the device. The official Oral-B logo is clearly visible on the handle of the toothbrush. Professional, sharp focus, 16:9 aspect ratio, minimalist aesthetic.",
+      "image_alt": "A smart electric toothbrush and smartphone app displaying dental hygiene tracking data.",
+      "html_body": "<p>Modern electric toothbrushes from brands including Oral-B, Philips Sonicare, and Quip now feature Bluetooth connectivity to sync with smartphone apps. These companion applications monitor brushing habits by tracking the duration of each session, the pressure applied, and coverage across the four quadrants of the mouth. This replaces or supplements the simple two-minute timers found on standard electric models, which typically use vibrations to signal when a user should move to a different section of the mouth.</p>\n<p>Advanced models, such as the Oral-B iO series and Philips Sonicare brushes equipped with SenseIQ technology, offer real-time feedback through mouth-mapping diagrams. These tools can identify hard-to-reach spots, provide warnings if a user is brushing too hard, and offer reminders to floss or clean the tongue. In September 2026, Dyson released the CameraJet, which adds a camera and artificial intelligence to the process to target gaps between teeth with a precision jet of mouthrinse.</p>\n<p>A 2025 study published in <em>BMC Oral Health</em> suggests that these connected apps can positively influence oral hygiene habits and user perceptions. While a basic electric toothbrush is generally sufficient for most users, the Bluetooth-enabled models provide specific guidance for individuals who struggle with consistency or have been alerted by a dentist to persistent missed spots.</p>\n<p>For children, the technology is designed to gamify the brushing process. Companion apps for younger users often feature animations and virtual characters that remain engaged as long as the child brushes for the required duration and covers all teeth. These apps also maintain a history of brushing performance, allowing parents to monitor consistency over time.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345221/why-new-electric-toothbrush-include-bluetooth/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345221/why-new-electric-toothbrush-include-bluetooth/",
+      "source_title": "Why new electric toothbrushes now include Bluetooth",
+      "official_source_url": "https://www.engadget.com/2345221/why-new-electric-toothbrush-include-bluetooth/",
+      "official_source_label": "Engadget",
+      "reference_text": "Why new electric toothbrushes now include Bluetooth\nYour toothbrush now has opinions about how you brush.\nElectric toothbrushes have been around since 1954, but the latest wave from top brands incorporates Bluetooth. No, they don't connect to your phone to play music while you brush. But they do work with companion apps that can help you practice better oral hygiene. These apps typically monitor how you're brushing, including coverage of each quadrant of your mouth, pressure and duration to help you brush properly and not miss a spot. There are also kids' electric toothbrushes that gamify the experience with a cute on-screen companion and animations to help kids get rid of all those pesky sugar bugs.\nWhile there's little hard data confirming whether these companion apps actually help improve your oral hygiene, a 2025 study published in BMC Oral Health indicates they positively impact habits and perceptions. A simple timer that ensures you brush for the full two minutes helps. So does seeing which spots or teeth you missed or getting guidance to ease up on the pressure if you're pushing too hard.\nWhat Bluetooth adds to an electric toothbrush\nElectric toothbrushes have clear benefits over manual ones. Plenty of studies show you clean better with an electric toothbrush when you use it as recommended. Because they move the bristles at high speed, they can be more effective at removing plaque. They can also get into the crevices between your teeth better and remove debris lodged along your gumline.\nMost electric toothbrushes have a built-in two-minute timer that alerts you through a slight vibration or tone. They usually buzz after each 30-second period so you can switch to the next quadrant of your mouth (upper and lower right and left). But Bluetooth adds an app that guides you along the way.\nOral-B's latest app, for example, debuted in 2020 to work alongside its iO series electric toothbrushes (preceded by the Genius toothbrushes and a simpler app in 2016). It shows a diagram of your mouth as you brush and provides real-time feedback with a brush score, pressure warnings and even reminders to clean your tongue and floss. Position Detection Technology confirms that you're getting into those hard-to-reach spots. The Philips Sonicare app works with its compatible brushes and similarly offers real-time guidance and brush sensing via SenseIQ technology. There's mouth mapping with premium models and a smart timer and brushing guide with basic ones.\nWho benefits from a Bluetooth electric toothbrush\nYou'll find Bluetooth and a companion app with many electric toothbrush models from top brands like Oral-B, Philips Sonicare and Quip. Dyson went a step further with its CameraJet electric toothbrush, which arrived in September. It integrates a camera and AI to spot gaps between your teeth and aim a precision jet of mouthrinse at them. Set up your profile and you're ready to brush. The brush should auto-connect each time you turn it on with your phone nearby, the app open and Bluetooth on.\nA basic electric toothbrush should be enough for most people. But Bluetooth and a companion app are worth considering if you have specific concerns. They can also reassure you that you're brushing correctly and not missing spots. If you feel like you're consistently missing the same spot in your mouth, or your dentist has told you as much, a Bluetooth electric toothbrush and its in-app guidance can help.\nBluetooth brushes can make brushing more fun for kids too. Kids may enjoy a few extra minutes of screen time in the morning and before bed, and they can make a game out of the otherwise boring act of brushing. An on-screen virtual character stays happy when kids brush for long enough and reach every tooth. Watching plaque disappear on screen until only clean teeth remain adds to the fun. Because the app keeps a history of your oral care, you can monitor progress and consistency. Anyone of any age may benefit from the guidance provided by Bluetooth-enabled electric toothbrushes.",
+      "format_used": "straight news brief",
+      "source_word_count": 664,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T16:25:00.689206+00:00"
   }
 ]
