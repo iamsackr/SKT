@@ -4,16 +4,19 @@ SITE_NAME = "Social Kit Tools"
 SITE_URL = "https://www.socialkittools.com"
 
 # Gemini models (tried in order; gemini_client also auto-discovers available models on 404)
-GEMINI_TEXT_MODEL = "gemini-flash-latest"
+GEMINI_TEXT_MODEL = "gemini-3.8-flash"
 GEMINI_TEXT_FALLBACKS = [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
+    "gemini-3.1-flash-lite",
     "gemini-flash-latest",
     "gemini-2.5-flash",
-    "gemini-2.0-flash",
 ]
 GEMINI_IMAGE_MODELS = [
     "gemini-2.5-flash-image",
-    "gemini-2.0-flash-exp-image-generation",
-    "imagen-3.0-generate-002",
+    "gemini-3.1-flash-image",
 ]
 
 # Full HD 16:9 Google Discover image dimensions (1920x1080)
@@ -47,7 +50,7 @@ NICHE_KEYWORDS = [
     "social media", "streaming", "podcast", "content creator", "capcut", "threads",
 ]
 
-# Direct Tech & AI RSS feeds (fast-moving breaking news, 1h-2h window)
+# Direct Tech, AI & Social RSS feeds (real publisher URLs with full readable source text)
 DIRECT_TECH_RSS_FEEDS = [
     "https://www.theverge.com/rss/index.xml",
     "https://techcrunch.com/feed/",
@@ -59,24 +62,18 @@ DIRECT_TECH_RSS_FEEDS = [
     "https://9to5mac.com/feed/",
     "https://www.zdnet.com/news/rss.xml",
     "https://mashable.com/feeds/rss/all",
-]
-
-# Direct Social Media & Creator Economy RSS feeds (publish daily/weekly, 24h-48h window)
-CREATOR_SOCIAL_RSS_FEEDS = [
     "https://www.socialmediatoday.com/feeds/news/",
     "https://www.searchenginejournal.com/feed/",
     "https://www.socialmediaexaminer.com/feed/",
     "https://buffer.com/resources/rss/",
     "https://blog.youtube/rss/",
-    "https://www.tubefilter.com/feed/",
-    "https://sproutsocial.com/insights/feed/",
 ]
 
-# Targeted Google News RSS feeds prioritizing social platforms, creator tips & latest tech
+# Targeted Google News RSS feeds (1h-2h fresh window) prioritizing social platforms, creator tips & latest tech
 GOOGLE_NEWS_RSS_FEEDS = [
-    "https://news.google.com/rss/search?q=YouTube+OR+Shorts+OR+Instagram+OR+Reels+OR+Facebook+OR+%22X+update%22+when:12h&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=%22content+creator%22+OR+monetization+OR+algorithm+OR+YouTuber+OR+TikTok+when:24h&hl=en-US&gl=US&ceid=US:en",
-    "https://news.google.com/rss/search?q=Google+OR+Apple+OR+Android+OR+Nvidia+OR+Microsoft+OR+Cloudflare+tech+when:2h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=YouTube+OR+Shorts+OR+Instagram+OR+Reels+OR+Facebook+OR+%22X+update%22+when:2h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=%22content+creator%22+OR+monetization+OR+algorithm+OR+YouTuber+OR+TikTok+when:2h&hl=en-US&gl=US&ceid=US:en",
+    "https://news.google.com/rss/search?q=Google+OR+Apple+OR+Android+OR+Nvidia+OR+Microsoft+OR+Cloudflare+tech+when:1h&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=%22AI+model%22+OR+Gemini+OR+ChatGPT+OR+Claude+OR+OpenAI+when:2h&hl=en-US&gl=US&ceid=US:en",
     "https://news.google.com/rss/search?q=%22AI+tools%22+OR+%22AI+agent%22+OR+Copilot+OR+Perplexity+when:2h&hl=en-US&gl=US&ceid=US:en",
 ]
@@ -96,51 +93,52 @@ REDDIT_JSON_FEEDS = [
     "https://www.reddit.com/r/TikTok/hot.json?limit=15",
 ]
 
-# Verified AdSense-safe client-side creator tool URLs on socialkittools.com
+# Verified tool URLs on socialkittools.com for natural internal linking
 SOCIAL_KIT_TOOLS = {
     "youtube": [
-        ("YouTube Title & Hook Analyzer", f"{SITE_URL}/p/youtube-title-generator.html"),
-        ("YouTube Description & Timestamp Formatter", f"{SITE_URL}/p/youtube-description-formatter.html"),
-        ("YouTube Tag & Keyword Formatter", f"{SITE_URL}/p/youtube-tag-formatter.html"),
-        ("YouTube AdSense & RPM Calculator", f"{SITE_URL}/p/youtube-revenue-calculator.html"),
-        ("YouTube Thumbnail Previewer", f"{SITE_URL}/p/youtube-thumbnail-previewer.html"),
+        ("YouTube Video Downloader", f"{SITE_URL}/p/youtube-video-downloader.html"),
+        ("YouTube Shorts Downloader", f"{SITE_URL}/p/youtube-shorts-downloader.html"),
+        ("YouTube Thumbnail Downloader", f"{SITE_URL}/p/youtube-thumbnail-downloader.html"),
+        ("YouTube Caption Extractor", f"{SITE_URL}/p/youtube-caption-extractor.html"),
+        ("YouTube Title & Description Copy", f"{SITE_URL}/p/youtube-title-and-description-copy.html"),
+        ("YouTube Audio Downloader", f"{SITE_URL}/p/youtube-audio-downloader.html"),
+        ("YouTube Video Trimmer", f"{SITE_URL}/p/youtube-video-trimmer.html"),
     ],
     "tiktok": [
-        ("TikTok Caption & Line-Break Formatter", f"{SITE_URL}/p/tiktok-caption-formatter.html"),
-        ("TikTok Niche Hashtag Generator", f"{SITE_URL}/p/tiktok-hashtag-generator.html"),
-        ("TikTok Engagement Rate Calculator", f"{SITE_URL}/p/tiktok-engagement-calculator.html"),
-        ("TikTok 9:16 Safe Zone Previewer", f"{SITE_URL}/p/tiktok-safe-zone-preview.html"),
+        ("TikTok Video Downloader", f"{SITE_URL}/p/tiktok-video-downloader.html"),
+        ("TikTok Audio Downloader", f"{SITE_URL}/p/tiktok-audio-downloader.html"),
+        ("TikTok Caption Copy", f"{SITE_URL}/p/tiktok-caption-copy.html"),
+        ("TikTok Thumbnail Downloader", f"{SITE_URL}/p/tiktok-thumbnail-downloader.html"),
     ],
     "instagram": [
+        ("Instagram Reel Downloader", f"{SITE_URL}/p/instagram-reel-downloader.html"),
+        ("Instagram Photo Download", f"{SITE_URL}/p/instagram-photo-download.html"),
+        ("Instagram Audio Download", f"{SITE_URL}/p/instagram-audio-download.html"),
         ("Instagram Caption Copy", f"{SITE_URL}/p/instagram-caption-copy.html"),
-        ("Instagram Caption Line-Break Formatter", f"{SITE_URL}/p/instagram-caption-formatter.html"),
-        ("Instagram Bio & Font Styler", f"{SITE_URL}/p/instagram-bio-generator.html"),
-        ("Instagram Engagement Calculator", f"{SITE_URL}/p/instagram-engagement-calculator.html"),
-        ("Instagram Grid & Carousel Splitter", f"{SITE_URL}/p/instagram-grid-splitter.html"),
+        ("Instagram Thumbnail Download", f"{SITE_URL}/p/instagram-thumbnail-download.html"),
     ],
     "facebook": [
+        ("Facebook Video & Reel Downloader", f"{SITE_URL}/p/facebook-video-reel-downloader.html"),
+        ("Facebook Audio Downloader", f"{SITE_URL}/p/facebook-audio-downloader.html"),
         ("Facebook Caption Copy", f"{SITE_URL}/p/facebook-caption-copy.html"),
-        ("Facebook Post & Text Formatter", f"{SITE_URL}/p/facebook-post-formatter.html"),
-        ("Facebook Engagement Calculator", f"{SITE_URL}/p/facebook-engagement-calculator.html"),
-        ("Facebook UTM Link Builder", f"{SITE_URL}/p/facebook-utm-builder.html"),
     ],
     "twitter": [
-        ("X / Twitter Thread Splitter", f"{SITE_URL}/p/twitter-thread-splitter.html"),
-        ("X / Twitter Character Counter", f"{SITE_URL}/p/twitter-character-counter.html"),
-        ("X / Twitter Engagement Calculator", f"{SITE_URL}/p/twitter-engagement-calculator.html"),
+        ("Twitter Video Downloader", f"{SITE_URL}/p/twitter-video-downloader.html"),
+        ("Twitter GIF Downloader", f"{SITE_URL}/p/twitter-gif-downloader.html"),
+        ("Twitter Viewer", f"{SITE_URL}/p/twitter-viewer.html"),
     ],
     "pinterest": [
-        ("Pinterest Pin SEO Checker", f"{SITE_URL}/p/pinterest-pin-title-formatter.html"),
-        ("Pinterest 2:3 Pin Image Resizer", f"{SITE_URL}/p/pinterest-aspect-ratio-resizer.html"),
+        ("Pinterest Video Downloader", f"{SITE_URL}/p/pinterest-video-downloader.html"),
+        ("Pinterest Image Downloader", f"{SITE_URL}/p/pinterest-image-downloader.html"),
+        ("Pinterest GIF Downloader", f"{SITE_URL}/p/pinterest-gif-downloader.html"),
     ],
     "snapchat": [
-        ("Snapchat Spotlight Caption Counter", f"{SITE_URL}/p/snapchat-caption-counter.html"),
-        ("Snapchat 9:16 Safe Zone Previewer", f"{SITE_URL}/p/snapchat-safe-zone-preview.html"),
+        ("Snapchat Video Downloader", f"{SITE_URL}/p/snapchat-video-downloader.html"),
+        ("Snapchat DP Download", f"{SITE_URL}/p/snapchat-dp-download.html"),
     ],
-    "creator": [
-        ("Caption & Transcript Cleaner (SRT/VTT)", f"{SITE_URL}/p/caption-transcript-cleaner.html"),
-        ("UTM Link & QR Code Generator", f"{SITE_URL}/p/utm-qr-code-generator.html"),
-        ("Creator Image Resizer & Converter", f"{SITE_URL}/p/image-compressor-resizer.html"),
+    "douyin": [
+        ("Douyin Video Downloader", f"{SITE_URL}/p/douyin-video-downloader.html"),
+        ("Douyin Audio Downloader", f"{SITE_URL}/p/douyin-audio-downloader.html"),
     ],
 }
 

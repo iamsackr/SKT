@@ -19,7 +19,7 @@ from typing import List, Tuple
 import requests
 
 from .config import BANNED_AI_PHRASES, SITE_NAME, SITE_URL, SOCIAL_KIT_TOOLS
-from .gemini_client import extract_json, generate_text
+from .gemini_client import extract_json, generate_text, providers_degraded
 from .social_embeds import find_official_primary_source
 
 
@@ -49,6 +49,13 @@ TRUTH AND ATTRIBUTION:
 - If evidence is incomplete or conflicting, state the limitation plainly.
 - Never make an old development sound new. Respect the supplied current date.
 - Do not add outside facts to fill gaps.
+- Never write generic significance filler: no "broader concerns", "raises
+  questions about", "courts will now decide", "what happens next remains
+  to be seen", or advice sections (what parents/users should do) unless
+  the source itself says exactly that.
+- Never write about what the source does not say ("the filing does not
+  detail...", "the company has not disclosed...") unless the source
+  itself reports that omission. Omit missing details silently.
 
 WRITING:
 - Write in clear, specific, natural English, like an experienced beat reporter.
@@ -83,10 +90,13 @@ adapt it when the subject needs a different structure. Do not force highlights,
 FAQs, tables, lists, headings or conclusions into every article.
 
 IMAGES:
-The hero-image prompt must describe a visual that directly represents this
-specific story. Avoid generic tech imagery, invented product interfaces,
-unrelated devices, fake logos, readable text and visual claims unsupported
-by the article.
+The hero-image prompt must describe the exact scenario in the headline, not a
+random device or person. If a company or app is named (TikTok, ChatGPT,
+OpenAI, Google Cloud, Gemini, Facebook, Instagram, YouTube, X, WhatsApp and
+similar), its official logo must be clearly visible in the scene, large on a
+screen, sign or product. Avoid generic tech imagery, invented product
+interfaces, unrelated devices, readable body text and visual claims
+unsupported by the article.
 
 Return only the format requested by the drafting prompt.
 """
@@ -95,8 +105,8 @@ Return only the format requested by the drafting prompt.
 _FORMATS = [
     {
         "name": "straight news brief",
-        "brief": "A concise news-desk report. Lead with the confirmed development, attribute it, explain its immediate significance and state the important unknowns. Use 5-9 strong paragraphs and no headings or lists.",
-        "words": (300, 500),
+        "brief": "A concise news-desk report. Lead with the confirmed development, attribute it, explain its immediate significance and state the important unknowns. Use 4-7 strong paragraphs and no headings or lists.",
+        "words": (360, 480),
     },
     {
         "name": "news report",
@@ -147,21 +157,6 @@ _FORMATS = [
         "name": "myth versus fact",
         "brief": "Address specific misunderstandings raised by the source material. Pair each misconception with what the evidence actually establishes. Do not invent myths merely to fill sections.",
         "words": (500, 800),
-    },
-    {
-        "name": "quick creator playbook",
-        "brief": "Action-oriented creator briefing. Open with 1 short paragraph explaining the opportunity or change, then provide a numbered <ol> list of concrete steps or tactics supported by the source, and end with 1-2 paragraphs on caveats or metrics to watch. Do not use H2 headings.",
-        "words": (400, 650),
-    },
-    {
-        "name": "q&a breakdown",
-        "brief": "Question-and-answer format for a platform or policy change. Start with a brief 1-paragraph intro, then use 3-4 specific question-phrased <h2> headings (e.g., 'Who gets access?', 'What changes for payouts?') answered concisely from the source.",
-        "words": (450, 750),
-    },
-    {
-        "name": "key shifts brief",
-        "brief": "Fast-scanning update. Lead with 1-2 paragraphs on the announcement, follow with a tight <ul> bullet list of the 3-4 verified changes, and close with 2-3 paragraphs of practical context and unknowns. Use at most one H2 heading.",
-        "words": (350, 600),
     },
 ]
 
@@ -243,11 +238,12 @@ def _check_article_freshness(raw_html: str, max_hours: float = 6.0) -> None:
         pass
 
 
-def _fetch_source_text(url: str, limit: int = 10000, max_age_hours: float = 6.0) -> str:
+def _fetch_source_text(url: str, limit: int = 10000, max_hours: float = 6.0) -> str:
     """Fetch readable source text. Return an empty string if retrieval fails."""
     if not url:
         return ""
     url = _resolve_google_news_url(url)
+    best = ""
 
     browser_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
@@ -268,15 +264,17 @@ def _fetch_source_text(url: str, limit: int = 10000, max_age_hours: float = 6.0)
 
             downloaded = raw_html or trafilatura.fetch_url(url)
             if downloaded:
-                _check_article_freshness(downloaded, max_hours=max_age_hours)
+                _check_article_freshness(downloaded, max_hours=max_hours)
                 extracted = trafilatura.extract(
                     downloaded,
                     include_comments=False,
                     include_tables=True,
                     favor_precision=True,
                 )
-                if extracted and len(extracted.strip()) >= 280:
-                    return extracted.strip()[:limit]
+                if extracted and len(extracted.strip()) > len(best):
+                    best = extracted.strip()
+                    if len(best) >= 800:
+                        return best[:limit]
         except TopicSkipped:
             raise
         except ImportError:
@@ -289,7 +287,7 @@ def _fetch_source_text(url: str, limit: int = 10000, max_age_hours: float = 6.0)
             response.raise_for_status()
             raw_html = response.text
 
-        _check_article_freshness(raw_html, max_hours=max_age_hours)
+        _check_article_freshness(raw_html, max_hours=max_hours)
         raw = raw_html
         raw = re.sub(
             r"(?is)<(script|style|nav|footer|header|aside)[^>]*>.*?</\1>",
@@ -303,22 +301,24 @@ def _fetch_source_text(url: str, limit: int = 10000, max_age_hours: float = 6.0)
         raw = re.sub(r"&amp;", "&", raw, flags=re.I)
         raw = re.sub(r"&quot;", '"', raw, flags=re.I)
         raw = re.sub(r"\s+", " ", raw).strip()
-        if len(raw) >= 280:
-            return raw[:limit]
+        if len(raw) > len(best):
+            best = raw
+            if len(best) >= 800:
+                return best[:limit]
     except TopicSkipped:
         raise
     except Exception:
         pass
 
     # Fallback: Jina Reader (cleanly extracts text when sites block datacenter IPs)
-    if url and "news.google.com" not in url:
+    if url:
         try:
             jr = requests.get(f"https://r.jina.ai/{url}", timeout=20, headers={"User-Agent": "Mozilla/5.0"})
-            if jr.status_code == 200 and len(jr.text.strip()) >= 280:
-                return jr.text.strip()[:limit]
+            if jr.status_code == 200 and len(jr.text.strip()) > len(best):
+                best = jr.text.strip()
         except Exception:
             pass
-    return ""
+    return best[:limit] if len(best) >= 280 else ""
 
 
 def _normalize(text: str) -> str:
@@ -373,6 +373,26 @@ def _style_problems(html_text: str) -> List[str]:
             f"{_MAX_SHORT_PARAGRAPHS} unless the format genuinely needs them"
         )
 
+    # Mechanical rhythm is the clearest AI tell: every sentence the same
+    # length, or the same two-word opening again and again.
+    _plain_text = re.sub(r"<[^>]+>", " ", html_text)
+    _sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", _plain_text) if len(x.split()) >= 4]
+    if len(_sentences) >= 10:
+        _lens = [len(x.split()) for x in _sentences]
+        _mean = sum(_lens) / len(_lens)
+        _var = sum((x - _mean) ** 2 for x in _lens) / len(_lens)
+        if _mean and (_var ** 0.5) / _mean < 0.22:
+            problems.append("uniform sentence length; vary sentence rhythm like a human editor")
+    _openings = {}
+    for _sent in _sentences:
+        _words = re.findall(r"[a-z']+", _sent.lower())
+        if len(_words) >= 2:
+            _key = " ".join(_words[:2])
+            _openings[_key] = _openings.get(_key, 0) + 1
+    _repeated_openings = [k for k, v in _openings.items() if v >= 3]
+    if _repeated_openings:
+        problems.append(f"repeated sentence openings: {_repeated_openings[:3]}")
+
     if re.search(r"(?is)<h1\b", html_text):
         problems.append("article body must not contain an h1 heading")
 
@@ -383,6 +403,95 @@ def _style_problems(html_text: str) -> List[str]:
             problems.append("article must start with an intro paragraph before the first h2 heading")
 
     return problems
+
+
+
+_META_SENTENCE = re.compile(
+    r"\b(let me (think|check|see|analy[sz]e)|the reference (says|states|mentions|provided)"
+    r"|the article provided|as an ai|wait,? (the|let))\b",
+    flags=re.I,
+)
+
+
+def _clean_body_html(html_text: str) -> str:
+    """Deterministic cleanup, no LLM call: drop meta/reasoning sentences and
+    later sentences that restate an earlier one. This is what the gate's
+    repetition check was failing, fixed without burning quota on a rewrite.
+    The summary box is left untouched."""
+    parts = re.split(
+        r'(<div[^>]*skt-quick-takeaway.*?</div>)', html_text or "",
+        flags=re.I | re.S,
+    )
+    seen = []
+    out = []
+    for part in parts:
+        if "skt-quick-takeaway" in part:
+            out.append(part)
+            continue
+
+        def _fix(match):
+            tag, inner = match.group(1), match.group(2)
+            kept = []
+            for sentence in re.split(r"(?<=[.!?])\s+", inner.strip()):
+                plain = re.sub(r"<[^>]+>", " ", sentence)
+                if _META_SENTENCE.search(plain):
+                    continue
+                words = {w for w in re.findall(r"[a-z0-9]+", plain.lower()) if len(w) > 2}
+                if len(words) >= 6 and any(
+                    len(words & old) / min(len(words), len(old)) >= 0.72 for old in seen
+                ):
+                    continue
+                if len(words) >= 6:
+                    seen.append(words)
+                if sentence.strip():
+                    kept.append(sentence.strip())
+            return f"<{tag}>{' '.join(kept)}</{tag}>" if kept else ""
+
+        out.append(re.sub(r"(?is)<(p|li)[^>]*>(.*?)</\1>", _fix, part))
+    return "".join(out).strip()
+
+
+def _trim_html_to_words(html_text: str, cap: int) -> str:
+    """Keep whole blocks up to a word cap. A thin source gets a short brief;
+    if the model pads it to 1000+ words, the padding tail is cut here
+    instead of failing the gate and burning a rewrite call."""
+    blocks = re.findall(
+        r"(?is)<(?:p|h2|h3|ul|ol|div)\b[^>]*>.*?</(?:p|h2|h3|ul|ol|div)>",
+        html_text or "",
+    )
+    if not blocks:
+        return html_text
+    kept, total = [], 0
+    for block in blocks:
+        words = len(re.sub(r"<[^>]+>", " ", block).split())
+        is_source = bool(re.search(r"(?is)<strong>\s*source\s*:", block))
+        if total + words > cap and total >= 200 and not is_source:
+            continue
+        kept.append(block)
+        total += words
+    while kept and re.match(r"(?is)<h[23]\b", kept[-1].strip()):
+        kept.pop()
+    return "\n".join(kept)
+
+
+def _fit_metadata(article: dict) -> dict:
+    """Title/search-description length fixed in code, not by another LLM
+    call. A rewrite never touched metadata, so an out-of-range description
+    failed every queue retry forever."""
+    title = (article.get("title") or "").strip()
+    if len(title) > 78:
+        title = title[:78].rsplit(" ", 1)[0].rstrip(",:;-")
+    article["title"] = title
+    desc = re.sub(r"\s+", " ", article.get("search_description") or "").strip()
+    if not 100 <= len(desc) <= 165:
+        plain = re.sub(r"<[^>]+>", " ", article.get("html_body") or "")
+        plain = re.sub(r"\bSource:\s*.*$", "", plain, flags=re.I)
+        plain = re.sub(r"\s+", " ", plain).strip()
+        desc = plain[:155].rsplit(" ", 1)[0].rstrip(",:;-")
+        if len(desc) < 100 and title:
+            desc = f"{title}. {desc}"[:155].rsplit(" ", 1)[0].rstrip(",:;-")
+    article["search_description"] = desc
+    return article
 
 
 def _ensure_intro_paragraph(html: str, fallback_intro: str) -> str:
@@ -416,21 +525,84 @@ def _source_line(source_url: str, source_title: str) -> str:
     )
 
 
+_SUMMARY_FORMATS = {
+    "deep news report",
+    "detailed explainer",
+    "practical guide",
+    "feature breakdown",
+    "comparison analysis",
+    "industry analysis",
+    "myth versus fact",
+}
+_SUMMARY_LABELS = [
+    "Quick takeaway",
+    "Key points",
+    "What to know",
+    "In short",
+    "The short version",
+]
+
+
+_THIN_SOURCE_WORDS = 700
+_SUMMARY_MIN_SOURCE_WORDS = 900
+
+
+def _source_word_count(source_text: str) -> int:
+    return len((source_text or "").split())
+
+
+def _fit_format_to_source(fmt: dict, source_text: str) -> dict:
+    """Match article length to the evidence available.
+
+    A thin source cannot support a long format without repetition, so it
+    always becomes a short straight news brief with no summary box. A
+    medium source is capped so the writer cannot pad it to full length.
+    """
+    words = _source_word_count(source_text)
+    if words < _THIN_SOURCE_WORDS:
+        brief = next(item for item in _FORMATS if item["name"] == "straight news brief")
+        # A 256-word source cannot support a 350-450 word article without
+        # padding or invented context. Length follows evidence.
+        if words < 400:
+            return {**brief, "words": (240, 330)}
+        return {**brief, "words": (320, 440)}
+    fitted = dict(fmt)
+    if words < 1100:
+        low, high = fitted["words"]
+        fitted["words"] = (min(low, 450), min(high, 650))
+    return fitted
+
+
+def _choose_summary_label(fmt_name: str, recent_summary_labels=None, source_text: str = "") -> str:
+    """Summary box only for formats where it helps; label rotates so
+    consecutive posts do not all carry the same heading.
+
+    No summary box on a thin source: the box would only repeat the intro
+    of an already short article.
+    """
+    if source_text and _source_word_count(source_text) < _SUMMARY_MIN_SOURCE_WORDS:
+        return ""
+    if (fmt_name or "").strip().lower() not in _SUMMARY_FORMATS:
+        return ""
+    recent = {str(x).strip().lower() for x in (recent_summary_labels or []) if x}
+    for label in _SUMMARY_LABELS:
+        if label.lower() not in recent:
+            return label
+    return _SUMMARY_LABELS[0]
+
+
 def _choose_format(
     source_text: str,
     requested_format: str = "",
     topic_plan: dict | None = None,
-    recent_formats: List[str] | None = None,
 ) -> dict:
-    """Choose a structure from reader intent and story signals, avoiding back-to-back repeats."""
+    """Choose a structure from reader intent and story signals, not random rotation."""
     requested = (requested_format or "").strip().lower()
     for item in _FORMATS:
         if item["name"] == requested:
             return item
 
     plan = topic_plan or {}
-    recent = {f.strip().lower() for f in (recent_formats or [])[-2:] if f}
-    category = (plan.get("category") or "").strip().lower()
     signals = " ".join(
         str(plan.get(key) or "")
         for key in ("topic", "source_title", "discover_angle", "primary_keyword")
@@ -447,27 +619,16 @@ def _choose_format(
         (r"\b(feature|rolls out|rolling out|update|new tool|new capability|available to)\b", "feature breakdown"),
     ]
     for pattern, name in rules:
-        if re.search(pattern, signals, flags=re.I) and name not in recent:
+        if re.search(pattern, signals, flags=re.I):
             return next(item for item in _FORMATS if item["name"] == name)
 
-    # Varied fallback pool by category so consecutive posts don't share the same layout
-    if category == "creator tips":
-        candidates = ["quick creator playbook", "practical guide", "q&a breakdown", "detailed explainer", "myth versus fact"]
-    elif category == "social media":
-        candidates = ["key shifts brief", "q&a breakdown", "feature breakdown", "straight news brief", "industry analysis"]
-    else:
-        word_count = len((source_text or "").split())
-        if word_count < 900:
-            candidates = ["straight news brief", "key shifts brief", "q&a breakdown", "news report"]
-        else:
-            candidates = ["news report", "deep news report", "q&a breakdown", "industry analysis", "key shifts brief"]
-
-    fresh = [name for name in candidates if name not in recent]
-    picked_name = random.choice(fresh or candidates)
-    return next(item for item in _FORMATS if item["name"] == picked_name)
+    word_count = len((source_text or "").split())
+    if word_count < 900:
+        return next(item for item in _FORMATS if item["name"] == "straight news brief")
+    return next(item for item in _FORMATS if item["name"] == "news report")
 
 
-def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str) -> str:
+def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str, summary_label: str = "") -> str:
     platform = topic_plan.get("platform", "general")
     tools = _select_internal_tools(platform)
 
@@ -482,6 +643,23 @@ def _make_draft_prompt(topic_plan: dict, source_text: str, fmt: dict, today: str
             "Use at most one, only when it directly helps the reader. "
             "Never force an internal link.\n"
         )
+
+    summary_block = ""
+    if summary_label:
+        summary_block = f"""
+SUMMARY BOX (required for this format)
+After the introductory paragraph(s) and before the first H2, add exactly one
+summary box using this structure and label:
+<div class="skt-quick-takeaway" style="background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;"><p style="margin:0 0 8px;"><strong>{summary_label}</strong></p><ul style="margin:0;padding-left:20px;"><li>First point</li><li>Second point</li><li>Third point</li></ul></div>
+- Use 3 bullets, or 4 only when the story genuinely has four separate points.
+- Each bullet is one short sentence with only facts supported by the source.
+- Cover what happened, who it affects or what changes, and one limitation or
+  unknown where the source supports it.
+- Do not repeat the intro wording, add new claims, or use the box as a
+  conclusion.
+- The body must add detail the bullets do not contain. Never restate a
+  summary bullet as a body sentence in different words.
+"""
 
     return f"""Create one publication-ready article for {SITE_NAME}.
 
@@ -540,8 +718,11 @@ framing, depth, lighting, color contrast, textures and realistic details.
 Aim for premium technology-publication art direction, not generic stock art.
 Do not automatically use a phone, laptop, circuit board, server rack or orb.
 Do not depict unconfirmed product features as real.
-No readable text, wordmarks, watermarks, garbled letters, tiny UI screenshots
-or inaccurate logos. Avoid recognizable faces unless essential to the story.
+If the headline names a company or app, explicitly ask for its official logo
+clearly visible in the scene (large on a screen, sign or product) and describe
+the exact situation from the headline. No readable body text, watermarks,
+garbled letters or tiny UI screenshots. Avoid recognizable faces unless
+essential to the story.
 
 IMAGE ALT
 Write natural 8-14 word alt text describing the actual image and topic.
@@ -555,32 +736,74 @@ Target length: {fmt['words'][0]}-{fmt['words'][1]} words.
 The selected format is guidance, not a rigid template. Adapt the structure
 when the story clearly requires it. A shorter complete article is better
 than a longer padded one.
+{summary_block}
 
 ARTICLE BODY
 Return clean Blogger-compatible HTML using only:
-h2, h3, p, ul, ol, li, strong, a.
+h2, h3, p, ul, ol, li, strong, a, and div only for the summary box when instructed.
 
 - Begin with 1-2 introductory <p> paragraphs before any heading.
 - Put the actual development or reader problem in the opening, not generic
   background about technology.
-- Explain who did what, when, and according to whom.
+- First paragraph must answer who did what, when, and according to whom,
+  with the date or timing context from the source. Attribute in the body
+  naturally (for example, the company said in its announcement), not only in
+  a footer.
+- Add original value a copy of the source would not have: what changes for
+  the reader and who is affected, only where the evidence supports it.
+  Do not speculate about what happens next.
+- Use the primary keyword naturally in the headline, opening and at most one
+  H2. Never keyword-stuff or repeat the same phrase in every section.
 - Explain the practical meaning when the evidence supports it.
 - Use descriptive, story-specific H2 headings only when useful.
 - Use lists for genuine steps, options or grouped facts, not decoration.
 - Use FAQs only when there are real unanswered reader questions.
-- Do not force highlights, takeaways, tables or conclusions into every post.
-- Do not repeat facts in multiple sections.
+- Do not add highlights, takeaways, tables or conclusions except the summary box when instructed above.
+- Do not repeat facts in multiple sections. The same fact may appear at
+  most twice in the whole article, counting the summary box, and the
+  second mention must add a new detail or consequence, not rephrase it.
+- Every section must add information the reader has not already been
+  given. If a section only restates the opening in different words,
+  delete the section.
+- Headings must be specific to this story and name its subject or the
+  exact detail covered. Never use generic headings such as "Background",
+  "How it works", "How the new layout works", "Testing the redesign",
+  "Practical implications for users", "What to know", "Why it matters",
+  "Availability" or "Conclusion". A heading that could fit any other
+  article is wrong.
+- Beta and testing availability: never tell readers to enroll, join,
+  sign up for or install a beta or TestFlight build unless the source
+  explicitly says enrollment is open to the public. If access is limited
+  to selected or existing testers, say exactly that and do not add a
+  how-to-try section.
+- If a detail readers would want is not in the source, leave it out
+  silently. Never write that the source/filing/company does not specify
+  or disclose something, and never fill the gap with a plausible guess.
+- When you explain an implication, include the obvious trade-off as
+  well as the benefit, clearly framed as an implication, only where it
+  follows directly from the confirmed change.
 - Keep allegations and uncertain reports attributed.
 - Do not invent quotes, dates, figures, product features, legal claims,
-  firsthand testing or availability.
+  firsthand testing or availability. Every number in the article must appear
+  in the source material.
+- Do not add checklists, steps, guidance, warnings or advice unless the source
+  itself gives them. Never present your own advice as the company or agency
+  guidance.
+- Do not speculate about who is watching, searching or affected. State only
+  audience or impact the source supports.
+- Reorganise around the reader question, not the source paragraph order, and
+  explain terms and context in your own words. This is what makes the article
+  original instead of a reworded copy.
 - Do not copy source sentences or reproduce the source paragraph sequence.
 - Do not add a generic conclusion or "Source:" footer; source attribution
   is handled separately by the publishing code.
 - Do not use em dashes, stock transitions, filler or generic AI phrases.
 - Links may only use supplied verified URLs and must genuinely help readers.
 
-For "straight news brief" or "quick creator playbook", do NOT use H2/H3 headings.
-For "straight news brief", write 5-9 informative paragraphs and do not use lists, highlights or FAQ.
+For "straight news brief", write 4-7 informative paragraphs and do not use
+H2/H3 headings, lists, highlights, summary box or FAQ. A short source
+means a short article: cover the change, who gets it, what stays the
+same and what is unknown, then stop.
 
 FINAL SELF-CHECK (perform internally)
 - Every factual claim is supported or clearly attributed.
@@ -619,15 +842,32 @@ FACT-CHECKING
 - Preserve numbers, dates, names, quotations, and uncertainty accurately.
 - Do not add outside knowledge or new facts.
 - Do not imply that a legal decision settles issues it did not address.
+- Delete generic significance filler ("broader concerns", "raises
+  questions", "courts will evaluate", "remains to be seen"), advice the
+  source does not give, and sentences about what the source does not
+  detail or disclose.
 - Do not invent a quote, source, test, personal experience, or observation.
 
 EDITORIAL EDITING
 - Replace vague or inflated wording with clear, specific language.
-- Remove repeated points and generic conclusions.
+- Remove repeated points and generic conclusions. The same fact may
+  appear at most twice, counting any summary box; delete later repeats
+  instead of rephrasing them.
+- Rename or delete generic headings such as "Background", "How it
+  works", "Testing the redesign" or "Practical implications for users".
+  Every heading must name this story's subject or exact detail.
+- Delete any instruction to enroll, join or install a beta or TestFlight
+  build unless the reference explicitly says enrollment is open to the
+  public. Limited tester access must be stated as limited.
+- Delete any checklist, step, guidance or advice the reference does not give,
+  and any number that does not appear in the reference.
+- Vary sentence length and paragraph openings so it reads like a human editor
+  wrote it, without changing facts.
 - Keep sentence flow natural; do not make every paragraph the same length.
 - Do not rewrite merely to change words when the existing sentence is clear.
 - Do not use em dashes or stock transitions.
 - Keep the opening intro paragraph(s), the article's existing structure (do not force headings or FAQ onto a straight news brief), and valid HTML.
+- If a summary box (div with class skt-quick-takeaway) is present, keep it in the same place with the same label and structure; only fix a bullet if the reference does not support it.
 
 The final source attribution must remain present and point to the supplied source:
 {source_line}
@@ -635,33 +875,36 @@ The final source attribution must remain present and point to the supplied sourc
 Return ONLY corrected HTML. No markdown fences or explanation.
 
 REFERENCE:
-{source_text[:10000]}
+{source_text[:7000]}
 
 ARTICLE:
-{html[:12000]}"""
+{html[:8000]}"""
 
 
 
 def _review_headline(article: dict, topic_plan: dict, source_text: str, today: str) -> dict:
     """Generate and select a stronger truthful headline without changing article facts."""
+    if providers_degraded() and 35 <= len(article.get("title") or "") <= 78 \
+            and 100 <= len(article.get("search_description") or "") <= 165:
+        # Draft headline already meets the bar; do not burn the last free
+        # quota on a polish call when Gemini is exhausted. A weak draft
+        # headline still gets the review call below.
+        print("[writer] Headline review skipped (providers degraded); draft headline already in range.")
+        return article
     prompt = f"""You are a strict headline editor for {SITE_NAME}.
 Today's date: {today}
 
-Choose or improve the headline for the article below. First create eight genuinely
-different candidate headlines internally using distinct editorial angles (unexpected
-development, hidden limitation, reader consequence, specific revelation, genuine
-unanswered question, contradiction, practical discovery, industry implication), then
-score them against this 100-point rubric:
-- genuine curiosity: 25
-- factual accuracy and delivery by the article: 25
-- specificity: 20
-- reader relevance: 15
-- natural language: 10
-- headline clarity: 5
+Choose or improve the headline for the article below. First create five genuinely
+different candidate headlines internally, then score them against this rubric:
+- factual accuracy and delivery by the article: 30
+- specific curiosity: 25
+- reader relevance: 20
+- clarity and natural language: 15
+- concise wording: 10
 
-Reject any candidate that fails factual accuracy, exaggerates, implies unsupported
-urgency, hides the subject, or promises information the article does not contain —
-regardless of its total score.
+Reject any candidate that exaggerates, implies unsupported urgency, hides the
+subject, or promises information the article does not contain. Accuracy is a
+hard requirement, not a score that can be traded away.
 
 Prefer approximately 50-75 characters, but clarity and truth take priority.
 Do not copy the source headline. Do not use ALL CAPS or vague clickbait.
@@ -675,10 +918,10 @@ CURRENT TITLE: {article.get('title', '')}
 CURRENT DESCRIPTION: {article.get('search_description', '')}
 
 SOURCE EVIDENCE:
-{source_text[:5000]}
+{source_text[:2500]}
 
 ARTICLE:
-{article.get('html_body', '')[:7000]}
+{article.get('html_body', '')[:4000]}
 
 Return JSON only:
 {{
@@ -709,86 +952,7 @@ Return JSON only:
     return article
 
 
-_SUMMARY_BOX_FORMATS = {
-    "deep news report",
-    "detailed explainer",
-    "feature breakdown",
-    "industry analysis",
-    "comparison analysis",
-}
-
-_SUMMARY_LABELS = [
-    "Key Takeaways",
-    "At a Glance",
-    "What Changed",
-    "The Essentials",
-    "Fast Facts",
-    "In Brief",
-    "Key Points",
-    "Need to Know",
-    "Quick Overview",
-    "Core Summary",
-    "Main Shifts",
-    "Highlights",
-]
-
-
-def _maybe_insert_key_box(
-    html: str,
-    fmt_name: str,
-    source_text: str,
-    recent_labels: List[str] | None = None,
-) -> Tuple[str, str]:
-    """Insert a rotated-title summary box after the 1st <p> only for complex formats."""
-    if fmt_name not in _SUMMARY_BOX_FORMATS:
-        return html, ""
-    plain_words = len(re.sub(r"<[^>]+>", " ", html or "").split())
-    if plain_words < 420:
-        return html, ""
-    first_p_end = re.search(r"</p>", html or "", flags=re.I)
-    if not first_p_end:
-        return html, ""
-
-    recent = {lbl.strip().lower() for lbl in (recent_labels or [])[-6:] if lbl}
-    available = [lbl for lbl in _SUMMARY_LABELS if lbl.lower() not in recent]
-    chosen_label = random.choice(available or _SUMMARY_LABELS)
-
-    prompt = f"""Extract 3 to 4 concise, factual bullet points summarizing the article below.
-Rules:
-- Every bullet must be strictly supported by the ARTICLE and REFERENCE.
-- Keep each bullet 1-2 sentences, clear and specific.
-- Return valid JSON only: {{"bullets": ["point 1", "point 2", "point 3"]}}
-
-REFERENCE:
-{source_text[:4000]}
-
-ARTICLE:
-{re.sub(r"<[^>]+>", " ", html)[:5000]}"""
-
-    try:
-        raw = generate_text(
-            prompt,
-            system_instruction="You extract strictly verified summary bullets. Return JSON only.",
-            temperature=0.2,
-            response_mime_type="application/json",
-        )
-        data = extract_json(raw)
-        bullets = [str(b).strip() for b in (data.get("bullets") or []) if str(b).strip()][:4]
-        if len(bullets) < 3:
-            return html, ""
-        lis = "".join(f"<li>{b.replace('<', '&lt;').replace('>', '&gt;')}</li>" for b in bullets)
-        box = f'\n<div class="skt-key-box"><p><strong>{chosen_label}</strong></p><ul>{lis}</ul></div>'
-        pos = first_p_end.end()
-        return html[:pos] + box + html[pos:], chosen_label
-    except Exception:
-        return html, ""
-
-
-def write_humanized_article(
-    topic_plan: dict,
-    recent_formats: List[str] | None = None,
-    recent_summary_labels: List[str] | None = None,
-) -> dict:
+def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summary_labels=None) -> dict:
     """Write one source-grounded article.
 
     Raises TopicSkipped when source retrieval fails or the generated article is
@@ -796,25 +960,36 @@ def write_humanized_article(
     """
     source_url = (topic_plan.get("source_url") or "").strip()
     source_title = (topic_plan.get("source_title") or "Original source").strip()
-    max_age_hours = float(topic_plan.get("max_source_age_hours") or 6.0)
 
-    source_text = _fetch_source_text(source_url, max_age_hours=max_age_hours)
-    if len(source_text) < 800:
+    source_text = _fetch_source_text(source_url, max_hours=float(topic_plan.get("max_source_age_hours") or 6.0))
+    if len(source_text) < 450:
         raise TopicSkipped("Could not retrieve enough readable source text.")
 
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
-    fmt = _choose_format(
+    fmt = _fit_format_to_source(
+        _choose_format(source_text, topic_plan.get("format", ""), topic_plan),
         source_text,
-        topic_plan.get("format", ""),
-        topic_plan,
-        recent_formats=recent_formats,
     )
+    if (
+        recent_formats
+        and fmt["name"] in recent_formats
+        and _source_word_count(source_text) >= _THIN_SOURCE_WORDS
+    ):
+        alt = next((f for f in _FORMATS if f["name"] not in recent_formats
+                    and f["name"] in ("news report", "deep news report", "detailed explainer")), None)
+        if alt:
+            fmt = alt
 
+    summary_label = _choose_summary_label(fmt["name"], recent_summary_labels, source_text)
     raw = generate_text(
-        _make_draft_prompt(topic_plan, source_text, fmt, today),
+        _make_draft_prompt(topic_plan, source_text, fmt, today, summary_label),
         system_instruction=_WRITER_SYSTEM,
         temperature=0.65,
         response_mime_type="application/json",
+        # Token cap follows the format: a 240-330 word brief cannot come
+        # back as 1059 padded words, and Groq TPM is not blown by reserving
+        # 2048 output tokens on every call.
+        max_output_tokens=int(fmt["words"][1] * 2.4) + 500,
     )
 
     try:
@@ -835,6 +1010,7 @@ def write_humanized_article(
         source_url=source_url,
     )
     source_line = _source_line(official_url or "", official_label or "")
+    html = _clean_body_html(html)
     checked = generate_text(
         _fact_check_prompt(
             html,
@@ -845,51 +1021,26 @@ def write_humanized_article(
         system_instruction=_WRITER_SYSTEM,
         temperature=0.2,
         response_mime_type="text/plain",
+        max_output_tokens=int(fmt["words"][1] * 2.2) + 300,
     )
     checked = _strip_fences(checked)
 
     if checked and "<p" in checked.lower():
         html = checked
 
-    # The humanizer is an editorial line-edit, not an AI-detector bypass.
-    # Re-check its output against the source because any rewrite can alter meaning.
-    try:
-        from .article_humanizer import humanize_article
-
-        interim_article = {
-            "title": (article.get("title") or topic_plan.get("topic") or "").strip(),
-            "search_description": (article.get("search_description") or "").strip(),
-            "html_body": html,
-            "reference_text": source_text,
-            "source_url": source_url,
-        }
-        humanized = humanize_article(interim_article)
-        humanized_html = _strip_fences(humanized.get("html_body", ""))
-        if humanized_html and "<p" in humanized_html.lower():
-            html = humanized_html
-
-            final_check = generate_text(
-                _fact_check_prompt(
-                    html,
-                    source_text,
-                    today,
-                    "(Do NOT add a source line; source attribution is appended separately.)",
-                ),
-                system_instruction=_WRITER_SYSTEM,
-                temperature=0.1,
-                response_mime_type="text/plain",
-            )
-            final_check = _strip_fences(final_check)
-            if final_check and "<p" in final_check.lower():
-                html = final_check
-    except Exception as exc:
-        print(f"[writer] Humanizer/final verification skipped; retaining fact-checked draft: {exc}")
-
+    # Human editing is merged into the fact-check pass above. A separate
+    # humanizer + re-verification cost 2 extra LLM calls per article and
+    # exhausted free-tier quota before the quality gate even ran.
     html = (
         html.replace("\u2014", ", ")
         .replace("&mdash;", ", ")
         .replace("&#8212;", ", ")
     )
+    html = _clean_body_html(html)
+    if _source_word_count(source_text) < 400:
+        html = _trim_html_to_words(html, 340)
+    elif _source_word_count(source_text) < _THIN_SOURCE_WORDS:
+        html = _trim_html_to_words(html, 450)
 
     # Strip any trailing news-article Source: line; only append official primary statement if found.
     html = re.sub(
@@ -899,6 +1050,12 @@ def write_humanized_article(
     ).strip()
     if source_line:
         html += "\n" + source_line
+    if not summary_label:
+        html = re.sub(
+            r'(?is)<div[^>]*class="[^"]*skt-quick-takeaway[^"]*"[^>]*>.*?</div>\s*',
+            "",
+            html,
+        ).strip()
 
     article["title"] = (article.get("title") or topic_plan.get("topic") or "").strip()
     article["search_description"] = (
@@ -907,14 +1064,7 @@ def write_humanized_article(
         or ""
     ).strip()
     html = _ensure_intro_paragraph(html, article["search_description"])
-    html, summary_label = _maybe_insert_key_box(
-        html,
-        fmt["name"],
-        source_text,
-        recent_labels=recent_summary_labels,
-    )
     article["html_body"] = html
-    article["summary_label"] = summary_label
     article["style_problems_left"] = _style_problems(html)
     article["has_source"] = True
     article["source_url"] = source_url
@@ -923,12 +1073,14 @@ def write_humanized_article(
     article["official_source_label"] = official_label or ""
     article["reference_text"] = source_text
     article["format_used"] = fmt["name"]
+    article["source_word_count"] = _source_word_count(source_text)
+    article["summary_label"] = summary_label if "skt-quick-takeaway" in html else ""
     article["editorial_review_required"] = True
     article = _review_headline(article, topic_plan, source_text, today)
-    return article
+    return _fit_metadata(article)
 
 
-def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
+def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) -> dict:
     """Targetedly revise quality-gate failures without trying to game detectors."""
     html = article.get("html_body", "")
     reference = article.get("reference_text", "")
@@ -936,17 +1088,76 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str]) -> dict:
         article["style_problems_left"] = ["missing article body or reference text"]
         return article
 
-    reasons_text = "\n".join(f"- {reason}" for reason in (reasons or []))
+    # Strip numbers from gate reasons: the model copied "1059 words from a
+    # 194-word source" into the article, which then failed the numbers check.
+    reasons_text = "\n".join(
+        "- " + re.sub(r"\s+", " ", re.sub(r"\d[\d,\.]*%?", "", reason)).strip(" :[]'\"")
+        for reason in (reasons or [])
+    )
     official_url = article.get("official_source_url", "")
     official_label = article.get("official_source_label", "Official Announcement")
     source_line = _source_line(official_url, official_label) if official_url else ""
 
+    reference_words = _source_word_count(reference)
+    thin_source = reference_words < _THIN_SOURCE_WORDS
+    thin_target = "240-330" if reference_words < 400 else "320-440"
     needs_expand = any("too short" in r.lower() for r in (reasons or []))
-    length_rule = (
-        "- Expand the article to 550-750 words by adding concrete background, context, and practical implications supported by the reference."
-        if needs_expand
-        else "- Keep the article useful and close to its current length unless it contains padding."
+    padded = any("padded" in r.lower() for r in (reasons or []))
+    if padded and thin_source:
+        length_rule = (
+            f"- SHORTEN the article to {thin_target} words. Delete invented "
+            "timelines, advice sections, generic significance paragraphs and "
+            "every restated fact. Shorter is the fix, not rewording."
+        )
+    elif needs_expand and thin_source:
+        length_rule = (
+            f"- Expand only to {thin_target} words using supported detail "
+            "already in the reference. A thin source means a short article; "
+            "never pad it with repeated facts or invented context."
+        )
+    elif needs_expand:
+        length_rule = "- Expand the article to 550-750 words by adding concrete background, context, and practical implications supported by the reference."
+    else:
+        length_rule = "- Keep the article useful and close to its current length unless it contains padding. If it repeats facts, shorten it."
+    structural = any(
+        k in " ".join(reasons or []).lower()
+        for k in (
+            "originality", "template", "usefulness", "repetition",
+            "generic heading", "misleading", "padded", "beta",
+        )
     )
+    structure_rule = ""
+    if structural and thin_source:
+        structure_rule = """
+STRUCTURAL REWRITE (required, wording-only changes will fail again)
+- Rebuild as a straight news brief: 4-7 paragraphs, no H2/H3 headings,
+  no lists and no summary box.
+- Cover the confirmed change, who gets it, what stays the same and what
+  is unknown, in that order of importance. Then stop.
+- State each fact once. Delete every section that only restates the
+  opening, and delete any beta enrollment or how-to-try instruction
+  unless the reference says enrollment is open to the public.
+"""
+    elif structural:
+        formats = [
+            "a reader-impact report: who is affected and what changes for them, using only reference facts",
+            "a claim-versus-evidence report: what is alleged or announced, what evidence the reference gives, and what response it reports",
+            "a comparison: before versus after, or option A versus option B, using only reference facts",
+        ]
+        chosen_format = formats[min(max(pass_no, 1), len(formats)) - 1]
+        structure_rule = f"""
+STRUCTURAL REWRITE (required, wording-only changes will fail again)
+- Discard the current article's structure, heading order and opening. Do not follow the reference's order either.
+- Rebuild it as {chosen_format}.
+- Open with the single most useful fact for the reader, not background.
+- Use only dates, numbers and steps that appear in the reference. Never
+  build a timeline, checklist or advice section the reference does not
+  support, and never invent date ranges to fill one.
+- Explain the direct consequence stated or clearly implied by the
+  reference. No "who gains or loses" section and no generic significance
+  filler.
+- Every heading must be specific to this story. No stock headings like "What Happened" or "Why It Matters" unless followed by story-specific words.
+"""
 
     prompt = f"""You are a senior technology-news editor revising an article that failed
 an editorial quality check.
@@ -962,21 +1173,27 @@ REQUIREMENTS
 - Remove repetition, filler, unsupported claims, and generic commentary.
 {length_rule}
 - Keep valid HTML, start with a short intro <p> paragraph before the first <h2> heading, and keep the source attribution at the end.
+- Summary box: {"remove any skt-quick-takeaway summary box completely; this source is too thin for one" if thin_source else "keep any skt-quick-takeaway summary box with its label and structure, and do not restate its bullets in the body"}.
+- Every heading must name this story's subject or exact detail. Delete generic headings and any section that adds no new information.
 - Do not write for an AI detector or promise a detector score.
-
+- Never mention the reference, the issues list, word counts, or the editing
+  process in the article. Attribute facts to the named company/publication.
+{structure_rule}
 REFERENCE:
-{reference[:10000]}
+{reference[:7000]}
 
 CURRENT ARTICLE:
-{html[:12000]}
+{html[:8000]}
 
 Return only the revised HTML body, without markdown fences or commentary."""
 
     rewritten = generate_text(
         prompt,
         system_instruction=_WRITER_SYSTEM,
-        temperature=0.35,
+        temperature=0.6 if structural else 0.35,
         response_mime_type="text/plain",
+        # A shorten-rewrite must not return 2112 words. Cap the tokens.
+        max_output_tokens=1000 if thin_source else 1800,
     )
     rewritten = _strip_fences(rewritten)
 
@@ -994,12 +1211,24 @@ Return only the revised HTML body, without markdown fences or commentary."""
         if source_line:
             rewritten += "\n" + source_line
 
+        rewritten = _clean_body_html(rewritten)
+        if thin_source:
+            rewritten = _trim_html_to_words(
+                rewritten, 340 if reference_words < 400 else 450
+            )
         rewritten = _ensure_intro_paragraph(
             rewritten,
             article.get("search_description") or "",
         )
+        if thin_source:
+            rewritten = re.sub(
+                r'(?is)<div[^>]*class="[^"]*skt-quick-takeaway[^"]*"[^>]*>.*?</div>\s*',
+                "",
+                rewritten,
+            ).strip()
+            article["summary_label"] = ""
         article["html_body"] = rewritten
         article["style_problems_left"] = _style_problems(rewritten)
         article["editorial_review_required"] = True
 
-    return article
+    return _fit_metadata(article)

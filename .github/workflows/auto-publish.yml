@@ -11,8 +11,6 @@ on:
         options:
           - "false"
           - "true"
-  schedule:
-    - cron: "*/30 * * * *"
 
 permissions:
   contents: write
@@ -82,11 +80,17 @@ jobs:
             ok=0
             for attempt in 1 2; do
               echo "[workflow] Attempt $attempt/2..."
-              if python -u -m auto_blogger_upgrade.run; then
+              python -u -m auto_blogger_upgrade.run
+              code=$?
+              if [ "$code" -eq 0 ]; then
                 ok=1
                 break
               fi
-              echo "[workflow] Attempt $attempt failed; retrying in 20s..."
+              if [ "$code" -eq 3 ]; then
+                echo "::warning title=No post published::Nothing published this run (quality gate / quota). Not retrying, to save API quota."
+                exit 3
+              fi
+              echo "[workflow] Attempt $attempt crashed (exit $code); retrying in 20s..."
               sleep 20
             done
             if [ "$ok" -ne 1 ]; then

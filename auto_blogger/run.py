@@ -5,11 +5,13 @@ import datetime as dt
 import html
 import json
 import os
+import sys
 from pathlib import Path
 
 from .blogger_client import get_access_token, get_recent_post_titles, publish_post
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, MENU_CATEGORIES
 from .image_gen import build_public_image_url, generate_discover_image, slugify
+from .gemini_client import LLMProvidersExhausted, providers_degraded
 from .indexer import submit_for_indexing
 from .quality_gate import evaluate as evaluate_quality
 from .social_embeds import inject_embeds_into_html
@@ -21,7 +23,9 @@ _PKG_DIR = Path(__file__).resolve().parent
 _REPO_ROOT = _PKG_DIR.parent
 _HISTORY_FILE = _PKG_DIR / "published_history.json"
 _CHECKPOINT_FILE = _PKG_DIR / "pending_checkpoint.json"
+_QUALITY_QUEUE_FILE = _PKG_DIR / "pending_quality.json"
 _IMAGES_DIR = _PKG_DIR / "images"
+_PUBLISHED_THIS_RUN = False
 
 
 def _load_history() -> dict:
@@ -50,6 +54,7 @@ def _load_checkpoint() -> dict | None:
 
 
 def _save_checkpoint(data: dict) -> None:
+    data = {**data, "saved_at": dt.datetime.now(dt.timezone.utc).isoformat()}
     _CHECKPOINT_FILE.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
 
@@ -59,6 +64,48 @@ def _clear_checkpoint() -> None:
             _CHECKPOINT_FILE.unlink()
         except Exception:
             pass
+
+
+def _load_quality_queue() -> list:
+    """Articles that failed the quality gate but must not be lost.
+
+    Separate from the publish checkpoint so a queued article never blocks
+    fresh topics and is never overwritten when another article publishes.
+    """
+    if _QUALITY_QUEUE_FILE.is_file():
+        try:
+            data = json.loads(_QUALITY_QUEUE_FILE.read_text(encoding="utf-8"))
+            if isinstance(data, list):
+                return [q for q in data if isinstance(q, dict) and q.get("article") and q.get("plan")]
+        except Exception:
+            pass
+    return []
+
+
+def _save_quality_queue(queue: list) -> None:
+    _QUALITY_QUEUE_FILE.write_text(json.dumps(queue[-3:], indent=2), encoding="utf-8")
+
+
+def _enqueue_quality(plan: dict, article: dict, reasons: list) -> None:
+    queue = _load_quality_queue()
+    fp = plan.get("fingerprint")
+    url = (plan.get("source_url") or "").strip()
+    if any(
+        q.get("plan", {}).get("fingerprint") == fp
+        or (url and (q.get("plan", {}).get("source_url") or "").strip() == url)
+        for q in queue
+    ):
+        print("[run] Same story already in quality queue; not queueing twice.")
+        return
+    queue.append({
+        "plan": plan,
+        "article": article,
+        "reasons": reasons,
+        "attempts": 0,
+        "saved_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+    })
+    _save_quality_queue(queue)
+    print(f"[run] Saved to quality queue ({len(queue[-3:])} pending); will retry next runs, fresh topics not blocked.")
 
 
 def _finalize_and_publish(
@@ -72,6 +119,7 @@ def _finalize_and_publish(
     embeds_done: bool = False,
 ) -> dict:
     """Inject embeds (if needed), generate Full HD image (if needed), checkpoint, and publish."""
+    global _PUBLISHED_THIS_RUN
     title = chosen_article["title"].strip()
     if not embeds_done:
         embed_query = title or chosen_plan.get("topic") or chosen_plan.get("primary_keyword") or ""
@@ -96,6 +144,8 @@ def _finalize_and_publish(
         )
 
     img_path = (_REPO_ROOT / rel_img) if rel_img else None
+    if (not img_path or not img_path.is_file()) and attempts > 0:
+        print("[run] Image-only retry: article is unchanged, only the image is regenerated.")
     if not img_path or not img_path.is_file():
         print(f"[run] Generating {DISCOVER_IMAGE_WIDTH}x{DISCOVER_IMAGE_HEIGHT} Google Discover image...")
         img_bytes_path = None
@@ -140,7 +190,7 @@ def _finalize_and_publish(
             diff_res = _sp.run(["git", "diff", "--cached", "--quiet"], cwd=str(_REPO_ROOT))
             if diff_res.returncode != 0:
                 _sp.run(["git", "commit", "-m", f"chore: upload image {slug}"], cwd=str(_REPO_ROOT), check=False)
-                _sp.run(["git", "pull", "--rebase", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
+                _sp.run(["git", "pull", "--rebase", "--autostash", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
                 _sp.run(["git", "push", "origin", "main"], cwd=str(_REPO_ROOT), check=False)
                 print(f"[run] Pushed image to GitHub before publishing: {rel_img}")
         except Exception as git_exc:
@@ -198,6 +248,7 @@ def _finalize_and_publish(
     if not result:
         raise RuntimeError(f"Blogger publish failed after 5 attempts: {last_pub_err}")
     print(f"[run] Published! URL: {result.get('url')}")
+    _PUBLISHED_THIS_RUN = True
     post_url = result.get("url", "")
     submit_for_indexing(post_url)
 
@@ -206,16 +257,6 @@ def _finalize_and_publish(
         1 for p in history.get("posts", [])
         if p.get("x_shared") and str(p.get("published_at", "")).startswith(today_prefix)
     )
-    social_results = publish_to_social_media(
-        title=title,
-        description=chosen_article.get("search_description") or "",
-        post_url=post_url,
-        image_url=public_img_url,
-        category=matched_cat,
-        labels=post_labels,
-        today_x_count=today_x_count,
-    )
-
     history.setdefault("posts", []).append(
         {
             "published_at": dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -228,16 +269,34 @@ def _finalize_and_publish(
             "image": rel_img,
             "format": chosen_article.get("format_used", ""),
             "summary_label": chosen_article.get("summary_label", ""),
-            "x_shared": bool(social_results.get("x")),
-            "telegram_shared": bool(social_results.get("telegram")),
-            "whatsapp_shared": bool(social_results.get("whatsapp")),
-            "reddit_shared": bool(social_results.get("reddit")),
-            "tumblr_shared": bool(social_results.get("tumblr")),
-            "threads_shared": bool(social_results.get("threads")),
+            "x_shared": False,
+            "telegram_shared": False,
+            "whatsapp_shared": False,
+            "reddit_shared": False,
+            "tumblr_shared": False,
+            "threads_shared": False,
         }
     )
     _save_history(history)
     _clear_checkpoint()
+
+    social_results = publish_to_social_media(
+        title=title,
+        description=chosen_article.get("search_description") or "",
+        post_url=post_url,
+        image_url=public_img_url,
+        category=matched_cat,
+        labels=post_labels,
+        today_x_count=today_x_count,
+    )
+    last = history["posts"][-1]
+    last["x_shared"] = bool(social_results.get("x"))
+    last["telegram_shared"] = bool(social_results.get("telegram"))
+    last["whatsapp_shared"] = bool(social_results.get("whatsapp"))
+    last["reddit_shared"] = bool(social_results.get("reddit"))
+    last["tumblr_shared"] = bool(social_results.get("tumblr"))
+    last["threads_shared"] = bool(social_results.get("threads"))
+    _save_history(history)
     return result
 
 
@@ -283,21 +342,60 @@ def main() -> None:
     excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
     excluded_urls = {p.get("source_url", "") for p in past_posts if p.get("source_url")}
     recent_titles = [p.get("title", "") for p in past_posts[-25:] if p.get("title")]
+    # Titles that are REALLY published, before queue titles are mixed into
+    # excluded_titles below. The queue check must use this set: it used
+    # excluded_titles, which contains the queued article's own title, so
+    # every queued article failed as "too similar to existing post: <itself>"
+    # and could never publish.
+    published_only_titles = set(excluded_titles)
+    # A story already in the quality queue / checkpoint must not be picked
+    # again as a "fresh" topic in the same run (that burned a full write +
+    # rewrite + judge cycle on the Gemini teen lawsuit story).
+    for _item in _load_quality_queue():
+        _plan = _item.get("plan", {})
+        _art = _item.get("article", {})
+        for _t in (_art.get("title"), _plan.get("topic"), _plan.get("source_title")):
+            if _t:
+                excluded_titles.add(_t)
+                recent_titles.append(_t)
+        if _plan.get("fingerprint"):
+            excluded_hashes.add(_plan["fingerprint"])
+        if _plan.get("source_url"):
+            excluded_urls.add(_plan["source_url"])
+    _pending = _load_checkpoint()
+    if _pending:
+        _plan = _pending.get("plan", {})
+        if _plan.get("fingerprint"):
+            excluded_hashes.add(_plan["fingerprint"])
+        if _plan.get("source_url"):
+            excluded_urls.add(_plan["source_url"])
 
     if not args.dry_run:
         pending = _load_checkpoint()
         if pending:
             attempts = int(pending.get("attempts") or 0)
-            if attempts >= 5:
-                print("[run] Clearing stale checkpoint after 5 failed resume attempts.")
+            if attempts >= 3:
+                print("[run] Clearing checkpoint after 3 failed resume attempts (article too stale to keep blocking new posts).")
                 _clear_checkpoint()
             else:
                 p_plan = pending["plan"]
                 p_article = pending["article"]
                 p_title = (p_article.get("title") or "").strip()
-                print(f"[run] Resuming pending post from checkpoint (stage={pending.get('stage')}): {p_title}")
+                stage = pending.get("stage", "written")
+                print(f"[run] Resuming SAME pending article first (stage={stage}, attempt {attempts + 1}/3): {p_title}")
                 try:
                     _save_checkpoint({**pending, "attempts": attempts + 1})
+                    if stage == "quality_failed":
+                        print(f"[run] Fixing quality issues on same article: {pending.get('reasons')}")
+                        p_article = rewrite_to_pass_gate(p_article, pending.get("reasons") or [], pass_no=attempts + 1)
+                        verdict = evaluate_quality(p_article, published_titles=list(published_only_titles))
+                        print(f"[quality_gate] Resume re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+                        if verdict["decision"] != "publish":
+                            # A quality-failed article must not block fresh
+                            # topics for days. Drop it and fall through to
+                            # today's candidates in this same run.
+                            _clear_checkpoint()
+                            raise RuntimeError(f"QUALITY_DROP: {verdict['reasons']}")
                     _finalize_and_publish(
                         p_plan,
                         p_article,
@@ -308,14 +406,74 @@ def main() -> None:
                         attempts=attempts + 1,
                         embeds_done=True,
                     )
-                    if p_title:
-                        excluded_titles.add(p_title)
-                    if p_plan.get("source_title"):
-                        excluded_titles.add(p_plan["source_title"])
-                    if p_plan.get("fingerprint"):
-                        excluded_hashes.add(p_plan["fingerprint"])
+                    print("[run] Pending article published. One post per run, stopping here.")
+                    return
                 except Exception as exc:
-                    print(f"[run] Resume of pending post failed (will retry next run): {exc}")
+                    if str(exc).startswith("QUALITY_DROP"):
+                        print("[run] Dropped quality-failed pending article; moving to fresh topics.")
+                    else:
+                        # Publish-stage failures keep the checkpoint so the
+                        # same article is retried, not lost or duplicated.
+                        raise RuntimeError(
+                            f"Pending article retry failed, will retry same article next run: {exc}"
+                        ) from exc
+
+        # Quality queue: important articles that failed the gate earlier.
+        # Try the oldest once; if it still fails, keep it queued (max 3
+        # attempts / 24h) and move on to fresh topics in the same run.
+        queue = _load_quality_queue()
+        if queue:
+            item = queue[0]
+            q_attempts = int(item.get("attempts") or 0)
+            try:
+                saved_at = dt.datetime.fromisoformat(item.get("saved_at") or "")
+                age_hours = (dt.datetime.now(dt.timezone.utc) - saved_at).total_seconds() / 3600
+            except Exception:
+                age_hours = 0
+            try:
+                next_retry = dt.datetime.fromisoformat(item.get("next_retry_at") or "")
+                queue_not_due = dt.datetime.now(dt.timezone.utc) < next_retry
+            except Exception:
+                queue_not_due = False
+            if queue_not_due:
+                # A queued article must not eat quota on every run. It retries
+                # after its backoff; fresh topics use this run instead.
+                print(f"[run] Queued article backing off until {item.get('next_retry_at')}; trying fresh topics.")
+            elif q_attempts >= 3 or age_hours > 24:
+                print(f"[run] Removing stale queued article after {q_attempts} attempts / {age_hours:.0f}h: {item['article'].get('title')}")
+                _save_quality_queue(queue[1:])
+            else:
+                print(f"[run] Retrying queued article (attempt {q_attempts + 1}/3): {item['article'].get('title')}")
+                try:
+                    q_article = item["article"]
+                    if (q_article.get("title") or "").strip() in published_only_titles:
+                        raise TopicSkipped("queued article already published; dropping duplicate")
+                    if not (q_article.get("html_body") or "").strip():
+                        # Plan-only entry saved when providers died before drafting.
+                        q_article = write_humanized_article(item["plan"])
+                    elif not any("judge failed" in r.lower() for r in item.get("reasons") or []):
+                        q_article = rewrite_to_pass_gate(q_article, item.get("reasons") or [], pass_no=q_attempts + 1)
+                    verdict = evaluate_quality(q_article, published_titles=list(published_only_titles))
+                    print(f"[quality_gate] Queue re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+                    if verdict["decision"] == "publish":
+                        _save_quality_queue(queue[1:])
+                        _finalize_and_publish(item["plan"], q_article, history, dry_run=False)
+                        print("[run] Queued article published. One post per run, stopping here.")
+                        return
+                    item = {**item, "article": q_article, "reasons": verdict["reasons"], "attempts": q_attempts + 1,
+                            "next_retry_at": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=2)).isoformat()}
+                    _save_quality_queue([item] + queue[1:] if q_attempts + 1 < 3 else queue[1:])
+                    print("[run] Queued article still failing; keeping it queued and moving to fresh topics.")
+                except LLMProvidersExhausted as exc:
+                    item = {**item, "next_retry_at": (dt.datetime.now(dt.timezone.utc) + dt.timedelta(hours=1)).isoformat()}
+                    _save_quality_queue([item] + queue[1:])
+                    print(f"[run] All LLM providers rate-limited ({exc}); stopping this run cleanly, queued article retries later.")
+                    return
+                except TopicSkipped as exc:
+                    print(f"[run] Queued topic no longer usable ({exc}); dropping it, moving to fresh topics.")
+                    _save_quality_queue(queue[1:])
+                except Exception as exc:
+                    print(f"[run] Queued article retry failed ({exc}); keeping it queued, moving to fresh topics.")
 
     if not args.dry_run and os.environ.get("BLOGGER_BLOG_ID") and os.environ.get("BLOGGER_REFRESH_TOKEN"):
         try:
@@ -335,58 +493,112 @@ def main() -> None:
     # Prioritize direct publisher URLs so full source text is available for grounding
     candidates.sort(key=lambda c: (0 if "news.google.com" in c.url else 1, c.score), reverse=True)
 
-    # Rotate strictly round-robin across all 5 MENU_CATEGORIES each run
-    recent_cats = [p.get("category") for p in past_posts if p.get("category") in MENU_CATEGORIES]
-    # Weighted category rotation: prioritize Social Media, Latest Tech & Creator Tips
-    weighted_cycle = [
-        "Social Media",
-        "Latest Tech",
-        "Creator Tips",
-        "AI Tools",
-        "Social Media",
-        "Latest Tech",
-        "Creator Tips",
-        "AI Models",
-    ]
-    target_category = weighted_cycle[len(past_posts) % len(weighted_cycle)]
-    print(f"[run] Target category for rotation: {target_category}")
+    # Ideal category mix for Social Kit Tools (tools-first website).
+    # Deficit-based: whichever category is furthest below its target share
+    # in the last 100 published posts becomes the next target, so the real
+    # published mix stays at 30/25/20/15/10 even when a fallback category
+    # had to be used in an earlier run.
+    category_mix = {
+        "Social Media": 30,
+        "Creator Tips": 25,
+        "AI Tools": 20,
+        "Latest Tech": 15,
+        "AI Models": 10,
+    }
+    recent_cats = [
+        p.get("category") for p in past_posts if p.get("category") in category_mix
+    ][-100:]
+    category_counts = {cat: recent_cats.count(cat) for cat in category_mix}
+    next_total = len(recent_cats) + 1
+    category_order = sorted(
+        category_mix,
+        key=lambda cat: (
+            category_mix[cat] / 100 * next_total - category_counts[cat],
+            category_mix[cat],
+        ),
+        reverse=True,
+    )
+    target_category = category_order[0]
+    print(
+        f"[run] Target category for mix: {target_category} "
+        f"(last {len(recent_cats)} posts: {category_counts})"
+    )
 
     chosen_plan = None
     chosen_article = None
     recent_formats = [p.get("format", "") for p in past_posts[-5:] if p.get("format")]
     recent_summary_labels = [p.get("summary_label", "") for p in past_posts[-6:] if p.get("summary_label")]
 
-    # Build category fallback order: start with target_category, then rotate through others
-    category_order = [target_category] + [c for c in MENU_CATEGORIES if c != target_category]
+    # Fallback order follows the same mix deficit: if the target category
+    # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
+    max_total_attempts = 3
     total_attempt = 0
 
     for cat in category_order:
-        if chosen_article or not candidates:
+        if chosen_article or not candidates or total_attempt >= max_total_attempts:
             break
         print(f"[run] Searching category: {cat}")
         for cat_try in range(1, attempts_per_category + 1):
-            if not candidates:
+            if not candidates or total_attempt >= max_total_attempts:
                 break
             total_attempt += 1
-            topic_plan = pick_best_discover_topic(
-                candidates,
-                target_category=cat,
-                recent_titles=recent_titles,
-            )
+            try:
+                topic_plan = pick_best_discover_topic(
+                    candidates,
+                    target_category=cat,
+                    recent_titles=recent_titles,
+                )
+            except LLMProvidersExhausted as exc:
+                print(f"[run] All LLM providers rate-limited during topic pick ({exc}); stopping this run cleanly.")
+                return
             print(
                 f"[run] Attempt {total_attempt} ({cat} {cat_try}/{attempts_per_category}): "
                 f"{topic_plan.get('topic')} ({topic_plan.get('source_url', '')[:60]})"
             )
+            if "trends.google.com" in (topic_plan.get("source_url") or ""):
+                print("[run] Skipping Google Trends candidate: no full source article to ground on.")
+                candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                total_attempt -= 1
+                continue
+            plan_category = topic_plan.get("category") or cat
+            if plan_category != cat:
+                # Never throw away the best story over the mix target. The
+                # picker already hard-filters to the target category when
+                # enough matching stories exist; a mismatch here means it
+                # did not, so publish under the story's true category and
+                # let the deficit calculation rebalance on later runs.
+                print(f"[run] Accepting best available story under its true category {plan_category} (target was {cat}).")
 
             try:
                 article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
+            except LLMProvidersExhausted as exc:
+                # Save the chosen topic itself so an important story is not
+                # lost, then stop cleanly. Crashing here made the workflow
+                # retry the whole pipeline 20s later and burn more quota.
+                if not args.dry_run:
+                    _enqueue_quality(
+                        topic_plan,
+                        {"title": topic_plan.get("topic", ""), "html_body": "", "plan_only": True},
+                        [f"judge failed: providers exhausted before drafting: {exc}"],
+                    )
+                print("[run] All LLM providers rate-limited; topic queued, stopping this run cleanly.")
+                return
             except TopicSkipped as exc:
                 if "older than" in str(exc).lower() and float(topic_plan.get("max_source_age_hours") or 8.0) < 24.0:
                     print(f"[run] Retrying {cat} topic with 24h freshness fallback...")
                     topic_plan["max_source_age_hours"] = 24.0
                     try:
                         article = write_humanized_article(topic_plan, recent_formats=recent_formats, recent_summary_labels=recent_summary_labels)
+                    except LLMProvidersExhausted as exc:
+                        if not args.dry_run:
+                            _enqueue_quality(
+                                topic_plan,
+                                {"title": topic_plan.get("topic", ""), "html_body": "", "plan_only": True},
+                                [f"judge failed: providers exhausted before drafting: {exc}"],
+                            )
+                        print("[run] All LLM providers rate-limited; topic queued, stopping this run cleanly.")
+                        return
                     except TopicSkipped as retry_exc:
                         print(f"[run] Skipping topic: {retry_exc}")
                         candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
@@ -398,26 +610,91 @@ def main() -> None:
 
             verdict = evaluate_quality(article, published_titles=list(excluded_titles))
             print(f"[quality_gate] Decision={verdict['decision']} Reasons={verdict['reasons']}")
-            for rw in range(1, 3):
+            # Reasons a rewrite can never fix: duplicate event, no source,
+            # or the judge itself is down because every LLM provider failed.
+            unfixable = ("same event", "too similar", "no full source", "judge failed")
+            for rw in range(1, 2):
                 if verdict["decision"] == "publish":
                     break
-                print(f"[run] Rewriting article (pass {rw}/2) to fix: {verdict['reasons']}")
-                article = rewrite_to_pass_gate(article, verdict["reasons"])
+                if any(k in " ".join(verdict["reasons"]).lower() for k in unfixable):
+                    print("[run] Skipping rewrite: reason is not fixable by rewriting.")
+                    break
+                print(f"[run] Rewriting article (pass {rw}/1) to fix: {verdict['reasons']}")
+                try:
+                    article = rewrite_to_pass_gate(article, verdict["reasons"], pass_no=rw)
+                except Exception as exc:
+                    if not args.dry_run:
+                        _enqueue_quality(topic_plan, article, verdict["reasons"])
+                    print(f"[run] Rewrite failed ({exc}); article queued, stopping this run cleanly.")
+                    return
                 verdict = evaluate_quality(article, published_titles=list(excluded_titles))
                 print(f"[quality_gate] Re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            if any("judge failed" in r.lower() for r in verdict["reasons"]):
+                # Judge down is not the article's fault. Queue it so an
+                # important story is retried next run, never published
+                # unchecked and never lost.
+                if not args.dry_run:
+                    _enqueue_quality(topic_plan, article, verdict["reasons"])
+                print("[run] All LLM providers are down; stopping this run cleanly. Queued article will retry next run.")
+                return
 
             if verdict["decision"] == "publish":
                 chosen_plan = topic_plan
                 chosen_article = article
                 break
 
+            # Quality gate failed after two structural rewrites. Queue the
+            # article for later runs (it may be an important story) and try
+            # the next candidate now. Duplicates and no-source topics are
+            # not queued: rewriting can never fix those.
+            reasons_low = " ".join(verdict["reasons"]).lower()
+            if not args.dry_run and not any(k in reasons_low for k in ("same event", "too similar", "no full source")):
+                _enqueue_quality(topic_plan, article, verdict["reasons"])
+            print("[run] Dropping topic for this run after quality gate failure; trying next candidate.")
             candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
 
     if not chosen_article or not chosen_plan:
-        raise RuntimeError("No candidate passed source-grounding and quality_gate checks; nothing published (no drafts created).")
+        # Exit cleanly: failing here makes the workflow retry the whole
+        # pipeline immediately and burn API quota on the same candidates.
+        print("[run] No candidate passed quality checks this run; nothing published. Next scheduled run will try fresh topics.")
+        return
+
+    # Humanizer runs only on the ONE article that already passed the gate,
+    # not on every rejected candidate. Its output must pass the gate again;
+    # if it does not, the original passed version is published instead.
+    try:
+        if providers_degraded():
+            # Fact-check pass already did human editing; a separate
+            # humanizer + re-judge costs 2 calls we do not have.
+            raise RuntimeError("providers degraded, quota saved")
+        from .article_humanizer import humanize_article
+
+        humanized = humanize_article(chosen_article)
+        h_html = (humanized.get("html_body") or "").strip()
+        if h_html and "<p" in h_html.lower() and h_html != chosen_article.get("html_body"):
+            candidate = {**chosen_article, "html_body": h_html}
+            verdict = evaluate_quality(candidate, published_titles=list(excluded_titles))
+            print(f"[quality_gate] Post-humanizer Decision={verdict['decision']} Reasons={verdict['reasons']}")
+            if verdict["decision"] == "publish":
+                chosen_article = candidate
+                print("[run] Humanized version passed the gate; publishing it.")
+            else:
+                print("[run] Humanized version failed the gate; publishing the original passed version.")
+    except Exception as exc:
+        print(f"[run] Humanizer skipped; publishing gate-passed article as-is: {exc}")
 
     _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
 
 
 if __name__ == "__main__":
     main()
+    if not _PUBLISHED_THIS_RUN and "--dry-run" not in sys.argv:
+        # Truthful status: no post went out, so the run is NOT a success.
+        # Exit 3 (not 1) tells the workflow "do not retry immediately and
+        # burn quota"; the workflow still commits queue/history changes.
+        print("::warning title=No post published::This run published nothing. See the quality_gate lines above for why.")
+        _summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if _summary:
+            with open(_summary, "a", encoding="utf-8") as _fh:
+                _fh.write("## No post published this run\n\nSee the `[quality_gate]` lines in the log for the exact reasons.\n")
+        sys.exit(3)

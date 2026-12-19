@@ -33,7 +33,7 @@ import copy
 import re
 from typing import Any, Dict, List
 
-from .gemini_client import generate_text
+from .gemini_client import generate_text, providers_degraded
 
 try:
     from .config import BANNED_AI_PHRASES
@@ -98,7 +98,13 @@ NON-NEGOTIABLE FACT RULES
 
 WRITING RULES
 1. Prefer direct, everyday language over inflated or academic wording.
-2. Vary sentence length naturally. Do not make every paragraph the same length.
+2. Vary sentence length naturally: mix short direct sentences with longer
+   ones. Do not make every paragraph or sentence the same length, and do
+   not start three sentences with the same words.
+2b. Rebuild sentences, do not swap synonyms in the draft's sentence
+   structure. Combine two short facts into one sentence where it reads
+   better, split a long one where it drags. Use specific verbs instead
+   of "is/are" plus an adjective where the facts allow it.
 3. Avoid repetitive openings, predictable transitions, and generic concluding remarks.
 4. Explain technical or legal terms only where readers need the explanation.
 5. Do not add phrases merely to increase word count.
@@ -128,10 +134,10 @@ SEARCH DESCRIPTION:
 {search_description}
 
 SOURCE MATERIAL:
-{source[:18000]}
+{source[:7000]}
 
 DRAFT TO REWRITE:
-{draft[:18000]}
+{draft[:9000]}
 """.strip()
 
 
@@ -183,7 +189,7 @@ def humanize_article(article: Dict[str, Any]) -> Dict[str, Any]:
 
     # One restrained cleanup pass only if configured cliché phrases remain.
     hits = _banned_phrase_hits(revised)
-    if hits:
+    if hits and not providers_degraded():
         cleanup_prompt = f"""
 Edit the article below to remove these exact stock phrases:
 {", ".join(hits)}
