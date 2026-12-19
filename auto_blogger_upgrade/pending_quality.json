@@ -2,115 +2,6 @@
   {
     "plan": {
       "chosen_index": 1,
-      "topic": "FAA whistleblower warns that the rushed AI SMART system rollout is confusing and frustrating air traffic controllers",
-      "category": "AI Tools",
-      "platform": "general",
-      "discover_angle": "Safety\u2011concerned readers will click to see how a hastily deployed AI system is destabilizing the nation\u2019s air traffic control, raising urgent questions about AI in critical infrastructure.",
-      "primary_keyword": "FAA AI SMART system controversy",
-      "secondary_keywords": [
-        "air traffic control AI",
-        "FAA AI rollout",
-        "SMART system FAA",
-        "AI safety in aviation"
-      ],
-      "labels": [
-        "AI Tools",
-        "Aviation",
-        "AI Safety"
-      ],
-      "key_facts": [
-        "A federal whistleblower says the AI\u2011driven SMART system is leaving controllers confused and frustrated",
-        "The rollout was described as hasty, with insufficient training and testing",
-        "Concerns are mounting over safety and reliability of AI in critical air traffic operations"
-      ],
-      "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers \u2018confused and frustrated\u2019",
-      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "fingerprint": "2dd9d550bb77ec9a",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "FAA Whistleblower Alleges AI SMART System Compromises Safety",
-      "search_description": "A federal whistleblower claims the FAA's new AI SMART system is causing confusion and increasing risk for air traffic controllers during critical operations.",
-      "image_prompt": "A professional, dimly lit air traffic control center with multiple glowing radar screens displaying complex flight paths. In the foreground, a stressed air traffic controller looks at a monitor showing a prominent FAA logo next to a technical interface labeled SMART. The scene is captured in a cinematic, realistic style with high contrast, cool blue and green ambient lighting, and sharp focus on the controller's expression and the glowing digital displays.",
-      "image_alt": "An air traffic controller looking at a screen with the FAA logo and SMART system interface.",
-      "html_body": "<p>Michael Rejent, an air traffic controller employed by the Federal Aviation Administration, has filed a formal whistleblower disclosure with Congress. The document alleges that the agency\u2019s recent deployment of an artificial intelligence tool known as the SMART system has created operational friction, leaving staff members feeling confused and frustrated.</p>\n<h2>Contradictory Recommendations and Operational Risks</h2>\n<p>According to the disclosure, the SMART system issued recommendations throughout the fall that directly contradicted the guidance provided by local human experts. Rejent\u2019s legal counsel noted that while the controller does not dispute the potential long-term benefits of AI integration, the current rollout is characterized as a hasty implementation. The filing argues that this approach has increased the workload for controllers in the field and asserts that the resulting confusion introduces unnecessary risks to the flying public.</p>\n<h2>FAA Leadership and AI Integration Plans</h2>\n<p>The whistleblower report emerges as FAA Administrator Bryan Bedford actively pursues a broader strategy to integrate AI into core air traffic control functions. These plans include delegating the supervision of aircraft at high altitudes to automated systems. The push for increased automation follows a significant disruption last month, when the FAA issued a nationwide ground stop that resulted in thousands of flight cancellations and delays.</p>\n<p>While the timing of the ground stop coincided with ongoing discussions regarding agency technology, FAA officials maintained that the event was caused by routine maintenance. Administrator Bedford addressed concerns regarding the incident at the time, stating there was zero evidence of anything nefarious and zero evidence of any connection to AI-related systems.</p>\n<p><strong>Source:</strong> <a href=\"https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/\" rel=\"nofollow noopener\" target=\"_blank\">TechCrunch</a></p>",
-      "style_problems_left": [
-        "uniform sentence length; vary sentence rhythm like a human editor"
-      ],
-      "has_source": true,
-      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers \u2018confused and frustrated\u2019",
-      "official_source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "official_source_label": "TechCrunch",
-      "reference_text": "An air traffic controller with the Federal Aviation Administration said the \u201chasty integration\u201d of an AI tool called the SMART system has left his colleagues \u201cconfused and frustrated.\u201d\nThe criticism comes from Michael Rejent, who recently made his complaints public in a whistleblower disclosure to Congress. The disclosure describes multiple incidents this fall where the SMART recommendations supposedly contradicted the recommendations of local experts, leading to the aforementioned confusion and frustration.\nRejent\u2019s lawyers wrote that while he does not dispute the SMART system could be \u201cpotentially beneficial,\u201d he alleges it has been \u201chastily implemented in a manner that is causing greater confusion and additional work for air traffic controllers in the field, which increases risk to the flying public.\u201d\nMeanwhile, The New York Times reports that FAA Administrator Bryan Bedford has been pushing for a system where AI could assume some air traffic control duties, including the supervision of aircraft at high altitudes.\nLast month, the FAA imposed a nationwide ground stop, canceling and delaying thousands of flights. Officials blamed routine maintenance and Bedford said there was \u201czero evidence of anything nefarious and zero evidence of anything AI-related.\u201d",
-      "format_used": "straight news brief",
-      "source_word_count": 188,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "unresolved style problems: ['uniform sentence length; vary sentence rhythm like a human editor']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T21:19:10.372112+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 2,
-      "topic": "How to mass-delete iCloud emails on iPhone and iPad to free up storage",
-      "category": "Latest Tech",
-      "platform": "general",
-      "discover_angle": "Most users are unaware of the hidden bulk-delete feature in the native Mail app, making this a high-utility tip for anyone struggling with 'iCloud storage full' notifications.",
-      "primary_keyword": "how to mass delete iCloud emails",
-      "secondary_keywords": [
-        "clear iCloud storage",
-        "delete all emails iPhone",
-        "free up iCloud space",
-        "iPhone mail app tips"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Apple Tips",
-        "Storage Management"
-      ],
-      "key_facts": [
-        "Mass-deleting emails is a primary method to reclaim iCloud storage space quickly.",
-        "The process can be performed directly within the native Mail app on iPhone and iPad.",
-        "The cleanup requires only a few taps, avoiding the need for third-party tools or desktop access."
-      ],
-      "source_title": "You can mass-delete all of your iCloud emails in only a few clicks",
-      "source_url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
-      "fingerprint": "a40d539776481b81",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Clear Your iPhone Storage by Mass-Deleting iCloud Emails",
-      "search_description": "Learn how to mass-delete iCloud emails directly in the native Mail app on your iPhone or iPad to quickly reclaim storage space without third-party tools.",
-      "image_prompt": "A clean, minimalist close-up shot of an iPhone held in a hand. On the screen, the Apple Mail app is open, displaying a list of emails with multiple blue checkmarks indicating a bulk selection process. The official Apple Mail app icon is visible on the home screen in the background. The lighting is soft and natural, emphasizing the high-resolution display and the interface's clean, modern aesthetic. Professional editorial photography style, shallow depth of field, neutral color palette.",
-      "image_alt": "The Apple Mail app on an iPhone showing multiple emails selected for deletion.",
-      "html_body": "<p>Managing a cluttered iCloud inbox does not require the tedious task of deleting messages one by one. Apple provides built-in tools within the Mail app on iPhone and iPad that allow users to remove large volumes of emails in a few taps, helping to reclaim storage space occupied by outdated newsletters, shipping notifications, and promotional content.</p>\n<h2>Bulk Deletion Methods in the Mail App</h2>\n<p>To remove multiple emails simultaneously, open the Mail app and locate the More button, represented by three dots in the top right corner of the screen. Selecting the option to edit allows you to tap individual messages to mark them for deletion. For a faster approach, you can swipe down through the checkboxes to select a large group of emails at once. If you prefer to clear your entire inbox, you can use the Select All feature while in List view, which is also accessible through the More menu. After selecting the desired messages, tap the trash button. If the trash icon is not immediately visible, you can touch and hold the Archive button to reveal an option to move the selected messages to the trash.</p>\n<h2>Targeted Cleanup for Specific Senders</h2>\n<p>For users running iOS 18.2 or newer, Apple offers a more granular way to clear clutter by utilizing Category view. This mode automatically organizes your inbox into groups such as Transactions, Updates, and Promotions. By tapping on a message from a specific sender within these categories, you can view every email associated with that sender. From this filtered list, tapping the More button provides a Trash All option, allowing you to remove all communications from a single source without affecting the rest of your inbox.</p>\n<h2>Configuring Deletion and Archive Settings</h2>\n<p>Because the Mail app may default to archiving messages rather than deleting them, it is important to verify your account configuration to ensure storage is actually being freed. You can adjust this behavior by navigating to Settings, selecting Apps, then Mail, and choosing your specific account. Under the Advanced section, you can toggle whether discarded messages are moved to the Deleted Mailbox or the Archive Mailbox. Setting this to the Deleted Mailbox ensures that your bulk-deletion efforts permanently remove the data from your device and iCloud storage.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
-      "source_title": "You can mass-delete all of your iCloud emails in only a few clicks",
-      "official_source_url": "https://www.engadget.com/2345288/how-to-mass-delete-all-emails-icloud/",
-      "official_source_label": "Engadget",
-      "reference_text": "You can mass-delete all of your iCloud emails in only a few clicks\nApple gives you more than one way to wipe out a cluttered inbox.\nIf your inbox has gotten out of control, it's easy to feel like there's no saving it. Newsletters, promotions from retailers, shipping notifications \u2014 much of it is probably useless by now, and it's all piling up. Deleting emails one by one is tedious at best.\nFortunately, if you use an Apple device, you can blast away emails in bulk with just a few taps in the Mail app. You can pick messages individually, select everything at once or, for a more targeted approach, trash all the emails from a specific sender. That last option requires iOS 18.2 or newer and viewing your inbox by category. Whichever you choose, you can make a dent in the wall of email that's eating into your storage. Here's how to mass-delete iCloud emails, or emails from other accounts, in the Mail app on your iPhone or iPad.\nHow to delete multiple emails at once\nIf you're interested in deleting a bunch of emails at the same time, there's a simple way to do it. First, open the Mail app on your iPhone or iPad. Next, look for the More button, which is the three dots in a row in the top right of your screen. Tap it, then tap Select. If you want to skip around and only delete certain emails, you can pick them individually. But if you want to tear through, you can swipe down through the checkboxes (they'll turn blue) to select many at a time.\nIf you want to really go nuclear, hit Select All, but make sure you're using List view, which you can also access by tapping the More button. Finally, tap the trash button. If you don't see the trash button, you can still delete the emails by touching and holding the Archive button, which should bring up other options like Trash Selected Messages.\nHow to delete all emails from one sender\nSometimes you might want to delete a lot of emails at once but still be selective about which ones. For example, maybe you want to get rid of emails from a company or a newsletter that are clogging up your inbox. If so, you can delete emails from a specific sender, as long as you have iOS 18.2 or newer.\nFirst, go to the Mail app and make sure you're looking at Category view, which sorts your inbox into groups like Transactions, Updates and Promotions. Then, tap a message that you'd like to get rid of. You'll see all the emails from that sender in a list. From there, tap the More button, then hit Trash All.\nIf Mail archives your emails instead of trashing them, there's a setting you can change. Go to Settings > Apps > Mail > Mail Accounts. Next, tap your account and then tap Account Settings, followed by Advanced. You can then choose whether Mail moves discarded messages to the Deleted Mailbox or the Archive Mailbox.",
-      "format_used": "straight news brief",
-      "source_word_count": 513,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "originality score 6",
-      "generic heading: ['Bulk Deletion Methods in the Mail App', 'Targeted Cleanup for Specific Senders', 'Configuring Deletion and Archive Settings']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T21:19:17.879776+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 1,
       "topic": "How to customize your Samsung Galaxy Watch quick button for faster access to apps",
       "category": "Latest Tech",
       "platform": "tech",
@@ -160,5 +51,113 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-19T21:19:26.976907+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 5,
+      "topic": "Apple\u2019s Siri team is hiring to build next\u2011generation AI agents that run locally on iPhone and other devices",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "Readers eager for smarter, privacy\u2011focused iPhone assistants will click to learn how Apple\u2019s new on\u2011device AI agents could reshape Siri and everyday tasks",
+      "primary_keyword": "Apple Siri AI agents",
+      "secondary_keywords": [
+        "iPhone AI assistants",
+        "Apple on\u2011device AI",
+        "Siri next generation",
+        "AI agents for smartphones"
+      ],
+      "labels": [
+        "AI Tools",
+        "AI Agents",
+        "On\u2011device AI"
+      ],
+      "key_facts": [
+        "Apple\u2019s Siri team is developing next\u2011gen AI agents for iPhone",
+        "The effort was disclosed in a new job listing",
+        "Agents will run locally, emphasizing privacy and speed"
+      ],
+      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
+      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
+      "fingerprint": "1dde56115a98f6fb",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Apple Hiring for On-Device AI Agents to Advance Siri",
+      "search_description": "Apple is recruiting engineers to build next-generation AI agents that run locally on iPhone, prioritizing privacy and speed for Siri interactions.",
+      "image_prompt": "A high-end, minimalist studio photograph of a clean, modern workspace featuring an iPhone displaying the Apple logo on a dark, sleek desk. Soft, professional lighting highlights the device's screen and metallic edges. The atmosphere is sophisticated and focused on engineering and technology. No people are visible. The composition is wide-angle 16:9, emphasizing the premium hardware design typical of Apple marketing materials.",
+      "image_alt": "An iPhone resting on a desk, representing Apple's development of local AI agents.",
+      "html_body": "<p>Apple is recruiting for its Siri team to develop a new generation of AI agents designed to run on devices like the iPhone. A job listing posted this week for a Machine Learning Research Engineer, Siri Agent Modeling, states that the company is building agents to be deployed at the largest customer scale in the world.</p>\n<h2>Siri Agent Modeling and On-Device Performance</h2>\n<p>The role requires engineers to help define how AI models reason through requests and complete tasks for a billion users. The work involves training large language models to perform these tasks while ensuring the models are fast and efficient enough to operate directly on the device.</p>\n<h2>Current Siri Capabilities and Future Projections</h2>\n<p>Apple released Siri AI with iOS 27 in September. As of the release of iOS 27.3, Siri can perform actions within Apple\u2019s own applications, with support for third-party app skills expected to arrive in the spring. While Mark Gurman of Bloomberg has reported that a more proactive version of Siri could arrive as soon as 2027, the current job listing does not specify a release date or describe particular features.</p>\n<h2>Broader Apple AI Agent Research</h2>\n<p>Other recent job listings have provided clues regarding Apple's interest in agent-based technology. In November, Bloomberg reported on openings for work on agents capable of browsing the web, controlling apps, and writing code. Axios reported this month that Apple is exploring the use of AI chat apps to sell hardware through the Apple Store.</p>\n<p><strong>Source:</strong> <a href=\"https://x.com/aaronp613/status/2134407963657798032\" rel=\"nofollow noopener\" target=\"_blank\">Official Statement on X</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
+      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
+      "official_source_url": "https://x.com/aaronp613/status/2134407963657798032",
+      "official_source_label": "Official Statement on X",
+      "reference_text": "Apple\u2019s Siri team is apparently building AI agents designed to run on devices like the iPhone. In a new job listing, Apple says it is \u201cbuilding the next generation of agents and deploying them at the largest customer scale in the world.\u201d\nSiri AI agents on your iPhone\nAaron Perris shared a screenshot on X of the job listing Apple posted this week for its Siri team in Cupertino.\nApple calls the role Machine Learning Research Engineer, Siri Agent Modeling.\nA few lines later, Apple tells applicants they\u2019ll help define how AI models reason through requests and complete tasks for a billion users.\nThe job involves both training large language models to carry out those tasks and making the models fast and efficient enough to run on the device itself.\nIt certainly sounds like a forward-looking technology project and not a currently public effort.\nApple rolled out Siri AI with iOS 27 in September. With iOS 27.3, Siri can do more in Apple\u2019s own apps. Apple says support for app skills in third-party apps is coming in the spring.\nBloomberg\u2019s Mark Gurman has reported that a more proactive Siri could arrive as soon as 2027. Apple\u2019s job listing doesn\u2019t specify a release date or describe any particular feature.\nOther Apple job listings have offered clues about how the company plans to use AI agents. In November, Bloomberg spotted openings for work on an agent that could browse the web, control apps, and write code.\nEarlier this month, Axios highlighted Apple Store listings that suggest Apple is exploring ways to sell hardware through AI chat apps.\nDo more with your Apple products",
+      "format_used": "straight news brief",
+      "source_word_count": 271,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 4",
+      "generic heading: ['Siri Agent Modeling and On-Device Performance', 'Current Siri Capabilities and Future Projections', 'Broader Apple AI Agent Research']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T22:19:01.334772+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 3,
+      "topic": "The critical difference between power strips and surge protectors for your home office setup",
+      "category": "Latest Tech",
+      "platform": "general",
+      "discover_angle": "Most people use these terms interchangeably, but using the wrong one could cost you your expensive electronics; this guide explains why your setup might be at risk.",
+      "primary_keyword": "power strip vs surge protector",
+      "secondary_keywords": [
+        "home office electrical safety",
+        "protecting electronics from power surges",
+        "how surge protectors work",
+        "electrical outlet safety tips"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Home Office",
+        "Tech Safety"
+      ],
+      "key_facts": [
+        "Power strips provide extra outlets but offer no protection against voltage spikes.",
+        "Surge protectors contain internal components like MOVs that divert excess energy from a surge away from connected devices.",
+        "Using a basic power strip for sensitive equipment like computers or gaming consoles leaves them vulnerable to permanent damage during power fluctuations."
+      ],
+      "source_title": "What's the difference between a power strip and a surge protector?",
+      "source_url": "https://www.engadget.com/2345303/surge-protector-vs-power-strip-differences/",
+      "fingerprint": "93bf792a1b3d5745",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Why Your Power Strip Might Not Protect Your Electronics",
+      "search_description": "Understanding the difference between a power strip and a surge protector is essential to prevent permanent damage to your home office equipment.",
+      "image_prompt": "A close-up, high-angle shot on a wooden desk showing two nearly identical power strips side-by-side. One is a basic, generic power strip with a simple switch, and the other is a high-end surge protector with a small LED indicator light glowing green. The background is a blurred home office environment with a computer monitor and keyboard. Professional, clean, and sharp focus on the internal components labeled on the side of the surge protector.",
+      "image_alt": "A comparison between a standard power strip and a surge protector on a desk.",
+      "html_body": "<p>Many home office setups rely on power strips to manage multiple devices, but these units are often mistaken for surge protectors. While they appear visually similar, a power strip is essentially an extension cord designed to expand your outlet capacity without providing defense against electrical fluctuations. Relying on a basic power strip to power sensitive hardware like gaming consoles or desktop computers leaves those devices vulnerable to damage during voltage spikes.</p>\n<h2>Internal hardware and surge protection</h2>\n<p>The distinction lies in the internal hardware. Surge protectors contain components, such as metal oxide varistors, that monitor voltage. If a sudden spike occurs, whether from an indirect lightning strike or the activation of high-power appliances, the surge protector diverts the excess energy away from your equipment to a ground wire. Standard power strips lack this rerouting capability, offering only a basic circuit breaker that may trip during an overload but cannot mitigate the rapid, high-voltage surges that damage electronic components.</p>\n<h2>Identifying surge protectors</h2>\n<p>Identifying the correct hardware requires inspection, as manufacturers do not use universal labeling. Users should look for a joule rating, which indicates the amount of energy the device can absorb, or a UL 1449 safety standard label. Many surge protectors also feature an indicator light near the power switch that signals the unit is actively functioning, a feature typically absent from basic power strips. While surge protectors carry a higher cost than simple power strips, they are intended to protect expensive electronics, whereas a basic power strip may suffice for low-power items like lamps.</p>\n<h2>Replacement cycles and safety</h2>\n<p>Hardware protection is not permanent. Surge protectors lose their ability to redirect energy over time as they absorb smaller, everyday electrical fluctuations. A significant surge can cause a surge protector to fail immediately, and a damaged unit may present a fire hazard. Because of this degradation, it is recommended that surge protectors be replaced every two to five years to ensure they remain capable of safeguarding your electronics. If energy in excess of the device's joule rating passes through, such as during a direct lightning strike, the unit will not be able to handle the load.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345303/surge-protector-vs-power-strip-differences/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345303/surge-protector-vs-power-strip-differences/",
+      "source_title": "What's the difference between a power strip and a surge protector?",
+      "official_source_url": "https://www.engadget.com/2345303/surge-protector-vs-power-strip-differences/",
+      "official_source_label": "Engadget",
+      "reference_text": "What's the difference between a power strip and a surge protector?\nKnowing the difference can save you from a costly mistake.\nPower strips and surge protectors often look exactly the same, can feel interchangeable during day-to-day use and both expand your outlets so you can plug more devices in, but beyond that, they're very different. Just based on the name, you may know or assume that surge protectors protect your electronics from lightning strikes and power line issues, but knowing exactly how they work and what makes them different from power strips is essential to keep your most important devices safe.\nBecause they often look so similar, it can be difficult to tell power strips and surge protectors apart at a glance. If you happen to have the original packaging or documentation handy, that's obviously the first place to check. There's no universal marking you'll find on every surge protector, but there are some indications you can look for to identify them. For instance, surge protectors may have a joule rating printed on them, indicating how much energy they can absorb. You may also see a \"UL 1449\" label, which is the safety standard for verified surge protectors. What's more, surge protectors often have a light next to the switch that indicates when they're working, which most power strips lack.\nHow do surge protectors work?\nPower strips are essentially extension cords with multiple outlets. They accommodate more devices than a wall outlet would allow and let you place them farther from the wall. They don't actually expand the capacity of the outlet, so it's possible to overload power strips by plugging in too many energy-hungry devices at once. Power strips sometimes include a breaker that trips when they're overloaded, but even these don't safeguard your electronics the way that surge protectors do.\nSurge protectors also add outlets like power strips do, but they add a degree of protection against power surges. While power strip breakers can trip if too much continuous current is being drawn, surge protectors reroute electricity that passes through them when a sudden voltage spike occurs, like in the event of an indirect lightning strike or a surge from devices like air conditioners kicking on. Most common surge protectors do this using a part called a metal oxide varistor that uses semiconductors to instantly divert energy to a ground wire if a spike happens and the voltage is too high.\nDo surge protectors need to be replaced?\nWhile surge protectors add some degree of safety, they're not foolproof. If energy in excess of their joule rating passes through, which can happen during a direct lightning strike, the surge protector won't be able to handle it. Even the best surge protectors don't last forever. Over time, their ability to redirect electricity fades. Any small surges that occur will reduce their lifespan, and a single spike can cause a surge protector to fail immediately if it's big enough. A particularly bad surge on an already-worn protector can even catch fire, and it's generally recommended you replace surge protectors every two to five years.\nSurge protectors also cost more than power strips, so they may not be necessary for low-power, low-cost devices like lamps. But if they keep you from replacing expensive equipment like computers and game consoles, they can be well worth the added expense.",
+      "format_used": "straight news brief",
+      "source_word_count": 556,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 6",
+      "generic heading: ['Internal hardware and surge protection', 'Identifying surge protectors', 'Replacement cycles and safety']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T22:19:20.171831+00:00"
   }
 ]
