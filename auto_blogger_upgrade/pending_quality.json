@@ -33,7 +33,7 @@
       "search_description": "Meta\u2019s Muse \u2018Interests\u2019 connector turns chat summaries into ad preferences, letting Facebook and Instagram show more relevant content while users keep control.",
       "image_prompt": "A close\u2011up view of a modern smartphone lying on a coffee table. The screen shows the Muse chat interface with a conversation bubble, and a prominent Settings menu where an option called \u201cInterests connector\u201d is highlighted. In the background, a large Meta logo is projected on a wall, while the Facebook and Instagram logos appear on separate floating screens beside the phone. Soft natural light from a window creates gentle shadows, and the overall scene feels like a private living\u2011room setting.",
       "image_alt": "Smartphone displaying Muse settings with Meta, Facebook and Instagram logos nearby",
-      "html_body": "<p>Meta is rolling out an optional connector called Interests that shares conversation summaries from its Muse AI assistant with Facebook and Instagram to personalize content, ads, and shopping recommendations. These summaries capture\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "html_body": "<p>Meta is rolling out an optional feature called Interests that allows its Muse AI assistant to share conversation summaries with Facebook and Instagram. The shared information will be used to customize\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
       "style_problems_left": [],
       "has_source": true,
       "source_url": "https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/",
@@ -49,9 +49,9 @@
     "reasons": [
       "article too short"
     ],
-    "attempts": 1,
+    "attempts": 2,
     "saved_at": "2026-12-19T06:20:42.672001+00:00",
-    "next_retry_at": "2026-12-19T10:14:05.558289+00:00"
+    "next_retry_at": "2026-12-19T13:19:16.969158+00:00"
   },
   {
     "plan": {
