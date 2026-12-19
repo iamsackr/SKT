@@ -1,112 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 2,
-      "topic": "The Evolution of AI in 2026: Analyzing the Year of Technical Progress and Growing Public Backlash",
-      "category": "AI Models",
-      "platform": "ai",
-      "discover_angle": "Readers are looking for a balanced, expert-led retrospective on whether AI actually improved this year or if the hype has finally hit a wall of public skepticism.",
-      "primary_keyword": "AI trends 2026",
-      "secondary_keywords": [
-        "AI backlash",
-        "future of artificial intelligence",
-        "AI model performance 2026",
-        "AI ethics and public opinion"
-      ],
-      "labels": [
-        "AI Models",
-        "Tech Trends",
-        "AI Policy"
-      ],
-      "key_facts": [
-        "2026 marked a significant year for technical improvements in AI model capabilities.",
-        "Public and industry backlash against AI deployment intensified throughout the year.",
-        "Experts are now focusing on the intersection of rapid model development and societal impact."
-      ],
-      "source_title": "The year AI got better, and the backlash got worse",
-      "source_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "fingerprint": "cce15bb3c44fbb67",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "2026 AI Trends: Technical Gains Meet Rising Public Backlash",
-      "search_description": "2026 saw significant advancements in AI model capabilities, yet public and legislative scrutiny intensified as the industry faced increased accountability.",
-      "image_prompt": "A high-angle, cinematic shot of a modern, dimly lit office space featuring a large, glowing digital monitor displaying complex, abstract data visualizations. In the foreground, a stack of plain cotton and linen fabrics sits on a polished wooden desk, symbolizing a shift away from tech-industry tropes. The atmosphere is professional and analytical. Sharp focus, deep depth of field, cool color palette with soft ambient lighting, high-end editorial photography style, realistic textures.",
-      "image_alt": "A professional workspace with data visualizations on a monitor and natural fabrics on a desk.",
-      "html_body": "<p>The artificial intelligence industry concluded 2026 marked by a sharp divide: while models shifted from simple chatbots to autonomous \"agents\" capable of rapid computer interaction, public and legislative backlash intensified over the sector's environmental impact, capital spending, and influence.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px\"><strong>Summary</strong></p><ul style=\"margin:0;padding-left:20px\"><li>AI models evolved into agents capable of executing tasks autonomously.</li><li>Congress has pledged to increase oversight of the AI industry.</li><li>Nvidia\u2019s Jensen Huang transitioned from an industry figurehead to a primary subject of congressional hearings.</li><li>Anthropic moved from an enterprise-focused company to a public entity.</li></ul></div>\n\n<h2>Congressional Oversight and Industry Accountability</h2>\n<p>The incoming Democratic Congress has committed to holding the technology industry accountable, a move that follows a year of heightened scrutiny regarding data centers and the massive capital investments driving AI development. Nvidia CEO Jensen Huang, previously celebrated as the face of the AI boom, became a focal point for this political pressure during congressional hearings. Observers note that these hearings have even influenced industry optics, with executives shifting away from the \"rebel\" aesthetic of leather jackets toward more humble attire like cotton and linen.</p>\n\n<h2>Technical Evolution and Market Realities</h2>\n<p>The year saw models move beyond passive text generation toward agentic tools, such as OpenAI\u2019s \"Skydive,\" which can operate a computer with high speed. While these technical capabilities have expanded, the practical utility of these tools remains a point of contention. Reporters covering the beat note that while the initial skepticism regarding whether these models could function at all has faded, the long-term value of these systems, and their impact on various professional fields, remains an open question.</p>\n\n<h2>Reporting on a Rapidly Changing Beat</h2>\n<p>For those tracking the industry, the pace of development has necessitated a continuous reassessment of assumptions. Reporters covering the sector emphasize that the technology changes too quickly to rely on past conclusions. Understanding the current state of AI requires ongoing engagement with researchers and users across various industries, rather than sticking to static predictions made in previous years.</p>\n<p><strong>Source:</strong> <a href=\"https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review\" rel=\"nofollow noopener\" target=\"_blank\">The Verge</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "source_title": "The year AI got better, and the backlash got worse",
-      "official_source_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
-      "official_source_label": "The Verge",
-      "reference_text": "Today, Verge senior AI reporter Hayden Field is back for our end-of-year AI review, where we dig into your questions about AI and how we cover it. And we had a lot to cover.\nThe year AI got better, and the backlash got worse\nin 2026, the models got more capable, the companies got richer, and the public got angrier.\nThis was the year AI went from chatbots to agents, when the models got shockingly more capable, and the public got even angrier about all of it: the data centers, the money, and the tech CEOs lined up at the White House.\nAnthropic went from a sleepy enterprise company to a public one, Nvidia\u2019s Jensen Huang went from the face of the industry to the star of a congressional hearing, and now a new Democratic Congress is pledging to hold the tech industry accountable.\nSo Hayden and I looked back at all of it and made some predictions about what comes next.\nA quick heads up: on January 7, we\u2019re taking over the Brooklyn Bowl in Las Vegas for a live Decoder at CES with Billboard\u2019s Kristin Robinson, digging into the future of tech and entertainment.\nI\u2019ll also be joined by Rick Osterloh, Google\u2019s senior vice president of platforms and devices. There\u2019s a lot of ground to cover, especially at CES, and I\u2019m excited to sit down with him.\nThen stick around, because The Vergecast is taking the stage right after. It\u2019s free, but you\u2019ll need to RSVP at theverge.com/decoderlive. There\u2019ll be bowling, food, and free drinks \u2014 and frankly, after a day on the CES floor, you\u2019re going to need the drinks.\nAnd as always, don\u2019t forget to subscribe to Decoder on YouTube, where we put out new episodes every Monday and Thursday.\nOkay: The Verge\u2019s Senior AI Reporter Hayden Field. Here we go.\nThis interview has been lightly edited for length and clarity.\nHayden Field, you\u2019re senior AI reporter here at The Verge. Welcome back to Decoder.\nThanks so much.\nCan I tell you something? I was going to wear a leather jacket today in honor of our end-of-year AI wrap-up prediction mailbag episode, and I had it on. It\u2019s sitting right over there. And I thought to myself, no one who sees a clip of us talking on Instagram or TikTok will understand that this is a joke.\nTrue. You\u2019re getting a lot of questions about your denim jacket already, so you can\u2019t risk it.\nAnd so I was defeated. I was defeated by clip culture with my wardrobe joke for today.\nI almost wore one too, because I wear one a lot.\nYes.\nBut mine got a little rip in it, so it was kind of fate. So neither of us have one on, and I think it\u2019s saying something. It\u2019s fate.\nBut the difference is you\u2019re a fashionable young person. I\u2019m an old guy in a leather jacket. It\u2019s very different leather jacket vibes for us.\nWe\u2019ve got to rotate a bunch. We\u2019ve got to get some new ones. Jensen hasn\u2019t been wearing his, so maybe we can reclaim the narrative.\nI saw a very fancy CEO at a dinner the other day, and he was like, \u201cJensen\u2019s in his cotton era.\u201d Those are the words that he used.\nIt\u2019s hilarious that what he wore to his hearings and stuff does make an impact.People are looking for the leather jacket. He needs to be not a bad boy, not a rebel. He\u2019s really in his cotton era. So yeah, linen, cotton.\nAll-natural fabrics, humble fabrics, really.\nHumble fabrics.\nJensen is going to come up on this episode a lot. It is one of those stories that feels like it\u2019s going to be one of the biggest stories of next year as well, as Democrats come into power in Congress and there are ever more hearings and we see what goes on with the AI industry as a whole.\nBut what the Decoder team did, what our producer Nick did, was we went and looked at all of the comments on our AI episodes from the past year, all the things people have been saying to me in our email and on Bluesky and Threads, and pulled out a bunch of questions and themes to try to wrap up our coverage of 2026.\nI actually want to start with the big one. I know you think about it a lot, Hayden. We get a lot of feedback at The Verge and Decoder about how and why we cover AI \u2014 whether we are boosting this industry, whether we\u2019re overly skeptical. Again, my joke is that the audience will never be happy unless I arrest the CEOs who come on the show. The perfect Decoder episode ends with an arrest, and one day we\u2019re going to make it happen.\nThe industry has changed a lot this year. I can tell we started out the year vastly more skeptical of whether the models could do everything these companies claimed they could do. You and I are recording this episode a day after OpenAI released Skydive, which is just a remarkable-looking tool that can use a computer as fast as anyone can use a computer. So the capabilities of the models have increased.\nWhether or not those capabilities result in anything other than really upset mathematicians, I think is still hazy. But the outright skepticism of whether or not the tools can do anything useful at all has definitely faded. How are you calibrating that after this year of development?\nThat\u2019s a really great question. I\u2019ve been on the AI beat for seven years now, so it\u2019s been a long time. I was on it way before ChatGPT ever came out, back when I was reporting on racist or sexist mortgage algorithms or credit card fraud algorithms and how they worked.\nSo I had a good foundation for being able to understand how the technology worked back then, which meant I wasn\u2019t totally flying by the seat of my pants when generative AI started coming out, because I had some understanding of the technology from speaking to academics and engineers for hours every day and fact-checking every single thing I wrote for years before that.\nOur job as journalists is to be honest and always question what we believe and let what we hear and see and discover and uncover inform what we believe.Every year is different for me. I take a reporting trip every single year that\u2019s not tied to any type of story necessarily. It\u2019s just for me to learn where the industry is right now, talk to researchers, talk to people using the technology in different industries, and see how things are being used and just listening and not talking a lot, with no agenda on what to cover.\nThat one trip that I take every year, it\u2019s always to a different place. But it always greatly informs how I feel about AI the following year because it changes so quickly. It\u2019s unlike so many other industries. The technology changes so quickly that if you stay stuck in the past and you don\u2019t keep learning all the time, you will be behind. I wouldn\u2019t have survived this long as an AI reporter without doing this, because the things I thought five years ago, four years ago, are not the same as the things I think now.\nOne way that people describe active listening is being willing to change your mind. That\u2019s what journalists do. We listen and then we let that inform what we think about the industry. When people think we\u2019re too anti-AI or too pro-AI or whatever, we\u2019re not either of those things. We\u2019re just looking at what the industry is telling us and what people who hate the industry are telling us and what people who love the industry are telling us and the actual documents that are underpinning this whole industry. And then not only drawing our own conclusions, but also really just presenting it to the reader and saying, \u201cHere\u2019s all the information. You decide how you feel about it. We\u2019re not trying to convince you of anything. Draw your own conclusions here.\u201d That\u2019s what\u2019s important to remember about covering AI in this day and age.\nThe other thing is whenever anyone says a journalist is too negative on the AI industry, I always say there are quite enough \u201cAI can do no wrong\u201d proponents out there. It\u2019s insane how many there are. Just follow the money and see who\u2019s being paid to really prop up the industry. And then it\u2019s journalists\u2019 job to examine that stuff and then ask the questions that poke holes in it. If something\u2019s worth a lot of hype, we can say that, but we\u2019re also tasked with pouring cold water when things aren\u2019t. I think that\u2019s the most important thing to remember about being an AI reporter of any kind today.\nJust to add to that, the amount of money pouring through the creator ecosystem from AI companies is out of control.\nYes.\nIt is often funny when people accuse us of being too negative as though we can stop it. fFrom either side, when we get the people who are really anti-AI complaining to us that we\u2019re not negative enough, or we get people who are really pro-AI complaining that we\u2019re too negative, we are just one voice in an ecosystem.\nThe role we play in the ecosystem is to do the reporting \u2014 to provide the primary source reporting without the creator economy brand deals or whatever. I think that often gets lost, truly lost.\nAn important part of this whole thing for me at The Verge is we review the products. We evaluate the products. Whether or not the products can do what the companies say they can do is tremendously important to this conversation because they\u2019re... the phrase the AI companies use is \u201cjagged,\u201d right? They have jagged capabilities. They can do a lot of things, but they also can\u2019t do a lot of things.\nThey\u2019re incredibly brittle sometimes. It\u2019s also about the way people are using these tools. Even if something is super impressive, if no one\u2019s using it, it\u2019s still getting lost in the shuffle. When a company needs to make money, especially this year, that\u2019s going to be an interesting part of things. A lot of people say Muse isn\u2019t the best AI agent, but it is the most used, or at least it was when it was starting to top the app store charts. So I think that\u2019s important too. How good are these products? Can they do what they say they\u2019re going to do? Who\u2019s using them? What are the huge red flags in them? What are the safeguards like, if any?\nTell me about those conversations with you. We have a lot of questions here about why we even ever talk to AI CEOs or people making AI products. Obviously all those folks are talking their book and they\u2019re trying to hype their products. I hope that we",
-      "format_used": "detailed explainer",
-      "source_word_count": 1843,
-      "summary_label": "Key points",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T15:21:48.249345+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 3,
-      "topic": "The technical reasons why PlayStation 5 and Xbox consoles lack DisplayPort connectivity",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Gamers are constantly debating why high-end consoles skip PC-standard ports; this deep dive explains the hardware limitations and what it means for the next generation of consoles.",
-      "primary_keyword": "why PS5 has no DisplayPort",
-      "secondary_keywords": [
-        "PlayStation 5 connectivity",
-        "Xbox Series X display ports",
-        "HDMI vs DisplayPort for gaming",
-        "PS6 hardware rumors"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Gaming Hardware",
-        "Console News"
-      ],
-      "key_facts": [
-        "Current gaming consoles rely exclusively on HDMI standards rather than DisplayPort.",
-        "DisplayPort is primarily designed for PC monitors and high-refresh-rate desktop gaming setups.",
-        "The decision is driven by the console market's focus on TV-based living room entertainment rather than desk-based monitor setups."
-      ],
-      "source_title": "The reason why your PlayStation 5 and Xbox don't have a DisplayPort",
-      "source_url": "https://www.engadget.com/2345212/reason-why-playstation-5-xbox-dont-have-displayport/",
-      "fingerprint": "21a7c5ba6a7ae306",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Why PS5 and Xbox Consoles Stick to HDMI Instead of DisplayPort",
-      "search_description": "Explore the hardware and market reasons why modern game consoles like the PlayStation 5 and Xbox Series X rely on HDMI rather than PC-standard DisplayPort.",
-      "image_prompt": "A high-end gaming setup showing a PlayStation 5 console and an Xbox Series X sitting side-by-side on a media console in a living room. The large screen television mounted on the wall clearly displays the PlayStation and Xbox logos on the screen. The scene is lit by warm, ambient living room lighting, highlighting the HDMI cables connected to the rear of the consoles. Professional photography, cinematic depth of field, sharp focus, 16:9 aspect ratio.",
-      "image_alt": "PlayStation 5 and Xbox Series X consoles in a living room setup.",
-      "html_body": "<p>PlayStation 5 and Xbox consoles continue to use HDMI as their exclusive video output, omitting the DisplayPort standard common in PC gaming. This design choice stems from the fact that consoles are primarily engineered for living room environments where televisions, not computer monitors, serve as the standard display.</p>\n<p>HDMI remains the dominant connectivity format for televisions, making its inclusion essential for console manufacturers. This reliance allows consoles to utilize features like HDMI CEC for integrated volume control and ARC/eARC for routing audio to home theater systems. These features are built into the HDMI specification to support living room hardware, whereas DisplayPort lacks native support for these specific consumer electronics functions.</p>\n<p>Economic factors also influence the exclusion of additional ports. Sony and Microsoft have faced significant price pressures from component costs and tariffs, leading them to prioritize cost-effective hardware configurations. Adding DisplayPort would increase production expenses without providing a clear benefit to the core audience of console gamers who already rely on HDMI-equipped televisions.</p>\n<p>From a performance perspective, HDMI 2.1 is sufficient for current console capabilities. While DisplayPort 2.1 offers higher theoretical bandwidth, such as 4K resolution at 267Hz, HDMI 2.1 supports 4K at 153Hz with 10-bit HDR and includes native Variable Refresh Rate capabilities. These specifications align with the performance targets of current-generation hardware.</p>\n<p>The possibility of DisplayPort appearing on future hardware, such as the PlayStation 6 or Microsoft\u2019s Project Helix, remains speculative. While manufacturers could technically integrate DisplayPort Alt Mode over USB-C, there is currently no indication that this is a priority for console development.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345212/reason-why-playstation-5-xbox-dont-have-displayport/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345212/reason-why-playstation-5-xbox-dont-have-displayport/",
-      "source_title": "The reason why your PlayStation 5 and Xbox don't have a DisplayPort",
-      "official_source_url": "https://www.engadget.com/2345212/reason-why-playstation-5-xbox-dont-have-displayport/",
-      "official_source_label": "Engadget",
-      "reference_text": "The reason why your PlayStation 5 and Xbox don't have a DisplayPort\nThe choice comes down to who consoles are really built for.\nWith Grand Theft Auto 6 finally out, some of you may have bought a PlayStation 5 Pro to maximize the experience, even with its eye-watering price tag. There are other ways of upgrading console gaming, of course, such as buying a new TV or controller, or simply hooking your console up to a monitor. Plugging a console in next to your PC also makes streaming to Twitch or YouTube a whole lot easier.\nBut if you've ever tried to plug a console into a monitor, you've no doubt noticed that none of them have DisplayPort, the de facto standard in the PC space. There's no choice but to use HDMI. It gets the job done, but DisplayPort might seem like a strange omission when consoles are more PC-like than ever, and streaming and recording are no longer niche interests.\nThe answer revolves around the market console makers are targeting, as well as growing price pressures on components. Conceivably, we could see DisplayPort on the PlayStation 6 or Microsoft's next Xbox, codenamed Project Helix \u2014 but don't count on it.\nThe living room trap that console makers can't escape\nConsoles have been designed for your living room since the Magnavox Odyssey shipped in 1972. Initially this was out of necessity \u2014 TVs were the only displays anyone had at home. Once PCs arrived, however, TV-based consoles settled into the role of the more affordable way to play. An SNES cost just $200 at launch, while a PC that could run Wing Commander smoothly cost thousands.\nFor decades now, HDMI has been the dominant AV connector format for TVs, so its inclusion on modern consoles is non-negotiable. If you've been shopping for a TV lately, you may have noticed that apart from HDMI and USB, other input types have largely disappeared. Even component inputs are gone, though people still want to hook up old devices like DVD players.\nThat might not matter if console makers weren't struggling to keep prices under control, as they have been for years. Memory and tariff issues prompted Sony and Microsoft to hike prices on six-year-old hardware rather than cut them, as would be normal this far into a console's lifecycle. A PS5 Pro will set you back $900. Adding DisplayPort would raise costs even more, while probably failing to attract anyone who wasn't already interested in the current lineup.\nFor consoles, DisplayPort isn't that much better than HDMI\nDisplayPort is unquestionably the superior format in some areas. It supports things like daisy-chaining, native output over USB-C (via Alt Mode) and ridiculously high resolutions and refresh rates. Whereas HDMI 2.1 tops out at 4K and 153Hz when using 10-bit HDR, DisplayPort 2.1 can manage 4K at 267Hz under the same conditions. In theory, DisplayPort could deliver 16K at 60Hz \u2014 if there were a consumer 16K display on the market.\nPractically speaking, HDMI 2.1 is not only good enough for consoles but also preferable in a TV environment. Frame rate sync is built into the format by way of VRR (Variable Refresh Rate), unlike DisplayPort, which relies on devices supporting AMD FreeSync or NVIDIA G-Sync. HDMI 2.1 also incorporates ARC/eARC, which makes it easy for HDMI devices to route audio to speakers and receivers. HDMI CEC adds volume control without a separate remote. DisplayPort can carry audio, including formats like Dolby Atmos, yet TVs and living room speakers just aren't designed with it in mind.\nHypothetically, future consoles could support DisplayPort Alt Mode over USB-C, killing two birds with one stone. Given the above, though, it's likely low on their priority list.",
-      "format_used": "straight news brief",
-      "source_word_count": 618,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T15:21:56.526042+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 1,
       "topic": "The rise of Bluetooth-enabled electric toothbrushes and their actual utility",
       "category": "Latest Tech",
@@ -157,5 +51,115 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-19T16:25:00.689206+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 4,
+      "topic": "Grok Build AI agents now support virtual Mac environments for automated Xcode app development",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "Developers and creators are looking for ways to automate the app building process; this update allows AI agents to handle the heavy lifting of Xcode testing in a virtualized environment.",
+      "primary_keyword": "Grok Build Xcode virtual Mac",
+      "secondary_keywords": [
+        "AI coding agents",
+        "virtual Mac for developers",
+        "automated app testing",
+        "Grok AI coding features"
+      ],
+      "labels": [
+        "AI Tools",
+        "App Development",
+        "AI Automation"
+      ],
+      "key_facts": [
+        "Grok Build now provides AI coding agents with dedicated virtual Mac environments.",
+        "The integration allows for direct building and testing of iPhone applications.",
+        "Users can take control of the virtual Mac instance to manually verify app performance."
+      ],
+      "source_title": "Grok Build can now run Xcode on a virtual Mac",
+      "source_url": "https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps/",
+      "fingerprint": "3fbbc84562e2cb53",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Grok Build Adds Virtual Mac Environments for Automated App Testing",
+      "search_description": "Grok Build now offers virtual Mac environments for developers, enabling AI agents to build and test iPhone apps directly in the cloud.",
+      "image_prompt": "A professional developer workspace showing a high-end monitor displaying a complex Xcode interface with a clear Grok Build logo in the corner. The screen shows lines of Swift code and a virtualized iOS Simulator window running an app. The lighting is soft and modern, highlighting the clean, minimalist aesthetic of the desk setup. Cinematic depth of field focuses on the code, with the background slightly blurred to emphasize the professional development environment.",
+      "image_alt": "A computer screen showing the Grok Build interface with Xcode running in a virtual Mac environment.",
+      "html_body": "<p>SpaceX, which rebranded its coding platform Cursor to Grok Build last month, is expanding its AI capabilities by providing coding agents with dedicated virtual Mac environments. This new beta feature allows developers to build and test iOS and macOS applications entirely within the cloud using instances powered by Apple silicon.</p>\n<h2>Virtual macOS Environments and Xcode Integration</h2>\n<p>Each AI agent is provisioned with its own virtual Mac running macOS Tahoe. These environments come preinstalled with Xcode and the iOS Simulator, enabling agents to execute code fixes and verify UI layouts autonomously. When an agent completes a task, it can attach screenshots and screen recordings directly to the associated pull request. Because these operations occur within the Simulator, developers do not need to provide an Apple Account or manage code signing certificates to perform initial testing.</p>\n<h2>Remote Interaction and Control</h2>\n<p>The system allows for a collaborative workflow between human developers and AI agents. If a developer identifies a UI issue, such as a keyboard obscuring a button, they can prompt the agent to apply a fix from their iPhone, even if their physical Mac at home is powered off. Once the agent makes the adjustment, the developer can take control of the virtual Mac to verify the change personally. If the result is unsatisfactory, the developer can return control to the agent for further iterations.</p>\n<h2>Availability and Expansion</h2>\n<p>Beyond iOS development, Grok Build supports the creation of native Mac applications. SpaceX confirmed that access to these macOS environments is included at no additional cost during the beta period for users subscribed to plans that feature Cloud Agents. In related updates, the company expanded its ecosystem last week with the launch of the Grok Bot app for Apple Watch, followed by the addition of CarPlay support this week.</p>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps/",
+      "source_title": "Grok Build can now run Xcode on a virtual Mac",
+      "official_source_url": "https://9to5mac.com/2026/12/19/grok-build-virtual-mac-iphone-apps/",
+      "official_source_label": "9to5Mac",
+      "reference_text": "Grok Build now gives its AI coding agents their own virtual Macs to build and test iPhone apps. You can even take over the Mac and try the app yourself.\nSpaceX, which renamed Cursor to Grok Build last month, announced this week that its Cloud Agents can now run on macOS in beta.\nEach agent gets its own virtual Mac running macOS Tahoe on Apple silicon. Xcode and the iOS Simulator come preinstalled.\nThe agent can test the fix in Simulator and include screenshots and a screen recording with the pull request. Running the app in Simulator doesn\u2019t require an Apple Account or code signing.\nFor example, if you notice the keyboard covers the Save button in an app you\u2019re developing, you can ask Grok Build to fix it right from your iPhone. Your Mac at home can be turned off.\nYou can also take control of the virtual Mac and try the app yourself. If the keyboard still covers the button, hand the Mac back to the agent for another pass.\nGrok Build also supports native Mac app development. SpaceX says macOS is available at no extra cost during the beta on plans that include Cloud Agents.\nMeanwhile, the separate Grok Bot app launched on Apple Watch last week and added CarPlay support this week.\nDo more with your Apple products",
+      "format_used": "straight news brief",
+      "source_word_count": 222,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 5",
+      "generic heading: ['Virtual macOS Environments and Xcode Integration', 'Remote Interaction and Control', 'Availability and Expansion']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T17:21:39.251643+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "How to recover deleted text messages on iPhone and Android devices",
+      "category": "Latest Tech",
+      "platform": "general",
+      "discover_angle": "Users frequently panic after accidentally deleting important conversations; this guide provides immediate, actionable steps to retrieve lost data before it is permanently overwritten.",
+      "primary_keyword": "how to recover deleted text messages",
+      "secondary_keywords": [
+        "recover deleted texts iPhone",
+        "restore deleted messages Android",
+        "retrieve deleted SMS",
+        "phone data recovery tips"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Mobile Security",
+        "Data Recovery"
+      ],
+      "key_facts": [
+        "Deleted texts can often be recovered if action is taken quickly before the data is overwritten.",
+        "Both iOS and Android have specific built-in mechanisms or trash folders for recently deleted messages.",
+        "Cloud backups like iCloud or Google Drive are the most reliable methods for long-term recovery."
+      ],
+      "source_title": "How to recover deleted texts on your iPhone or Android",
+      "source_url": "https://www.engadget.com/2345241/how-to-recover-deleted-texts-iphone-android/",
+      "fingerprint": "22e9e6686ece00e4",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "How to Recover Deleted Text Messages on iPhone and Android",
+      "search_description": "Accidentally erased a conversation? Learn how to recover deleted text messages on iPhone and Android before the 30-day storage window expires.",
+      "image_prompt": "A clean, high-angle close-up of a modern smartphone lying on a wooden desk. On the screen, a clear, recognizable 'Recently Deleted' folder interface is visible with the Apple Messages logo in the background. The lighting is soft and natural, emphasizing the texture of the screen glass and the wood grain. The composition is minimalist, focusing on the digital recovery process without any human hands or distracting background objects.",
+      "image_alt": "Smartphone screen displaying the recently deleted messages folder for data recovery.",
+      "html_body": "<p>Apple and Google provide built-in recovery tools for deleted text conversations, allowing users to restore threads that were accidentally removed. In Google Messages on Android, deleted conversations are moved to a trash folder accessible by tapping the user avatar in the top-right corner. Users can select specific threads or restore all items by tapping the arrow-and-clock icon. Apple Messages users on iPhone and iPad can perform a similar action by tapping the three-line menu button and selecting Recently Deleted to recover their conversations.</p>\n<p>Recovery is limited to entire conversations, meaning individual messages deleted within a thread cannot be retrieved. Furthermore, these tools operate on a strict timeline before permanent deletion occurs. Google Messages clears the trash folder after 30 days. Apple Messages follows a 30-day window on primary devices, though messages synced via iCloud to other hardware may persist for an additional 10 days. Each thread within these folders displays the remaining time before it is permanently erased.</p>\n<p>Android users seeking a way to clear their main inbox without losing data can use the archive feature instead of deletion. Archiving hides a conversation from the main list while keeping it searchable. These threads can be moved back to the primary inbox by accessing the Archived folder through the account avatar menu in Google Messages.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345241/how-to-recover-deleted-texts-iphone-android/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [
+        "stock phrase: furthermore,"
+      ],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345241/how-to-recover-deleted-texts-iphone-android/",
+      "source_title": "How to recover deleted texts on your iPhone or Android",
+      "official_source_url": "https://www.engadget.com/2345241/how-to-recover-deleted-texts-iphone-android/",
+      "official_source_label": "Engadget",
+      "reference_text": "How to recover deleted texts on your iPhone or Android\nSMS can be a hellish landscape, especially if the bulk of your messages are one-time passcodes or marketing messages with useless coupons you never use. And no, replying with \"stop\" never fixes the problem. Many of us are more than eager to put them out of sight by deleting those conversations outright, but there's always a chance you end up wanting to use one of the promo codes from those messages \u2014 only to realize you've thrown it in the trash. Fortunately, recovering text messages is quite easy.\nIn Google Messages on Android, hit your avatar in the top-right corner, then select Trash. You'll see removed conversations listed by the sending number, but none of the contents. Tap the arrow-and-clock symbol, also called the Restore button, at the top of the screen to recover all trashed threads. You can also tap specific threads you want to recover before tapping that icon. The same pretty much goes for Messages on iPhone and iPad: tap the three-line button at the top right, select Recently Deleted, pick your conversations and then tap Recover messages.\nCaveats and alternatives\nThere are a couple of catches to be aware of. For one, only whole conversations can be restored; if you've opted to delete individual messages within a thread, those cannot be recovered. Furthermore, messaging apps limit how long they store conversations in the trash folder. Much like Google Drive, Google Messages keeps trash for 30 days before deleting it permanently. The same goes for Apple Messages, at least on your primary device: messages synced via iCloud to other devices may take up to an extra 10 days to disappear. On either platform, conversations in the trash folder show how many days remain before they're permanently deleted.\nAndroid users who repeatedly delete conversations before restoring them should consider archiving them instead. This stops threads from appearing in your main list, but ensures you'll be able to access them when you're searching for a term contained within. If you'd like to put them back on the list, just hit your avatar and tap Archived. Select the conversations you want to move and then tap Unarchive.",
+      "format_used": "straight news brief",
+      "source_word_count": 367,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short",
+      "unresolved style problems: ['stock phrase: furthermore,']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T17:21:52.028987+00:00"
   }
 ]
