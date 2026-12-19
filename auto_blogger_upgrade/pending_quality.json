@@ -33,7 +33,7 @@
       "search_description": "Meta\u2019s Muse \u2018Interests\u2019 connector turns chat summaries into ad preferences, letting Facebook and Instagram show more relevant content while users keep control.",
       "image_prompt": "A close\u2011up view of a modern smartphone lying on a coffee table. The screen shows the Muse chat interface with a conversation bubble, and a prominent Settings menu where an option called \u201cInterests connector\u201d is highlighted. In the background, a large Meta logo is projected on a wall, while the Facebook and Instagram logos appear on separate floating screens beside the phone. Soft natural light from a window creates gentle shadows, and the overall scene feels like a private living\u2011room setting.",
       "image_alt": "Smartphone displaying Muse settings with Meta, Facebook and Instagram logos nearby",
-      "html_body": "<p>Meta is adding an optional \u201cInterests\u201d connector to its AI assistant Muse that will let the platform turn conversation summaries into more targeted content on Facebook and Instagram. The rollout begins in most regions over the next few days, with the feature turned on by default for brand\u2011new users while existing users must opt\u2011in. Meta says the change is meant to give people a chance to see how their chat data could shape the ads and recommendations they receive.</p>\n\n<h2>How the Interests connector works</h2>\n<p>The connector creates brief summaries of the topics you discuss with Muse. According to Meta, these \u201cInterests\u201d capture tastes, hobbies and preferences but deliberately exclude highly personal details such as religious beliefs or sexual orientation. The company gave an example: a user who talks about hiking might start seeing more Reels about scenic trails and ads for hiking gear. By feeding these summaries to Facebook and Instagram, Meta aims to serve \u201cmore relevant ads and shopping recommendations.\u201d</p>\n\n<h2>What users can control</h2>\n<p>All settings are managed inside Muse. New accounts find Interests enabled automatically, but the toggle can be switched off at any time. Existing users who want their chat data shared must turn the connector on manually. Within the Interests screen, users can view the generated summary, edit individual items, or delete entries they do not wish to share. Vishal Shah, Meta\u2019s AI products chief, told Axios that disabling the feature stops future data sharing, though any information already transferred may remain in Meta\u2019s ad system.</p>\n\n<h2>Timeline for personalized ads and future plans</h2>\n<p>Meta has set a clear start date: personalized ads based on Interests will not appear before March\u202f31, giving users a window to review and adjust their settings. Shah also confirmed that Meta has no current plans to place ads inside the Muse interface, though the company is exploring subscription and commerce models for the assistant. Since its September launch, Muse has been able to handle simple and multi\u2011step tasks, connect to services like Google and OpenTable, and operate without requiring technical expertise.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "html_body": "<p>Meta is rolling out an optional connector called Interests that shares conversation summaries from its Muse AI assistant with Facebook and Instagram to personalize content, ads, and shopping recommendations. These summaries capture\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
       "style_problems_left": [],
       "has_source": true,
       "source_url": "https://www.engadget.com/2351296/meta-interests-personalize-ads-facebook-and-instagram/",
@@ -47,10 +47,11 @@
       "editorial_review_required": true
     },
     "reasons": [
-      "generic heading: ['How the Interests connector works']"
+      "article too short"
     ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T06:20:42.672001+00:00"
+    "attempts": 1,
+    "saved_at": "2026-12-19T06:20:42.672001+00:00",
+    "next_retry_at": "2026-12-19T10:14:05.558289+00:00"
   },
   {
     "plan": {
