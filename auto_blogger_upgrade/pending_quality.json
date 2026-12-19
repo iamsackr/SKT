@@ -1,113 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 6,
-      "topic": "3 Hidden Roku Features to Optimize Your Streaming Experience",
-      "category": "Latest Tech",
-      "platform": "general",
-      "discover_angle": "Most users only use Roku for basic navigation; these three hidden settings significantly improve streaming efficiency and household content management.",
-      "primary_keyword": "hidden Roku features",
-      "secondary_keywords": [
-        "Roku tips and tricks",
-        "how to use Roku",
-        "streaming device hacks",
-        "improve Roku performance"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Streaming",
-        "Smart Home"
-      ],
-      "key_facts": [
-        "Roku devices contain several under-the-radar settings that simplify daily streaming.",
-        "These features are designed to streamline content management for households.",
-        "Users often overlook native tools that can enhance the overall interface experience."
-      ],
-      "source_title": "3 under-the-radar Roku features you should know about",
-      "source_url": "https://www.engadget.com/2345254/overlooked-roku-features-to-know/",
-      "fingerprint": "89a5d04710e652b8",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Three Hidden Roku Features to Organize Your Streaming",
-      "search_description": "Optimize your home streaming setup with these three hidden Roku features designed to improve content management and device control for every household.",
-      "image_prompt": "A clean, modern living room setting featuring a large flat-screen television mounted on a wall. On the screen, a bright, clear Roku interface is visible with the official Roku logo prominently displayed. A smartphone sits on a coffee table in the foreground, showing a remote control app interface. The lighting is soft and natural, emphasizing the home environment. High resolution, professional product photography, 16:9 aspect ratio.",
-      "image_alt": "A living room with a Roku interface on a television screen and a remote app on a smartphone.",
-      "html_body": "<div class=\"skt-quick-takeaway\">\n  <strong>SKT Quick Takeaway</strong>\n  <ul>\n    <li>Manage your Roku device remotely using the official mobile app.</li>\n    <li>Use Guest Mode to protect your personal account data and recommendations when hosting visitors.</li>\n    <li>Save titles to a dedicated list to bypass endless scrolling through streaming libraries.</li>\n  </ul>\n</div>\n\n<p>Roku users can manage their streaming experience through several built-in tools that often go unnoticed within the device's interface. These features provide alternatives to standard remote navigation, help organize content, and allow for digital privacy when sharing a device with visitors.</p>\n\n<h2>Using the Roku Mobile App as a Remote</h2>\n<p>If a physical remote is unavailable, the Roku mobile app functions as a fully operational replacement, provided the mobile device and the Roku hardware share the same Wi-Fi network. The app supports voice search, playback control, and menu navigation. Specific capabilities, such as volume control, are available when using the app with Roku TVs or Roku Streambars. The app is free for iOS and Android, though Apple users must be running iOS 14.0 or later for compatibility.</p>\n\n<h2>Isolating Activity with Guest Mode</h2>\n<p>To prevent guests from accessing personal app accounts, making unauthorized purchases, or skewing algorithmic content recommendations, users can enable Guest Mode. This setting is activated by selecting Settings, choosing Guest Mode, and entering the account PIN. Account holders can customize the welcome message via the Roku website. When a guest leaves, the session can be cleared by navigating to Settings, selecting Guest Options, and choosing Sign out and clear info. If the guest forgets to sign out, the primary user can terminate the session remotely by logging into their Roku account on the web, selecting the specific device under My streaming devices &amp; TVs, and choosing the sign-out option.</p>\n\n<h2>Organizing Content with the Save List</h2>\n<p>Roku allows users to aggregate potential watch choices into a single Save List to reduce time spent browsing. By selecting \"Add to Save List\" on a movie or show's details page, the title is added to a list found within the \"What to Watch\" section. Each device supports one list, which is accessible via both the TV interface, now located in a shortcuts row, and the mobile app. Titles can be removed at any time through the same details screen used to add them.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345254/overlooked-roku-features-to-know/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345254/overlooked-roku-features-to-know/",
-      "source_title": "3 under-the-radar Roku features you should know about",
-      "official_source_url": "https://www.engadget.com/2345254/overlooked-roku-features-to-know/",
-      "official_source_label": "Engadget",
-      "reference_text": "3 under-the-radar Roku features you should know about\nMost people never find these three Roku tools, but they can change how you watch, share and protect your streaming setup.\nRoku offers some of the most common streaming devices on the market. The company says it's in more than 100 million streaming households around the world. It's popular, and Roku also does a lot more than help you watch your favorite movies and TV shows. It offers a variety of features that can make your viewing experience easier or more convenient. The trick is figuring out what those are and how to use them.\nIf you're curious about extra features available through your Roku, there are a few to shout out. For example, if you have friends, family or a house sitter staying over, you can keep them out of your virtual space. You can also create a watch list for the next time you're stumped on what to stream. And if you can't find your Roku remote, you still have a way to navigate your Roku. All three are tucked away in settings menus, on title pages or inside the mobile app, so it's easy to go years without noticing them.\nCreate a watch list\nSome days it feels like there's a limitless amount of content available to stream, and yet nothing to watch. To save yourself the experience of scrolling into oblivion, Roku lets you add movies and TV shows to a Save List, which should make it a little easier (and faster) to make a decision. To create one, search for a movie or TV show, open its details screen and select Add to Save List. The first time you do this, Roku creates a new Save List under the What to Watch section. There can only be one list per device.\nThankfully, the Save List feature made it through Roku's first UI update in a decade, where it now sits in a shortcuts row. It works with the Roku mobile app too, in case you want to add something from your phone. If you want to take something off of your Save List, you can select the title, go to the details screen and you'll have the option to Remove from Save List.\nUse your phone as a Roku remote\nEvery day around the world, people are asking themselves one question that's been uttered thousands of times: Where's the remote? If you are also perpetually misplacing and searching for yours, the inevitable hunt under couch cushions, on shelves and through cabinets doesn't have to derail your viewing experience. You can use the Roku Remote app instead.\nThe app will let you navigate, use voice search, type and control the playback of what you're watching. Make sure that your phone and Roku hardware are on the same Wi-Fi network. Open the app, tap your device and then tap Remote. The company noted that your controls might differ depending on the model you have. For example, you can control the volume on Roku Streambars and Roku TVs. You can use your phone as a Roku remote for free on both iOS and Android. On iPhone and iPad, the app requires iOS 14.0 or later, and Android compatibility can vary by device.\nEnable Guest Mode\nDuring holidays, you could be more likely to have visitors come to stay with you. But having anyone in your space who's not usually there can be a challenge. You might want to keep them out of certain areas of your home like rooms or closets. By the same logic, you may also want to partition them from your digital spaces. Roku offers a feature called Guest Mode that lets you do just that. With Guest Mode, they can use your Roku, but can't open your apps, charge purchases to your card or, crucially, skew your algorithmic recommendations.\nTo enable Guest Mode, press Home on your Roku remote. Go to Settings > Guest Mode > Enter Guest Mode. Then, you'll need to enter your Roku PIN and hit OK. You can also customize the welcome message on your Guest Mode screen from your Roku account on the website. When your visitor leaves, from the Guest Mode home screen, go to Settings > Guest Options > Sign out and clear info. Enter your Roku PIN and hit OK. Your guests can also sign themselves out, but if they don't, you can sign in to your Roku account through the website, go to My streaming devices & TVs > select your device and hit Sign Guest Out > Yes, sign guest out now.",
-      "format_used": "detailed explainer",
-      "source_word_count": 766,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "originality score 5"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T18:17:58.861966+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 4,
-      "topic": "Subaru 2026 Trailseeker Technical Features That Should Be Industry Standards",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Car enthusiasts are looking for the next generation of vehicle tech; this highlights specific, high-demand features that make the 2026 Trailseeker a benchmark for future automotive design.",
-      "primary_keyword": "Subaru 2026 Trailseeker features",
-      "secondary_keywords": [
-        "2026 Subaru Trailseeker specs",
-        "automotive tech trends 2026",
-        "best car technology features",
-        "Subaru new vehicle innovations"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Automotive Tech",
-        "Future Gadgets"
-      ],
-      "key_facts": [
-        "The 2026 Subaru Trailseeker introduces advanced technical features that set a new benchmark for the segment.",
-        "The vehicle design focuses on utility and driver-centric technology that addresses common pain points in modern driving.",
-        "Industry experts are calling for these specific Subaru innovations to be adopted as standard features across the automotive industry."
-      ],
-      "source_title": "6 Subaru Trailseeker features we wish every car had",
-      "source_url": "https://www.engadget.com/2343104/subaru-trailseeker-features-wish-every-car-had/",
-      "fingerprint": "297927a360b029ab",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Subaru 2026 Trailseeker Features That Challenge Industry Norms",
-      "search_description": "The 2026 Subaru Trailseeker introduces utility-focused tech like radiant leg heaters and NACS charging, setting a new benchmark for automotive design.",
-      "image_prompt": "A wide-angle, eye-level shot of a 2026 Subaru Trailseeker parked in a rugged, snowy mountain landscape at twilight. The vehicle's interior is visible through the window, showing the dashboard design and the Subaru logo prominently displayed on the steering wheel. The scene emphasizes the vehicle's role in cold-weather utility, with soft blue and warm orange ambient lighting. Professional automotive photography, high-contrast, sharp focus on the front grille and logo, realistic textures of snow and metal.",
-      "image_alt": "The 2026 Subaru Trailseeker parked in a snowy mountain setting.",
-      "html_body": "<p>The all-electric 2027 Subaru Trailseeker, which arrived in showrooms in October, has introduced several technical features that distinguish it from competitors. While the 2026 and 2027 models share the same mechanical specifications, the current iteration continues to highlight Subaru's focus on utility and driver-centric design.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>Key points</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>Upper trim packages include infrared radiant heating panels under the dashboard to warm front occupants.</li><li>Every Trailseeker features a North American Charging Standard (NACS) port for access to compatible Tesla Superchargers.</li><li>The EyeSight driver-assist suite, including adaptive cruise control and automatic emergency steering, is standard on all models.</li></ul></div>\n\n<h2>Targeted Heating and Power Utility</h2>\n<p>The 2027 Trailseeker offers infrared radiant front leg heaters on upper trim packages. These panels are positioned beneath the dashboard to provide direct warmth to the driver and front passenger. Because this system does not rely on forced-air to heat the entire cabin, it can provide immediate comfort while helping to preserve battery range in cold weather.</p>\n<p>For outdoor use, the Limited trim and above includes a 1,500-watt AC power outlet in the cargo area. This 120-volt inverter allows owners to power camping gear, small appliances, or power tools directly from the vehicle's main battery.</p>\n\n<h2>Charging and Connectivity</h2>\n<p>Subaru has equipped every Trailseeker with a North American Charging Standard (NACS) port, allowing for use at more than 25,000 Tesla Superchargers. The manufacturer notes that compatibility is limited to certain stations, as older V2 Superchargers and some Tesla-only locations do not work with the vehicle. To support broader charging needs, Subaru includes two adapters for non-Tesla fast chargers and public Level 2 stations, alongside active battery preconditioning to prepare the lithium-ion pack for fast-charge stops.</p>\n<p>Inside the cabin, the center console features two standard wireless charging pads. The vehicle also supports the SubaruConnect ecosystem, a subscription service ranging from $8 to $15 per month. This service provides remote vehicle access, including digital key functionality and climate control, as well as safety features like automatic collision notification and AT&T Wi-Fi connectivity.</p>\n\n<h2>Driver Assistance Systems</h2>\n<p>The EyeSight driver-assist suite is standard equipment on all Trailseeker models. The system uses dual-color cameras mounted near the rearview mirror to monitor the road for potential hazards. It includes adaptive cruise control with lane centering, which maintains a set distance from other vehicles and provides steering assistance to keep the car in its lane.</p>\n<p>Subaru classifies this as a Level 2 driver aid, meaning it requires active driver engagement and is not a hands-free system. The suite also includes automatic emergency braking and automatic emergency steering, which can reduce engine power to assist the driver in avoiding obstructions.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2343104/subaru-trailseeker-features-wish-every-car-had/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2343104/subaru-trailseeker-features-wish-every-car-had/",
-      "source_title": "6 Subaru Trailseeker features we wish every car had",
-      "official_source_url": "https://www.engadget.com/2343104/subaru-trailseeker-features-wish-every-car-had/",
-      "official_source_label": "Engadget",
-      "reference_text": "6 Subaru Trailseeker features we wish every car had\nSubaru's new vehicle has several things that'll make other car owners a little jealous.\nThe all-electric 2027 Subaru Trailseeker has been in showrooms and on lots since October, and early buyer reviews have been glowing. That's not surprising, considering driver reception for the 2026 Trailseeker was overwhelmingly positive, and there were no mechanical changes between the 2026 and 2027 Trailseeker.\nSubaru has a reputation for making incredibly reliable cars that perform in all conditions and that stand the test of time. In doing so, the brand has also earned a fiercely loyal following. At the start of this decade, roughly 70% of Subaru owners in multi-car households stuck with Subaru for their next vehicle purchase. A 2025 JD Power brand loyalty survey showed that more than 60 percent of Subaru SUV owners traded in their vehicle for another Subaru, second only to Honda. And, for the third consecutive year, Subaru ranked number 1 among all automotive brands by Consumer Reports.\nWhat might get lost among all the accolades, though, are all the cool tech features available in the 2027 Subaru Trailseeker EV. Let's take a look at six features that set the Trailseeker apart from the competition... even more so.\nRadiant front leg heaters\nWhile this feature isn't standard on the 2027 Subaru Trailseeker, buyers of an upper trim package will love the front leg heaters\u2014especially in cold winters. Subaru cleverly placed infrared radiant heating panels beneath the dashboard, the perfect location for warming up both the driver's and front passenger's legs on chilly days.\nWhat makes this heating feature more appealing than typical seat heaters? That radiant heat starts working right away and warms those in the front seats without raising the entire vehicle cabin to stifling temperatures. Heating this way also helps preserve the Trailseeker's battery range in frigid temperatures better than standard forced-air heaters.\nDual wireless charging pads\nYes, many vehicles come standard with a wireless charging pad. But do they come with two? Nope. Not unless potential buyers want to fork out extra cash for a tech upgrade package. But the 2027 Subaru Trailseeker does.\nWireless charging pads especially make sense inside the confines of your car. Who wants to deal with a tangled mess of cords? With two charging pads placed side by side in the center console of every 2027 Trailseeker, you won't have to debate with your passenger about who gets to charge their phone.\nNorth American Charging Standard (NACS) port\nIf you're driving an EV, you probably want to charge it as conveniently as possible. By building every Trailseeker with a NACS port, Subaru ensured the vehicle can charge at more than 25,000 Tesla Superchargers across North America. Keep in mind, however, that not every Tesla Supercharger will work with the Trailseeker. Older V2 Superchargers and some Tesla-only stations aren't compatible with the vehicle.\nThat said, Subaru does include two NACS adapters (one for non-Tesla fast chargers such as EVgo or Electrify America, and one for public Level 2 chargers) for wider compatibility. All 2027 Trailseeker EVs also include active battery preconditioning to warm the lithium-ion battery pack for fast-charge stops.\nHey Subaru intelligent assistant and SubaruConnect\n\"Hey Subaru, guide me to the nearest charging station.\" \"Hey Subaru, set the temperature to 70 degrees.\" \"Hey Subaru, tune to 101.1 FM.\" You get the idea. The Trailseeker's intelligent assistant won't beat the AI assistants from tech's biggest players, but it works, and it's built in.\nSubaruConnect, the automaker's connected services ecosystem, is another feature Subaru owners can take advantage of (for between $8 and $15 a month). With SubaruConnect, you can use your phone to unlock and start (and warm up) your Trailseeker with a digital key, and remotely start the engine and adjust the interior temperature.\nThe subscription service also adds safety features like automatic collision notification and enhanced roadside assistance. There's some fun stuff too. AT&T Wi-Fi Connect syncs your devices so you and your passengers can listen to your favorite playlists, podcasts and audiobooks during commutes and road trips. Whether this all warrants the $8-a-month premium is up to you.\n1,500-watt cargo area AC power outlet\nA power outlet may not seem like a big deal at first glance. But if you're the adventurous type, it's a huge feature. Available on the Limited trim and above, the cargo area AC power outlet features a 120-volt inverter that is ideal for powering up camping gear, small appliances and even power tools directly off the main battery. If you enjoy the outdoors, the 2027 Trailseeker helps you enjoy them even more.\nEyeSight driver assist technology\nThe suite of safety features may be what makes a Subaru a Subaru. If EyeSight driver-assist technology isn't the industry gold standard, it should be, given everything it can help drivers do... and not do. Every Subaru is equipped with dual-color cameras sleekly mounted near the rearview mirror, and these cameras are always scanning the road for possible danger.\nEyeSight's advanced adaptive cruise control also comes with lane centering. When cruise control is set, this technology automatically keeps a safe distance between your vehicle and the one in front of you and keeps your Trailseeker centered in your lane.\nIf the system senses the car drifting, it can alert you and even steer you back into your lane. It's important to note that this requires active driving: it is a Level 2 driver aid, not a hands-free driving mode. Some users also found Subaru's lane assist implementation overly aggressive with its corrective nudges.\nWith EyeSight constantly monitoring the road, it will alert you to danger and can automatically apply the brakes if it senses an impending accident. Automatic emergency steering will also help you safely avoid obstructions by reducing engine power, giving you the time to react and slow down when needed. Unlike some of the functions we mentioned above, all of these features come standard.",
-      "format_used": "industry analysis",
-      "source_word_count": 988,
-      "summary_label": "Key points",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "originality score 6",
-      "generic heading: ['Targeted Heating and Power Utility', 'Charging and Connectivity', 'Driver Assistance Systems']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T18:18:10.152285+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 4,
       "topic": "Why you should skip extended warranties on holiday tech purchases",
       "category": "Latest Tech",
@@ -158,5 +51,115 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-19T18:18:17.925384+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 3,
+      "topic": "Why Smartwatch Batteries Drain Fast in Cold Weather and How to Prevent It",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Explains the science behind sudden winter smartwatch battery drain and offers practical habits to keep devices powered all day.",
+      "primary_keyword": "smartwatch battery drain cold weather",
+      "secondary_keywords": [
+        "prevent smartwatch battery drain in winter",
+        "why Apple Watch battery dies in cold",
+        "smartwatch battery cold weather tips",
+        "wearable battery life winter"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Smartwatches",
+        "Battery Life"
+      ],
+      "key_facts": [
+        "Lithium-ion batteries in smartwatches lose chemical efficiency in freezing temperatures, leading to sudden voltage drops.",
+        "Sub-zero weather can cause smartwatches to miscalculate remaining power and shut down unexpectedly even with battery left.",
+        "Wearing the watch under warm winter clothing layers and disabling power-heavy features like always-on display helps preserve battery life."
+      ],
+      "source_title": "Why your smartwatch battery dies so fast in cold weather (and how to prevent it)",
+      "source_url": "https://www.engadget.com/2345283/smartwatch-battery-dies-fast-cold-weather/",
+      "fingerprint": "fb0fa292c6d94a27",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Why Freezing Temperatures Trigger Sudden Smartwatch Battery Drain",
+      "search_description": "Cold weather causes lithium-ion batteries in smartwatches to lose efficiency and voltage. Learn how to protect your device during winter months.",
+      "image_prompt": "A professional, cinematic close-up shot of a modern smartwatch strapped to a person's wrist, partially covered by the sleeve of a heavy wool winter coat. The watch display shows a battery icon in a cold, snowy outdoor setting with soft, natural winter daylight. The background is a blurred, icy park scene. The watch face features a prominent Apple Watch logo on the screen, capturing a realistic, high-quality aesthetic with sharp focus on the device's texture.",
+      "image_alt": "A smartwatch worn under a winter coat sleeve in a cold, snowy environment.",
+      "html_body": "<p>Smartwatch owners often notice their devices losing power faster than usual during winter months, a phenomenon driven by the basic chemistry of lithium-ion batteries. As temperatures approach freezing, the chemical reactions inside these batteries slow down, which leads to a drop in voltage. This forces the device to either increase power draw or risk shutting down entirely, resulting in shorter runtimes until conditions warm up.</p>\n<h2>Temperature ranges and battery chemistry</h2>\n<p>While most smartwatches, such as those from Apple, are designed to operate within a range of 32 to 95 degrees Fahrenheit (0 to 35 degrees Celsius), exposure to colder conditions remains a physical limitation for lithium-ion technology. This affects everything from wearables to electric vehicle range. Manufacturers cannot integrate internal heating systems to combat this, as such components would increase power consumption and create discomfort for the user.</p>\n<h2>Risks of charging in freezing conditions</h2>\n<p>It is important to avoid charging a smartwatch while it is cold. Charging at or below freezing can cause metallic plating within the battery, which permanently reduces its capacity. Some watches may actively block charging in freezing weather to prevent this damage. Users should allow a device to warm up to room temperature after coming inside from the cold before connecting it to a power source to ensure maximum charging efficiency.</p>\n<h2>Managing battery life in cold environments</h2>\n<p>To mitigate battery drain, users can leverage their own body heat to maintain a more stable operating temperature. Keeping the device in direct contact with skin and layering clothing over the watch when it is not in use helps preserve its thermal state. For those struggling with longevity during outdoor activities, enabling power-saving modes can extend runtimes. These settings typically limit background health tracking and disable features like the always-on display, which reduces the overall power draw. While these adjustments limit functionality, they provide a way to ensure a device remains operational for timekeeping and notifications during extended exposure to cold environments.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345283/smartwatch-battery-dies-fast-cold-weather/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345283/smartwatch-battery-dies-fast-cold-weather/",
+      "source_title": "Why your smartwatch battery dies so fast in cold weather (and how to prevent it)",
+      "official_source_url": "https://www.engadget.com/2345283/smartwatch-battery-dies-fast-cold-weather/",
+      "official_source_label": "Engadget",
+      "reference_text": "Why your smartwatch battery dies so fast in cold weather (and how to prevent it)\nSkiing, hiking or just waiting for the bus, a freezing morning can leave a fully charged smartwatch dead hours early. Here's what's going on.\nThe ruggedness of smartwatches has come a long way. The first-generation Apple Watch wasn't meant to be submerged, despite Pebble devices sporting the tech at the time. Today, the Apple Watch Ultra 4 is equipped with titanium housing and sapphire glass, and you can dive with it to about 130 feet. And some solar-powered Garmin watches offer unlimited battery life if you stay outdoors in the light long enough.\nOne problem that hasn't been solved is cold exposure, which slows the chemistry inside lithium-ion batteries and makes them lose power faster. The threat of battery drain is real, and it's not like watchmakers can build in a radiator. That would only add to the power draw, not to mention cause sweaty wrists.\nCold climates are tough on any lithium-ion battery, whether it's in a watch or an electric car, which is why drivers look for easy ways to get more range. You can thankfully blunt the effect, though, starting with using your own body heat to keep your smartwatch warm.\nHow cold weather affects your smartwatch\nAll lithium-ion batteries have an ideal temperature window. With most Apple Watches, for example, this is between 32 and 95 degrees Fahrenheit (0 and 35 degrees Celsius). A battery won't suddenly break if you step outside this range. Exactly how cold is too cold varies, but as temperatures approach freezing, chemistry slows down, and voltage drops. The only options for a watch are to increase power draw or risk a shutdown, which is why you experience shorter runtimes until conditions warm up.\nWhatever you do, avoid charging a watch at or below freezing. This can lead to metallic plating in a battery, permanently reducing capacity. Some watches may actively block you from charging in freezing weather.\nTo be clear, you can certainly wear a smartwatch in freezing temperatures. People do it all the time. You just have to be prepared for any possible drawbacks, especially if you're the kind of wilderness adventurer watchmakers pander to in their marketing. Higher altitudes (and usually latitudes) mean lower temperatures.\nA few tips on extending battery life in the winter\nKeeping your body warm will help, since, of course, your watch is in direct contact with your skin. Dress in layers, cover your head and consider wearing gloves as well. If you can, stretch clothes over your watch when you're not glancing at it.\nThe most important thing to be mindful of is when you charge. After coming in from the cold, let the watch warm up on its own for a while before plugging it in. Once it's warm, it should charge at maximum efficiency.\nIf you're struggling with longevity, remember that many watches offer some form of low-power/battery-saver mode. This will limit functionality \u2014 for instance, turning off always-on display features, or limiting background health tracking \u2014 but if all you're interested in is your workouts, or checking the time and notifications, it's probably a fair sacrifice. The Apple Watch Ultra 4 even has multiple low-power modes, handy for winter camping trips or marathon training that snow won't cancel.",
+      "format_used": "straight news brief",
+      "source_word_count": 552,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 5",
+      "generic heading: ['Temperature ranges and battery chemistry', 'Risks of charging in freezing conditions', 'Managing battery life in cold environments']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T19:27:27.024341+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 13,
+      "topic": "FTC Report Reveals 68% of TikTok Rental Listings Show Scam Warning Signs",
+      "category": "Social Media",
+      "platform": "tiktok",
+      "discover_angle": "With rental scams hitting $65 million in losses, users need to know the specific red flags to look for before sending money on social media platforms.",
+      "primary_keyword": "TikTok rental scams",
+      "secondary_keywords": [
+        "FTC rental scam report",
+        "social media fraud",
+        "how to spot rental scams",
+        "TikTok safety tips"
+      ],
+      "labels": [
+        "Social Media",
+        "Online Safety",
+        "Consumer Protection"
+      ],
+      "key_facts": [
+        "68% of rental posts analyzed on TikTok showed signs of potential scams.",
+        "The FTC reports that total losses from these social media-based rental scams have reached $65 million.",
+        "The report highlights a growing trend of fraudsters using social media platforms to target vulnerable renters."
+      ],
+      "source_title": "68% of TikTok rental posts show scam warning signs as losses hit $65 million, FTC reports - Yahoo Finance",
+      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5",
+      "fingerprint": "18094c51a88ee9e3",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "FTC Report Flags 68% of TikTok Rental Posts as Potential Scams",
+      "search_description": "A new FTC report finds 68% of rental listings on TikTok show signs of fraud, contributing to $65 million in total losses for social media users.",
+      "image_prompt": "A close-up, high-angle shot of a person's hands holding a smartphone displaying a fake apartment rental advertisement on the TikTok app, with the official TikTok logo clearly visible on the screen. The background is a blurred, dimly lit living room, creating a sense of isolation and caution. The lighting is moody and dramatic, focusing on the screen's glow, with a realistic, high-detail texture on the phone casing and fabric in the background, professional editorial photography style.",
+      "image_alt": "A smartphone screen showing a suspicious apartment rental listing on the TikTok app.",
+      "html_body": "<p>A recent Federal Trade Commission report highlights a significant prevalence of fraudulent activity within rental listings on social media, specifically identifying that 68% of the listings analyzed on TikTok contained indicators of potential scams. These deceptive practices have resulted in $65 million in total reported losses for consumers targeted through social media platforms.</p>\n<h2>Rental Fraud Risks on TikTok</h2>\n<p>The FTC classifies these flagged listings as clear indicators of deceptive practice. Fraudsters are utilizing the broad reach of platforms like TikTok to target individuals actively searching for housing. According to the agency, the core of the issue lies in the nature of these platforms, which are not primarily designed to function as real estate marketplaces. Because these sites lack the standardized verification processes typically found on dedicated housing platforms, malicious actors are able to post listings without oversight.</p>\n<h2>Scale of Social Media Rental Scams</h2>\n<p>The data provided by the FTC quantifies the scale of this fraud, confirming that the prevalence of suspicious posts remains high across the platform. While the report establishes the frequency of these deceptive listings, it does not detail the specific technical mechanisms used by bad actors to bypass existing platform moderation tools. Furthermore, the agency did not disclose the precise methodology used to flag the content beyond the reported percentage of suspicious listings identified during the analysis.</p>",
+      "style_problems_left": [
+        "stock phrase: furthermore,"
+      ],
+      "has_source": true,
+      "source_url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5",
+      "source_title": "68% of TikTok rental posts show scam warning signs as losses hit $65 million, FTC reports - Yahoo Finance",
+      "official_source_url": "",
+      "official_source_label": "",
+      "reference_text": "Title: Google News\n\nURL Source: https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5\n\nFinal URL: https://news.google.com/rss/articles/CBMikwFBVV95cUxOVF82RGtyTFpFYWxMZk9tWk5DVGRrWGMwRjdyNEpQRmpDV19PZ3FDZjJBM3pya3dkU0lQYmtjLTBCNEI3eHFhS2dTbGhhaDQxcHdJWHR6c2h1UTBmSnFjcTNnemJxQURLbHNZRTdFSTNrU1FjSlA3ZTVubWpNZFUwYjZTdnhHWDRzSGhYM3dsUmpiWGc?oc=5&hl=en-US&gl=US&ceid=US:en\n\nMarkdown Content:",
+      "format_used": "straight news brief",
+      "source_word_count": 11,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "unresolved style problems: ['stock phrase: furthermore,']",
+      "numbers not found in source: ['65', '68']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T19:27:35.547147+00:00"
   }
 ]
