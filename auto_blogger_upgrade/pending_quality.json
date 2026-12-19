@@ -1,59 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 1,
-      "topic": "How to customize your Samsung Galaxy Watch quick button for faster access to apps",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Most users don't realize their Galaxy Watch button is programmable; this guide shows how to map it to a flashlight, stopwatch, or specific workout for instant access.",
-      "primary_keyword": "Samsung Galaxy Watch quick button tricks",
-      "secondary_keywords": [
-        "Galaxy Watch customization",
-        "Galaxy Wearable app tips",
-        "Samsung smartwatch shortcuts",
-        "Galaxy Watch workout settings"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Samsung",
-        "Smartwatch Tips"
-      ],
-      "key_facts": [
-        "The Galaxy Watch quick button can be remapped to launch specific apps or tools",
-        "Users can change button behavior directly on the watch or via the Galaxy Wearable app",
-        "Popular shortcuts include the flashlight, stopwatch, and specific workout tracking modes"
-      ],
-      "source_title": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button",
-      "source_url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
-      "fingerprint": "0189c2af94dfe7df",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Program Your Galaxy Watch Quick Button for Instant App Access",
-      "search_description": "Learn how to remap your Samsung Galaxy Watch quick button to launch specific apps, start workouts, or trigger safety features for faster navigation.",
-      "image_prompt": "A close-up, high-resolution shot of a person's wrist wearing a Samsung Galaxy Watch Ultra, focusing on the distinct, bright orange-accented physical quick button on the side of the device. The watch screen is active, displaying a clear settings menu for button customization with the Samsung logo visible on the display. The lighting is soft and professional, highlighting the watch's metallic texture and the button's tactile design against a blurred, neutral athletic background.",
-      "image_alt": "Close-up of a Samsung Galaxy Watch side button used for custom shortcuts.",
-      "html_body": "<p>You can configure the physical quick button on your Samsung Galaxy Watch to trigger specific apps or workout routines, allowing you to bypass screen navigation during exercise. While the button defaults to the Samsung Health exercise menu, you can remap it to tools such as the stopwatch, flashlight, water lock, or camera controller through the Settings app on the watch or the Galaxy Wearable app on your phone.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>Key points</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>The Galaxy Watch quick button can be remapped to launch specific apps or start dedicated workout modes.</li><li>You can configure button settings using either the Galaxy Wearable app on your phone or the Settings menu directly on your watch.</li><li>The quick button also serves as a manual trigger for a high-pitched emergency siren.</li><li>Users can choose between single or double-press activation to minimize accidental inputs during physical activity.</li></ul></div>\n\n<h2>Workout Controls and Customization</h2>\n<p>To assign a specific exercise to the quick button, navigate to the Buttons and gestures menu, select Action, and tap the settings cog next to Samsung Health. Once configured, a single press of the button pauses or resumes your chosen workout. During cardio activities, a double press records a lap split, while in weight lifting, it initiates a new session. Holding the button ends the current workout or advances to the next segment in multisport mode.</p>\n\n<h2>Emergency Siren and Input Sensitivity</h2>\n<p>The quick button on the Galaxy Watch Ultra includes a pre-configured emergency siren that emits a sound reaching up to 86 decibels. Holding the button for five seconds triggers the siren and displays an emergency prompt to dial 911. If you prefer to disable this shortcut, you can do so in the Buttons and gestures menu; the feature remains accessible by swiping down on the screen and selecting Power.</p>\n\n<p>To prevent accidental triggers during intense movement, you can change the activation requirement from a single press to a double press under the Start action with setting in the Buttons and gestures menu. If you wish to disable the quick button entirely, you can select None from the features list.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
-      "source_title": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button",
-      "official_source_url": "https://www.engadget.com/2345294/underrated-samsung-galaxy-watch-tricks-tips-quick-setup/",
-      "official_source_label": "Engadget",
-      "reference_text": "4 useful tricks to get the most out of your Samsung Galaxy Watch's quick button\nIt\u2019s not as handy as Apple\u2019s shortcuts, but the quick button is still worth using.\nSmartwatches are a great way to keep health tracking and other useful apps handy on the go, but fiddling with a watch interface while you're working out can still be tricky. That's why a shortcut or quick action button can be so useful, letting you access essential functions with a single press. The quick button can make navigating Samsung Galaxy Watch apps much easier, as long as you know how to set it up first. Done right, the button can start a workout, track it without touching the screen and even alert people nearby in an emergency.\nIt's important to note that the quick button on the Galaxy Watch Ultra isn't quite the same as Apple Watch shortcuts. Those are saved to your iPhone, letting you perform customizable, multi-step actions with just one press. The quick button is much more limited, mostly letting you open specific apps rather than carry out more complex instructions, but it can still become an indispensable part of your workout.\nStart a workout with one press\nBy default, the Galaxy Watch quick button is set to open the My exercises screen on Samsung's updated Health app. To swap to something else, you can use either the Galaxy Wearable app on your phone or the watch itself. Using the app, open Watch Settings, or on the watch, open the Settings app. Either way, open Buttons and gestures next, then Action. From here, you can set the quick button to open the stopwatch, flashlight, water lock or camera controller instead of Samsung Health.\nIf you switch up your exercise routine from day to day, opening the main exercises page or the stopwatch with the quick button can be helpful. If you only or primarily want to track one exercise, though, you can set the quick button to automatically start that workout. Next to the Samsung Health option in the Action menu, tap the Settings cog. There, you can choose your favorite workout and have that start whenever you press the quick button.\nControl your workouts without slowing down\nIf you have your quick button set to open a workout, you can use the same button to pause, resume or end it. Having a shortcut to a chosen app with one button press is useful, but the quick button's workout controls are arguably its best feature, letting you track your workout without the need to access the screen at all.\nPressing the quick button once during a workout pauses any exercise. A double press has different uses depending on which workout you're doing. In cardio exercises like running and biking, double-pressing the button records a lap split; during weight lifting, it starts a new session. Holding the quick button down will end the workout if you're doing a single exercise or move on to the next activity in multisport mode. Multisport mode strings together activities like running, biking and swimming for events such as triathlons, so you can switch between them without touching the screen. If you set the quick button to open the stopwatch instead, a single press starts and stops the clock, and a double press records a lap.\nGet help in an emergency\nAlong with its app shortcuts, the quick button on the Galaxy Watch Ultra lets you use a built-in safety feature that you can keep enabled even when another action is registered. Similar to the Apple Watch Ultra 4's action button, the quick button can sound a siren that alerts nearby people in case of an emergency. Once activated, it will play a high-pitched sound that gets louder (up to 86 decibels, about the level of loud city traffic) after 10 seconds. An emergency prompt will also pop up, letting you instantly dial 911 from your watch.\nTo activate the siren, you just need to hold the quick button down for about five seconds. It's also enabled by default. You can turn it off under Buttons and gestures, but you can't change how to activate it.\nEven if you disable the siren, you can always use it by swiping down on the screen, tapping Power and selecting the siren manually. If you tend to work out at night or in places where an accident is more likely, like high-traffic areas, it's probably a good idea to keep it assigned to the quick button. And if you don't use the quick button to start workouts, you might want to consider setting the flashlight as its default app, so you won't need to go searching for it when you really need it.\nPrevent misclicks with a double press\nAs useful as the quick button is, it's not foolproof. Especially during an intense workout, it can be easy to trigger a press by accident. You can always turn off the quick button's action entirely by opening the Buttons and gestures > Action menu and selecting None from the features list, but you can also change how it activates to make accidental presses less likely.\nBack out to the main Buttons and gestures menu, and right under Action you'll see Start action with. Select this option, and you can choose whether the quick button works using a single or double press. The setting applies to whichever action you've chosen, whether that's a favorite workout or the flashlight.",
-      "format_used": "practical guide",
-      "source_word_count": 910,
-      "summary_label": "Key points",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T21:19:26.976907+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 5,
       "topic": "Apple\u2019s Siri team is hiring to build next\u2011generation AI agents that run locally on iPhone and other devices",
       "category": "AI Tools",
@@ -159,5 +106,58 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-19T22:19:20.171831+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "OpenAI's GPT-6.2 Astra identifies the artist of an unsigned 1808 sketchbook in 22 minutes, solving a 200\u2011year\u2011old art mystery",
+      "category": "AI Models",
+      "platform": "ai",
+      "discover_angle": "Readers will click to see how a cutting\u2011edge AI cracked a centuries\u2011old art puzzle in minutes, demonstrating the transformative power of next\u2011gen models for art authentication and history.",
+      "primary_keyword": "AI solves 200-year-old art mystery",
+      "secondary_keywords": [
+        "GPT-6.2 Astra",
+        "AI art authentication",
+        "OpenAI model",
+        "1808 sketchbook artist"
+      ],
+      "labels": [
+        "AI Models",
+        "Art Authentication",
+        "AI Breakthrough"
+      ],
+      "key_facts": [
+        "GPT-6.2 Astra pinpointed the likely artist in just 22 minutes",
+        "The mystery involved an unsigned sketchbook dated to 1808",
+        "The model combined visual style analysis with historical data to reach its conclusion"
+      ],
+      "source_title": "How AI solved a 200-year-old art mystery in less than 30 minutes",
+      "source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
+      "fingerprint": "9d5da5f845ad0b88",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "OpenAI's GPT-6.2 Astra Identifies Artist of 1808 Sketchbook",
+      "search_description": "OpenAI's GPT-6.2 Astra identified the artist of an unsigned 1808 sketchbook in 22 minutes, solving a 200-year-old mystery through historical data analysis.",
+      "image_prompt": "A high-resolution, cinematic shot of a weathered 1808 sketchbook open on a wooden library desk, displaying charcoal drawings of a Canadian fort. In the background, a tablet screen displays the official OpenAI logo and a clean, sophisticated AI analysis interface with text identifying the artist. The room is dimly lit with warm, golden light filtering through a library window, highlighting the texture of the antique paper and the modern technology in the frame.",
+      "image_alt": "An antique 1808 sketchbook resting on a desk next to an OpenAI software interface.",
+      "html_body": "<p>A 200-year-old art mystery involving an unsigned sketchbook from 1808 has been resolved by OpenAI\u2019s GPT-6.2 Astra model. The AI identified the likely artist as Louis-Guy-Charles-Guillaume de Rohan-Chabot, a French aristocrat and British Army officer, after processing historical data in 22 minutes. Wilfrid Laurier University history professor Mark Humphries, who had been researching the sketchbook for years, shared the findings on his Generative History Substack on November 24, 2026.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>Key points</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>GPT-6.2 Astra attributed the 1808 sketches to the vicomte de Chabot in 22 minutes.</li><li>The model identified an obscure journal that allowed for the verification of the sketchbook's authorship.</li><li>The AI hedged its conclusion, labeling the discovery as a probable attribution rather than a certainty.</li></ul></div>\n\n<h2>Tracing the Artist Through Historical Data</h2>\n\n<p>The sketchbook, which contains drawings of forts and trading posts from a canoe journey between Montreal and Lake Superior, is held at Yale's Beinecke Rare Book and Manuscript Library. Humphries, who first encountered the volume in 2022, provided the model with images of the pages, his own research papers on the period, and the location of the documents. He also provided the names of two previous suspects, Kendall and Berczy.</p>\n\n<p>Astra eliminated those suspects by verifying their locations against the dates written on the drawings. By cross-referencing these dates with historical records, including the diary of fur trader Joseph Frobisher and doctoral research from the University of Leeds, the system determined that the movements of the vicomte de Chabot aligned with the sketches. This process led the AI to a 162-page journal that confirmed the identity through a match in handwriting and travel routes.</p>\n\n<h2>Verification and Model Performance</h2>\n\n<p>Astra stopped short of a definitive answer, instructing Humphries to secure a microfilm copy of the journal to verify the conclusion. Upon reviewing the records, Humphries confirmed that the handwriting in the journal matched the captions in the sketchbook. The journal had remained largely unknown to historians because it was kept in a private family archive until its discovery by a descendant in 1984.</p>\n\n<p>The system remained cautious even after identifying the journal, referring to it as an \"anonymous diary attributed to Chabot\" and suggesting that other contributors might have worked on the sketchbook. Humphries noted that this hedging is a known pattern for the model during extended analysis. When tested against Anthropic's Claude Fable 5.2, the rival model also identified Chabot after 35 minutes but failed to locate the journal.</p>\n\n<p>Humphries stated that while he could have performed the research manually, it would have been a time-consuming process. He noted that he does not believe AI models are currently ready for the high-level interpretation historians are trained for. GPT-6.2 Astra has been available to ChatGPT Plus, Pro, Enterprise, and Edu subscribers since November 17, 2026.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
+      "source_title": "How AI solved a 200-year-old art mystery in less than 30 minutes",
+      "official_source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
+      "official_source_label": "Engadget",
+      "reference_text": "How AI solved a 200-year-old art mystery in less than 30 minutes\nOpenAI\u2019s GPT-6.2 Astra named the likely artist of an unsigned 1808 sketchbook in 22 minutes.\nIn 1808, someone traveled by canoe from Montreal to Fort William on Lake Superior and back, sketching forts and trading posts along the way, but the artist never signed their sketchbook. Now, almost 220 years later, OpenAI's GPT-6.2 Astra model needed just 22 minutes to deduce the drawer's identity and put a name to the sketches. Wilfrid Laurier University history professor Mark Humphries wrote on November 24 that the model identified Louis-Guy-Charles-Guillaume de Rohan-Chabot, a French aristocrat who served as a British Army officer, as the probable artist behind the sketchbook, which is held at Yale's Beinecke Rare Book and Manuscript Library.\nHumphries said on his Generative History Substack that he'd been trying to identify the artist for years, and he noted that Astra's guess wouldn't have been enough to settle anything in itself. The model went a step beyond blind-faith identification, though, and pointed him to a journal from Chabot's 1808 trip that few historians knew existed, which Humphries could order on microfilm to prove or disprove its answer. Once the scans came in, he found that the handwriting in the journal matched that in the sketchbook's captions. The journal's entry for June 18, 1808, describes Fort St. Joseph and notes that its author took a sketch there, which the sketchbook contains.\nHow GPT-6.2 Astra tracked down the artist\nYale bought the sketchbook from antiquarian bookseller Donald A. Heald in 2020. It was two years later that Humphries first came across it while researching the identity of the true author behind fur trader Alexander Henry's Travels and Adventures in Canada and the Indian Territories. Only 34 of the sketchbook's 84 pages featured drawings or watercolors, and just three of those were dated: June 8, June 11 and August 16. Those dates in themselves weren't very helpful, since lots of travelers took that same canoe trip in the early 1800s, and whoever wrote the captions didn't include their name. Humphries said he spent \"many hours over the years\" trying to work out who it was and got nowhere.\nHumphries gave Astra little to go on when he tested it ahead of its public release. He uploaded photos of the pages and a paper he'd written on the period, told it where the sketchbook was kept, and simply asked the model to try and figure out who drew it. He also name-dropped two men he'd suspected for a while, Kendall and Berczy, but neither turned out to be right. The model worked that out by checking where both of them were on the dates written on the drawings; it discovered that they were somewhere else and eliminated them from the pool of potential artists. From there, the model flipped the question around and began looking for someone whose movements in 1808 aligned with the sketches.\nThat search led the model to the diary of retired Montreal fur trader Joseph Frobisher, who noted that the vicomte de Chabot set off for Fort William on June 6, 1808. It then found a published letter that put Chabot at Fort St. Joseph by the middle of the month. The most important lead, though, was tucked into Juliette Reboul's 2014 doctoral research at the University of Leeds, which looked at French \u00e9migr\u00e9s who fled to Britain after the Revolution. One of its footnotes pointed to Chabot's journals, which, as TechCrunch noted, hardly any historians knew existed.\nChecking the model's answer\nAstra stopped short of giving a definite answer, saying only that Chabot \"probably made the travel drawings,\" and telling Humphries to get a hold of a microfilm copy of the journal to find out for sure. He did just that, and when it arrived, the 162-page journal had the same distinctive handwriting as seen in the sketchbook. Its route also matched the dated drawings. Chabot's papers had sat forgotten in the family archive until they were found by a descendant in 1984, which helps to explain why nobody had linked him to the sketchbook previously.\nOddly, the model wasn't fully convinced when it saw the journal. It called it \"an anonymous diary attributed to Chabot,\" rather than calling it Chabot's outright. Astra also argued that ownership could not be conclusively determined because the sketchbook was not signed and it was possible that other people contributed to it, doubts that Humphries called \"improbable in the extreme.\" Humphries noted that Astra had a habit of hedging its responses at the end of long tasks, so this behavior wasn't a complete surprise.\nHe also ran the same prompt through Anthropic's frontier Claude Fable 5.2 model, and while it also identified Chabot after about 35 minutes, it never found the journal. Humphries told TechCrunch that writing everything up took around three full working days, and said he doesn't think AI models are ready for the high-level interpretation historians are trained for. Some historians were less impressed than he, contending that a human researcher could have found the same documents, Business Insider reported. Humphries maintains that he could have, but only after a ridiculously time-consuming process.\n\"Are you going to devote the years and years to doing that?\" he asked, according to BI. \"The answer is probably no.\"\nGPT-6.2 Astra, the same model that cracked the UK's hardest cybersecurity test in five hours, has been available to ChatGPT Plus, Pro, Enterprise and Edu subscribers since November 17. It was released nearly two months after OpenAI reportedly canceled GPT-6.1 Astra's release over deceptive behavior, in a year when frontier models have already begun solving long-standing math problems. Humphries reckons AI history is repeating itself, telling TechCrunch, \"This looks an awful lot like where math was 11 months ago.\"",
+      "format_used": "detailed explainer",
+      "source_word_count": 964,
+      "summary_label": "Key points",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "numbers not found in source: ['2022', '2026']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-19T23:18:10.908617+00:00"
   }
 ]
