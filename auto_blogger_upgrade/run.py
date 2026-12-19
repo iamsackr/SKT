@@ -5,6 +5,7 @@ import datetime as dt
 import html
 import json
 import os
+import sys
 from pathlib import Path
 
 from .blogger_client import get_access_token, get_recent_post_titles, publish_post
@@ -24,6 +25,7 @@ _HISTORY_FILE = _PKG_DIR / "published_history.json"
 _CHECKPOINT_FILE = _PKG_DIR / "pending_checkpoint.json"
 _QUALITY_QUEUE_FILE = _PKG_DIR / "pending_quality.json"
 _IMAGES_DIR = _PKG_DIR / "images"
+_PUBLISHED_THIS_RUN = False
 
 
 def _load_history() -> dict:
@@ -117,6 +119,7 @@ def _finalize_and_publish(
     embeds_done: bool = False,
 ) -> dict:
     """Inject embeds (if needed), generate Full HD image (if needed), checkpoint, and publish."""
+    global _PUBLISHED_THIS_RUN
     title = chosen_article["title"].strip()
     if not embeds_done:
         embed_query = title or chosen_plan.get("topic") or chosen_plan.get("primary_keyword") or ""
@@ -245,6 +248,7 @@ def _finalize_and_publish(
     if not result:
         raise RuntimeError(f"Blogger publish failed after 5 attempts: {last_pub_err}")
     print(f"[run] Published! URL: {result.get('url')}")
+    _PUBLISHED_THIS_RUN = True
     post_url = result.get("url", "")
     submit_for_indexing(post_url)
 
@@ -338,6 +342,12 @@ def main() -> None:
     excluded_hashes = {p.get("fingerprint", "") for p in past_posts if p.get("fingerprint")}
     excluded_urls = {p.get("source_url", "") for p in past_posts if p.get("source_url")}
     recent_titles = [p.get("title", "") for p in past_posts[-25:] if p.get("title")]
+    # Titles that are REALLY published, before queue titles are mixed into
+    # excluded_titles below. The queue check must use this set: it used
+    # excluded_titles, which contains the queued article's own title, so
+    # every queued article failed as "too similar to existing post: <itself>"
+    # and could never publish.
+    published_only_titles = set(excluded_titles)
     # A story already in the quality queue / checkpoint must not be picked
     # again as a "fresh" topic in the same run (that burned a full write +
     # rewrite + judge cycle on the Gemini teen lawsuit story).
@@ -378,7 +388,7 @@ def main() -> None:
                     if stage == "quality_failed":
                         print(f"[run] Fixing quality issues on same article: {pending.get('reasons')}")
                         p_article = rewrite_to_pass_gate(p_article, pending.get("reasons") or [], pass_no=attempts + 1)
-                        verdict = evaluate_quality(p_article, published_titles=recent_titles)
+                        verdict = evaluate_quality(p_article, published_titles=list(published_only_titles))
                         print(f"[quality_gate] Resume re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
                         if verdict["decision"] != "publish":
                             # A quality-failed article must not block fresh
@@ -436,12 +446,14 @@ def main() -> None:
                 print(f"[run] Retrying queued article (attempt {q_attempts + 1}/3): {item['article'].get('title')}")
                 try:
                     q_article = item["article"]
+                    if (q_article.get("title") or "").strip() in published_only_titles:
+                        raise TopicSkipped("queued article already published; dropping duplicate")
                     if not (q_article.get("html_body") or "").strip():
                         # Plan-only entry saved when providers died before drafting.
                         q_article = write_humanized_article(item["plan"])
                     elif not any("judge failed" in r.lower() for r in item.get("reasons") or []):
                         q_article = rewrite_to_pass_gate(q_article, item.get("reasons") or [], pass_no=q_attempts + 1)
-                    verdict = evaluate_quality(q_article, published_titles=list(excluded_titles))
+                    verdict = evaluate_quality(q_article, published_titles=list(published_only_titles))
                     print(f"[quality_gate] Queue re-check Decision={verdict['decision']} Reasons={verdict['reasons']}")
                     if verdict["decision"] == "publish":
                         _save_quality_queue(queue[1:])
@@ -676,3 +688,13 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+    if not _PUBLISHED_THIS_RUN and "--dry-run" not in sys.argv:
+        # Truthful status: no post went out, so the run is NOT a success.
+        # Exit 3 (not 1) tells the workflow "do not retry immediately and
+        # burn quota"; the workflow still commits queue/history changes.
+        print("::warning title=No post published::This run published nothing. See the quality_gate lines above for why.")
+        _summary = os.environ.get("GITHUB_STEP_SUMMARY")
+        if _summary:
+            with open(_summary, "a", encoding="utf-8") as _fh:
+                _fh.write("## No post published this run\n\nSee the `[quality_gate]` lines in the log for the exact reasons.\n")
+        sys.exit(3)

@@ -405,6 +405,95 @@ def _style_problems(html_text: str) -> List[str]:
     return problems
 
 
+
+_META_SENTENCE = re.compile(
+    r"\b(let me (think|check|see|analy[sz]e)|the reference (says|states|mentions|provided)"
+    r"|the article provided|as an ai|wait,? (the|let))\b",
+    flags=re.I,
+)
+
+
+def _clean_body_html(html_text: str) -> str:
+    """Deterministic cleanup, no LLM call: drop meta/reasoning sentences and
+    later sentences that restate an earlier one. This is what the gate's
+    repetition check was failing, fixed without burning quota on a rewrite.
+    The summary box is left untouched."""
+    parts = re.split(
+        r'(<div[^>]*skt-quick-takeaway.*?</div>)', html_text or "",
+        flags=re.I | re.S,
+    )
+    seen = []
+    out = []
+    for part in parts:
+        if "skt-quick-takeaway" in part:
+            out.append(part)
+            continue
+
+        def _fix(match):
+            tag, inner = match.group(1), match.group(2)
+            kept = []
+            for sentence in re.split(r"(?<=[.!?])\s+", inner.strip()):
+                plain = re.sub(r"<[^>]+>", " ", sentence)
+                if _META_SENTENCE.search(plain):
+                    continue
+                words = {w for w in re.findall(r"[a-z0-9]+", plain.lower()) if len(w) > 2}
+                if len(words) >= 6 and any(
+                    len(words & old) / min(len(words), len(old)) >= 0.72 for old in seen
+                ):
+                    continue
+                if len(words) >= 6:
+                    seen.append(words)
+                if sentence.strip():
+                    kept.append(sentence.strip())
+            return f"<{tag}>{' '.join(kept)}</{tag}>" if kept else ""
+
+        out.append(re.sub(r"(?is)<(p|li)[^>]*>(.*?)</\1>", _fix, part))
+    return "".join(out).strip()
+
+
+def _trim_html_to_words(html_text: str, cap: int) -> str:
+    """Keep whole blocks up to a word cap. A thin source gets a short brief;
+    if the model pads it to 1000+ words, the padding tail is cut here
+    instead of failing the gate and burning a rewrite call."""
+    blocks = re.findall(
+        r"(?is)<(?:p|h2|h3|ul|ol|div)\b[^>]*>.*?</(?:p|h2|h3|ul|ol|div)>",
+        html_text or "",
+    )
+    if not blocks:
+        return html_text
+    kept, total = [], 0
+    for block in blocks:
+        words = len(re.sub(r"<[^>]+>", " ", block).split())
+        is_source = bool(re.search(r"(?is)<strong>\s*source\s*:", block))
+        if total + words > cap and total >= 200 and not is_source:
+            continue
+        kept.append(block)
+        total += words
+    while kept and re.match(r"(?is)<h[23]\b", kept[-1].strip()):
+        kept.pop()
+    return "\n".join(kept)
+
+
+def _fit_metadata(article: dict) -> dict:
+    """Title/search-description length fixed in code, not by another LLM
+    call. A rewrite never touched metadata, so an out-of-range description
+    failed every queue retry forever."""
+    title = (article.get("title") or "").strip()
+    if len(title) > 78:
+        title = title[:78].rsplit(" ", 1)[0].rstrip(",:;-")
+    article["title"] = title
+    desc = re.sub(r"\s+", " ", article.get("search_description") or "").strip()
+    if not 100 <= len(desc) <= 165:
+        plain = re.sub(r"<[^>]+>", " ", article.get("html_body") or "")
+        plain = re.sub(r"\bSource:\s*.*$", "", plain, flags=re.I)
+        plain = re.sub(r"\s+", " ", plain).strip()
+        desc = plain[:155].rsplit(" ", 1)[0].rstrip(",:;-")
+        if len(desc) < 100 and title:
+            desc = f"{title}. {desc}"[:155].rsplit(" ", 1)[0].rstrip(",:;-")
+    article["search_description"] = desc
+    return article
+
+
 def _ensure_intro_paragraph(html: str, fallback_intro: str) -> str:
     """Guarantee that the article begins with a short <p> intro before the first <h2>."""
     cleaned = (html or "").lstrip()
@@ -786,10 +875,10 @@ The final source attribution must remain present and point to the supplied sourc
 Return ONLY corrected HTML. No markdown fences or explanation.
 
 REFERENCE:
-{source_text[:10000]}
+{source_text[:7000]}
 
 ARTICLE:
-{html[:12000]}"""
+{html[:8000]}"""
 
 
 
@@ -897,6 +986,10 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
         system_instruction=_WRITER_SYSTEM,
         temperature=0.65,
         response_mime_type="application/json",
+        # Token cap follows the format: a 240-330 word brief cannot come
+        # back as 1059 padded words, and Groq TPM is not blown by reserving
+        # 2048 output tokens on every call.
+        max_output_tokens=int(fmt["words"][1] * 2.4) + 500,
     )
 
     try:
@@ -917,6 +1010,7 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
         source_url=source_url,
     )
     source_line = _source_line(official_url or "", official_label or "")
+    html = _clean_body_html(html)
     checked = generate_text(
         _fact_check_prompt(
             html,
@@ -927,6 +1021,7 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
         system_instruction=_WRITER_SYSTEM,
         temperature=0.2,
         response_mime_type="text/plain",
+        max_output_tokens=int(fmt["words"][1] * 2.2) + 300,
     )
     checked = _strip_fences(checked)
 
@@ -941,6 +1036,11 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
         .replace("&mdash;", ", ")
         .replace("&#8212;", ", ")
     )
+    html = _clean_body_html(html)
+    if _source_word_count(source_text) < 400:
+        html = _trim_html_to_words(html, 340)
+    elif _source_word_count(source_text) < _THIN_SOURCE_WORDS:
+        html = _trim_html_to_words(html, 450)
 
     # Strip any trailing news-article Source: line; only append official primary statement if found.
     html = re.sub(
@@ -977,7 +1077,7 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
     article["summary_label"] = summary_label if "skt-quick-takeaway" in html else ""
     article["editorial_review_required"] = True
     article = _review_headline(article, topic_plan, source_text, today)
-    return article
+    return _fit_metadata(article)
 
 
 def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) -> dict:
@@ -988,7 +1088,12 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) ->
         article["style_problems_left"] = ["missing article body or reference text"]
         return article
 
-    reasons_text = "\n".join(f"- {reason}" for reason in (reasons or []))
+    # Strip numbers from gate reasons: the model copied "1059 words from a
+    # 194-word source" into the article, which then failed the numbers check.
+    reasons_text = "\n".join(
+        "- " + re.sub(r"\s+", " ", re.sub(r"\d[\d,\.]*%?", "", reason)).strip(" :[]'\"")
+        for reason in (reasons or [])
+    )
     official_url = article.get("official_source_url", "")
     official_label = article.get("official_source_label", "Official Announcement")
     source_line = _source_line(official_url, official_label) if official_url else ""
@@ -1071,12 +1176,14 @@ REQUIREMENTS
 - Summary box: {"remove any skt-quick-takeaway summary box completely; this source is too thin for one" if thin_source else "keep any skt-quick-takeaway summary box with its label and structure, and do not restate its bullets in the body"}.
 - Every heading must name this story's subject or exact detail. Delete generic headings and any section that adds no new information.
 - Do not write for an AI detector or promise a detector score.
+- Never mention the reference, the issues list, word counts, or the editing
+  process in the article. Attribute facts to the named company/publication.
 {structure_rule}
 REFERENCE:
-{reference[:10000]}
+{reference[:7000]}
 
 CURRENT ARTICLE:
-{html[:12000]}
+{html[:8000]}
 
 Return only the revised HTML body, without markdown fences or commentary."""
 
@@ -1085,6 +1192,8 @@ Return only the revised HTML body, without markdown fences or commentary."""
         system_instruction=_WRITER_SYSTEM,
         temperature=0.6 if structural else 0.35,
         response_mime_type="text/plain",
+        # A shorten-rewrite must not return 2112 words. Cap the tokens.
+        max_output_tokens=1000 if thin_source else 1800,
     )
     rewritten = _strip_fences(rewritten)
 
@@ -1102,6 +1211,11 @@ Return only the revised HTML body, without markdown fences or commentary."""
         if source_line:
             rewritten += "\n" + source_line
 
+        rewritten = _clean_body_html(rewritten)
+        if thin_source:
+            rewritten = _trim_html_to_words(
+                rewritten, 340 if reference_words < 400 else 450
+            )
         rewritten = _ensure_intro_paragraph(
             rewritten,
             article.get("search_description") or "",
@@ -1117,4 +1231,4 @@ Return only the revised HTML body, without markdown fences or commentary."""
         article["style_problems_left"] = _style_problems(rewritten)
         article["editorial_review_required"] = True
 
-    return article
+    return _fit_metadata(article)

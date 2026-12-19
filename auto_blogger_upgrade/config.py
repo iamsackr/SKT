@@ -4,10 +4,15 @@ SITE_NAME = "Social Kit Tools"
 SITE_URL = "https://www.socialkittools.com"
 
 # Gemini models (tried in order; gemini_client also auto-discovers available models on 404)
-GEMINI_TEXT_MODEL = "gemini-3.1-flash-lite"
+GEMINI_TEXT_MODEL = "gemini-3.8-flash"
 GEMINI_TEXT_FALLBACKS = [
+    "gemini-3.8-flash",
+    "gemini-3.7-flash",
+    "gemini-3.6-flash",
+    "gemini-3.5-flash",
     "gemini-3.1-flash-lite",
     "gemini-flash-latest",
+    "gemini-2.5-flash",
 ]
 GEMINI_IMAGE_MODELS = [
     "gemini-2.5-flash-image",
