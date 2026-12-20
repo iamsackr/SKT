@@ -254,19 +254,27 @@ def _post_x(title: str, post_url: str, tags: str, today_x_count: int) -> bool:
 
 def _post_telegram(title: str, description: str, post_url: str, tags: str) -> bool:
     """Auto-publish to a Telegram channel via bot (best-effort)."""
+    import html as _html
     token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
     chat_id = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     if not token or not chat_id:
         print("[social_poster] Telegram credentials not configured; skipping.")
         return False
-    text = f"*{title}*\n\n{description or ''}\n\n{post_url}\n{tags}".strip()
+    if chat_id.startswith("https://t.me/") or chat_id.startswith("http://t.me/"):
+        chat_id = "@" + chat_id.rstrip("/").split("/")[-1]
+    elif not chat_id.startswith("@") and not chat_id.lstrip("-").isdigit():
+        chat_id = "@" + chat_id
+    safe_title = _html.escape(title or "")
+    safe_desc = _html.escape(description or "")
+    safe_tags = _html.escape(tags or "")
+    text = f"<b>{safe_title}</b>\n\n{safe_desc}\n\n{post_url}\n{safe_tags}".strip()
     try:
         resp = requests.post(
             f"https://api.telegram.org/bot{token}/sendMessage",
             data={
                 "chat_id": chat_id,
                 "text": text,
-                "parse_mode": "Markdown",
+                "parse_mode": "HTML",
                 "disable_web_page_preview": False,
             },
             timeout=25,

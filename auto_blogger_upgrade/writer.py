@@ -1041,9 +1041,9 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
     elif _source_word_count(source_text) < _THIN_SOURCE_WORDS:
         html = _trim_html_to_words(html, 450)
 
-    # Strip any trailing news-article Source: line; only append official primary statement if found.
+    # Strip any existing Source: lines anywhere in the body; append official primary source once.
     html = re.sub(
-        r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
+        r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>",
         "",
         html,
     ).strip()
@@ -1203,7 +1203,7 @@ Return only the revised HTML body, without markdown fences or commentary."""
             .replace("&#8212;", ", ")
         )
         rewritten = re.sub(
-            r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
+            r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>",
             "",
             rewritten,
         ).strip()

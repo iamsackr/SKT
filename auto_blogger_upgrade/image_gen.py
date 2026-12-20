@@ -473,28 +473,22 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     brands = _detect_brands(clean_title + " " + clean_prompt)
     brand_line = ""
     if brands:
-        names = " and ".join(b["display"] for b in brands)
         brand_line = (
-            f" The scene must show the exact situation described in the title, not a random "
-            f"device or person. Include the official {names} logo clearly and recognizably "
-            f"in the thumbnail (large on a device screen, sign, or product) so the brand is "
-            f"instantly identifiable, as part of the scene rather than a watermark. "
-            f"Leave the bottom-left corner relatively clean for a logo badge."
+            " The scene must visually represent the story subject without rendering any text, "
+            "wordmarks, signs, or brand names (real brand logos are composited separately). "
+            "Leave the bottom-left corner clean for a logo badge."
         )
     if clean_prompt and len(clean_prompt) >= 60:
         base = clean_prompt
-        if clean_title and clean_title.lower().split()[0] not in clean_prompt.lower():
-            base = f"Editorial visual concept for '{clean_title}': {clean_prompt}"
     else:
         base = (
-            f"Striking editorial cover scene representing '{clean_title or clean_prompt}', "
-            f"featuring sleek modern technology hardware, dramatic rim lighting, rich atmospheric glow, "
-            f"and a bold foreground focal object on a clean dark studio surface"
+            "Striking editorial cover scene featuring modern technology hardware, "
+            "dramatic rim lighting, rich atmospheric depth, and a bold foreground focal object"
         )
     return (
         f"{base}{brand_line}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
         "high-contrast Wired and The Verge magazine cover photography, 16:9 widescreen, "
-        "strictly no readable body text, no watermarks."
+        "strictly no text, no words, no letters, no logos, no watermarks."
     )
 
 
