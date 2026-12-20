@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 12,
-      "topic": "OpenAI's GPT-6.2 Astra solves a 200-year-old art mystery in 22 minutes",
-      "category": "AI Models",
-      "platform": "ai",
-      "discover_angle": "Readers are fascinated by real-world applications of AI beyond chatbots, specifically how advanced models are now solving historical mysteries that stumped human experts for centuries.",
-      "primary_keyword": "GPT-6.2 Astra art mystery",
-      "secondary_keywords": [
-        "OpenAI AI research",
-        "AI solving historical mysteries",
-        "GPT-6.2 capabilities",
-        "AI in art history"
-      ],
-      "labels": [
-        "AI Models",
-        "OpenAI",
-        "AI Research"
-      ],
-      "key_facts": [
-        "OpenAI's GPT-6.2 Astra identified the artist of an anonymous 1808 sketchbook.",
-        "The AI completed the analysis and attribution in just 22 minutes.",
-        "This demonstrates the growing capability of multimodal AI to process and cross-reference historical visual data."
-      ],
-      "source_title": "How AI solved a 200-year-old art mystery in less than 30 minutes",
-      "source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
-      "fingerprint": "9d5da5f845ad0b88",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "OpenAI's GPT-6.2 Astra Identifies Artist of 1808 Sketchbook in 22 Minutes",
-      "search_description": "OpenAI's GPT-6.2 Astra model successfully attributed a 200-year-old anonymous sketchbook to a French aristocrat after analyzing historical records in minutes.",
-      "image_prompt": "A professional, brightly lit historical archive setting with a vintage 1808 sketchbook open on a wooden table, showing ink sketches of a fort. In the background, a large computer monitor displays the OpenAI logo and an interface showing data analysis results related to 1808 travel logs. The scene is captured from a slightly elevated angle, focusing on the contrast between the weathered paper of the historic manuscript and the clean, modern digital display of the GPT-6.2 Astra model.",
-      "image_alt": "An open 1808 sketchbook on a table with a computer screen showing OpenAI's GPT-6.2 Astra analysis.",
-      "html_body": "<div class=\"skt-quick-takeaway\">\n    <ul>\n        <li>OpenAI\u2019s GPT-6.2 Astra identified the author of an unsigned 1808 sketchbook in 22 minutes.</li>\n        <li>The model cross-referenced travel dates and historical documents to point researcher Mark Humphries toward an obscure journal.</li>\n        <li>Handwriting analysis of the identified journal confirmed the artist was French aristocrat Louis-Guy-Charles-Guillaume de Rohan-Chabot.</li>\n    </ul>\n</div>\n\n<p>OpenAI\u2019s GPT\u20116.2 Astra pinpointed the likely creator of an unsigned 1808 sketchbook in just 22\u202fminutes, giving historian Mark Humphries a concrete lead after years of dead\u2011end searching.</p>\n\n<h2>GPT\u20116.2 Astra eliminates prior suspects and names Louis\u2011Guy\u2011Charles\u2011Guillaume de Rohan\u2011Chabot</h2>\n\n<p>Humphries uploaded photos of the 34 illustrated pages and a paper on the period, then asked the model to identify the drawer. After checking the known locations of his earlier candidates, Kendall and Berczy, against the dates June\u202f8, June\u202f11 and August\u202f16\u202f1808, the model ruled them out and highlighted a French aristocrat who served as a British Army officer, Louis\u2011Guy\u2011Charles\u2011Guillaume de Rohan\u2011Chabot, as the most plausible artist.</p>\n\n<h2>Model points to a little\u2011known 1808 journal</h2>\n\n<p>To support its hypothesis, Astra traced a chain of documents: a diary entry by fur trader Joseph\u202fFrobisher noting Chabot\u2019s departure for Fort\u202fWilliam on June\u202f6\u202f1808, a contemporary letter placing him at Fort\u202fSt. Joseph mid\u2011month, and a footnote in Juliette Reboul\u2019s 2014 doctoral thesis that referenced Chabot\u2019s personal journals, which had been largely unnoticed since a 1984 family\u2011archive discovery.</p>\n\n<h2>Microfilm confirms handwriting and route alignment</h2>\n\n<p>Humphries ordered a microfilm copy of the 162\u2011page journal. The script matched the captions in the sketchbook, and the journal\u2019s itinerary mirrored the locations depicted in the drawings, confirming the model\u2019s attribution.</p>\n\n<h2>Other AI models and public access</h2>\n\n<p>Running the same prompt through Anthropic\u2019s Claude\u202fFable\u202f5.2 produced the same name after about 35\u202fminutes but did not locate the journal. GPT\u20116.2 Astra, which also completed a high\u2011level cybersecurity test in five hours, has been available to ChatGPT Plus, Pro, Enterprise and Edu subscribers since November\u202f17.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
-      "source_title": "How AI solved a 200-year-old art mystery in less than 30 minutes",
-      "official_source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
-      "official_source_label": "Engadget",
-      "reference_text": "How AI solved a 200-year-old art mystery in less than 30 minutes\nOpenAI\u2019s GPT-6.2 Astra named the likely artist of an unsigned 1808 sketchbook in 22 minutes.\nIn 1808, someone traveled by canoe from Montreal to Fort William on Lake Superior and back, sketching forts and trading posts along the way, but the artist never signed their sketchbook. Now, almost 220 years later, OpenAI's GPT-6.2 Astra model needed just 22 minutes to deduce the drawer's identity and put a name to the sketches. Wilfrid Laurier University history professor Mark Humphries wrote on November 24 that the model identified Louis-Guy-Charles-Guillaume de Rohan-Chabot, a French aristocrat who served as a British Army officer, as the probable artist behind the sketchbook, which is held at Yale's Beinecke Rare Book and Manuscript Library.\nHumphries said on his Generative History Substack that he'd been trying to identify the artist for years, and he noted that Astra's guess wouldn't have been enough to settle anything in itself. The model went a step beyond blind-faith identification, though, and pointed him to a journal from Chabot's 1808 trip that few historians knew existed, which Humphries could order on microfilm to prove or disprove its answer. Once the scans came in, he found that the handwriting in the journal matched that in the sketchbook's captions. The journal's entry for June 18, 1808, describes Fort St. Joseph and notes that its author took a sketch there, which the sketchbook contains.\nHow GPT-6.2 Astra tracked down the artist\nYale bought the sketchbook from antiquarian bookseller Donald A. Heald in 2020. It was two years later that Humphries first came across it while researching the identity of the true author behind fur trader Alexander Henry's Travels and Adventures in Canada and the Indian Territories. Only 34 of the sketchbook's 84 pages featured drawings or watercolors, and just three of those were dated: June 8, June 11 and August 16. Those dates in themselves weren't very helpful, since lots of travelers took that same canoe trip in the early 1800s, and whoever wrote the captions didn't include their name. Humphries said he spent \"many hours over the years\" trying to work out who it was and got nowhere.\nHumphries gave Astra little to go on when he tested it ahead of its public release. He uploaded photos of the pages and a paper he'd written on the period, told it where the sketchbook was kept, and simply asked the model to try and figure out who drew it. He also name-dropped two men he'd suspected for a while, Kendall and Berczy, but neither turned out to be right. The model worked that out by checking where both of them were on the dates written on the drawings; it discovered that they were somewhere else and eliminated them from the pool of potential artists. From there, the model flipped the question around and began looking for someone whose movements in 1808 aligned with the sketches.\nThat search led the model to the diary of retired Montreal fur trader Joseph Frobisher, who noted that the vicomte de Chabot set off for Fort William on June 6, 1808. It then found a published letter that put Chabot at Fort St. Joseph by the middle of the month. The most important lead, though, was tucked into Juliette Reboul's 2014 doctoral research at the University of Leeds, which looked at French \u00e9migr\u00e9s who fled to Britain after the Revolution. One of its footnotes pointed to Chabot's journals, which, as TechCrunch noted, hardly any historians knew existed.\nChecking the model's answer\nAstra stopped short of giving a definite answer, saying only that Chabot \"probably made the travel drawings,\" and telling Humphries to get a hold of a microfilm copy of the journal to find out for sure. He did just that, and when it arrived, the 162-page journal had the same distinctive handwriting as seen in the sketchbook. Its route also matched the dated drawings. Chabot's papers had sat forgotten in the family archive until they were found by a descendant in 1984, which helps to explain why nobody had linked him to the sketchbook previously.\nOddly, the model wasn't fully convinced when it saw the journal. It called it \"an anonymous diary attributed to Chabot,\" rather than calling it Chabot's outright. Astra also argued that ownership could not be conclusively determined because the sketchbook was not signed and it was possible that other people contributed to it, doubts that Humphries called \"improbable in the extreme.\" Humphries noted that Astra had a habit of hedging its responses at the end of long tasks, so this behavior wasn't a complete surprise.\nHe also ran the same prompt through Anthropic's frontier Claude Fable 5.2 model, and while it also identified Chabot after about 35 minutes, it never found the journal. Humphries told TechCrunch that writing everything up took around three full working days, and said he doesn't think AI models are ready for the high-level interpretation historians are trained for. Some historians were less impressed than he, contending that a human researcher could have found the same documents, Business Insider reported. Humphries maintains that he could have, but only after a ridiculously time-consuming process.\n\"Are you going to devote the years and years to doing that?\" he asked, according to BI. \"The answer is probably no.\"\nGPT-6.2 Astra, the same model that cracked the UK's hardest cybersecurity test in five hours, has been available to ChatGPT Plus, Pro, Enterprise and Edu subscribers since November 17. It was released nearly two months after OpenAI reportedly canceled GPT-6.1 Astra's release over deceptive behavior, in a year when frontier models have already begun solving long-standing math problems. Humphries reckons AI history is repeating itself, telling TechCrunch, \"This looks an awful lot like where math was 11 months ago.\"",
-      "format_used": "news report",
-      "source_word_count": 964,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-20T07:33:44.996136+00:00",
-    "next_retry_at": "2026-12-20T09:54:43.253443+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 4,
       "topic": "FAA whistleblower reports air traffic controllers are struggling with the new AI-driven SMART system",
       "category": "AI Tools",
@@ -165,5 +110,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-20T07:35:18.737780+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 3,
+      "topic": "TikTok Releases Festive-Themed Original Microdrama as Vertical Scripted Content Expands",
+      "category": "Social Media",
+      "platform": "tiktok",
+      "discover_angle": "TikTok is doubling down on scripted episodic content with a new holiday thriller microdrama, illustrating how bite-sized vertical series are reshaping mainstream entertainment.",
+      "primary_keyword": "TikTok original microdrama",
+      "secondary_keywords": [
+        "TikTok microdrama series",
+        "TikTok scripted shows",
+        "vertical microdramas",
+        "short-form video drama"
+      ],
+      "labels": [
+        "Social Media",
+        "TikTok",
+        "Short-Form Video"
+      ],
+      "key_facts": [
+        "TikTok is launching a brand-new original microdrama set around the holidays with a surprising horror/thriller twist.",
+        "The production leans into episodic vertical video storytelling designed specifically for mobile viewers.",
+        "The release highlights TikTok's ongoing push into serialized mini-dramas to compete with standalone microdrama apps like ReelShort and DramaBox."
+      ],
+      "source_title": "TikTok\u2019s next original microdrama is a festive fright",
+      "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
+      "fingerprint": "6eec44e877c4a81f",
+      "category_fallback": true,
+      "max_source_age_hours": 48.0
+    },
+    "article": {
+      "title": "TikTok Turns to Holiday Horror for Its Next Original Microdrama",
+      "search_description": "TikTok is debuting The Knock, a scripted holiday thriller microdrama created with Rachel Stavis and Made By Us, arriving December 23.",
+      "image_prompt": "Cinematic wide 16:9 shot of a dimly lit holiday living room with a glowing Christmas tree beside an ominous front door. In the center, a bright smartphone display shows the official TikTok logo clearly illuminated above a tense vertical video scene. Deep shadows, cool cinematic blues contrasted with warm holiday fairy lights, polished wood floor reflections, and sharp dramatic focus create a suspenseful atmosphere.",
+      "image_alt": "TikTok logo displayed in a moody holiday thriller production setting",
+      "html_body": "<p>TikTok and Made By Us Studios are releasing a holiday-themed horror microseries titled The Knock on December 23. The short-form project will stream on TikTok and on Pine\n<p><strong>Source:</strong> <a href=\"https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/\" rel=\"nofollow noopener\" target=\"_blank\">Tubefilter</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
+      "source_title": "TikTok\u2019s next original microdrama is a festive fright",
+      "official_source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
+      "official_source_label": "Tubefilter",
+      "reference_text": "At first, it seems like a Hallmark movie. A cheerful couple unpacks moving boxes in their new house, their Christmas tree glittering in the background. The air is light and full of possibilities. This home is going to be their fresh start. A new life together.\nThen someone knocks on their door.\nThus begins TikTok and Made By Us Studios\u2018 new festive horror microseries, The Knock.\nGet the creator economy news that matters.\nDaily industry updates, straight to your inbox.\nCreated and directed by Rachel Stavis\u2013who describes herself as \u201cHollywood\u2019s Premiere Exorcist\u201d\u2013The Knock stars Adam Rose and Zaria as the aforementioned couple. Before they\u2019ve even spent a night in their new place, mysterious packages start appearing on their doorstep\u2013and each package \u201ccontain[s] a piece of their darkest secrets,\u201d according to the series\u2019 description.\nDeadline reports The Knock is inspired by one of Stavis\u2019s case files.\nStavis, who appears in the microseries, has spent years working as a nondenominational exorcist. According to her website bio, she\u2019s \u201c[k]nown as Hollywood\u2019s best kept secret\u2013serving rock icons, Oscar winners and many more\u2013she cleanses the darkness that consumes even the most elite.\u201d\nShe has published a memoir, Sister of Darkness: The Chronicles of a Modern Exorcist, with HarperCollins; hosted Tubi\u2019s Celebrity Exorcism; and wrote and co-directed award-winning horror short film Posies, scored by Chappell Roan and distributed by Gunpowder & Sky.\nThe Knock is part of an overall, multiyear production partnership between TikTok and Made By Us that was announced in October. TikTok, which is (we would say) leading the pack in terms of major content platforms investing in microseries, is also producing vertical series with Issa Rae\u2018s HOORAE and musical duo Barlow & Bear.\nThese shows, and The Knock, all go out on TikTok\u2019s own microseries platform, PineDrama, as well as on TikTok itself.\nThe Knock debuts Dec. 23\u2013just in time to spread some Christmas cheer.\nYou can check out its trailer below:",
+      "format_used": "straight news brief",
+      "source_word_count": 319,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T08:26:35.534651+00:00"
   }
 ]
