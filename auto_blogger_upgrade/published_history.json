@@ -665,6 +665,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-20T06:57:42.249756+00:00",
+      "title": "2026 AI Trends Review: How Innovation Met Public Backlash",
+      "category": "AI Models",
+      "source_title": "The year AI got better, and the backlash got worse",
+      "source_url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "fingerprint": "cce15bb3c44fbb67",
+      "url": "https://www.socialkittools.com/2026/12/2026-ai-trends-review-how-innovation.html",
+      "image": "auto_blogger_upgrade/images/20261220-0657-2026-ai-trends-review-how-innovation-met-public-backlash.jpg",
+      "format": "detailed explainer",
+      "summary_label": "Key points",
+      "x_shared": true,
+      "telegram_shared": false,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
