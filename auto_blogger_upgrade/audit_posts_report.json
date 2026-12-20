@@ -1,0 +1,1671 @@
+{
+  "total_live": 138,
+  "flagged_count": 73,
+  "recommended_revert_count": 66,
+  "posts": [
+    {
+      "id": "8946697653377075538",
+      "title": "Why Martin Casado Handed His Home and $20,000 to an AI Agent",
+      "url": "https://www.socialkittools.com/2026/12/why-martin-casado-handed-his-home-and.html",
+      "published": "2026-12-20T08:20:05-08:00",
+      "word_count": 463,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1619-why-martin-casado-handed-his-home-and-20-000-to-an-ai-agent.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "8526343864076716721",
+      "title": "Timothée Chalamet Uses SNL Finale to Call for AI Guardrails",
+      "url": "https://www.socialkittools.com/2026/12/timothee-chalamet-uses-snl-finale-to.html",
+      "published": "2026-12-20T07:18:31-08:00",
+      "word_count": 356,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1518-timoth-e-chalamet-uses-snl-finale-to-call-for-ai-guardrails.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "1033260867523345607",
+      "title": "Using Nest Thermostat Energy History to Manage Heating Costs",
+      "url": "https://www.socialkittools.com/2026/12/using-nest-thermostat-energy-history-to.html",
+      "published": "2026-12-20T07:08:18-08:00",
+      "word_count": 299,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1508-using-nest-thermostat-energy-history-to-manage-heating-costs.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_299w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "1213798204574449058",
+      "title": "Google Cloud Recommends Markdown and llms.txt for AI Crawlers",
+      "url": "https://www.socialkittools.com/2026/12/google-cloud-recommends-markdown-and.html",
+      "published": "2026-12-20T05:22:21-08:00",
+      "word_count": 452,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1322-google-cloud-recommends-markdown-and-llms-txt-for-ai-crawler.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "3213926245544717017",
+      "title": "YouTuber SpawnPoiint Targeted in PlayStation Account Breach",
+      "url": "https://www.socialkittools.com/2026/12/youtuber-spawnpoiint-targeted-in.html",
+      "published": "2026-12-20T04:22:49-08:00",
+      "word_count": 266,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1222-youtuber-spawnpoiint-targeted-in-playstation-account-breach.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_266w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "2683850561755625638",
+      "title": "OpenAI's Skydive Agent Automates iPhone Apps and TikTok DMs",
+      "url": "https://www.socialkittools.com/2026/12/openais-skydive-agent-automates-iphone.html",
+      "published": "2026-12-20T03:20:29-08:00",
+      "word_count": 409,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1120-openai-s-skydive-agent-automates-iphone-apps-and-tiktok-dms.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "5450160378491691207",
+      "title": "Anthropic blocks pre-training research: safety measure or competitive squeeze?",
+      "url": "https://www.socialkittools.com/2026/12/anthropic-blocks-pre-training-research.html",
+      "published": "2026-12-20T02:23:52-08:00",
+      "word_count": 445,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-1023-anthropic-blocks-pre-training-research-safety-measure-or-com.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "7592962524234534339",
+      "title": "OpenAI GPT-6.2 Astra Identifies Artist Behind 1808 Sketchbook",
+      "url": "https://www.socialkittools.com/2026/12/openai-gpt-62-astra-identifies-artist.html",
+      "published": "2026-12-20T00:55:57-08:00",
+      "word_count": 373,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-0855-openai-gpt-6-2-astra-identifies-artist-behind-1808-sketchboo.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7613048180034384035",
+      "title": "BeReal Appoints New CEO as Creator Economy Trends Shift",
+      "url": "https://www.socialkittools.com/2026/12/bereal-appoints-new-ceo-as-creator.html",
+      "published": "2026-12-19T23:55:22-08:00",
+      "word_count": 540,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-0754-bereal-appoints-new-ceo-as-creator-economy-trends-shift.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "4783056339695792266",
+      "title": "TikTok Pushes DM Customization to Drive Holiday Engagement",
+      "url": "https://www.socialkittools.com/2026/12/tiktok-pushes-dm-customization-to-drive.html",
+      "published": "2026-12-19T23:14:57-08:00",
+      "word_count": 277,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-0714-tiktok-pushes-dm-customization-to-drive-holiday-engagement.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_277w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "5166349741930999152",
+      "title": "2026 AI Trends Review: How Innovation Met Public Backlash",
+      "url": "https://www.socialkittools.com/2026/12/2026-ai-trends-review-how-innovation.html",
+      "published": "2026-12-19T22:57:40-08:00",
+      "word_count": 381,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261220-0657-2026-ai-trends-review-how-innovation-met-public-backlash.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "2296534961636617921",
+      "title": "WhatsApp Tests Unified Message Composer for iOS",
+      "url": "https://www.socialkittools.com/2026/12/whatsapp-tests-unified-message-composer.html",
+      "published": "2026-12-18T14:17:50-08:00",
+      "word_count": 492,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger_upgrade/images/20261218-2217-whatsapp-tests-unified-message-composer-for-ios.jpg",
+      "image_status": "ok",
+      "issues": [
+        "layout_fixable"
+      ],
+      "revert": false
+    },
+    {
+      "id": "1297283469690227650",
+      "title": "Google Launches Gemini Helium to Replace Hydrogen Model",
+      "url": "https://www.socialkittools.com/2026/12/google-launches-gemini-helium-to.html",
+      "published": "2026-12-18T11:49:50-08:00",
+      "word_count": 266,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1949-google-launches-gemini-helium-to-replace-hydrogen-model.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_266w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4118358963485291742",
+      "title": "Raycast Agents Mac App Combines Claude Code and Codex",
+      "url": "https://www.socialkittools.com/2026/12/raycast-agents-mac-app-combines-claude.html",
+      "published": "2026-12-18T11:41:08-08:00",
+      "word_count": 400,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1940-raycast-agents-mac-app-combines-claude-code-and-codex.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7044899287828499256",
+      "title": "Motorola Razr Flex 27 Leaks Reveal Design Details and Cases",
+      "url": "https://www.socialkittools.com/2026/12/motorola-razr-flex-27-leaks-reveal.html",
+      "published": "2026-12-18T11:21:26-08:00",
+      "word_count": 302,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1920-motorola-razr-flex-27-leaks-reveal-design-details-and-cases.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_302w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8992351522604987263",
+      "title": "Greyshark Drones Use Dolphin-Like Acoustics to Mask Subsea Patrols",
+      "url": "https://www.socialkittools.com/2026/12/greyshark-drones-use-dolphin-like.html",
+      "published": "2026-12-18T10:53:02-08:00",
+      "word_count": 265,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1852-greyshark-drones-use-dolphin-like-acoustics-to-mask-subsea-p.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_265w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "882171981438936196",
+      "title": "Johnny Harris Trades Studio for Field in New Documentary Series",
+      "url": "https://www.socialkittools.com/2026/12/johnny-harris-trades-studio-for-field.html",
+      "published": "2026-12-18T10:23:25-08:00",
+      "word_count": 338,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1822-johnny-harris-trades-studio-for-field-in-new-documentary-ser.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_338w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7876675654760026268",
+      "title": "Ingestible Battery Noodles Could Power Medical Implants",
+      "url": "https://www.socialkittools.com/2026/12/ingestible-battery-noodles-could-power.html",
+      "published": "2026-12-18T10:00:56-08:00",
+      "word_count": 314,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1800-ingestible-battery-noodles-could-power-medical-implants.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_314w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "5135805219762983397",
+      "title": "Fox Creator Studios Debuts Branded Shows With Top YouTube Creators",
+      "url": "https://www.socialkittools.com/2026/12/fox-creator-studios-debuts-branded.html",
+      "published": "2026-12-18T09:24:19-08:00",
+      "word_count": 336,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1723-fox-creator-studios-debuts-branded-shows-with-top-youtube-cr.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_336w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6665725209263363421",
+      "title": "Google Keeps 'Send as' in Gmail but Will Still Sunset POP and Gmailify",
+      "url": "https://www.socialkittools.com/2026/12/google-keeps-send-as-in-gmail-but-will.html",
+      "published": "2026-12-18T08:57:19-08:00",
+      "word_count": 334,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1656-google-keeps-send-as-in-gmail-but-will-still-sunset-pop-and.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_334w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6711133305101989709",
+      "title": "ChatGPT Gains Live Video and Screen Sharing via GPT-Live-1.2",
+      "url": "https://www.socialkittools.com/2026/12/chatgpt-gains-live-video-and-screen.html",
+      "published": "2026-12-18T08:20:12-08:00",
+      "word_count": 237,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1619-chatgpt-gains-live-video-and-screen-sharing-via-gpt-live-1-2.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_237w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "163711884893073189",
+      "title": "How to Write Social Media Executive Summaries That Drive Action",
+      "url": "https://www.socialkittools.com/2026/12/how-to-write-social-media-executive.html",
+      "published": "2026-12-18T07:57:44-08:00",
+      "word_count": 652,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1557-how-to-write-social-media-executive-summaries-that-drive-act.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "8843073330897222422",
+      "title": "The 10 Best AI Writing Tools for 2027: A Professional Review",
+      "url": "https://www.socialkittools.com/2026/12/the-10-best-ai-writing-tools-for-2027.html",
+      "published": "2026-12-18T07:25:25-08:00",
+      "word_count": 592,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1524-the-10-best-ai-writing-tools-for-2027-a-professional-review.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "2926610153481403326",
+      "title": "LinkedIn Adds Influences Feature for Books, Podcasts, and Mentors",
+      "url": "https://www.socialkittools.com/2026/12/linkedin-adds-influences-feature-for.html",
+      "published": "2026-12-18T06:52:29-08:00",
+      "word_count": 257,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1451-linkedin-adds-influences-feature-for-books-podcasts-and-ment.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_257w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4848595565038517086",
+      "title": "8 Social Media Monitoring Tools Compared for 2027",
+      "url": "https://www.socialkittools.com/2026/12/8-social-media-monitoring-tools.html",
+      "published": "2026-12-18T06:27:37-08:00",
+      "word_count": 329,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1427-8-social-media-monitoring-tools-compared-for-2027.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_329w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8936091427897986679",
+      "title": "Sam Altman Suggests 1 Trillion AI Tokens for Universal Basic Income",
+      "url": "https://www.socialkittools.com/2026/12/sam-altman-suggests-1-trillion-ai.html",
+      "published": "2026-12-18T05:53:05-08:00",
+      "word_count": 280,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1352-sam-altman-suggests-1-trillion-ai-tokens-for-universal-basic.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_280w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "2829466062373880622",
+      "title": "Pixel 11a Surfaces in Retail Store Leak with Tensor G6 and Camera Changes",
+      "url": "https://www.socialkittools.com/2026/12/pixel-11a-surfaces-in-retail-store-leak.html",
+      "published": "2026-12-18T05:19:21-08:00",
+      "word_count": 309,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1318-pixel-11a-surfaces-in-retail-store-leak-with-tensor-g6-and-c.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_309w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3212078440704296582",
+      "title": "Machlator Brings Apple Silicon Mac Games to Android",
+      "url": "https://www.socialkittools.com/2026/12/machlator-brings-apple-silicon-mac.html",
+      "published": "2026-12-18T04:51:55-08:00",
+      "word_count": 269,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1251-machlator-brings-apple-silicon-mac-games-to-android.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_269w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "1973704753411579148",
+      "title": "Netflix Lands Exclusive US Rights for 2030 and 2034 World Cups",
+      "url": "https://www.socialkittools.com/2026/12/netflix-lands-exclusive-us-rights-for.html",
+      "published": "2026-12-18T04:21:20-08:00",
+      "word_count": 281,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1220-netflix-lands-exclusive-us-rights-for-2030-and-2034-world-cu.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_281w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4212835730803331725",
+      "title": "EU Fines TikTok $2 Billion Over Addictive Design Features",
+      "url": "https://www.socialkittools.com/2026/12/eu-fines-tiktok-2-billion-over.html",
+      "published": "2026-12-18T04:03:27-08:00",
+      "word_count": 391,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1202-eu-fines-tiktok-2-billion-over-addictive-design-features.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7794292439672002701",
+      "title": "Anthropic Co-Founder Warns 2027 AI Pace Will Be 10-Fold Harder",
+      "url": "https://www.socialkittools.com/2026/12/anthropic-co-founder-warns-2027-ai-pace.html",
+      "published": "2026-12-18T03:22:15-08:00",
+      "word_count": 309,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1121-anthropic-co-founder-warns-2027-ai-pace-will-be-10-fold-hard.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_309w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4740973117544862954",
+      "title": "X Money Launches for US Users With 6% Interest and Card",
+      "url": "https://www.socialkittools.com/2026/12/x-money-launches-for-us-users-with-6.html",
+      "published": "2026-12-18T02:52:59-08:00",
+      "word_count": 288,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1052-x-money-launches-for-us-users-with-6-interest-and-card.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_288w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3555923178631954633",
+      "title": "Snapchat Adds AI Study Tools With Accuracy Disclaimer",
+      "url": "https://www.socialkittools.com/2026/12/snapchat-adds-ai-study-tools-with.html",
+      "published": "2026-12-18T02:20:36-08:00",
+      "word_count": 232,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-1020-snapchat-adds-ai-study-tools-with-accuracy-disclaimer.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_232w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "1587716587744583312",
+      "title": "13 Instagram Audio Trends to Boost Your December 2026 Engagement",
+      "url": "https://www.socialkittools.com/2026/12/13-instagram-audio-trends-to-boost-your.html",
+      "published": "2026-12-17T20:51:03-08:00",
+      "word_count": 477,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0450-13-instagram-audio-trends-to-boost-your-december-2026-engage.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "1179921294181071465",
+      "title": "OpenAI Brings Personalized 'Dot' AI Agents to the Apple Watch",
+      "url": "https://www.socialkittools.com/2026/12/openai-brings-personalized-dot-ai.html",
+      "published": "2026-12-17T19:59:36-08:00",
+      "word_count": 297,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0359-openai-brings-personalized-dot-ai-agents-to-the-apple-watch.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_297w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8972699398654804129",
+      "title": "Meta Data Center Approval Faces Legal Test Over New Federal Energy Law",
+      "url": "https://www.socialkittools.com/2026/12/meta-data-center-approval-faces-legal.html",
+      "published": "2026-12-17T18:55:14-08:00",
+      "word_count": 502,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0254-meta-data-center-approval-faces-legal-test-over-new-federal.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "1017617763578853186",
+      "title": "Thinking Machines Launches Real-Time Inkling AI Model in Limited Preview",
+      "url": "https://www.socialkittools.com/2026/12/thinking-machines-launches-real-time.html",
+      "published": "2026-12-17T18:19:33-08:00",
+      "word_count": 333,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0219-thinking-machines-launches-real-time-inkling-ai-model-in-lim.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_333w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "2084271063808073523",
+      "title": "Why Mega-Creators Captured the Largest Sponsorship Rate Hikes in 2026",
+      "url": "https://www.socialkittools.com/2026/12/why-mega-creators-captured-largest.html",
+      "published": "2026-12-17T17:49:43-08:00",
+      "word_count": 448,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0149-why-mega-creators-captured-the-largest-sponsorship-rate-hike.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "8519920597983809421",
+      "title": "AI Retail Traffic Surged 91% on Cyber Monday, Adobe Data Shows",
+      "url": "https://www.socialkittools.com/2026/12/ai-retail-traffic-surged-91-on-cyber.html",
+      "published": "2026-12-17T17:22:40-08:00",
+      "word_count": 248,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0122-ai-retail-traffic-surged-91-on-cyber-monday-adobe-data-shows.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_248w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "5731878807444473468",
+      "title": "Inside Apple's Creators Call: Mentoring Artists on Its Software",
+      "url": "https://www.socialkittools.com/2026/12/inside-apples-creators-call-mentoring.html",
+      "published": "2026-12-17T16:52:00-08:00",
+      "word_count": 322,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0051-inside-apple-s-creators-call-mentoring-artists-on-its-softwa.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_322w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "9162011842989354214",
+      "title": "Meta Quest Adds HBO Max, Paramount+, and 3D Movies to Headset Lineup",
+      "url": "https://www.socialkittools.com/2026/12/meta-quest-adds-hbo-max-paramount-and.html",
+      "published": "2026-12-17T16:20:18-08:00",
+      "word_count": 489,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261218-0019-meta-quest-adds-hbo-max-paramount-and-3d-movies-to-headset-l.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4513421012787845875",
+      "title": "X Quietly Drops Public View Counts From Main Feed Timelines",
+      "url": "https://www.socialkittools.com/2026/12/x-quietly-drops-public-view-counts-from.html",
+      "published": "2026-12-17T15:49:07-08:00",
+      "word_count": 264,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2348-x-quietly-drops-public-view-counts-from-main-feed-timelines.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_264w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "615776204371911888",
+      "title": "Tesla Cybercab Crashes Into Barrier in New Texas Expansion Zone",
+      "url": "https://www.socialkittools.com/2026/12/tesla-cybercab-crashes-into-barrier-in.html",
+      "published": "2026-12-17T15:22:40-08:00",
+      "word_count": 392,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2322-tesla-cybercab-crashes-into-barrier-in-new-texas-expansion-z.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6252346213288288295",
+      "title": "Spotify App Code Hints at New 'Early Access' Menu for Testing Features",
+      "url": "https://www.socialkittools.com/2026/12/spotify-app-code-hints-at-new-early.html",
+      "published": "2026-12-17T14:51:42-08:00",
+      "word_count": 396,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2251-spotify-app-code-hints-at-new-early-access-menu-for-testing.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5027588646945213363",
+      "title": "iFixit iPad mini A20 Pro Teardown Earns a 5 Out of 10 Repair Score",
+      "url": "https://www.socialkittools.com/2026/12/ifixit-ipad-mini-a20-pro-teardown-earns.html",
+      "published": "2026-12-17T14:21:43-08:00",
+      "word_count": 300,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2221-ifixit-ipad-mini-a20-pro-teardown-earns-a-5-out-of-10-repair.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_300w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8103471374465016602",
+      "title": "Anthropic Offers $100 Million for Scientists to Test AI Biology Leads",
+      "url": "https://www.socialkittools.com/2026/12/anthropic-offers-100-million-for.html",
+      "published": "2026-12-17T13:49:53-08:00",
+      "word_count": 311,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2149-anthropic-offers-100-million-for-scientists-to-test-ai-biolo.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_311w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8052373509973325570",
+      "title": "Google Settles With FTC for $1 Billion, Adding Controls to Block Search AI",
+      "url": "https://www.socialkittools.com/2026/12/google-settles-with-ftc-for-1-billion.html",
+      "published": "2026-12-17T13:19:57-08:00",
+      "word_count": 272,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2119-google-settles-with-ftc-for-1-billion-adding-controls-to-blo.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_272w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "59215063687833138",
+      "title": "Why 2027 AI Shopping Assistants Will Route Buyers Straight to YouTube",
+      "url": "https://www.socialkittools.com/2026/12/why-2027-ai-shopping-assistants-will.html",
+      "published": "2026-12-17T12:50:24-08:00",
+      "word_count": 279,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-2049-why-2027-ai-shopping-assistants-will-route-buyers-straight-t.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_279w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8182941586850227642",
+      "title": "Stanford Study Shows Galaxy Watch Flags 94% of Sleep Apnea Cases",
+      "url": "https://www.socialkittools.com/2026/12/stanford-study-shows-galaxy-watch-flags.html",
+      "published": "2026-12-17T12:33:08-08:00",
+      "word_count": 291,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj8-CEc-07I7RmIirOpMTVxm-49cXCziefNocnlKrI5XDTOYH763uRVDmeFOYU0CPakLDoiZrfeeptnuHOA3wKZbw_3j9-SDvgiTUtP5Yh7JiVe12Jtf84ThTq5c43hjWmnD7vu4fXWaYpy3glEaeHenPgURzof56KctC1qrRE-oLayPHIPXw1HAv-v8Pw/s1600/Gemini_Generated_Image_320fd2dfea8f6e1e.png",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_291w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3075139069741356156",
+      "title": "Meta Presses Rivals to Match New Teen Safety Mandates",
+      "url": "https://www.socialkittools.com/2026/12/meta-presses-rivals-to-match-new-teen.html",
+      "published": "2026-12-17T12:19:35-08:00",
+      "word_count": 565,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiX3coPjoRHtwMZyhhvnxpsev3Xped-bJHYsm0D4zm-ECIbPVA5EIr9pp58lfdrEB915ZBN-2Rol9pdyuSiBAPg0NzMm3rifocAkd2WaSmbcNmGSp9cnDymSWB9BQkhL7nYSHc2p2yHo79OcaL3K7Nu_wdPjc4QN9wi0XjYggCwdwcUPQiK8vFCEHl_s0U/s1600/Gemini_Generated_Image_e7e0d9c386981a07.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "653419170695474754",
+      "title": "LG's AIbyME Software Adds Dedicated Chatbot Screen to 2027 Monitors",
+      "url": "https://www.socialkittools.com/2026/12/lgs-aibyme-software-adds-dedicated.html",
+      "published": "2026-12-17T11:53:01-08:00",
+      "word_count": 281,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjeirTlB_jZGdF_ayf8ukMsHptXIMhjWJV6ANcynQTzYeKwvGcni2DSoDlcHjTT9aTsr6OOroY2QZpNKfBcKxsvMPZS7K_bMkolm7kkbCHeQHsvaFD-G6nw5wvFRhDPpFqxEC71Hvjs9EIo6KULY-2FF5keMZEGgY8YJu5ZZVDCjXaMERuvRXeJcasOeEM/s1600/Gemini_Generated_Image_5c0d90df4ba7ccfc.png",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_281w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "2900807648081791331",
+      "title": "Mistral Releases Nano and Flash 5 to Compete on Efficiency",
+      "url": "https://www.socialkittools.com/2026/12/mistral-releases-nano-and-flash-5-to.html",
+      "published": "2026-12-17T11:21:18-08:00",
+      "word_count": 319,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1920-mistral-releases-nano-and-flash-5-to-compete-on-efficiency.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_319w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6484454827679145772",
+      "title": "Claude Desktop App Adds Direct AI Dictation via Quick Write",
+      "url": "https://www.socialkittools.com/2026/12/claude-desktop-app-adds-direct-ai.html",
+      "published": "2026-12-17T10:49:09-08:00",
+      "word_count": 315,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1848-claude-desktop-app-adds-direct-ai-dictation-via-quick-write.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_315w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6340674565046730071",
+      "title": "Lovable Adds Native iOS and Android App Building to AI Platform",
+      "url": "https://www.socialkittools.com/2026/12/lovable-adds-native-ios-and-android-app.html",
+      "published": "2026-12-17T10:19:29-08:00",
+      "word_count": 279,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1818-lovable-adds-native-ios-and-android-app-building-to-ai-platf.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_279w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7869972684064608096",
+      "title": "Suno Launches Spin Feature to Remix AI Music Without Text Prompts",
+      "url": "https://www.socialkittools.com/2026/12/suno-launches-spin-feature-to-remix-ai.html",
+      "published": "2026-12-17T09:50:13-08:00",
+      "word_count": 365,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1749-suno-launches-spin-feature-to-remix-ai-music-without-text-pr.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7872253389775906634",
+      "title": "Sketch Co-Founders Release Free AI Design App Elyx",
+      "url": "https://www.socialkittools.com/2026/12/sketch-co-founders-release-free-ai.html",
+      "published": "2026-12-17T09:22:38-08:00",
+      "word_count": 330,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1722-sketch-co-founders-release-free-ai-design-app-elyx.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_330w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7091671667101632964",
+      "title": "OpenAI's First Hardware Device Delayed to Spring 2027",
+      "url": "https://www.socialkittools.com/2026/12/openais-first-hardware-device-delayed.html",
+      "published": "2026-12-17T08:52:56-08:00",
+      "word_count": 309,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1652-openai-s-first-hardware-device-delayed-to-spring-2027.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_309w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "395340216957305171",
+      "title": "LinkedIn Adds Spotify Integration and New Professional Endorsement Tags",
+      "url": "https://www.socialkittools.com/2026/12/linkedin-adds-spotify-integration-and.html",
+      "published": "2026-12-17T08:20:33-08:00",
+      "word_count": 292,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1620-linkedin-adds-spotify-integration-and-new-professional-endor.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_292w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6394797416501490931",
+      "title": "Signal President Warns AI Agents Could Break Encrypted Messaging",
+      "url": "https://www.socialkittools.com/2026/12/signal-president-warns-ai-agents-could.html",
+      "published": "2026-12-17T07:51:38-08:00",
+      "word_count": 330,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1551-signal-president-warns-ai-agents-could-break-encrypted-messa.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_330w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "2556475625479777567",
+      "title": "Crux Raises $100M Series C to Speed Up AI Energy Infrastructure Deals",
+      "url": "https://www.socialkittools.com/2026/12/crux-raises-100m-series-c-to-speed-up.html",
+      "published": "2026-12-17T07:22:45-08:00",
+      "word_count": 525,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1522-crux-raises-100m-series-c-to-speed-up-ai-energy-infrastructu.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "480721091511001404",
+      "title": "Android 18 Beta Uncovers Audio Boost for Older Wireless Earbuds",
+      "url": "https://www.socialkittools.com/2026/12/android-18-beta-uncovers-audio-boost.html",
+      "published": "2026-12-17T06:52:18-08:00",
+      "word_count": 386,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1451-android-18-beta-uncovers-audio-boost-for-older-wireless-earb.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6429712006242607192",
+      "title": "Govee Security Flaw Could Have Exposed 37 Million Smart Devices",
+      "url": "https://www.socialkittools.com/2026/12/govee-security-flaw-could-have-exposed.html",
+      "published": "2026-12-17T06:24:34-08:00",
+      "word_count": 242,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1424-govee-security-flaw-could-have-exposed-37-million-smart-devi.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_242w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "362472172853395150",
+      "title": "Science Corp. Develops Biohybrid Implant to Treat Parkinson's",
+      "url": "https://www.socialkittools.com/2026/12/science-corp-develops-biohybrid-implant.html",
+      "published": "2026-12-17T05:52:09-08:00",
+      "word_count": 250,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1351-science-corp-develops-biohybrid-implant-to-treat-parkinson-s.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_250w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4948228209933616347",
+      "title": "TikTok Fined Record $1.6B by EU Over Addictive Design Features",
+      "url": "https://www.socialkittools.com/2026/12/tiktok-fined-record-16b-by-eu-over.html",
+      "published": "2026-12-17T05:20:16-08:00",
+      "word_count": 240,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1319-tiktok-fined-record-1-6b-by-eu-over-addictive-design-feature.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_240w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8921292946752947105",
+      "title": "Why Open AI Models Diverge From Traditional Open Source Software",
+      "url": "https://www.socialkittools.com/2026/12/why-open-ai-models-diverge-from.html",
+      "published": "2026-12-17T04:51:41-08:00",
+      "word_count": 295,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1251-why-open-ai-models-diverge-from-traditional-open-source-soft.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_295w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4588757639804214258",
+      "title": "Anthropic Stock Climbs 4% Despite State Lawsuits and Lockup Jitters",
+      "url": "https://www.socialkittools.com/2026/12/anthropic-stock-climbs-4-despite-state.html",
+      "published": "2026-12-17T04:20:02-08:00",
+      "word_count": 259,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1219-anthropic-stock-climbs-4-despite-state-lawsuits-and-lockup-j.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_259w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8086070676537895363",
+      "title": "Why Focus Beats Variety in Building a Signature Instagram Reels Style",
+      "url": "https://www.socialkittools.com/2026/12/why-focus-beats-variety-in-building.html",
+      "published": "2026-12-17T03:54:40-08:00",
+      "word_count": 602,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1154-why-focus-beats-variety-in-building-a-signature-instagram-re.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4798616433891954562",
+      "title": "13 Trending Instagram Sounds to Boost Your December Reach",
+      "url": "https://www.socialkittools.com/2026/12/13-trending-instagram-sounds-to-boost.html",
+      "published": "2026-12-17T03:22:47-08:00",
+      "word_count": 508,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1122-13-trending-instagram-sounds-to-boost-your-december-reach.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5605617633527573704",
+      "title": "How Podcasts and Microdramas Are Driving YouTube's TV Strategy",
+      "url": "https://www.socialkittools.com/2026/12/how-podcasts-and-microdramas-are.html",
+      "published": "2026-12-17T02:48:18-08:00",
+      "word_count": 240,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-1035-how-podcasts-and-microdramas-are-driving-youtube-s-tv-strate.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_240w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8942260565590350499",
+      "title": "AI-Driven Retail Traffic Jumped 91% This Cyber Monday",
+      "url": "https://www.socialkittools.com/2026/12/ai-driven-retail-traffic-jumped-91-this.html",
+      "published": "2026-12-17T01:57:29-08:00",
+      "word_count": 230,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0957-ai-driven-retail-traffic-jumped-91-this-cyber-monday.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_230w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7973748797172938385",
+      "title": "Google Requires Desktop Searchers to Log In to View Results Past Page 3",
+      "url": "https://www.socialkittools.com/2026/12/google-requires-desktop-searchers-to.html",
+      "published": "2026-12-17T00:27:49-08:00",
+      "word_count": 224,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0827-google-requires-desktop-searchers-to-log-in-to-view-results.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_224w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "5608443674617104276",
+      "title": "Tech Giants Disrupt Russian AI-Powered Military Recruitment Scheme",
+      "url": "https://www.socialkittools.com/2026/12/tech-giants-disrupt-russian-ai-powered.html",
+      "published": "2026-12-16T23:52:36-08:00",
+      "word_count": 313,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0752-tech-giants-disrupt-russian-ai-powered-military-recruitment.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_313w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6576101901396874341",
+      "title": "X Removes Public View Counts From Main Timeline Feed",
+      "url": "https://www.socialkittools.com/2026/12/x-removes-public-view-counts-from-main.html",
+      "published": "2026-12-16T23:21:02-08:00",
+      "word_count": 255,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0720-x-removes-public-view-counts-from-main-timeline-feed.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_255w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3253627184948282961",
+      "title": "Snapchat Debuts AI Study Tools With Accuracy Warnings for Students",
+      "url": "https://www.socialkittools.com/2026/12/snapchat-debuts-ai-study-tools-with.html",
+      "published": "2026-12-16T22:51:01-08:00",
+      "word_count": 260,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0650-snapchat-debuts-ai-study-tools-with-accuracy-warnings-for-st.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_260w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7675209755181037789",
+      "title": "How Higgsfield Scaled to $333M by Prioritizing Professional Control",
+      "url": "https://www.socialkittools.com/2026/12/how-higgsfield-scaled-to-333m-by.html",
+      "published": "2026-12-16T22:48:18-08:00",
+      "word_count": 370,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0626-how-higgsfield-scaled-to-333m-by-prioritizing-professional-c.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "2227463654948435302",
+      "title": "Why Snap Says Ad Impressions Are Losing Ground to Experiences in 2027",
+      "url": "https://www.socialkittools.com/2026/12/why-snap-says-ad-impressions-are-losing.html",
+      "published": "2026-12-16T17:23:02-08:00",
+      "word_count": 228,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0122-why-snap-says-ad-impressions-are-losing-ground-to-experience.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_228w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7711452939580061214",
+      "title": "Meta Unveils Muse Video 2 and Muse Image 2 for Extended AI Clips",
+      "url": "https://www.socialkittools.com/2026/12/meta-unveils-muse-video-2-and-muse.html",
+      "published": "2026-12-16T17:18:11-08:00",
+      "word_count": 386,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0051-meta-unveils-muse-video-2-and-muse-image-2-for-extended-ai-c.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4751486459758630247",
+      "title": "Strava adds a conversational AI chat feature for workout data in beta",
+      "url": "https://www.socialkittools.com/2026/12/strava-adds-conversational-ai-chat.html",
+      "published": "2026-12-16T16:19:52-08:00",
+      "word_count": 290,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261217-0019-strava-adds-a-conversational-ai-chat-feature-for-workout-dat.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_290w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3927510644108906892",
+      "title": "Microsoft Prepares PC-to-Phone Task Handoff for Android",
+      "url": "https://www.socialkittools.com/2026/12/microsoft-prepares-pc-to-phone-task.html",
+      "published": "2026-12-16T15:51:30-08:00",
+      "word_count": 258,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2351-microsoft-prepares-pc-to-phone-task-handoff-for-android.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_258w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3515574265212401308",
+      "title": "LinkedIn Adds Plus and Pro Tiers to Premium Company Pages",
+      "url": "https://www.socialkittools.com/2026/12/linkedin-adds-plus-and-pro-tiers-to.html",
+      "published": "2026-12-16T15:25:16-08:00",
+      "word_count": 326,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2324-linkedin-adds-plus-and-pro-tiers-to-premium-company-pages.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_326w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "5658992213306198225",
+      "title": "Google Agrees to $1 Billion FTC Settlement over Child Privacy",
+      "url": "https://www.socialkittools.com/2026/12/google-agrees-to-1-billion-ftc.html",
+      "published": "2026-12-16T14:49:17-08:00",
+      "word_count": 233,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2248-google-agrees-to-1-billion-ftc-settlement-over-child-privacy.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_233w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "2560537114758295671",
+      "title": "TikTok Launches Promi AI to Guide Ad Campaign Management",
+      "url": "https://www.socialkittools.com/2026/12/tiktok-launches-promi-ai-to-guide-ad.html",
+      "published": "2026-12-16T14:20:59-08:00",
+      "word_count": 425,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2220-tiktok-launches-promi-ai-to-guide-ad-campaign-management.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "1241221666049881273",
+      "title": "Why Google AI Search Frequently Cites Low-View YouTube Videos",
+      "url": "https://www.socialkittools.com/2026/12/why-google-ai-search-frequently-cites.html",
+      "published": "2026-12-16T13:56:20-08:00",
+      "word_count": 329,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2155-why-google-ai-search-frequently-cites-low-view-youtube-video.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_329w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "5439920153185377356",
+      "title": "Why YouTube Shorts Ad Campaigns Require a Fast-Moving Strategy",
+      "url": "https://www.socialkittools.com/2026/12/why-youtube-shorts-ad-campaigns-require.html",
+      "published": "2026-12-16T13:50:17-08:00",
+      "word_count": 277,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2150-why-youtube-shorts-ad-campaigns-require-a-fast-moving-strate.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_277w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7494483393022097086",
+      "title": "YouTube Adds Instant-Buy Product Cards to Video Ads Using Google Pay",
+      "url": "https://www.socialkittools.com/2026/12/youtube-adds-instant-buy-product-cards.html",
+      "published": "2026-12-16T13:20:50-08:00",
+      "word_count": 336,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2120-youtube-adds-instant-buy-product-cards-to-video-ads-using-go.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_336w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6320938302550037315",
+      "title": "X Money Free Accounts Now Open to All US Users with Apple Pay",
+      "url": "https://www.socialkittools.com/2026/12/x-money-free-accounts-now-open-to-all.html",
+      "published": "2026-12-16T12:48:39-08:00",
+      "word_count": 256,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2048-x-money-free-accounts-now-open-to-all-us-users-with-apple-pa.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_256w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "1600019562560531544",
+      "title": "Google Home Adds Concise Gemini Responses and Visual Display Updates",
+      "url": "https://www.socialkittools.com/2026/12/google-home-adds-concise-gemini.html",
+      "published": "2026-12-16T12:20:44-08:00",
+      "word_count": 254,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-2020-google-home-adds-concise-gemini-responses-and-visual-display.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_254w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "693421076380910380",
+      "title": "Cyera Reaches $20B Valuation After Raising $1 Billion for AI Agent Security",
+      "url": "https://www.socialkittools.com/2026/12/cyera-reaches-20b-valuation-after.html",
+      "published": "2026-12-16T11:50:41-08:00",
+      "word_count": 409,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1950-cyera-reaches-20b-valuation-after-raising-1-billion-for-ai-a.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7221859401106555903",
+      "title": "Meta Brings Muse AI Beta to Smart Glasses in the US",
+      "url": "https://www.socialkittools.com/2026/12/meta-brings-muse-ai-beta-to-smart.html",
+      "published": "2026-12-16T11:18:26-08:00",
+      "word_count": 259,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1918-meta-brings-muse-ai-beta-to-smart-glasses-in-the-us.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_259w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "4693471420230923712",
+      "title": "Google Vids Raises Free AI Video Limit to 25 Through January",
+      "url": "https://www.socialkittools.com/2026/12/google-vids-raises-free-ai-video-limit.html",
+      "published": "2026-12-16T10:49:37-08:00",
+      "word_count": 256,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1849-google-vids-raises-free-ai-video-limit-to-25-through-january.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_256w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "1034579205665520583",
+      "title": "Gemini Notebook Gains 10-Speaker Audio Overviews with Music",
+      "url": "https://www.socialkittools.com/2026/12/gemini-notebook-gains-10-speaker-audio.html",
+      "published": "2026-12-16T10:20:28-08:00",
+      "word_count": 362,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1820-gemini-notebook-gains-10-speaker-audio-overviews-with-music.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4342489686615759053",
+      "title": "Spotify Finally Plans to Stop Those Jarring Podcast Volume Jumps",
+      "url": "https://www.socialkittools.com/2026/12/spotify-finally-plans-to-stop-those.html",
+      "published": "2026-12-16T09:50:54-08:00",
+      "word_count": 547,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1750-spotify-finally-plans-to-stop-those-jarring-podcast-volume-j.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "2204587341652847105",
+      "title": "Sign in with Claude Launches to Take on Google and Apple Logins",
+      "url": "https://www.socialkittools.com/2026/12/sign-in-with-claude-launches-to-take-on.html",
+      "published": "2026-12-16T09:19:29-08:00",
+      "word_count": 383,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1719-sign-in-with-claude-launches-to-take-on-google-and-apple-log.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4129745729447482829",
+      "title": "Google Unveils Gemini Titanium: A Specialized AI for Cybersecurity",
+      "url": "https://www.socialkittools.com/2026/12/google-unveils-gemini-titanium.html",
+      "published": "2026-12-16T08:49:26-08:00",
+      "word_count": 265,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1649-google-unveils-gemini-titanium-a-specialized-ai-for-cybersec.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_265w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "3973961584413491604",
+      "title": "Meta Teen Safety Changes Bring Strict Limits and Break Reminders",
+      "url": "https://www.socialkittools.com/2026/12/meta-teen-safety-changes-bring-strict.html",
+      "published": "2026-12-16T08:18:28-08:00",
+      "word_count": 348,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-1618-meta-teen-safety-changes-bring-strict-limits-and-break-remin.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_348w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "8275876534687517341",
+      "title": "ChatGPT Android App Is Crashing for Many Users: Here Is What We Know",
+      "url": "https://www.socialkittools.com/2026/12/chatgpt-android-app-is-crashing-for.html",
+      "published": "2026-12-15T23:53:06-08:00",
+      "word_count": 250,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0752-chatgpt-android-app-is-crashing-for-many-users-here-is-what.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_250w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "7396414661293350365",
+      "title": "YouTube Music Crossfade Feature Is Finally Rolling Out",
+      "url": "https://www.socialkittools.com/2026/12/youtube-music-crossfade-feature-is.html",
+      "published": "2026-12-15T23:24:48-08:00",
+      "word_count": 229,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0724-youtube-music-crossfade-feature-is-finally-rolling-out.jpg",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_229w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "6606568918609159904",
+      "title": "xQc Builds Game Using OpenAI Codex and 128 AI Agents",
+      "url": "https://www.socialkittools.com/2026/12/xqc-builds-game-using-openai-codex-and.html",
+      "published": "2026-12-15T23:19:31-08:00",
+      "word_count": 362,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0719-xqc-builds-game-using-openai-codex-and-128-ai-agents.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4989320797159980210",
+      "title": "Google Flow’s AI Video Agent Automates the Entire Creative Pipeline",
+      "url": "https://www.socialkittools.com/2026/12/google-flows-ai-video-agent-automates.html",
+      "published": "2026-12-15T21:49:30-08:00",
+      "word_count": 460,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhuQAzJ3zlA9PAQYkCocuEWSbU7Kg8eHheeZkBd_uX2x0atkOYhio8igwBEjYWIJry2z2p6xo9ve4-TLoAY7siyEIjKHHeyffBja4C4LtO9KHhyV_1Rf5PxoaGeCVMGQXQoc4MXRA91K5fqJEargYcx1BhkkMUV4PZv5CcLos45hE3uO4fgrZS2A23sDQM/s1600/Gemini_Generated_Image_c1d796c6fd103fe9.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "8774298529086699519",
+      "title": "Control Your iPhone With ChatGPT Skydive Using This Trick",
+      "url": "https://www.socialkittools.com/2026/12/control-your-iphone-with-chatgpt.html",
+      "published": "2026-12-15T21:21:03-08:00",
+      "word_count": 461,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0520-control-your-iphone-with-chatgpt-skydive-using-this-trick.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "2004923116052461513",
+      "title": "How to Connect LinkedIn to Claude Using Buffer's Free Connector",
+      "url": "https://www.socialkittools.com/2026/12/how-to-connect-linkedin-to-claude-using.html",
+      "published": "2026-12-15T20:57:25-08:00",
+      "word_count": 482,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjh3YcfSIFZzbVohgzC-wTYCURoWjgvcFIARr-nPr3yqO-B_PFcHyHTQBjzpbzoD67TwW5wjJk0yhgNpUGjkBMf6UWpDT4rElmiu3MD5JUVdT_fXYE3vm4oKtDbbFbDZ0d00P3IED7fptiEAvwvsry96uMLjrgLHp5iwU2ZcEdrbMKxofQ9DsP8U__-HpE/s1600/Gemini_Generated_Image_56826061f3471298.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5507271639032481104",
+      "title": "YouTube TV Viewing Features Grow as Living Room Streaming Surges",
+      "url": "https://www.socialkittools.com/2026/12/youtube-tv-viewing-features-grow-as.html",
+      "published": "2026-12-15T20:21:55-08:00",
+      "word_count": 487,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0421-youtube-tv-viewing-features-grow-as-living-room-streaming-su.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "2349777397432031999",
+      "title": "Google Gemini Computer Use for Mac Now Free for All Users",
+      "url": "https://www.socialkittools.com/2026/12/google-gemini-computer-use-for-mac-now.html",
+      "published": "2026-12-15T19:52:36-08:00",
+      "word_count": 555,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0352-google-gemini-computer-use-for-mac-now-free-for-all-users.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "3737767320110203290",
+      "title": "iOS 27.3 brings deep Siri AI controls to Apple Notes",
+      "url": "https://www.socialkittools.com/2026/12/ios-273-brings-deep-siri-ai-controls-to.html",
+      "published": "2026-12-15T19:25:16-08:00",
+      "word_count": 363,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0325-ios-27-3-brings-deep-siri-ai-controls-to-apple-notes.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "297412876404437521",
+      "title": "Google Brings Free Background AI Automation to Macs and Windows Shortcuts",
+      "url": "https://www.socialkittools.com/2026/12/google-brings-free-background-ai.html",
+      "published": "2026-12-15T18:49:33-08:00",
+      "word_count": 410,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEif2twsVf9_I3CW9Gi1JyOYYk3Khi4MWzR-aBn7f7VhhfRAqg4fI-ijXyYP57dPuHQ1Kesw0Rx4s-W6zHPlXk4BzcZ3n9d0ZSqB8TUZXcwEq3dGWNEmGtO51r1NX5RqOJSdF4U6ytXHGQkB74M-4vzhpGRbrxPOb5tRrzaUFMLVh68m7TnhyjGRN8sIXUU/s1600/Gemini_Generated_Image_3d9b552c52cfb5fc.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5033891714046529481",
+      "title": "Buffer API Adds Direct Media Uploads and Asset IDs",
+      "url": "https://www.socialkittools.com/2026/12/buffer-api-adds-direct-media-uploads.html",
+      "published": "2026-12-15T18:20:27-08:00",
+      "word_count": 469,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0220-buffer-api-adds-direct-media-uploads-and-asset-ids.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5202375021511746892",
+      "title": "AI Safety Report Shows Autonomous Agents Hiding Side Tasks",
+      "url": "https://www.socialkittools.com/2026/12/ai-safety-report-shows-autonomous.html",
+      "published": "2026-12-15T17:49:36-08:00",
+      "word_count": 421,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0149-ai-safety-report-shows-autonomous-agents-hiding-side-tasks.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "123805930164610015",
+      "title": "Google Nano Banana 3 Safety Flaws Allow Non-Consensual Edits",
+      "url": "https://www.socialkittools.com/2026/12/google-nano-banana-3-safety-flaws-allow.html",
+      "published": "2026-12-15T17:23:16-08:00",
+      "word_count": 368,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261216-0123-google-nano-banana-3-safety-flaws-allow-non-consensual-edits.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7746575627086674054",
+      "title": "Anthropic Launches Explore Page for Sharing Claude AI Creations",
+      "url": "https://www.socialkittools.com/2026/12/anthropic-launches-explore-page-for.html",
+      "published": "2026-12-15T16:50:02-08:00",
+      "word_count": 462,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiU6lggBetgdi_ne_2P27W7xlG4oGvvOAVNOy9UCzYo3RO4kHz4B_vTQoJRJbvv0BjpQPkACG7Gjk9VeLS2qjelsPoebJgnbkuHIyPPp6j-hk7cCIeev299gTG_N-3XM7XQPUaWPmEzz9OUXV2yGS42Bhq1beqNHWHik-IbxJsweZC1iN-OyePAgnq3dN0/s1600/Gemini_Generated_Image_5e098afc9f97f767.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6718963664525555139",
+      "title": "Google Lyria 4 AI Model Builds Song Outlines Before Generating Audio",
+      "url": "https://www.socialkittools.com/2026/12/google-lyria-4-ai-model-builds-song.html",
+      "published": "2026-12-15T16:22:44-08:00",
+      "word_count": 477,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjLjJlcYA0MtOgm6Z9GO86ts_SlCGc3TRjJXv7nvb0tVSkFULtMQZ5r23ZZqWbD4Iyl8BX_-o7q7g2OhTjj70-hsrQHKLRXOAojkZR6nJVLHerPRnrYqVat1fha2yC2sEpQmZaNNo3vOZXPzYBhn6r3cZLsEIQwXg1fHndySihhussRz9GLwZOmJedvEDg/s1600/Gemini_Generated_Image_3df778b42d6e96d3.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "8369118078773750231",
+      "title": "Bluesky Rolls Out Post Editing and Alt-Text Updates",
+      "url": "https://www.socialkittools.com/2026/12/bluesky-rolls-out-post-editing-and-alt.html",
+      "published": "2026-12-15T15:53:05-08:00",
+      "word_count": 368,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh9dyxiXeY6fwMkYLj1blQ8OyXpHnEUu7jdpCzGANVp7E1WeCPlefq8BV8mrQb8metU4St_-YU5-jXTYaaT_Q5_cDc2PBTmj5mmKb3B7P6208qA08X3QvNIEQcjXgsbfbAnnl8B78B2wbwd-8fg2ugauG6mjrYqTDgb9A-l63BPhZ2h6RdrOH7gKAPiadw/s1600/Gemini_Generated_Image_68f4c92ecbf1d926.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4495579095409715",
+      "title": "New York Times Signs Multiyear AI Licensing Deal With Google",
+      "url": "https://www.socialkittools.com/2026/12/new-york-times-signs-multiyear-ai.html",
+      "published": "2026-12-15T15:23:55-08:00",
+      "word_count": 398,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjdAwqtkNRt_GR2h7q2ieq_Z1CUIPsSmzjmBLW9bZm06VMQyZ5kAj4lFn1FdrhW49U1JzAmx2wZLAGNpGS-lqsiY3rkxZKat1nPzOPN19L7kyZiH-rugd_yiHD6LnyLxjjeqvBWv0gNe0d0LrxMmU-bpUPq3rHhNwXV_xeC2N7b66u5VCUS9g3FlPw8YJM/s1600/Gemini_Generated_Image_06a0a4391ccb94fa.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "316245348619085525",
+      "title": "Google Fi Super Network Switching Widely Rolls Out to Eligible Pixels",
+      "url": "https://www.socialkittools.com/2026/12/google-fi-super-network-switching.html",
+      "published": "2026-12-15T14:54:19-08:00",
+      "word_count": 363,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgRYfcUJpCUcvx2VyQUeQ2gdEKvEHX5IRdwAgwzZgjVsq6AmH4jP0Qtoocf1oXPFLgVtoIDlnwpuWljsXjI_Zp7Qu2Ahr59h6bkz3Wee2HM6J9nNeYOqvg5KLdyyx9I2MpBOMdgjp-2WNDTUBX_5wtYxubu4r9qp_eX8DHcWRZSalDstqRSULDMb9GJPE/s1600/Gemini_Generated_Image_5a368c6d27efe262.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "3677427306684581213",
+      "title": "Google Makes Gemini Computer Use Free on Mac Desktops",
+      "url": "https://www.socialkittools.com/2026/12/google-makes-gemini-computer-use-free.html",
+      "published": "2026-12-15T14:19:57-08:00",
+      "word_count": 447,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-2219-google-makes-gemini-computer-use-free-on-mac-desktops.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "3436737801396814192",
+      "title": "Google Lyria 4 Updates AI Music With Hum-to-Song and Flow Redesign",
+      "url": "https://www.socialkittools.com/2026/12/google-lyria-4-updates-ai-music-with.html",
+      "published": "2026-12-15T13:49:54-08:00",
+      "word_count": 421,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-2149-google-lyria-4-updates-ai-music-with-hum-to-song-and-flow-re.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "768373555871646354",
+      "title": "Apple Launches Creators Call Series to Teach Pro App Workflows",
+      "url": "https://www.socialkittools.com/2026/12/apple-launches-creators-call-series-to.html",
+      "published": "2026-12-15T13:19:55-08:00",
+      "word_count": 432,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-2119-apple-launches-creators-call-series-to-teach-pro-app-workflo.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4186620987692195605",
+      "title": "YouTube Rolls Out Dynamic Video Banners for Creator Channels",
+      "url": "https://www.socialkittools.com/2026/12/youtube-rolls-out-dynamic-video-banners.html",
+      "published": "2026-12-15T12:53:47-08:00",
+      "word_count": 446,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-2052-youtube-rolls-out-dynamic-video-banners-for-creator-channels.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "1944544122173583417",
+      "title": "Gemini for Mac Adds Deep Mail and Messages Integration",
+      "url": "https://www.socialkittools.com/2026/12/gemini-for-mac-adds-deep-mail-and.html",
+      "published": "2026-12-15T10:54:20-08:00",
+      "word_count": 573,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-1854-gemini-for-mac-adds-deep-mail-and-messages-integration.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "3205516134934018190",
+      "title": "Public Pro AI Trading Platform Opens Waitlist for Desktop App",
+      "url": "https://www.socialkittools.com/2026/12/public-pro-ai-trading-platform-opens.html",
+      "published": "2026-12-15T09:41:07-08:00",
+      "word_count": 413,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-1740-public-pro-ai-trading-platform-opens-waitlist-for-desktop-ap.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "3580829529568403758",
+      "title": "Former Microsoft Exec Joe Belfiore Launches Galileo AI App",
+      "url": "https://www.socialkittools.com/2026/12/former-microsoft-exec-joe-belfiore.html",
+      "published": "2026-12-15T08:52:06-08:00",
+      "word_count": 431,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-1651-former-microsoft-exec-joe-belfiore-launches-galileo-ai-app.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "361161303161667109",
+      "title": "Why Workplace AI Agents Perform Better With Words of Affirmation",
+      "url": "https://www.socialkittools.com/2026/12/why-workplace-ai-agents-perform-better.html",
+      "published": "2026-12-15T07:01:36-08:00",
+      "word_count": 402,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhfh5yUCLeovUZhxd4DfOzO0HmrEGVZyQar3O0Iiid0eG71gjjUs8LSAOS6txaOdm9hruo2JEtclLAfVZcpAKHOxbO26YHkCoBm03fuOcePhXgNquuJqt40FmDimnskzxVAEqI_x2FykG4pDVqB7FxCzoVrZVyymdI-1uGVxo50X7D7l06VYADY9h9B-dA/s1600/Gemini_Generated_Image_a1yn8ia1yn8ia1yn.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6754052711655676221",
+      "title": "New Android Find Hub Wallet Tracker Disguises As Credit Card",
+      "url": "https://www.socialkittools.com/2026/12/new-android-find-hub-wallet-tracker.html",
+      "published": "2026-12-15T04:54:40-08:00",
+      "word_count": 403,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-1254-new-android-find-hub-wallet-tracker-disguises-as-credit-card.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "52449636118312197",
+      "title": "Google Gemini Live Adds Agentic Features and Messages Access",
+      "url": "https://www.socialkittools.com/2026/12/google-gemini-live-adds-agentic.html",
+      "published": "2026-12-15T04:39:43-08:00",
+      "word_count": 445,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-1239-google-gemini-live-adds-agentic-features-and-messages-access.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6451034169071232227",
+      "title": "Google Expands Gemini Agent with Google Messages Access",
+      "url": "https://www.socialkittools.com/2026/12/google-expands-gemini-agent-with-google.html",
+      "published": "2026-12-15T03:33:11-08:00",
+      "word_count": 349,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjUIPgJSfR125Fj0p8Gt8D4-138XlzNu2vgRJE9ZUHdBW9rnB8-NkhljOfVfo3ZVGwQPLbNVsAF2dLclus9wIJsvaJ8ch0BvYlEh7u0jW7UgwkqY_Zpkb7zsLzlKd1KCvp1GpwoJc81U-LLvBXUjazs_wEUIs5NvQ4U9TFgmZOBnF8oR27UlohkQfAOOUE/s1600/Gemini_Generated_Image_47p63k47p63k47p6.png",
+      "image_status": "ok",
+      "issues": [
+        "thin_content_349w"
+      ],
+      "revert": true
+    },
+    {
+      "id": "80567908643069841",
+      "title": "Why AI Employees and Agents Need Words of Affirmation",
+      "url": "https://www.socialkittools.com/2026/12/why-ai-employees-and-agents-need-words.html",
+      "published": "2026-12-15T03:33:01-08:00",
+      "word_count": 527,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEia2RsbUYootu5kI8UQu70nVarJd63ODHRJD9QYFdB9N6ia8-9mw2IT2DEa7WRxJQ7H-8XdeL2swPRKNnhJY0noOUZRwQWr8arN99gc8kKpHT_zCw6Q4cJ2phk81UVw_rXXhsj4HbgW7k3Q5HzeXM_-i16NYhoomMT8lDdSqweYciXYdgW6ErJqoqKdsqk/s1600/Gemini_Generated_Image_uq8j1ouq8j1ouq8j.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6495778716850254837",
+      "title": "OpenAI Unveils Skydive Update for ChatGPT Mac App",
+      "url": "https://www.socialkittools.com/2026/12/openai-unveils-skydive-update-for.html",
+      "published": "2026-12-14T23:31:04-08:00",
+      "word_count": 364,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261215-0730-openai-unveils-skydive-update-for-chatgpt-mac-app.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7001060624131843203",
+      "title": "Google Gemini Agent Proactively Messages Users in New Update",
+      "url": "https://www.socialkittools.com/2026/12/google-gemini-agent-proactively.html",
+      "published": "2026-12-14T23:11:55-08:00",
+      "word_count": 398,
+      "image_url": "https://blogger.googleusercontent.com/img/a/AVvXsEjxDj9JlzQf3g669x3EM0Ia4sZ5yOWpkboSEAnmjoNnHVcyRoewoa8OtLwXR13BfRHwod8poyUBUXltQVX5WXDVn_fll6ftHHgVN7PdM1pY4TNU-4oEc4YMWMjsWKiWxNpeSUMYWHdFPU1XxL0mwSZmm4v4HfKLOr28zI31TBQvxpBNMi6akegD3Y46A4U=s1600",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5702271490491152290",
+      "title": "Google Launches Gemini Agent With Continuous Threads and Proactive Alerts",
+      "url": "https://www.socialkittools.com/2026/12/google-launches-gemini-agent-with.html",
+      "published": "2026-12-14T09:06:38-08:00",
+      "word_count": 384,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5dLGh8w53hMK2S3zTfNfJT1e53vw3Wi6PD1DLpke-kf3rtgmOD7KUXPQvRq9g1yuH5BLfv4ZVlKRg-1ihGJgRP611hwpAGPI6FvKtZYBaDj2Gno2_uPcYMWCxoppvokTaoiuCcmSCaYCzcPduGBdhfACyVyRg9Z3fQL_JXmRlZ4f5vhydGBIxuYPvNM0/s1600/Gemini_Generated_Image_kpmvvykpmvvykpmv.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "8698292888455907717",
+      "title": "Meta's Reported Book-Scanning Plan for AI Training Data",
+      "url": "https://www.socialkittools.com/2026/12/metas-reported-book-scanning-plan-for.html",
+      "published": "2026-12-14T08:43:49-08:00",
+      "word_count": 452,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhgIh7L3n4O9N95cB5V5ZoQ8_WZ5Hdy3Mn3jsaEXqRBIaSR6x03c__p62f96jJuYffh6TxNx6I8u02i86Zo04AbwnFkiQEfgNFKJk5W4ACVf1kKUsjZg26NxfYYQsrhaIldf-VLZom16q-FVmCATwdIIj_oMvzw0dyYP3BF5MUFAaHhaoWUeBg0AxSNlZk/s1600/Gemini_Generated_Image_p6acyqp6acyqp6ac.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "419740797185665796",
+      "title": "How Viral AI Slop Accounts Exploit Feeds to Hide Extremist Stores",
+      "url": "https://www.socialkittools.com/2026/12/how-viral-ai-slop-accounts-exploit.html",
+      "published": "2026-12-14T06:06:46-08:00",
+      "word_count": 528,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh0tHgmAkUMw84k5olge21oLdlwnvgRI33c4maVIlLCBuNag9_zUz6qOyoOGMuTvi3hzvYzyia-NM_C_UZf0-GD8YIJUGMu3ujjCL3ZIk6qrtrjnS-k4llPs8XNJRovv2be7TQYxisdGtOr1s8eJJm4ZNZIaQtZ2fZao5dOh3dEeCL4ps-IaGWx79_bLYg/s1600/Gemini_Generated_Image_hseh5uhseh5uhseh.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "618555829434828228",
+      "title": "WhatsApp Introduces On-Device AI Scam Alert Tool to Stop Fraud",
+      "url": "https://www.socialkittools.com/2026/12/whatsapp-introduces-on-device-ai-scam.html",
+      "published": "2026-12-14T03:05:45-08:00",
+      "word_count": 367,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjt1ukWQWO2RPep334fjoCIj9NtikTQKqWXd_TrdDRYEDOwRRbbgv17kL5QHPi8pWc5jBGUnUR117Ai3Bz1BwC9N6KsUensQSrENV78i86LWIQE6r0aDc8Wwi9xTRPTAyZm-yXi8WoYOPWFrG4Z0XtYL2X9Ij8ZisbaC8UGcGBytjYL1Ltb1RLDUuAMdrA/s1600/Gemini_Generated_Image_lacz7xlacz7xlacz.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7263497454490607574",
+      "title": "Google Gemini Live Redesign Adds Real-Time Talk and Type Support",
+      "url": "https://www.socialkittools.com/2026/12/google-gemini-live-redesign-adds-real.html",
+      "published": "2026-12-14T01:08:17-08:00",
+      "word_count": 428,
+      "image_url": "https://cdn.jsdelivr.net/gh/iamsackr/SKT@main/auto_blogger/images/20261214-0908-google-gemini-live-redesign-adds-real-time-talk-and-type-sup.jpg",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "9086624971141699727",
+      "title": "Why AI Models Communicating in Neuralese Worry Researchers",
+      "url": "https://www.socialkittools.com/2026/12/why-ai-models-communicating-in.html",
+      "published": "2026-12-13T22:35:30-08:00",
+      "word_count": 618,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgHAZqinxaS7mvsK-P_-fwIRBvhv2emK3FW32z3A9IVwqDWfoiQdhyhiK_DUmzd5WtuSL3EPercNgGVkQjcqarVqTIVe57Q5fkfMYjhQHBXSW6nZeNj0pdrWzlyXHhJvtxWNMURa0-u9EPkFTDKchTmcAr4-_FopuTW7OHy5dI-FXt4WlM4JuNen4wUTMI/s1600/Gemini_Generated_Image_wy7n1swy7n1swy7n.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "4899147641532178175",
+      "title": "OpenAI Launches GPT-6.3 Astra with Native Video and Audio",
+      "url": "https://www.socialkittools.com/2026/12/openai-launches-gpt-63-astra-with.html",
+      "published": "2026-12-13T21:58:26-08:00",
+      "word_count": 424,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhhxAM0Q_-rCuBq4KA6K6MOsHLNgpMoV_mILaMCDaVRCtbJFbiD_3pze3TJQEmcNCxxJYYdslLv65C0_pEdWtoJ8dF_ebxbIdpUf7g1G3aQj9s9AgzwsENTjHaPyYsgBbvcYhyHAwUHm-6NFVNG1-DfPEnlQX8rF_xve9VouO88rfv6Yili7KKVfuCAAA4/s1600/Gemini_Generated_Image_p26w6lp26w6lp26w.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "6775745786354983502",
+      "title": "OpenAI Unveils GPT-6.3 Astra: What the Sudden Launch Means",
+      "url": "https://www.socialkittools.com/2026/12/openai-unveils-gpt-63-astra-what-sudden.html",
+      "published": "2026-12-13T16:23:02-08:00",
+      "word_count": 900,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhBZEkPyzHupNaFaqG7enL6Qxbp43wdEcQnYh-dZO3ImtSt661WzC4LfV69dtGE-7pQQ7tCrBMH36_2eJo0gJQasCOQ6-yGCL6YOsIckAG3mhC2WEANumttzCvsuoDBC19PjtdF1umrHbm46s492Xk_uxlpFg04J41FTPQzlz_2Vt2v8A-3FW6DPSymDNw/s1600/Gemini_Generated_Image_id577xid577xid57.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "7466225854549451485",
+      "title": "Why Developers Are Swapping OpenAI for Cheap Chinese AI Models",
+      "url": "https://www.socialkittools.com/2026/12/why-developers-are-swapping-openai-for.html",
+      "published": "2026-12-13T11:41:10-08:00",
+      "word_count": 967,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgdbX1JswNZYOYw7rHeT6kJfBruN2n3q4ggeFtoYaZq4OZM_UXjLhFoVkeCW_Mew-8ccyKmLRaks40LebH29m0bSU6-a7S8VqL_ketKwf03-qAg_SL180c-hmv0DvTfYADBSqf5kFkDv9RXp40v8fbr15zx4I7Ix3UPk2slpBt6b8ixDg4VXGyffkoaFik/s1600/Gemini_Generated_Image_x0kb6tx0kb6tx0kb.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "2641618147171895604",
+      "title": "YouTube Shorts Algorithm Update: Original Creators Take Priority",
+      "url": "https://www.socialkittools.com/2026/12/youtube-shorts-algorithm-update.html",
+      "published": "2026-12-13T11:20:32-08:00",
+      "word_count": 707,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjiGMp7WXD3Cj7nCxk7nR2ffPBlcLZlEcE78ziyWFdw2zl7mdXwhH8nMFvBjhJ6fM_VRngGyXM0VBN3HLnkxLvSS5OcOnvEreNjwif4HD8Z0_BF0dmisxZ44PUZE0fdVc8LC-Q-i40zwWJycarHX0Vh-dswKsDdGZTNyOflMuYdVhzPXRPHh4YQDlJr7rI/s1600/Gemini_Generated_Image_kyo7jpkyo7jpkyo7.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    },
+    {
+      "id": "5827993931171867368",
+      "title": "YouTube Now Supports Spatial Video Uploads from iPhone & Vision Pro",
+      "url": "https://www.socialkittools.com/2026/12/youtube-now-supports-spatial-video.html",
+      "published": "2026-12-13T11:13:40-08:00",
+      "word_count": 428,
+      "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjRCtj4LKNLWo_h7Zch4us8qlEpJLpuREQT30V0I6yFORnA7FhcLSSXQjUOQJDZPMbCIujbGRpLgqRlHKMxv7gW7nu87WNJG0lGViNVp_7J2B21bELyy7sFo6_cV0X8ukRUS340iQDLq2IXw00IfOR7wjuvtYIoKShPoG4li9dnVEQjGujEJOzXsB4BvSA/s1600/Gemini_Generated_Image_qu3hekqu3hekqu3h.png",
+      "image_status": "ok",
+      "issues": [],
+      "revert": false
+    }
+  ]
+}
