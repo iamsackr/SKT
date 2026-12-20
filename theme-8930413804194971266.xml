@@ -5067,7 +5067,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       if (document.getElementById('skt-push-banner')) return;
       var bar = document.createElement('div');
       bar.id = 'skt-push-banner';
-      bar.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:2500;width:min(92vw,340px);background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;box-shadow:0 16px 36px rgba(15,23,42,0.16);font-family:inherit;';
+      bar.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);z-index:2500;width:min(92vw,360px);background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;box-shadow:0 16px 36px rgba(15,23,42,0.18);font-family:inherit;';
       bar.innerHTML = '<div style="display:flex;align-items:flex-start;gap:10px;">' +
         '<div style="width:34px;height:34px;border-radius:10px;background:#f3e8ff;color:#6366f1;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-bell"></i></div>' +
         '<div style="flex:1;">' +
