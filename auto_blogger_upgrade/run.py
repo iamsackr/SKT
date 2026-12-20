@@ -532,7 +532,7 @@ def main() -> None:
     # Fallback order follows the same mix deficit: if the target category
     # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
-    max_total_attempts = 3
+    max_total_attempts = 4
     total_attempt = 0
 
     for cat in category_order:

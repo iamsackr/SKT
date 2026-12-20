@@ -526,4 +526,6 @@ Return valid JSON only with these exact keys:
             choice["category"] = "AI Tools"
         else:
             choice["category"] = "Latest Tech"
+    final_cat = (choice.get("category") or "").strip()
+    choice["max_source_age_hours"] = 48.0 if final_cat in ("Social Media", "Creator Tips") else 12.0
     return choice
