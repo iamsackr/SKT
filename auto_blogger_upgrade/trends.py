@@ -453,10 +453,10 @@ def pick_best_discover_topic(
         )
     else:
         pool.sort(key=lambda c: (1 if _is_direct_article_url(c.url) else 0, c.score), reverse=True)
-    pool = pool[:30]
+    pool = pool[:18]
 
     formatted = "\n".join(
-        f"{idx + 1}. [{c.source}] {c.title} — {c.summary[:180]}"
+        f"{idx + 1}. [{c.source}] {c.title} — {c.summary[:130]}"
         for idx, c in enumerate(pool)
     )
 
@@ -476,7 +476,7 @@ def pick_best_discover_topic(
         cat_hint = ""
     recent_block = ""
     if recent_titles:
-        recent_lines = "\n".join(f"- {t}" for t in recent_titles[-25:] if t)
+        recent_lines = "\n".join(f"- {t}" for t in recent_titles[-15:] if t)
         recent_block = (
             "\nALREADY PUBLISHED TOPICS (STRICTLY DO NOT pick any story about these same events, "
             "announcements, or products — every post must be a completely different event):\n"

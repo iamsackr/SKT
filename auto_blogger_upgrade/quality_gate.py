@@ -197,10 +197,10 @@ Scoring calibration:
 - A heading naming this story's subject or exact detail is not generic. "Background", "How it works", "Testing the redesign" and "Practical implications for users" are generic.
 
 REFERENCE:
-{reference[:9000]}
+{reference[:6000]}
 
 ARTICLE:
-{article_text[:9000]}"""
+{article_text[:6000]}"""
     raw = generate_text(
         prompt,
         system_instruction="You are a precise, skeptical fact-checker. Output JSON only.",

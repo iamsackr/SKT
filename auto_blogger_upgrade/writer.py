@@ -880,10 +880,10 @@ The final source attribution must remain present and point to the supplied sourc
 Return ONLY corrected HTML. No markdown fences or explanation.
 
 REFERENCE:
-{source_text[:7000]}
+{source_text[:5500]}
 
 ARTICLE:
-{html[:8000]}"""
+{html[:6500]}"""
 
 
 

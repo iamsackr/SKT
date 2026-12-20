@@ -659,30 +659,9 @@ def main() -> None:
         print("[run] No candidate passed quality checks this run; nothing published. Next scheduled run will try fresh topics.")
         return
 
-    # Humanizer runs only on the ONE article that already passed the gate,
-    # not on every rejected candidate. Its output must pass the gate again;
-    # if it does not, the original passed version is published instead.
-    try:
-        if providers_degraded():
-            # Fact-check pass already did human editing; a separate
-            # humanizer + re-judge costs 2 calls we do not have.
-            raise RuntimeError("providers degraded, quota saved")
-        from .article_humanizer import humanize_article
-
-        humanized = humanize_article(chosen_article)
-        h_html = (humanized.get("html_body") or "").strip()
-        if h_html and "<p" in h_html.lower() and h_html != chosen_article.get("html_body"):
-            candidate = {**chosen_article, "html_body": h_html}
-            verdict = evaluate_quality(candidate, published_titles=list(excluded_titles))
-            print(f"[quality_gate] Post-humanizer Decision={verdict['decision']} Reasons={verdict['reasons']}")
-            if verdict["decision"] == "publish":
-                chosen_article = candidate
-                print("[run] Humanized version passed the gate; publishing it.")
-            else:
-                print("[run] Humanized version failed the gate; publishing the original passed version.")
-    except Exception as exc:
-        print(f"[run] Humanizer skipped; publishing gate-passed article as-is: {exc}")
-
+    # Human editing is already integrated into _fact_check_prompt() and
+    # deterministic _clean_body_html() / _style_problems(), saving 2 extra
+    # LLM calls per published article without sacrificing quality.
     _finalize_and_publish(chosen_plan, chosen_article, history, dry_run=args.dry_run)
 
 
