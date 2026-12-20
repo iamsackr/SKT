@@ -719,6 +719,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-20T08:56:00.042275+00:00",
+      "title": "OpenAI GPT-6.2 Astra Identifies Artist Behind 1808 Sketchbook",
+      "category": "AI Models",
+      "source_title": "How AI solved a 200-year-old art mystery in less than 30 minutes",
+      "source_url": "https://www.engadget.com/2345312/how-ai-solved-200-year-old-art-mystery/",
+      "fingerprint": "9d5da5f845ad0b88",
+      "url": "https://www.socialkittools.com/2026/12/openai-gpt-62-astra-identifies-artist.html",
+      "image": "auto_blogger_upgrade/images/20261220-0855-openai-gpt-6-2-astra-identifies-artist-behind-1808-sketchboo.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }

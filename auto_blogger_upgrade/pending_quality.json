@@ -2,62 +2,6 @@
   {
     "plan": {
       "chosen_index": 4,
-      "topic": "FAA whistleblower reports air traffic controllers are struggling with the new AI-driven SMART system",
-      "category": "AI Tools",
-      "platform": "ai",
-      "discover_angle": "A high-stakes look at how the hasty integration of AI in critical infrastructure is causing confusion and safety concerns for air traffic controllers.",
-      "primary_keyword": "FAA AI air traffic control",
-      "secondary_keywords": [
-        "SMART system FAA",
-        "AI in aviation",
-        "air traffic controller AI issues",
-        "AI safety risks"
-      ],
-      "labels": [
-        "AI Tools",
-        "Aviation Technology",
-        "AI Safety"
-      ],
-      "key_facts": [
-        "An FAA whistleblower claims the SMART AI system was integrated too hastily.",
-        "Air traffic controllers report feeling confused and frustrated by the new AI tool.",
-        "The integration of AI into critical infrastructure is facing increased scrutiny regarding operational safety."
-      ],
-      "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers \u2018confused and frustrated\u2019",
-      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "fingerprint": "2dd9d550bb77ec9a",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "FAA Whistleblower Alleges AI System Creates New Safety Risks",
-      "search_description": "A whistleblower report claims the FAA's new SMART AI system is causing confusion among air traffic controllers, raising concerns over operational safety.",
-      "image_prompt": "A high-angle, cinematic shot of a modern air traffic control tower workstation in low light. In the foreground, a glowing monitor displays the FAA logo and complex, abstract data visualizations labeled as the SMART system. The screen reflects on a controller's hands as they hover over a console. The background shows a blurred, dark runway at night with faint landing lights. Professional, moody, high-contrast, sharp focus on the interface screen, 16:9 aspect ratio.",
-      "image_alt": "The FAA logo displayed on a digital air traffic control interface monitor at night.",
-      "html_body": "<p>A Federal Aviation Administration (FAA) air traffic controller has formally alleged that the agency\u2019s rollout of a new artificial intelligence tool, known as the SMART system, has compromised operational safety. In a whistleblower disclosure submitted to Congress, controller Michael Rejent claims the technology was integrated with insufficient preparation, resulting in significant friction for staff managing active airspace.</p>\n<h2>Operational Conflicts and Controller Frustration</h2>\n<p>Rejent\u2019s disclosure highlights a recurring pattern of technical failure during the fall of 2026. According to the report, the SMART system frequently generated recommendations that directly contradicted the assessments of local air traffic experts. Rejent argues that these discrepancies have left controllers confused and frustrated, effectively increasing the workload for field staff. While his legal counsel acknowledged that the SMART system could theoretically offer benefits, they maintained that the current, hasty implementation creates unnecessary risk for the flying public.</p>\n<h2>FAA Leadership and AI Integration Goals</h2>\n<p>The whistleblower complaint arrives as FAA Administrator Bryan Bedford continues to advocate for the expanded use of AI within the agency. Bedford has publicly supported a transition toward systems capable of assuming specific air traffic control responsibilities, such as the supervision of aircraft operating at high altitudes.</p>\n<p>The agency\u2019s reliance on automated systems has faced scrutiny following a nationwide ground stop last month that triggered thousands of flight cancellations and delays. Although the FAA attributed the disruption to routine maintenance, the event prompted questions regarding the stability of the agency's infrastructure. In response to the incident, Bedford stated there was zero evidence of anything nefarious or AI-related involved in the system failure.</p>\n<p><strong>Source:</strong> <a href=\"https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/\" rel=\"nofollow noopener\" target=\"_blank\">TechCrunch</a></p>",
-      "style_problems_left": [
-        "uniform sentence length; vary sentence rhythm like a human editor"
-      ],
-      "has_source": true,
-      "source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "source_title": "FAA whistleblower says AI rollout is leaving air traffic controllers \u2018confused and frustrated\u2019",
-      "official_source_url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
-      "official_source_label": "TechCrunch",
-      "reference_text": "An air traffic controller with the Federal Aviation Administration said the \u201chasty integration\u201d of an AI tool called the SMART system has left his colleagues \u201cconfused and frustrated.\u201d\nThe criticism comes from Michael Rejent, who recently made his complaints public in a whistleblower disclosure to Congress. The disclosure describes multiple incidents this fall where the SMART recommendations supposedly contradicted the recommendations of local experts, leading to the aforementioned confusion and frustration.\nRejent\u2019s lawyers wrote that while he does not dispute the SMART system could be \u201cpotentially beneficial,\u201d he alleges it has been \u201chastily implemented in a manner that is causing greater confusion and additional work for air traffic controllers in the field, which increases risk to the flying public.\u201d\nMeanwhile, The New York Times reports that FAA Administrator Bryan Bedford has been pushing for a system where AI could assume some air traffic control duties, including the supervision of aircraft at high altitudes.\nLast month, the FAA imposed a nationwide ground stop, canceling and delaying thousands of flights. Officials blamed routine maintenance and Bedford said there was \u201czero evidence of anything nefarious and zero evidence of anything AI-related.\u201d",
-      "format_used": "straight news brief",
-      "source_word_count": 188,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "unresolved style problems: ['uniform sentence length; vary sentence rhythm like a human editor']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-20T07:33:52.596535+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 4,
       "topic": "Anthropic's new AI research restrictions spark industry debate over safety versus competitive suppression",
       "category": "AI Models",
       "platform": "ai",
@@ -164,5 +108,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-20T08:26:35.534651+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 14,
+      "topic": "Apple Siri Team Developing Next-Generation On-Device AI Agents",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "Apple is stepping up its artificial intelligence roadmap by hiring engineers to build autonomous, on-device AI agents capable of carrying out complex actions directly on iPhones.",
+      "primary_keyword": "Apple Siri AI agents",
+      "secondary_keywords": [
+        "Apple next generation agents",
+        "Siri autonomous AI",
+        "Apple Intelligence agents",
+        "iPhone on-device AI agents"
+      ],
+      "labels": [
+        "AI Tools",
+        "Apple",
+        "Siri"
+      ],
+      "key_facts": [
+        "Apple's Siri division has posted new engineering job listings dedicated to developing the 'next generation of agents'.",
+        "The initiative focuses on creating intelligent agents that run locally on personal devices such as the iPhone to prioritize privacy and latency.",
+        "The move signals Apple's shift toward multi-step autonomous task handling that goes beyond traditional voice commands and current Apple Intelligence features."
+      ],
+      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
+      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
+      "fingerprint": "1dde56115a98f6fb",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Apple Siri AI Agents Target Complex Tasks Directly on iPhone",
+      "search_description": "Apple's Siri team is recruiting engineers to build on-device Apple Siri AI agents designed to process complex tasks locally for a billion users.",
+      "image_prompt": "An editorial shot inside a minimalist modern research lab at night with the glowing Apple logo clearly illuminated on a frosted glass wall in the background. In the foreground, an engineer works beside a sleek desk where an iPhone rests on a wooden stand. The scene features deep blue ambient lighting, soft shadows, clean architectural lines, and cinematic depth of field.",
+      "image_alt": "Glowing Apple logo in a modern laboratory near an iPhone on a desk",
+      "html_body": "<p>Apple's Siri team is recruiting engineers to build on-device Apple Siri AI agents designed to process complex tasks locally for a billion users.</p>\n<h2>Apple Job Listing Reveals Work on On-Device Siri AI Agents</h2>\n<p>...intro...</p>\n<h2>...</h2>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
+      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
+      "official_source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
+      "official_source_label": "9to5Mac",
+      "reference_text": "Apple\u2019s Siri team is apparently building AI agents designed to run on devices like the iPhone. In a new job listing, Apple says it is \u201cbuilding the next generation of agents and deploying them at the largest customer scale in the world.\u201d\nSiri AI agents on your iPhone\nAaron Perris shared a screenshot on X of the job listing Apple posted this week for its Siri team in Cupertino.\nApple calls the role Machine Learning Research Engineer, Siri Agent Modeling.\nA few lines later, Apple tells applicants they\u2019ll help define how AI models reason through requests and complete tasks for a billion users.\nThe job involves both training large language models to carry out those tasks and making the models fast and efficient enough to run on the device itself.\nIt certainly sounds like a forward-looking technology project and not a currently public effort.\nTop comment by Augusto Galindo\nThey should first improve voice recognition, especially when talking on multiple languages or asking about something local. ChatGPT catches perfectly every word that I say, while Apple\u2019s struggle to understand when I say specific names\nApple rolled out Siri AI with iOS 27 in September. With iOS 27.3, Siri can do more in Apple\u2019s own apps. Apple says support for app skills in third-party apps is coming in the spring.\nBloomberg\u2019s Mark Gurman has reported that a more proactive Siri could arrive as soon as 2027. Apple\u2019s job listing doesn\u2019t specify a release date or describe any particular feature.\nOther Apple job listings have offered clues about how the company plans to use AI agents. In November, Bloomberg spotted openings for work on an agent that could browse the web, control apps, and write code.\nEarlier this month, Axios highlighted Apple Store listings that suggest Apple is exploring ways to sell hardware through AI chat apps.\nDo more with your Apple products",
+      "format_used": "straight news brief",
+      "source_word_count": 311,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T08:52:20.362891+00:00"
   }
 ]
