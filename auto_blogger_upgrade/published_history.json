@@ -791,6 +791,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-20T13:22:24.122854+00:00",
+      "title": "Google Cloud Recommends Markdown and llms.txt for AI Crawlers",
+      "category": "Latest Tech",
+      "source_title": "Google Cloud Tells Sites To Publish Markdown & llms.txt For AI Bots via @sejournal, @MattGSouthern",
+      "source_url": "https://www.searchenginejournal.com/google-cloud-markdown-llms-txt-ai-crawlers/602331/",
+      "fingerprint": "702b34c246255191",
+      "url": "https://www.socialkittools.com/2026/12/google-cloud-recommends-markdown-and.html",
+      "image": "auto_blogger_upgrade/images/20261220-1322-google-cloud-recommends-markdown-and-llms-txt-for-ai-crawler.jpg",
+      "format": "detailed explainer",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
