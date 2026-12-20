@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 14,
-      "topic": "Apple Siri Team Developing Next-Generation On-Device AI Agents",
-      "category": "AI Tools",
-      "platform": "ai",
-      "discover_angle": "Apple is stepping up its artificial intelligence roadmap by hiring engineers to build autonomous, on-device AI agents capable of carrying out complex actions directly on iPhones.",
-      "primary_keyword": "Apple Siri AI agents",
-      "secondary_keywords": [
-        "Apple next generation agents",
-        "Siri autonomous AI",
-        "Apple Intelligence agents",
-        "iPhone on-device AI agents"
-      ],
-      "labels": [
-        "AI Tools",
-        "Apple",
-        "Siri"
-      ],
-      "key_facts": [
-        "Apple's Siri division has posted new engineering job listings dedicated to developing the 'next generation of agents'.",
-        "The initiative focuses on creating intelligent agents that run locally on personal devices such as the iPhone to prioritize privacy and latency.",
-        "The move signals Apple's shift toward multi-step autonomous task handling that goes beyond traditional voice commands and current Apple Intelligence features."
-      ],
-      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
-      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
-      "fingerprint": "1dde56115a98f6fb",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Apple Siri AI Agents Target Complex Tasks Directly on iPhone",
-      "search_description": "Apple's Siri team is recruiting engineers to build on-device Apple Siri AI agents designed to process complex tasks locally for a billion users.",
-      "image_prompt": "An editorial shot inside a minimalist modern research lab at night with the glowing Apple logo clearly illuminated on a frosted glass wall in the background. In the foreground, an engineer works beside a sleek desk where an iPhone rests on a wooden stand. The scene features deep blue ambient lighting, soft shadows, clean architectural lines, and cinematic depth of field.",
-      "image_alt": "Glowing Apple logo in a modern laboratory near an iPhone on a desk",
-      "html_body": "<p>Apple\u2019s Siri team is hiring a Machine Learning Research Engineer to develop on\u2011device AI agents that could handle complex requests for the company\u2019s roughly one\u2011billion iPhone users.</p>\n<h2>Job posting outlines on\u2011device Siri agent research</h2>\n<p>The listing, spotted by 9to5Mac and shared by X user Aaron\u202fPerris, describes the role as \u201cbuilding the next generation of agents and deploying them at the largest customer scale in the world.\u201d  Applicants are told they will define how AI models reason through user requests and complete tasks, then train large\u2011language models and optimise them to run efficiently on the iPhone itself. The posting makes clear that the effort is still in a research phase; no product timeline or specific features are disclosed.</p>\n<h2>Scope of work and technical challenges</h2>\n<p>According to the description, engineers will focus on two fronts: first, training language models capable of interpreting natural\u2011language commands; second, compressing those models so they can execute locally without relying on cloud servers. Apple\u2019s emphasis on \u201cfast and efficient\u201d execution reflects the company\u2019s long\u2011standing goal of preserving user privacy by keeping data on the device. A top comment on the X post, from user Augusto\u202fGalindo, notes that Apple still trails competitors in voice\u2011recognition accuracy, especially with multilingual queries and proper\u2011noun recognition.</p>\n<h2>Related AI initiatives and timeline hints</h2>\n<p>Apple introduced a refreshed Siri powered by generative AI with iOS\u202f27 in September, and iOS\u202f27.3 added deeper integration with native apps. The company has promised third\u2011party app \u201cskills\u201d by next spring. Bloomberg\u2019s Mark\u202fGurman has previously reported that a more proactive Siri could appear as early as 2027, though the current job ad does not confirm any release date. Earlier Bloomberg and Axios reports have highlighted other Apple openings for agents that browse the web, control apps, and even write code, suggesting a broader strategy to embed AI assistants across the ecosystem.</p>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
-      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
-      "official_source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
-      "official_source_label": "9to5Mac",
-      "reference_text": "Apple\u2019s Siri team is apparently building AI agents designed to run on devices like the iPhone. In a new job listing, Apple says it is \u201cbuilding the next generation of agents and deploying them at the largest customer scale in the world.\u201d\nSiri AI agents on your iPhone\nAaron Perris shared a screenshot on X of the job listing Apple posted this week for its Siri team in Cupertino.\nApple calls the role Machine Learning Research Engineer, Siri Agent Modeling.\nA few lines later, Apple tells applicants they\u2019ll help define how AI models reason through requests and complete tasks for a billion users.\nThe job involves both training large language models to carry out those tasks and making the models fast and efficient enough to run on the device itself.\nIt certainly sounds like a forward-looking technology project and not a currently public effort.\nTop comment by Augusto Galindo\nThey should first improve voice recognition, especially when talking on multiple languages or asking about something local. ChatGPT catches perfectly every word that I say, while Apple\u2019s struggle to understand when I say specific names\nApple rolled out Siri AI with iOS 27 in September. With iOS 27.3, Siri can do more in Apple\u2019s own apps. Apple says support for app skills in third-party apps is coming in the spring.\nBloomberg\u2019s Mark Gurman has reported that a more proactive Siri could arrive as soon as 2027. Apple\u2019s job listing doesn\u2019t specify a release date or describe any particular feature.\nOther Apple job listings have offered clues about how the company plans to use AI agents. In November, Bloomberg spotted openings for work on an agent that could browse the web, control apps, and write code.\nEarlier this month, Axios highlighted Apple Store listings that suggest Apple is exploring ways to sell hardware through AI chat apps.\nDo more with your Apple products",
-      "format_used": "straight news brief",
-      "source_word_count": 311,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "unsupported claims: ['The article claims the job posting was spotted by 9to5Mac; the reference only mentions Aaron Perris shared a screenshot on X.']"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-20T08:52:20.362891+00:00",
-    "next_retry_at": "2026-12-20T17:17:57.838548+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 2,
       "topic": "Google Search Introduces Built-In AI Photo Editing and Reimagining Tools",
       "category": "AI Tools",
@@ -161,5 +106,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-20T15:08:01.971036+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 1,
+      "topic": "Does your phone keep a record of location sharing history?",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Smartphone users often assume location sharing leaves a clear log, but location history is actually fragmented across individual message threads and mapping tools.",
+      "primary_keyword": "phone location sharing history",
+      "secondary_keywords": [
+        "how to check location sharing history",
+        "iphone location sharing log",
+        "android location sharing history",
+        "mobile privacy location tracking"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Mobile Privacy",
+        "Smartphones"
+      ],
+      "key_facts": [
+        "Smartphones do not maintain a single centralized log of past location-sharing sessions.",
+        "Historical location data remains scattered across individual messaging threads and map service histories.",
+        "Users must manually review apps like Apple Messages, Find My, or Google Maps to verify past location shares."
+      ],
+      "source_title": "Does your phone keep a history of who you've shared your location with?",
+      "source_url": "https://www.engadget.com/2345446/does-phone-keep-sharing-location-history/",
+      "fingerprint": "0d9ab69be159391e",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Why You Cannot Find a Centralized Log of Your Phone Location Sharing",
+      "search_description": "Smartphone users often assume location sharing leaves a clear log, but tracking history is fragmented across individual message threads and mapping tools.",
+      "image_prompt": "A close-up shot of a smartphone screen held by a person in a dimly lit room, showing a complex, fragmented interface of Google Maps and Apple Messages apps. The screen displays multiple scattered location pins and conversation threads. The official Google Maps and Apple Messages icons are clearly visible as app shortcuts on the home screen. The focus is sharp on the display, with a shallow depth of field, professional tech journalism aesthetic, and cool blue tones.",
+      "image_alt": "Smartphone screen showing scattered location sharing notifications and map pins across different messaging apps.",
+      "html_body": "<p>Smartphone users often assume their devices maintain a master list of everyone who has ever accessed their location data. As of December 2026, neither iOS nor Android provides a centralized log that tracks past recipients. Because there is no single audit trail, users cannot check how many times a contact has viewed their location or receive notifications when someone checks their whereabouts. Instead, location data remains tethered to the specific communication or navigation tools originally used to initiate the share.</p>\n<p>When location data is shared via attachments in Apple Messages or Google Messages, remnants of those sessions persist within individual conversation threads unless the user manually deletes the messages. Similarly, links shared through Google Maps may remain visible in chat history even after an active sharing session has expired. To revoke access to location data, users must navigate to the specific application used to initiate the share and select the option to stop sharing.</p>\n<p>On Apple devices, sharing an ETA in Apple Maps or broadcasting a Live Location via Find My or Messages allows contacts to see movement in real-time, including heading and travel speed for users on iOS 15 or newer. Apple\u2019s Check In tool notifies trusted contacts once a user reaches their destination, only sharing location data if the user fails to respond to a delay prompt. For recurring arrival or departure alerts, users can configure settings under the People tab in Find My.</p>\n<p>Android users manage location sharing through Google Maps, Google Messages, and Find Hub. Live sharing reveals active movement, battery level, and charging status. In Google Maps, contacts can view travel modes and receive arrival or departure alerts if they configure specific notifications. While recipients cannot be tracked through a master log, users can audit their own personal travel history through specific tools. Google Maps uses a Timeline feature to record daily routes and stops, which can be enabled or disabled in the app's location and privacy settings. Apple provides a utility called Visited Places, which logs individual stops using end-to-end encryption that prevents even Apple from reading the data.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345446/does-phone-keep-sharing-location-history/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345446/does-phone-keep-sharing-location-history/",
+      "source_title": "Does your phone keep a history of who you've shared your location with?",
+      "official_source_url": "https://www.engadget.com/2345446/does-phone-keep-sharing-location-history/",
+      "official_source_label": "Engadget",
+      "reference_text": "Does your phone keep a history of who you've shared your location with?\niOS and Android don't log past recipients, but old chats still leave a trail\nYou can share your location with friends and family on both iOS and Android whenever you want. You can share it for a few minutes, hours, days or indefinitely. Wondering if your phone keeps a log of who you've previously shared your location with? There isn't one. You also can't check how many times someone has looked at your location data, and you don't get notified whenever a contact checks where you are.\nIf you've ever shared your location as an iMessage or Google Messages attachment and haven't deleted it, you'll see remnants of it in your conversation. You may also find an old message if you've shared a location link via Google Maps, even after the session has ended.\nOn iOS, people will see your current location when you drop a pin on a map as a message attachment. Sharing your ETA in Apple Maps also activates Live Location so contacts can follow your trip in real time. For continuous tracking outside navigation, you can broadcast your Live Location via Find My or Messages \u2014 showing your heading and travel speed \u2014 provided both participants have an iPhone on iOS 15 or newer.\nApple's Check In tool notifies trusted contacts automatically once you reach your destination; it only shares your location if you hit an unexpected delay and fail to respond. For recurring arrival or departure alerts, open Find My, select a person under the People tab, tap More and choose Add Location Alert.\nSo, what about Android location history?\nAndroid lets you share your whereabouts through Google Maps, Google Messages and Find Hub, Google's counterpart to Apple's Find My. Live sharing reveals your active movement along with your phone's battery level and charging status. In Google Maps, contacts can also view your travel mode and receive arrival or departure alerts if they configure Location Sharing notifications.\nOn either platform, you can revoke access anytime \u2014 open the app you used and select Stop Sharing. Both Google Maps and Apple Maps can also log your personal travel history for your eyes only. In Google Maps, Timeline records your daily routes and stops; if it isn't active, tap your profile icon, open Your Timeline, select More and go to Location & privacy settings, ensure Device location is enabled and toggle Timeline on. The Timeline feature can also be easily turned off.\nWhile Apple Maps offers custom sharing timeframes alongside Find My and Messages, Apple's personal history tool is called Visited Places. Rather than mapping step-by-step routes like Google's Timeline, it logs individual stops using end-to-end encryption that prevents even Apple from reading your data.",
+      "format_used": "news report",
+      "source_word_count": 461,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T18:21:11.577477+00:00"
   }
 ]
