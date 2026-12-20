@@ -1,7 +1,7 @@
 {
   "total_live": 138,
   "flagged_count": 73,
-  "recommended_revert_count": 66,
+  "recommended_revert_count": 67,
   "posts": [
     {
       "id": "8946697653377075538",
@@ -1554,8 +1554,10 @@
       "word_count": 384,
       "image_url": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi5dLGh8w53hMK2S3zTfNfJT1e53vw3Wi6PD1DLpke-kf3rtgmOD7KUXPQvRq9g1yuH5BLfv4ZVlKRg-1ihGJgRP611hwpAGPI6FvKtZYBaDj2Gno2_uPcYMWCxoppvokTaoiuCcmSCaYCzcPduGBdhfACyVyRg9Z3fQL_JXmRlZ4f5vhydGBIxuYPvNM0/s1600/Gemini_Generated_Image_kpmvvykpmvvykpmv.png",
       "image_status": "ok",
-      "issues": [],
-      "revert": false
+      "issues": [
+        "duplicate_event"
+      ],
+      "revert": true
     },
     {
       "id": "8698292888455907717",

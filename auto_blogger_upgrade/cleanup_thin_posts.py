@@ -134,13 +134,29 @@ def main() -> None:
         report = json.loads(_REPORT_PATH.read_text(encoding="utf-8"))
         items = report.get("posts") or []
         reverted = 0
+        patched = 0
         for row in items:
             if row.get("revert"):
                 _revert_post(blog_id, row["id"], token)
                 print(f"[cleanup] Reverted from report: {row.get('title')}")
                 reverted += 1
                 time.sleep(1.2)
-        print(f"[cleanup] apply_report complete: reverted={reverted}")
+            elif "layout_fixable" in (row.get("issues") or []):
+                r = requests.get(
+                    f"{_BLOGGER_API}/blogs/{blog_id}/posts/{row['id']}",
+                    headers={"Authorization": f"Bearer {token}"},
+                    params={"fields": "content"},
+                    timeout=30,
+                )
+                if r.status_code == 200:
+                    orig = (r.json() or {}).get("content") or ""
+                    fixed = _place_summary_box_after_first_p(_dedupe_source_lines(orig))
+                    if fixed and fixed != orig:
+                        _patch_post(blog_id, row["id"], token, fixed)
+                        print(f"[cleanup] Patched layout from report: {row.get('title')}")
+                        patched += 1
+                        time.sleep(1.2)
+        print(f"[cleanup] apply_report complete: reverted={reverted}, layout_patched={patched}")
         return
 
     posts = _list_live_posts(blog_id, token)
