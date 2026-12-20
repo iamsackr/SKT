@@ -41,7 +41,7 @@ _FALLBACK_PROVIDERS = [
         "GROQ_API_KEY",
         "https://api.groq.com/openai/v1/chat/completions",
         "GROQ_MODEL",
-        ["llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b", "openai/gpt-oss-120b"],
+        ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
     ),
     (
         "NVIDIA",
@@ -110,6 +110,7 @@ def _discover_text_models(api_key: str) -> list[str]:
 
 
 _PROVIDER_MODELS_URL = {
+    "Groq": "https://api.groq.com/openai/v1/models",
     "NVIDIA": "https://integrate.api.nvidia.com/v1/models",
     "OpenRouter": "https://openrouter.ai/api/v1/models",
 }
@@ -192,6 +193,36 @@ def _retry_after_seconds(resp) -> float | None:
 def providers_degraded() -> bool:
     """True once any Gemini model has hit quota this run (save optional calls)."""
     return bool(_EXHAUSTED_MODELS)
+
+
+def _looks_broken(text: str, response_mime_type: str) -> str:
+    """Return a reason if model output is unusable, else ''."""
+    low = (text or "").lower()
+    meta = (
+        r"\blet me (think|check|see|analy[sz]e|work)\b",
+        r"\bwait,?\s+(the|let|i)\b",
+        r"\bthe reference (says|states|mentions|provided|material)\b",
+        r"\bthe article provided\b",
+        r"\bas an ai\b",
+        r"\bi need to (write|rewrite|check|fix)\b",
+        r"\bthe user (wants|asked)\b",
+    )
+    if sum(1 for pattern in meta if re.search(pattern, low)) >= 2:
+        return "reasoning/meta text leaked into output"
+    if response_mime_type == "application/json":
+        try:
+            extract_json(text)
+        except Exception:
+            return "invalid or truncated JSON"
+    plain = re.sub(r"<[^>]+>", " ", text or "")
+    sentences = [
+        s.strip().lower()
+        for s in re.split(r"(?<=[.!?])\s+", plain)
+        if len(s.split()) >= 6
+    ]
+    if sentences and max(sentences.count(s) for s in set(sentences)) >= 3:
+        return "same sentence repeated 3+ times"
+    return ""
 
 
 def _try_fallback_providers(prompt, system_instruction, temperature, response_mime_type, max_output_tokens=3072):
