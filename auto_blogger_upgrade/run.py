@@ -533,7 +533,9 @@ def main() -> None:
     # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
     max_total_attempts = 4
+    max_source_skips = 8
     total_attempt = 0
+    source_skips = 0
 
     for cat in category_order:
         if chosen_article or not candidates or total_attempt >= max_total_attempts:
@@ -602,10 +604,16 @@ def main() -> None:
                     except TopicSkipped as retry_exc:
                         print(f"[run] Skipping topic: {retry_exc}")
                         candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                        if source_skips < max_source_skips:
+                            source_skips += 1
+                            total_attempt -= 1
                         continue
                 else:
                     print(f"[run] Skipping topic: {exc}")
                     candidates = [c for c in candidates if c.fingerprint != topic_plan.get("fingerprint")]
+                    if source_skips < max_source_skips:
+                        source_skips += 1
+                        total_attempt -= 1
                     continue
 
             verdict = evaluate_quality(article, published_titles=list(excluded_titles))

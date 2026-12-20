@@ -453,7 +453,11 @@ def pick_best_discover_topic(
         )
     else:
         pool.sort(key=lambda c: (1 if _is_direct_article_url(c.url) else 0, c.score), reverse=True)
-    pool = pool[:18]
+    direct_pool = [c for c in pool if _is_direct_article_url(c.url)]
+    if len(direct_pool) >= 3:
+        pool = direct_pool[:18]
+    else:
+        pool = pool[:18]
 
     formatted = "\n".join(
         f"{idx + 1}. [{c.source}] {c.title} — {c.summary[:130]}"

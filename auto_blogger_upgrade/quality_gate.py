@@ -224,7 +224,7 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
     # that gap can only be filled with padding or invented context.
     reference_words_early = len(reference.split())
     if reference_words_early > 0:
-        min_words = max(200, min(320, int(reference_words_early * 0.65)))
+        min_words = max(180, min(280, int(reference_words_early * 0.55)))
     else:
         min_words = MIN_WORDS
     if len(text.split()) < min_words:

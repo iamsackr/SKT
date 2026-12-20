@@ -1127,10 +1127,10 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) ->
             "every restated fact. Shorter is the fix, not rewording."
         )
     elif needs_expand and thin_source:
+        min_target = max(240, min(310, int(reference_words * 0.65)))
         length_rule = (
-            f"- Expand only to {thin_target} words using supported detail "
-            "already in the reference. A thin source means a short article; "
-            "never pad it with repeated facts or invented context."
+            f"- Expand the article to at least {min_target} words (aim for {thin_target} words) "
+            "using supported detail already in the reference. Never pad with invented context."
         )
     elif needs_expand:
         length_rule = "- Expand the article to 550-750 words by adding concrete background, context, and practical implications supported by the reference."
