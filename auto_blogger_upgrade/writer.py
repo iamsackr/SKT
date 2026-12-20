@@ -448,7 +448,12 @@ def _clean_body_html(html_text: str) -> str:
             return f"<{tag}>{' '.join(kept)}</{tag}>" if kept else ""
 
         out.append(re.sub(r"(?is)<(p|li)[^>]*>(.*?)</\1>", _fix, part))
-    return "".join(out).strip()
+    cleaned = "".join(out).strip()
+    # Deterministic cleanup of mechanical AI transition phrases and stray h1 tags
+    cleaned = re.sub(r"(?is)<(/?)h1\b", r"<\1h2", cleaned)
+    cleaned = re.sub(r"(?i)\b(furthermore|moreover|additionally|in conclusion),?\s+", "", cleaned)
+    cleaned = re.sub(r"(?i)\bit(?:'s| is) worth noting(?: that)?,?\s+", "", cleaned)
+    return cleaned
 
 
 def _trim_html_to_words(html_text: str, cap: int) -> str:
@@ -884,12 +889,9 @@ ARTICLE:
 
 def _review_headline(article: dict, topic_plan: dict, source_text: str, today: str) -> dict:
     """Generate and select a stronger truthful headline without changing article facts."""
-    if providers_degraded() and 35 <= len(article.get("title") or "") <= 78 \
-            and 100 <= len(article.get("search_description") or "") <= 165:
-        # Draft headline already meets the bar; do not burn the last free
-        # quota on a polish call when Gemini is exhausted. A weak draft
-        # headline still gets the review call below.
-        print("[writer] Headline review skipped (providers degraded); draft headline already in range.")
+    if 38 <= len(article.get("title") or "") <= 76 and 105 <= len(article.get("search_description") or "") <= 160:
+        # Draft headline & description already meet the length/quality bar;
+        # skip extra LLM call to conserve free-tier quota.
         return article
     prompt = f"""You are a strict headline editor for {SITE_NAME}.
 Today's date: {today}
@@ -986,10 +988,7 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
         system_instruction=_WRITER_SYSTEM,
         temperature=0.65,
         response_mime_type="application/json",
-        # Token cap follows the format: a 240-330 word brief cannot come
-        # back as 1059 padded words, and Groq TPM is not blown by reserving
-        # 2048 output tokens on every call.
-        max_output_tokens=int(fmt["words"][1] * 2.4) + 500,
+        max_output_tokens=max(2400, int(fmt["words"][1] * 2.5) + 700),
     )
 
     try:

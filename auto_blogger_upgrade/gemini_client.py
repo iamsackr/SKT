@@ -41,7 +41,7 @@ _FALLBACK_PROVIDERS = [
         "GROQ_API_KEY",
         "https://api.groq.com/openai/v1/chat/completions",
         "GROQ_MODEL",
-        ["openai/gpt-oss-120b", "openai/gpt-oss-20b"],
+        ["llama-3.3-70b-versatile", "meta-llama/llama-4-scout-17b-16e-instruct", "qwen/qwen3-32b", "openai/gpt-oss-120b"],
     ),
     (
         "NVIDIA",
@@ -285,6 +285,10 @@ def _try_fallback_providers(prompt, system_instruction, temperature, response_mi
                         if not text and response_mime_type != "application/json":
                             text = (msg.get("reasoning_content") or "").strip()
                     if text:
+                        bad = _looks_broken(text, response_mime_type)
+                        if bad:
+                            print(f"[llm] {provider} ({model}) returned unusable output ({bad}); trying next model...")
+                            break
                         print(f"[llm] Generated via {provider} ({model})")
                         return text
                     break
@@ -374,6 +378,11 @@ def generate_text(
                 text = "".join(p.get("text", "") for p in parts).strip()
                 if not text:
                     raise RuntimeError(f"Gemini returned empty text: {data}")
+                bad = _looks_broken(text, response_mime_type)
+                if bad:
+                    last_err = RuntimeError(f"Gemini {active_model} unusable output: {bad}")
+                    print(f"[gemini] Model {active_model} returned unusable output ({bad}); trying next...")
+                    break
                 _DISCOVERED_MODEL = active_model
                 return text
             except requests.RequestException as exc:
@@ -421,8 +430,18 @@ def generate_text(
 
 def extract_json(raw_text: str) -> dict:
     """Parse JSON from model output, stripping optional markdown fences."""
-    cleaned = raw_text.strip()
+    cleaned = (raw_text or "").strip()
     fence = re.search(r"```(?:json)?\s*([\s\S]*?)```", cleaned)
     if fence:
         cleaned = fence.group(1).strip()
-    return json.loads(cleaned)
+    else:
+        first_brace = cleaned.find("{")
+        last_brace = cleaned.rfind("}")
+        if first_brace != -1 and last_brace > first_brace:
+            cleaned = cleaned[first_brace:last_brace + 1]
+    try:
+        return json.loads(cleaned, strict=False)
+    except json.JSONDecodeError:
+        # Remove trailing commas before } or ] as a safe repair
+        repaired = re.sub(r",\s*([}\]])", r"\1", cleaned)
+        return json.loads(repaired, strict=False)

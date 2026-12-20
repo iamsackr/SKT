@@ -439,7 +439,7 @@ def main() -> None:
                 # A queued article must not eat quota on every run. It retries
                 # after its backoff; fresh topics use this run instead.
                 print(f"[run] Queued article backing off until {item.get('next_retry_at')}; trying fresh topics.")
-            elif q_attempts >= 3 or age_hours > 24:
+            elif q_attempts >= 2 or age_hours > 24:
                 print(f"[run] Removing stale queued article after {q_attempts} attempts / {age_hours:.0f}h: {item['article'].get('title')}")
                 _save_quality_queue(queue[1:])
             else:
