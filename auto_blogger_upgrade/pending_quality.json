@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 3,
-      "topic": "TikTok Releases Festive-Themed Original Microdrama as Vertical Scripted Content Expands",
-      "category": "Social Media",
-      "platform": "tiktok",
-      "discover_angle": "TikTok is doubling down on scripted episodic content with a new holiday thriller microdrama, illustrating how bite-sized vertical series are reshaping mainstream entertainment.",
-      "primary_keyword": "TikTok original microdrama",
-      "secondary_keywords": [
-        "TikTok microdrama series",
-        "TikTok scripted shows",
-        "vertical microdramas",
-        "short-form video drama"
-      ],
-      "labels": [
-        "Social Media",
-        "TikTok",
-        "Short-Form Video"
-      ],
-      "key_facts": [
-        "TikTok is launching a brand-new original microdrama set around the holidays with a surprising horror/thriller twist.",
-        "The production leans into episodic vertical video storytelling designed specifically for mobile viewers.",
-        "The release highlights TikTok's ongoing push into serialized mini-dramas to compete with standalone microdrama apps like ReelShort and DramaBox."
-      ],
-      "source_title": "TikTok\u2019s next original microdrama is a festive fright",
-      "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
-      "fingerprint": "6eec44e877c4a81f",
-      "category_fallback": true,
-      "max_source_age_hours": 48.0
-    },
-    "article": {
-      "title": "TikTok Turns to Holiday Horror for Its Next Original Microdrama",
-      "search_description": "TikTok is debuting The Knock, a scripted holiday thriller microdrama created with Rachel Stavis and Made By Us, arriving December 23.",
-      "image_prompt": "Cinematic wide 16:9 shot of a dimly lit holiday living room with a glowing Christmas tree beside an ominous front door. In the center, a bright smartphone display shows the official TikTok logo clearly illuminated above a tense vertical video scene. Deep shadows, cool cinematic blues contrasted with warm holiday fairy lights, polished wood floor reflections, and sharp dramatic focus create a suspenseful atmosphere.",
-      "image_alt": "TikTok logo displayed in a moody holiday thriller production setting",
-      "html_body": "<p>TikTok and Made By Us Studios are releasing a holiday horror microseries titled The Knock, scheduled to premiere on Dec. 23 across TikTok and its dedicated vertical video platform,\n<p><strong>Source:</strong> <a href=\"https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/\" rel=\"nofollow noopener\" target=\"_blank\">Tubefilter</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
-      "source_title": "TikTok\u2019s next original microdrama is a festive fright",
-      "official_source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
-      "official_source_label": "Tubefilter",
-      "reference_text": "At first, it seems like a Hallmark movie. A cheerful couple unpacks moving boxes in their new house, their Christmas tree glittering in the background. The air is light and full of possibilities. This home is going to be their fresh start. A new life together.\nThen someone knocks on their door.\nThus begins TikTok and Made By Us Studios\u2018 new festive horror microseries, The Knock.\nGet the creator economy news that matters.\nDaily industry updates, straight to your inbox.\nCreated and directed by Rachel Stavis\u2013who describes herself as \u201cHollywood\u2019s Premiere Exorcist\u201d\u2013The Knock stars Adam Rose and Zaria as the aforementioned couple. Before they\u2019ve even spent a night in their new place, mysterious packages start appearing on their doorstep\u2013and each package \u201ccontain[s] a piece of their darkest secrets,\u201d according to the series\u2019 description.\nDeadline reports The Knock is inspired by one of Stavis\u2019s case files.\nStavis, who appears in the microseries, has spent years working as a nondenominational exorcist. According to her website bio, she\u2019s \u201c[k]nown as Hollywood\u2019s best kept secret\u2013serving rock icons, Oscar winners and many more\u2013she cleanses the darkness that consumes even the most elite.\u201d\nShe has published a memoir, Sister of Darkness: The Chronicles of a Modern Exorcist, with HarperCollins; hosted Tubi\u2019s Celebrity Exorcism; and wrote and co-directed award-winning horror short film Posies, scored by Chappell Roan and distributed by Gunpowder & Sky.\nThe Knock is part of an overall, multiyear production partnership between TikTok and Made By Us that was announced in October. TikTok, which is (we would say) leading the pack in terms of major content platforms investing in microseries, is also producing vertical series with Issa Rae\u2018s HOORAE and musical duo Barlow & Bear.\nThese shows, and The Knock, all go out on TikTok\u2019s own microseries platform, PineDrama, as well as on TikTok itself.\nThe Knock debuts Dec. 23\u2013just in time to spread some Christmas cheer.\nYou can check out its trailer below:",
-      "format_used": "straight news brief",
-      "source_word_count": 319,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-20T08:26:35.534651+00:00",
-    "next_retry_at": "2026-12-20T13:19:22.719668+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 14,
       "topic": "Apple Siri Team Developing Next-Generation On-Device AI Agents",
       "category": "AI Tools",
@@ -161,5 +106,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-20T12:22:17.301847+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 4,
+      "topic": "How to Customize Microsoft Outlook Settings to Look and Function Like Gmail",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Millions of professionals and creators switching between enterprise Outlook and personal Gmail can instantly streamline their workflow by applying key UI adjustments.",
+      "primary_keyword": "make outlook look like gmail",
+      "secondary_keywords": [
+        "outlook settings like gmail",
+        "customize outlook interface",
+        "change outlook view to gmail layout",
+        "outlook shortcut keys gmail mode"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Microsoft Outlook",
+        "Productivity Tips"
+      ],
+      "key_facts": [
+        "New Microsoft Outlook web and desktop interface options allow users to modify layout density, reading pane behavior, and conversation view to closely replicate Gmail.",
+        "Users can map keyboard shortcuts in Outlook to match Gmail's native shortcut bindings for faster email management.",
+        "Adjusting settings like inbox tabs, folder navigation, and archive actions reduces friction for users navigating both platforms daily."
+      ],
+      "source_title": "Change these Outlook settings to make it more like Gmail",
+      "source_url": "https://www.engadget.com/2345397/change-these-outlook-settings-make-more-like-gmail/",
+      "fingerprint": "42431c2fd93be2ec",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "How to Adjust Outlook Settings to Mimic the Gmail Interface",
+      "search_description": "Learn how to customize Microsoft Outlook by enabling Focused Inbox, Conversation View, and layout changes to create a workflow similar to Gmail.",
+      "image_prompt": "A modern office desk with a sleek flat\u2011screen monitor displaying the Microsoft Outlook web interface styled in Gmail\u2019s compact, white\u2011on\u2011gray layout. The Gmail logo is prominently shown on the top\u2011left corner of the screen, while the Outlook ribbon is visible but minimized. Soft ambient lighting creates a clean look, and a coffee mug and notebook sit beside the keyboard, suggesting a professional yet personal workspace.",
+      "image_alt": "Outlook window styled like Gmail with Gmail logo on screen",
+      "html_body": "<p>Outlook users can adjust specific interface settings to mimic the layout and organizational behavior of Gmail. These modifications, available within the standard application menu, allow for a more streamlined workflow by altering how messages are categorized and displayed.</p>\n<p>To replicate Gmail\u2019s email sorting, users can enable Focused Inbox. This feature separates bulk and automated mail from priority messages and adjusts its filtering based on user interaction. The setting is located under View, then View Settings, followed by Mail and Message List.</p>\n<p>The default Reading Pane can be adjusted to better reflect a traditional email list view. By navigating to View, View Settings, and the Layout tab, users can select \"Fill Screen\" to have a message occupy the entire window or \"Popout only\" to open new messages in a separate window, effectively removing the side-by-side pane.</p>\n<p>Grouping replies into threads, a core component of the Gmail experience, is available through Conversation View. This is enabled by going to View, View Settings, and Mail, where \"Group messages by conversation\" can be selected under the Message organization section.</p>\n<p>For message labeling, Outlook provides a Categories feature that functions similarly to Gmail labels. By right-clicking an email, users can assign color-coded categories or create new identifiers to organize their correspondence.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345397/change-these-outlook-settings-make-more-like-gmail/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345397/change-these-outlook-settings-make-more-like-gmail/",
+      "source_title": "Change these Outlook settings to make it more like Gmail",
+      "official_source_url": "https://www.engadget.com/2345397/change-these-outlook-settings-make-more-like-gmail/",
+      "official_source_label": "Engadget",
+      "reference_text": "Change these Outlook settings to make it more like Gmail\nThanks to the customization options available in Outlook, there are quite a few fun ways you can modify it to look closer to Gmail.\nChecking one's email can sometimes feel like a reflex. If you work in an office or some place that requires you to look at your email often, you are likely going to be an Outlook user. Outlook's main competitor, Gmail, has many admirers who may wish that Microsoft's client had a more personal feel as opposed to its sterile corporate vibe. Thanks to the customization options available in Outlook, there are quite a few fun ways you can modify it to look closer to Gmail.\nTurn on Focused Inbox to categorize emails like Gmail\nWhen you turn on the Focused Inbox feature for Outlook, it essentially categorizes emails into priorities in the same way that Gmail does by default. Bulk and spam emails get sent to their own section, and it also learns from the emails you open instead of the ones you ignore. To enable Focused Inbox, go to View, then View Settings and find Mail. From here click Message List, and at the top, you can find a toggle to enable Focused Inbox.\nShut off the Reading Pane so Outlook displays emails similar to Gmail\nBy default, Outlook uses a feature called Reading Pane. It uses a window to display the email once you click on it, which can also be modified to show up wherever you'd like it. If you want it to be more like Gmail, you can change it by going to View, and then clicking View Settings. Select Reading Pane in the Layout tab, and select either Fill Screen or Popout only. Fill Screen makes it so a message fills the available space in the window and Popout only ensures the reading pane will not display and new messages will open in a separate window.\nChange to Conversation View to match Gmail's thread look\nIn Outlook, emails and subsequent replies each have their own entry in your email list. To help it mimic Gmail, which bundles the email and its replies into a single thread, you'll need to enable Conversation View. To start with, go to View, then View Settings, and find Mail. In Reading Pane, you can select Group messages by conversation in Message organization to enable this feature.\nUse Categories to approximate Gmail's label feature\nIn Gmail, you can create labels, then drag emails that you want to associate with that particular identifier. Outlook has a very similar feature known as Categories, and is usually on by default. To use them, right-click on the email you want to label and click Categorize, and then you can either assign a color to it so you know where goes, or create a new one by selecting New Category.",
+      "format_used": "straight news brief",
+      "source_word_count": 478,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T15:08:01.971036+00:00"
   }
 ]

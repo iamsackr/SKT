@@ -809,6 +809,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-20T15:08:21.377005+00:00",
+      "title": "Using Nest Thermostat Energy History to Manage Heating Costs",
+      "category": "Latest Tech",
+      "source_title": "How a Nest thermostat can help explain your energy bill",
+      "source_url": "https://www.engadget.com/2345400/nest-thermostat-help-explain-energy-bill/",
+      "fingerprint": "a9187da98685f1dc",
+      "url": "https://www.socialkittools.com/2026/12/using-nest-thermostat-energy-history-to.html",
+      "image": "auto_blogger_upgrade/images/20261220-1508-using-nest-thermostat-energy-history-to-manage-heating-costs.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
