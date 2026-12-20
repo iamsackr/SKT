@@ -360,93 +360,118 @@ def _detect_brand_theme(text: str):
     return None, ((15, 23, 42), (139, 92, 246), (56, 189, 248))
 
 
-def _fetch_brand_logo(wiki_page: str):
-    """Fetch the real brand logo (PNG thumbnail) from Wikipedia. None on failure."""
+_BRAND_DOMAINS = {
+    "Google Cloud": "cloud.google.com",
+    "ChatGPT": "chatgpt.com",
+    "OpenAI": "openai.com",
+    "Gemini": "gemini.google.com",
+    "TikTok": "tiktok.com",
+    "YouTube": "youtube.com",
+    "Instagram": "instagram.com",
+    "Facebook": "facebook.com",
+    "Threads": "threads.net",
+    "WhatsApp": "whatsapp.com",
+    "Snapchat": "snapchat.com",
+    "Pinterest": "pinterest.com",
+    "Reddit": "reddit.com",
+    "Telegram": "telegram.org",
+    "Discord": "discord.com",
+    "Spotify": "spotify.com",
+    "Netflix": "netflix.com",
+    "Twitch": "twitch.tv",
+    "LinkedIn": "linkedin.com",
+    "CapCut": "capcut.com",
+    "Claude": "claude.ai",
+    "Anthropic": "anthropic.com",
+    "Perplexity": "perplexity.ai",
+    "DeepSeek": "deepseek.com",
+    "Grok": "x.ai",
+    "Copilot": "copilot.microsoft.com",
+    "Microsoft": "microsoft.com",
+    "NVIDIA": "nvidia.com",
+    "Apple": "apple.com",
+    "Samsung": "samsung.com",
+    "Android": "android.com",
+    "Chrome": "google.com/chrome",
+    "Pixel": "store.google.com",
+    "Google": "google.com",
+    "Meta": "meta.com",
+    "Amazon": "amazon.com",
+    "Tesla": "tesla.com",
+    "Adobe": "adobe.com",
+    "Canva": "canva.com",
+    "GitHub": "github.com",
+    "Cloudflare": "cloudflare.com",
+    "Xiaomi": "mi.com",
+    "OnePlus": "oneplus.com",
+    "X": "x.com",
+}
+
+
+def _fetch_brand_logo(display: str, wiki_page: str = ""):
+    """Fetch the real official brand icon via Google Favicons (sz=256). None on failure."""
+    domain = _BRAND_DOMAINS.get(display)
+    if not domain:
+        return None
     try:
-        resp = requests.get(
-            "https://en.wikipedia.org/w/api.php",
-            params={
-                "action": "query", "prop": "pageimages", "format": "json",
-                "pithumbsize": 400, "titles": wiki_page,
-            },
-            headers={"User-Agent": "SocialKitTools/1.0 (editorial thumbnail)"},
-            timeout=15,
-        )
-        if resp.status_code != 200:
-            return None
-        pages = (resp.json().get("query") or {}).get("pages") or {}
-        thumb = ""
-        for page in pages.values():
-            thumb = ((page.get("thumbnail") or {}).get("source") or "")
-            if thumb:
-                break
-        if not thumb:
-            return None
         img_resp = requests.get(
-            thumb, headers={"User-Agent": "SocialKitTools/1.0"}, timeout=15
+            "https://www.google.com/s2/favicons",
+            params={"domain": domain, "sz": 256},
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=12,
         )
-        if img_resp.status_code != 200 or len(img_resp.content) < 500:
+        if img_resp.status_code != 200 or len(img_resp.content) < 300:
             return None
         logo = Image.open(io.BytesIO(img_resp.content)).convert("RGBA")
+        if logo.width < 32 or logo.height < 32:
+            return None
         bbox = logo.getbbox()
         if bbox:
             logo = logo.crop(bbox)
         return logo
     except Exception as exc:
-        print(f"[image_gen] Logo fetch skipped for {wiki_page}: {exc}")
+        print(f"[image_gen] Logo fetch skipped for {display}: {exc}")
         return None
 
 
 def _overlay_brand_badges(img: Image.Image, brands: list[dict]) -> Image.Image:
-    """Paste clearly visible real logo badge(s) bottom-left, news-thumbnail style.
-
-    AI models often garble logos, so the real logo is composited on top of the
-    generated scene. If the logo download fails, a bold brand-name badge is
-    drawn instead, so the company is still clearly identifiable.
-    """
+    """Composite the real official brand icon in a subtle corner emblem (no text, no fake AI logos)."""
     if not brands:
         return img
+    from PIL import ImageEnhance
+
     base = img.convert("RGBA")
-    pad, gap, badge_h = 28, 18, 118
+    pad, box_size, icon_target = 26, 86, 56
     x = pad
-    y = base.height - pad - badge_h
-    for brand in brands:
-        logo = _fetch_brand_logo(brand["wiki_page"])
-        if logo is not None:
-            scale = min(84 / logo.height, 300 / logo.width)
-            logo = logo.resize(
-                (max(1, int(logo.width * scale)), max(1, int(logo.height * scale))),
-                Image.Resampling.LANCZOS,
-            )
-            badge_w = logo.width + 44
-        else:
-            logo = None
-            font = _load_font(46, bold=True)
-            badge_w = max(int(ImageDraw.Draw(base).textlength(brand["display"], font=font)) + 52, len(brand["display"]) * 34 + 52)
+    y = base.height - pad - box_size
+    for brand in brands[:1]:
+        logo = _fetch_brand_logo(brand["display"], brand.get("wiki_page", ""))
+        if logo is None:
+            continue
+        scale = min(icon_target / logo.height, icon_target / logo.width)
+        logo = logo.resize(
+            (max(1, int(logo.width * scale)), max(1, int(logo.height * scale))),
+            Image.Resampling.LANCZOS,
+        )
+        # Subtle contrast polish + rounded corner emblem for clean editorial originality
+        rgb_part = ImageEnhance.Contrast(logo.convert("RGB")).enhance(1.06)
+        logo = Image.merge("RGBA", (*rgb_part.split(), logo.getchannel("A")))
+
         overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
         draw = ImageDraw.Draw(overlay)
         draw.rounded_rectangle(
-            [x + 4, y + 6, x + badge_w + 4, y + badge_h + 6],
-            radius=24, fill=(0, 0, 0, 90),
+            [x + 3, y + 5, x + box_size + 3, y + box_size + 5],
+            radius=22, fill=(0, 0, 0, 85),
         )
         draw.rounded_rectangle(
-            [x, y, x + badge_w, y + badge_h],
-            radius=24, fill=(255, 255, 255, 238),
+            [x, y, x + box_size, y + box_size],
+            radius=22, fill=(255, 255, 255, 228), outline=(226, 232, 240, 220), width=2,
         )
         base = Image.alpha_composite(base, overlay)
-        if logo is not None:
-            base.alpha_composite(
-                logo, (x + (badge_w - logo.width) // 2, y + (badge_h - logo.height) // 2)
-            )
-        else:
-            draw = ImageDraw.Draw(base)
-            font = _load_font(46, bold=True)
-            draw.text(
-                (x + badge_w / 2, y + badge_h / 2), brand["display"],
-                font=font, fill=brand["colour"] + (255,), anchor="mm",
-            )
-        print(f"[image_gen] Brand logo badge added: {brand['display']}")
-        x += badge_w + gap
+        base.alpha_composite(
+            logo, (x + (box_size - logo.width) // 2, y + (box_size - logo.height) // 2)
+        )
+        print(f"[image_gen] Official brand icon emblem added: {brand['display']}")
     return base.convert("RGB")
 
 
@@ -469,6 +494,13 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
 def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     """Ensure the image generator always receives a detailed, title-matched 16:9 editorial prompt."""
     clean_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()
+    # Strip instructions that tempt image models into hallucinating fake company logos or screen text
+    clean_prompt = re.sub(
+        r"\b(?:displaying|showing|featuring|with)\s+(?:the\s+)?[A-Za-z0-9._-]+\s+(?:logo|icon|wordmark|branding|emblem)\b",
+        "with a clean glowing abstract screen",
+        clean_prompt,
+        flags=re.IGNORECASE,
+    )
     clean_title = re.sub(r"\s+", " ", (title or "")).strip()
     if clean_prompt and len(clean_prompt) >= 60:
         base = clean_prompt
@@ -480,8 +512,9 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     return (
         f"{base}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
         "high-contrast Wired and The Verge magazine cover photography, 16:9 widescreen, "
-        "pure visual scene with strictly no text, no words, no letters, no UI screenshots, "
-        "no brand names, no logos, no badges, no watermarks."
+        "pure visual scene with unbranded devices and abstract glowing screens, "
+        "strictly no text, no words, no letters, no UI screenshots, "
+        "no brand names, no logos, no icons, no badges, no watermarks."
     )
 
 
@@ -553,6 +586,7 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
             "Generated image was blank or low-detail; refusing to publish."
         )
 
+    img = _overlay_brand_badges(img, _detect_brands(title or prompt, limit=1))
     img.save(out_path, format="JPEG", quality=90, optimize=True)
     return out_path
 
