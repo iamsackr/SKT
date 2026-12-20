@@ -505,6 +505,22 @@ def main() -> None:
         "Latest Tech": 15,
         "AI Models": 10,
     }
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    today_ist = dt.datetime.now(ist).strftime("%Y-%m-%d")
+    today_cats = []
+    for p in past_posts:
+        cat_name = p.get("category")
+        if cat_name not in category_mix:
+            continue
+        pub_raw = p.get("published_at") or ""
+        try:
+            pub_ist = dt.datetime.fromisoformat(pub_raw.replace("Z", "+00:00")).astimezone(ist).strftime("%Y-%m-%d")
+            if pub_ist == today_ist:
+                today_cats.append(cat_name)
+        except Exception:
+            pass
+    today_counts = {cat: today_cats.count(cat) for cat in category_mix}
+
     recent_cats = [
         p.get("category") for p in past_posts if p.get("category") in category_mix
     ][-100:]
@@ -513,6 +529,7 @@ def main() -> None:
     category_order = sorted(
         category_mix,
         key=lambda cat: (
+            1 if today_counts[cat] == 0 else 0,
             category_mix[cat] / 100 * next_total - category_counts[cat],
             category_mix[cat],
         ),
@@ -521,7 +538,7 @@ def main() -> None:
     target_category = category_order[0]
     print(
         f"[run] Target category for mix: {target_category} "
-        f"(last {len(recent_cats)} posts: {category_counts})"
+        f"(today={today_counts[target_category]}, last {len(recent_cats)} posts: {category_counts})"
     )
 
     chosen_plan = None
