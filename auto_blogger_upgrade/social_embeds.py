@@ -10,6 +10,24 @@ from .gemini_client import _discover_text_models, get_api_key
 _HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 }
+_PAGE_HTML_CACHE: dict[str, str] = {}
+
+
+def _fetch_page_html(url: str) -> str:
+    """Fetch and cache page HTML for the current run to avoid duplicate requests."""
+    if not url or "news.google.com" in url:
+        return ""
+    if url in _PAGE_HTML_CACHE:
+        return _PAGE_HTML_CACHE[url]
+    try:
+        resp = requests.get(url, headers=_HEADERS, timeout=12)
+        if resp.status_code == 200:
+            _PAGE_HTML_CACHE[url] = resp.text
+            return resp.text
+    except Exception:
+        pass
+    _PAGE_HTML_CACHE[url] = ""
+    return ""
 
 # Official verified brand/company X handles & YouTube channel names
 _OFFICIAL_ACCOUNTS = {
@@ -115,97 +133,102 @@ def _trusted_outlet_label(url: str) -> str | None:
 
 
 def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str | None, str | None]:
-    """Prefer official company statement/tweet; fall back to the most trusted third-party outlet."""
-    # 1. Check official links inside the source article first
-    if source_url and "news.google.com" not in source_url:
+    """Prefer a relevant official primary source; otherwise attribute the actual trusted outlet."""
+    # 1. Prefer the actual trusted outlet name if source_url is a known publication
+    low_src = (source_url or "").lower()
+    outlet = _trusted_outlet_label(source_url) if source_url else None
+
+    # 2. Check official primary links inside the source article only if they match the topic
+    html = _fetch_page_html(source_url)
+    if html:
+        topic_anchors = [
+            w.lower() for w in re.findall(r"[A-Za-z0-9]{3,}", topic or "")
+            if w.lower() not in _YT_STOPWORDS
+        ][:5]
+        links = re.findall(r'href=["\'](https?://[^"\'>\s]+)["\']', html)
+        for u in links:
+            if not _is_official_primary_url(u):
+                continue
+            u_low = u.lower()
+            # Skip generic/unrelated YouTube or social links in sidebars/footers
+            if "youtube.com/" in u_low or "youtu.be/" in u_low:
+                continue
+            if topic_anchors and not any(a in u_low for a in topic_anchors):
+                continue
+            label = "Official Statement on X" if ("x.com/" in u_low or "twitter.com/" in u_low) else "Official Announcement"
+            return u, label
+
+    # 3. Optional Gemini Google Search grounding (off by default to save API quota)
+    if os.environ.get("SKT_GEMINI_EMBED_SEARCH") == "1":
         try:
-            resp = requests.get(source_url, headers=_HEADERS, timeout=12)
-            if resp.status_code == 200:
-                links = re.findall(r'href=["\'](https?://[^"\'>\s]+)["\']', resp.text)
-                for u in links:
-                    if _is_official_primary_url(u):
-                        label = "Official Statement on X" if ("x.com/" in u or "twitter.com/" in u) else "Official Announcement"
-                        return u, label
+            api_key = get_api_key()
+            prompt = (
+                f"Find the official primary source URL for this topic: {topic}. "
+                "It MUST be an official company blog post, official press release, official support/docs page, "
+                "government regulator notice, or official X/Twitter post from the company itself — "
+                "NOT a news article (no The Verge, Wired, 9to5Google, TechCrunch, Reuters, etc.). "
+                "Return ONLY the exact https:// URL, or NONE if no official primary link exists."
+            )
+            models = _discover_text_models(api_key) or ["gemini-flash-latest", "gemini-2.5-flash"]
+            for model in models[:2]:
+                r = requests.post(
+                    f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
+                    json={
+                        "contents": [{"parts": [{"text": prompt}]}],
+                        "tools": [{"google_search": {}}],
+                        "generationConfig": {"temperature": 0.1},
+                    },
+                    timeout=20,
+                )
+                if r.status_code != 200:
+                    continue
+                data = r.json()
+                urls = []
+                for cand in data.get("candidates") or []:
+                    for p in cand.get("content", {}).get("parts") or []:
+                        if p.get("text"):
+                            urls.extend(re.findall(r"https?://[^\s<>\"')]+", p["text"]))
+                    gm = cand.get("groundingMetadata") or {}
+                    for ch in gm.get("groundingChunks") or []:
+                        u = (ch.get("web") or {}).get("uri") or ""
+                        if u:
+                            urls.append(u)
+                for u in urls:
+                    u_clean = u.rstrip(".,;:)")
+                    if _is_official_primary_url(u_clean):
+                        label = "Official Statement on X" if ("x.com/" in u_clean or "twitter.com/" in u_clean) else "Official Announcement"
+                        print(f"[social_embeds] Found official primary source: {u_clean}")
+                        return u_clean, label
         except Exception:
             pass
 
-    # 2. Use Gemini Google Search grounding to find an official primary statement/tweet
-    try:
-        api_key = get_api_key()
-        prompt = (
-            f"Find the official primary source URL for this topic: {topic}. "
-            "It MUST be an official company blog post, official press release, official support/docs page, "
-            "government regulator notice, or official X/Twitter post from the company itself — "
-            "NOT a news article (no The Verge, Wired, 9to5Google, TechCrunch, Reuters, etc.). "
-            "Return ONLY the exact https:// URL, or NONE if no official primary link exists."
-        )
-        models = _discover_text_models(api_key) or ["gemini-flash-latest", "gemini-2.5-flash"]
-        for model in models[:4]:
-            r = requests.post(
-                f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent?key={api_key}",
-                json={
-                    "contents": [{"parts": [{"text": prompt}]}],
-                    "tools": [{"google_search": {}}],
-                    "generationConfig": {"temperature": 0.1},
-                },
-                timeout=20,
-            )
-            if r.status_code != 200:
-                continue
-            data = r.json()
-            urls = []
-            for cand in data.get("candidates") or []:
-                for p in cand.get("content", {}).get("parts") or []:
-                    if p.get("text"):
-                        urls.extend(re.findall(r"https?://[^\s<>\"')]+", p["text"]))
-                gm = cand.get("groundingMetadata") or {}
-                for ch in gm.get("groundingChunks") or []:
-                    u = (ch.get("web") or {}).get("uri") or ""
-                    if u:
-                        urls.append(u)
-            for u in urls:
-                u_clean = u.rstrip(".,;:)")
-                if _is_official_primary_url(u_clean):
-                    label = "Official Statement on X" if ("x.com/" in u_clean or "twitter.com/" in u_clean) else "Official Announcement"
-                    print(f"[social_embeds] Found official primary source: {u_clean}")
-                    return u_clean, label
-    except Exception:
-        pass
-
-    # 3. Trusted third-party fallback (prefer top wire/tech publication; never Google Trends/News)
-    low_src = (source_url or "").lower()
+    # 4. Trusted third-party fallback (never Google Trends/News)
     if source_url and not any(b in low_src for b in ("news.google.com", "trends.google.com", "google.com/trends")):
-        outlet = _trusted_outlet_label(source_url)
         if outlet:
             return source_url, outlet
         domain = urllib.parse.urlparse(source_url).netloc.replace("www.", "")
         if domain:
-            return source_url, domain
+            name = domain.split(".")[0].capitalize()
+            return source_url, name
     return None, None
 
 
 def _extract_from_source_page(source_url: str) -> tuple[str | None, str | None]:
     """Extract tweet URL and YouTube videoId directly cited in the source article."""
-    if not source_url or "news.google.com" in source_url:
+    html = _fetch_page_html(source_url)
+    if not html:
         return None, None
-    try:
-        resp = requests.get(source_url, headers=_HEADERS, timeout=12)
-        if resp.status_code != 200:
-            return None, None
-        html = resp.text
-        tweet_m = re.search(r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)", html)
-        tweet_url = None
-        if tweet_m and tweet_m.group(1).lower() not in ("intent", "share", "home", "search"):
-            tweet_url = f"https://twitter.com/{tweet_m.group(1)}/status/{tweet_m.group(2)}"
+    tweet_m = re.search(r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/(\d+)", html)
+    tweet_url = None
+    if tweet_m and tweet_m.group(1).lower() not in ("intent", "share", "home", "search"):
+        tweet_url = f"https://twitter.com/{tweet_m.group(1)}/status/{tweet_m.group(2)}"
 
-        yt_m = re.search(
-            r"(?:youtube\.com/embed/|youtube-nocookie\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{11})",
-            html,
-        )
-        yt_id = yt_m.group(1) if yt_m else None
-        return tweet_url, yt_id
-    except Exception:
-        return None, None
+    yt_m = re.search(
+        r"(?:youtube\.com/embed/|youtube-nocookie\.com/embed/|youtu\.be/)([A-Za-z0-9_-]{11})",
+        html,
+    )
+    yt_id = yt_m.group(1) if yt_m else None
+    return tweet_url, yt_id
 
 
 def _oembed_tweet(tweet_url: str) -> str | None:
@@ -278,7 +301,7 @@ def _find_tweet_via_gemini_search(topic_query: str, handle: str | None = None) -
 
 
 def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
-    """Prefer tweet from the source article; else search via Gemini Google Search + oEmbed."""
+    """Prefer tweet from the source article; else zero-token official search + oEmbed."""
     src_tweet, _ = _extract_from_source_page(source_url)
     if src_tweet:
         emb = _oembed_tweet(src_tweet)
@@ -287,20 +310,22 @@ def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
             return emb
 
     brand = _detect_official_brand(topic_query)
-    handle = brand[0] if brand else None
-    gs_tweet = _find_tweet_via_gemini_search(topic_query, handle=handle)
-    if gs_tweet:
-        emb = _oembed_tweet(gs_tweet)
-        if emb:
-            print(f"[social_embeds] Embedded Tweet via Gemini Google Search: {gs_tweet}")
-            return emb
+    if os.environ.get("SKT_GEMINI_EMBED_SEARCH") == "1":
+        handle = brand[0] if brand else None
+        gs_tweet = _find_tweet_via_gemini_search(topic_query, handle=handle)
+        if gs_tweet:
+            emb = _oembed_tweet(gs_tweet)
+            if emb:
+                print(f"[social_embeds] Embedded Tweet via Gemini Google Search: {gs_tweet}")
+                return emb
 
     short_kw = " ".join((topic_query or "").split()[:5])
     queries = []
     if brand:
         handle, _ = brand
         queries.append((handle, f"site:x.com/{handle}/status {short_kw}"))
-    queries.append((None, f"site:x.com/*/status {short_kw}"))
+    else:
+        return None
 
     for handle, q_raw in queries:
         try:
@@ -333,12 +358,44 @@ def find_official_tweet(topic_query: str, source_url: str = "") -> str | None:
 _YT_STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "into", "over",
     "your", "what", "when", "where", "how", "why", "now", "new", "adds",
-    "using", "about", "after", "more", "than", "will", "just",
+    "using", "about", "after", "more", "than", "will", "just", "all",
+    "are", "was", "were", "has", "have", "had", "its", "their", "they",
+    "official", "news", "report", "reports", "2024", "2025", "2026", "2027",
 }
 
 
+_GENERIC_TITLECASE_WORDS = {
+    "appoints", "launches", "debuts", "unveils", "announces", "reveals",
+    "introduces", "releases", "updates", "pushes", "tests", "adds", "brings",
+    "creator", "creators", "economy", "trends", "trend", "shift", "shifts",
+    "platform", "platforms", "feature", "features", "tool", "tools",
+    "guide", "review", "study", "survey", "industry", "market", "digital",
+    "online", "video", "videos", "model", "models", "agent", "agents",
+    "accuracy", "warnings", "students", "customer", "feedback", "native",
+    "customization", "drive", "holiday", "engagement", "backlash", "innovation",
+}
+
+
+def _extract_anchor_entities(topic_query: str) -> list[str]:
+    """Extract primary brand/product/subject anchors from the headline."""
+    brand = _detect_official_brand(topic_query)
+    anchors: list[str] = []
+    if brand:
+        anchors.append(brand[1].lower())
+        if brand[0].lower() not in anchors:
+            anchors.append(brand[0].lower())
+    for raw in re.findall(r"\b[A-Za-z0-9][A-Za-z0-9._-]{1,}\b", topic_query or ""):
+        low = raw.lower()
+        if low in _YT_STOPWORDS or low in _GENERIC_TITLECASE_WORDS or len(low) < 3 or low in {"ceo", "app", "apps", "ai", "tech"}:
+            continue
+        if any(c.isupper() for c in raw) or any(c.isdigit() for c in raw):
+            if low not in anchors:
+                anchors.append(low)
+    return anchors
+
+
 def _youtube_video_matches_topic(vid: str, topic_query: str) -> bool:
-    """Verify via YouTube oEmbed that the candidate video title is strongly related to the post title."""
+    """Verify via YouTube oEmbed (0 AI tokens) that the video is genuinely about this article."""
     try:
         r = requests.get(
             "https://www.youtube.com/oembed",
@@ -347,17 +404,37 @@ def _youtube_video_matches_topic(vid: str, topic_query: str) -> bool:
         )
         if r.status_code != 200:
             return False
-        title = (r.json().get("title") or "").lower()
+        data = r.json()
+        title = (data.get("title") or "").lower()
+        author = (data.get("author_name") or "").lower()
         if not title:
             return False
+        combined = f"{title} {author}"
+
+        # 1. Require the primary subject/brand anchor (first anchor) to match
+        anchors = _extract_anchor_entities(topic_query)
+        if anchors:
+            brand = _detect_official_brand(topic_query)
+            primary_group = [brand[1].lower(), brand[0].lower()] if brand else [anchors[0]]
+            if not any(re.search(rf"\b{re.escape(a)}\b", combined) for a in primary_group):
+                return False
+
+        # 2. Check specific (non-stopword) topic tokens against the video title
         tokens = list(dict.fromkeys(
             w for w in re.findall(r"[a-z0-9]+", (topic_query or "").lower())
             if len(w) >= 3 and w not in _YT_STOPWORDS
         ))
         if not tokens:
-            return True
-        matches = sum(1 for t in tokens if t in title)
-        required = 1 if len(tokens) <= 1 else min(3, max(2, (len(tokens) + 1) // 2))
+            return bool(anchors)
+        matches = sum(1 for t in tokens if re.search(rf"\b{re.escape(t)}\b", title))
+        brand = _detect_official_brand(topic_query)
+        is_official_channel = bool(brand and brand[1].lower() in author)
+        if is_official_channel:
+            required = 1 if len(tokens) <= 2 else 2
+        else:
+            required = 2 if len(tokens) >= 2 else 1
+            if len(tokens) >= 5:
+                required = max(2, min(3, (len(tokens) + 1) // 2))
         return matches >= required
     except Exception:
         return False
@@ -413,16 +490,19 @@ def _find_youtube_via_gemini_search(topic_query: str) -> str | None:
 
 
 def find_official_youtube_id(topic_query: str, source_url: str = "") -> str | None:
-    """Prefer relevant YouTube video from source article; else search and verify title relevance."""
+    """First priority: relevant YouTube video from source article; else strict zero-token search; else None."""
     _, src_yt = _extract_from_source_page(source_url)
-    if src_yt and _youtube_video_matches_topic(src_yt, topic_query):
-        print(f"[social_embeds] Using relevant YouTube video from source article: {src_yt}")
-        return src_yt
+    if src_yt:
+        if _youtube_video_matches_topic(src_yt, topic_query):
+            print(f"[social_embeds] Using relevant YouTube video from source article: {src_yt}")
+            return src_yt
+        print(f"[social_embeds] Skipping unrelated YouTube video in source article: {src_yt}")
 
-    gs_vid = _find_youtube_via_gemini_search(topic_query)
-    if gs_vid:
-        print(f"[social_embeds] Found relevant YouTube video via Gemini Google Search: {gs_vid}")
-        return gs_vid
+    if os.environ.get("SKT_GEMINI_EMBED_SEARCH") == "1":
+        gs_vid = _find_youtube_via_gemini_search(topic_query)
+        if gs_vid:
+            print(f"[social_embeds] Found relevant YouTube video via Gemini Google Search: {gs_vid}")
+            return gs_vid
 
     brand = _detect_official_brand(topic_query)
     search_term = f"{brand[1]} {topic_query}" if brand else topic_query
