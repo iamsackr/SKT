@@ -1,0 +1,46 @@
+name: Cleanup Thin Blogger Posts
+
+on:
+  workflow_dispatch:
+    inputs:
+      apply_changes:
+        description: "Actually revert thin (<350w) posts to Draft and fix layout (false = preview only)"
+        required: true
+        default: "false"
+        type: choice
+        options:
+          - "false"
+          - "true"
+      min_words:
+        description: "Minimum word count to keep live"
+        required: false
+        default: "350"
+        type: string
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r auto_blogger_upgrade/requirements.txt
+
+      - name: Scan and clean Blogger posts
+        env:
+          BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
+          BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+          BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+          BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+        run: |
+          if [ "${{ github.event.inputs.apply_changes }}" = "true" ]; then
+            python -u -m auto_blogger_upgrade.cleanup_thin_posts --min-words "${{ github.event.inputs.min_words }}" --apply
+          else
+            python -u -m auto_blogger_upgrade.cleanup_thin_posts --min-words "${{ github.event.inputs.min_words }}"
+          fi
