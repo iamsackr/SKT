@@ -20,7 +20,7 @@ import requests
 
 from .config import BANNED_AI_PHRASES, SITE_NAME, SITE_URL, SOCIAL_KIT_TOOLS
 from .gemini_client import extract_json, generate_text, providers_degraded
-from .social_embeds import find_official_primary_source
+from .social_embeds import find_all_sources, find_official_primary_source
 
 
 class TopicSkipped(Exception):
@@ -512,9 +512,32 @@ def _strip_fences(text: str) -> str:
     return re.sub(r"^```(?:html|json)?\s*|\s*```$", "", (text or "").strip(), flags=re.I)
 
 
-def _source_line(source_url: str, source_title: str) -> str:
-    """Build an official primary source attribution line (returns '' if no valid URL)."""
-    low = (source_url or "").lower()
+def _source_line(source_url_or_list, source_title: str = "") -> str:
+    """Build a multi-source attribution line (news agency, cited links, brand X/YouTube)."""
+    if isinstance(source_url_or_list, list):
+        parts = []
+        for item in source_url_or_list:
+            if not isinstance(item, dict):
+                continue
+            url = (item.get("url") or "").strip()
+            label = (item.get("label") or "").strip()
+            if not label:
+                continue
+            safe_label = label.replace("<", "&lt;").replace(">", "&gt;")
+            low = url.lower()
+            if url and not any(b in low for b in ("trends.google.com", "news.google.com", "google.com/trends")):
+                safe_url = url.replace('"', "%22").replace(" ", "%20")
+                parts.append(
+                    f'<a href="{safe_url}" rel="nofollow noopener" target="_blank">{safe_label}</a>'
+                )
+            elif not url:
+                parts.append(safe_label)
+        if not parts:
+            return ""
+        return f'<p><strong>Source:</strong> {" | ".join(parts)}</p>'
+
+    source_url = source_url_or_list or ""
+    low = source_url.lower()
     if not source_url or any(b in low for b in ("trends.google.com", "news.google.com", "google.com/trends")):
         return ""
     safe_url = source_url.replace('"', "%22").replace(" ", "%20")
@@ -1005,11 +1028,18 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
         raise TopicSkipped("Draft came back without an article body.")
 
     # Fix the body in one editorial pass. Keep the original source as the factual basis.
-    official_url, official_label = find_official_primary_source(
+    all_sources = find_all_sources(
         topic_plan.get("topic") or source_title,
         source_url=source_url,
+        source_name=topic_plan.get("source") or "",
+        source_text=source_text,
+        category=topic_plan.get("category") or "",
+        format_name=fmt["name"],
     )
-    source_line = _source_line(official_url or "", official_label or "")
+    first_linked = next((s for s in all_sources if s.get("url")), {})
+    official_url = first_linked.get("url", "")
+    official_label = first_linked.get("label", "")
+    source_line = _source_line(all_sources)
     html = _clean_body_html(html)
     checked = generate_text(
         _fact_check_prompt(
@@ -1071,6 +1101,7 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
     article["source_title"] = source_title
     article["official_source_url"] = official_url or ""
     article["official_source_label"] = official_label or ""
+    article["sources"] = all_sources
     article["reference_text"] = source_text
     article["format_used"] = fmt["name"]
     article["source_word_count"] = _source_word_count(source_text)
@@ -1094,9 +1125,13 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) ->
         "- " + re.sub(r"\s+", " ", re.sub(r"\d[\d,\.]*%?", "", reason)).strip(" :[]'\"")
         for reason in (reasons or [])
     )
-    official_url = article.get("official_source_url", "")
-    official_label = article.get("official_source_label", "Official Announcement")
-    source_line = _source_line(official_url, official_label) if official_url else ""
+    saved_sources = article.get("sources")
+    if saved_sources:
+        source_line = _source_line(saved_sources)
+    else:
+        official_url = article.get("official_source_url", "")
+        official_label = article.get("official_source_label", "Official Announcement")
+        source_line = _source_line(official_url, official_label) if official_url else ""
 
     reference_words = _source_word_count(reference)
     thin_source = reference_words < _THIN_SOURCE_WORDS

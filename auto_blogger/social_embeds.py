@@ -11,7 +11,7 @@ _HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
 }
 
-# Official verified brand/company X handles & YouTube channel names
+# Official verified brand/company X handles & display names
 _OFFICIAL_ACCOUNTS = {
     "openai": ("OpenAI", "OpenAI"),
     "chatgpt": ("OpenAI", "OpenAI"),
@@ -33,6 +33,7 @@ _OFFICIAL_ACCOUNTS = {
     "whatsapp": ("WhatsApp", "WhatsApp"),
     "threads": ("threads", "Threads"),
     "grok": ("xai", "xAI"),
+    "xai": ("xai", "xAI"),
     "deepseek": ("deepseek_ai", "DeepSeek"),
     "perplexity": ("perplexity_ai", "Perplexity AI"),
     "midjourney": ("midjourney", "Midjourney"),
@@ -47,7 +48,33 @@ _OFFICIAL_ACCOUNTS = {
     "microsoft": ("Microsoft", "Microsoft"),
     "copilot": ("Microsoft", "Microsoft"),
     "nvidia": ("nvidia", "NVIDIA"),
+    "amd": ("AMD", "AMD"),
+    "intel": ("intel", "Intel"),
     "samsung": ("SamsungMobile", "Samsung"),
+    "oneplus": ("oneplus", "OnePlus"),
+    "xiaomi": ("Xiaomi", "Xiaomi"),
+    "nothing": ("nothing", "Nothing"),
+    "tesla": ("Tesla", "Tesla"),
+    "spacex": ("SpaceX", "SpaceX"),
+    "netflix": ("netflix", "Netflix"),
+    "spotify": ("Spotify", "Spotify"),
+    "amazon": ("amazon", "Amazon"),
+    "flipkart": ("Flipkart", "Flipkart"),
+    "tata": ("TataCompanies", "Tata"),
+    "tata motors": ("TataMotors", "Tata Motors"),
+    "mahindra": ("MahindraRise", "Mahindra"),
+    "maruti": ("Maruti_Corp", "Maruti Suzuki"),
+    "hyundai": ("HyundaiIndia", "Hyundai"),
+    "reliance": ("RIL_Updates", "Reliance"),
+    "jio": ("reliancejio", "Jio"),
+    "airtel": ("airtelindia", "Airtel"),
+    "zomato": ("zomato", "Zomato"),
+    "swiggy": ("Swiggy", "Swiggy"),
+    "paytm": ("Paytm", "Paytm"),
+    "phonepe": ("PhonePe", "PhonePe"),
+    "ola": ("Olacabs", "Ola"),
+    "isro": ("isro", "ISRO"),
+    "rbi": ("RBI", "RBI"),
     "twitter": ("X", "X"),
 }
 
@@ -57,11 +84,18 @@ _NEWS_DOMAINS = (
     "androidauthority.com", "techcrunch.com", "searchenginejournal.com", "ppc.land",
     "mediapost.com", "socialmediaexaminer.com", "buffer.com", "reuters.com",
     "bloomberg.com", "wsj.com", "nytimes.com", "cnbc.com", "forbes.com",
-    "businessinsider.com", "theguardian.com", "bbc.com", "cnn.com", "arstechnica.com",
-    "mashable.com", "gizmodo.com", "zdnet.com", "cnet.com", "news.google.com",
-    "doubleclick.net", "googletagmanager.com", "google-analytics.com", "schema.org",
-    "w3.org", "facebook.com/sharer", "twitter.com/intent", "linkedin.com/sharing",
-    "trends.google.com", "google.com/trends",
+    "businessinsider.com", "theguardian.com", "bbc.com", "bbc.co.uk", "cnn.com",
+    "arstechnica.com", "mashable.com", "gizmodo.com", "zdnet.com", "cnet.com",
+    "news.google.com", "doubleclick.net", "googletagmanager.com",
+    "google-analytics.com", "schema.org", "w3.org", "facebook.com/sharer",
+    "twitter.com/intent", "x.com/intent", "linkedin.com/sharing",
+    "trends.google.com", "google.com/trends", "aajtak.in", "ndtv.com",
+    "indiatoday.in", "timesofindia.indiatimes.com", "hindustantimes.com",
+    "indianexpress.com", "livemint.com", "economictimes.indiatimes.com",
+    "moneycontrol.com", "zeenews.india.com", "abplive.com", "news18.com",
+    "bhaskar.com", "jagran.com", "amarujala.com", "livehindustan.com",
+    "ptinews.com", "aninews.in", "ians.in", "apnews.com", "afp.com",
+    "thomsonpress.com", "freepressjournal.in",
 )
 
 
@@ -73,11 +107,20 @@ def _is_official_primary_url(url: str) -> bool:
         return False
     if re.search(r"https?://(?:x|twitter)\.com/[A-Za-z0-9_]+/status/\d+", low):
         return True
+    parsed = urllib.parse.urlparse(low)
+    host = parsed.netloc.lstrip("www.")
+    path = parsed.path or ""
+    if host.startswith(("blog.", "newsroom.", "press.", "official.")):
+        return True
+    if any(seg in path for seg in ("/newsroom", "/press-release", "/press/")):
+        return True
     if any(k in low for k in (
         "blog.google", "openai.com", "anthropic.com", "about.fb.com", "ai.meta.com",
-        "newsroom.", "blog.", "press.", "support.google.com", "developers.",
-        "github.com/", ".gov", "youtube.com/watch", "youtu.be/",
-        "apple.com/newsroom", "blogs.microsoft.com", "nvidianews.", "fujifilm.com",
+        "support.google.com", "developers.", "github.com/", ".gov",
+        "youtube.com/watch", "youtu.be/", "apple.com/newsroom",
+        "blogs.microsoft.com", "nvidianews.", "fujifilm.com",
+        "pib.gov.in", "rbi.org.in", "isro.gov.in", "sebi.gov.in",
+        "uidai.gov.in", "npci.org.in", "mygov.in",
     )):
         return True
     return False
@@ -86,10 +129,16 @@ def _is_official_primary_url(url: str) -> bool:
 _TRUSTED_OUTLETS = {
     "reuters.com": "Reuters",
     "apnews.com": "Associated Press",
+    "afp.com": "AFP",
+    "ptinews.com": "PTI",
+    "aninews.in": "ANI",
+    "ians.in": "IANS",
+    "uniindia.com": "UNI",
     "bloomberg.com": "Bloomberg",
     "wsj.com": "The Wall Street Journal",
     "ft.com": "Financial Times",
     "bbc.com": "BBC",
+    "bbc.co.uk": "BBC",
     "nytimes.com": "The New York Times",
     "cnbc.com": "CNBC",
     "theverge.com": "The Verge",
@@ -103,6 +152,26 @@ _TRUSTED_OUTLETS = {
     "searchenginejournal.com": "Search Engine Journal",
     "socialmediaexaminer.com": "Social Media Examiner",
     "buffer.com": "Buffer",
+    "aajtak.in": "Aaj Tak",
+    "ndtv.com": "NDTV",
+    "indiatoday.in": "India Today",
+    "timesofindia.indiatimes.com": "Times of India",
+    "hindustantimes.com": "Hindustan Times",
+    "indianexpress.com": "The Indian Express",
+    "livemint.com": "Mint",
+    "economictimes.indiatimes.com": "The Economic Times",
+    "moneycontrol.com": "Moneycontrol",
+    "zeenews.india.com": "Zee News",
+    "abplive.com": "ABP News",
+    "news18.com": "News18",
+    "bhaskar.com": "Dainik Bhaskar",
+    "jagran.com": "Dainik Jagran",
+    "amarujala.com": "Amar Ujala",
+    "livehindustan.com": "Hindustan",
+    "thomsonpress.com": "Thomson Press",
+    "pib.gov.in": "PIB",
+    "rbi.org.in": "RBI",
+    "isro.gov.in": "ISRO",
 }
 
 
@@ -112,6 +181,99 @@ def _trusted_outlet_label(url: str) -> str | None:
         if dom in low:
             return name
     return None
+
+
+def _outlet_label_from_url(url: str, fallback_name: str = "") -> str | None:
+    low = (url or "").lower()
+    if not url or any(b in low for b in ("news.google.com", "trends.google.com", "google.com/trends")):
+        return None
+    outlet = _trusted_outlet_label(url)
+    if outlet:
+        return outlet
+    clean_fb = re.sub(r"\s+", " ", (fallback_name or "")).strip()
+    if clean_fb and clean_fb.lower() not in ("google news", "google trends", "news", "rss", "feed"):
+        return clean_fb
+    domain = urllib.parse.urlparse(url).netloc.lower().replace("www.", "")
+    return domain or None
+
+
+_MENTIONED_AGENCIES = (
+    ("PTI", r"(?:\(\s*PTI\s*\)|\bPTI\b|\bPress Trust of India\b)"),
+    ("ANI", r"(?:\(\s*ANI\s*\)|\bANI\b|\bAsian News International\b)"),
+    ("IANS", r"(?:\(\s*IANS\s*\)|\bIANS\b)"),
+    ("Reuters", r"(?:\(\s*Reuters\s*\)|\bReuters\b)"),
+    ("Associated Press", r"(?:\(\s*AP\s*\)|\bAssociated Press\b)"),
+    ("AFP", r"(?:\(\s*AFP\s*\)|\bAFP\b)"),
+    ("Bloomberg", r"(?:\(\s*Bloomberg\s*\)|\bBloomberg\b)"),
+)
+
+
+def _detect_mentioned_agencies(text: str) -> list[str]:
+    if not text:
+        return []
+    found = []
+    for name, pat in _MENTIONED_AGENCIES:
+        if re.search(pat, text[:4000]):
+            found.append(name)
+    return found
+
+
+_SKIP_LINK_SUBSTRINGS = (
+    "facebook.com/sharer", "twitter.com/intent", "x.com/intent", "linkedin.com/sharing",
+    "api.whatsapp.com", "wa.me/", "t.me/share", "pinterest.com/pin", "reddit.com/submit",
+    "doubleclick.net", "googletagmanager.com", "google-analytics.com", "googlesyndication.com",
+    "schema.org", "w3.org", "mailto:", "javascript:", "play.google.com/store",
+    "apps.apple.com", "/tag/", "/tags/", "/category/", "/author/", "/topics/",
+    "/subscribe", "/login", "/signup", "/privacy", "/terms", "/about", "/contact",
+)
+
+
+def _clean_anchor_label(raw_html_text: str, url: str) -> str:
+    txt = re.sub(r"<[^>]+>", " ", raw_html_text or "")
+    txt = re.sub(r"\s+", " ", txt).strip(" -|:\"'")
+    low = txt.lower()
+    generic = {"here", "click here", "read more", "source", "link", "this", "more", "view", "post", "tweet", "video", "report"}
+    if not txt or len(txt) < 3 or len(txt) > 48 or low in generic or txt.startswith("http"):
+        if "x.com/" in url.lower() or "twitter.com/" in url.lower():
+            m = re.search(r"https?://(?:x|twitter)\.com/([A-Za-z0-9_]+)/status/", url, re.I)
+            return f"@{m.group(1)} on X" if m else "Statement on X"
+        if "youtube.com/" in url.lower() or "youtu.be/" in url.lower():
+            return "YouTube"
+        return _outlet_label_from_url(url) or urllib.parse.urlparse(url).netloc.replace("www.", "")
+    return txt
+
+
+def _extract_cited_sources_from_html(html: str, source_url: str, limit: int = 3) -> list[tuple[str, str]]:
+    if not html:
+        return []
+    src_host = urllib.parse.urlparse(source_url or "").netloc.lower().replace("www.", "")
+    matches = re.findall(
+        r'<a\b[^>]*href=["\'](https?://[^"\'>\s]+)["\'][^>]*>(.*?)</a>',
+        html,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    official_hits: list[tuple[str, str]] = []
+    other_hits: list[tuple[str, str]] = []
+    seen_hosts: set[str] = set()
+    for raw_u, anchor_html in matches:
+        u = raw_u.split("#")[0].strip()
+        low = u.lower()
+        if any(bad in low for bad in _SKIP_LINK_SUBSTRINGS):
+            continue
+        if any(low.endswith(ext) for ext in (".jpg", ".jpeg", ".png", ".webp", ".gif", ".svg", ".css", ".js")):
+            continue
+        host = urllib.parse.urlparse(low).netloc.replace("www.", "")
+        if not host or (src_host and host == src_host and ".pdf" not in low and "/press" not in low):
+            continue
+        if host in seen_hosts:
+            continue
+        seen_hosts.add(host)
+        label = _clean_anchor_label(anchor_html, u)
+        if _is_official_primary_url(u):
+            official_hits.append((u, label))
+        elif _trusted_outlet_label(u) or ".pdf" in low or "/report" in low or "/study" in low:
+            other_hits.append((u, label))
+    return (official_hits + other_hits)[:limit]
 
 
 def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str | None, str | None]:
@@ -124,7 +286,7 @@ def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str 
                 links = re.findall(r'href=["\'](https?://[^"\'>\s]+)["\']', resp.text)
                 for u in links:
                     if _is_official_primary_url(u):
-                        label = "Official Statement on X" if ("x.com/" in u or "twitter.com/" in u) else "Official Announcement"
+                        label = "Official Statement on X" if ("x.com/" in u or "twitter.com/" in u) else (_outlet_label_from_url(u) or "Official Announcement")
                         return u, label
         except Exception:
             pass
@@ -166,22 +328,130 @@ def find_official_primary_source(topic: str, source_url: str = "") -> tuple[str 
             for u in urls:
                 u_clean = u.rstrip(".,;:)")
                 if _is_official_primary_url(u_clean):
-                    label = "Official Statement on X" if ("x.com/" in u_clean or "twitter.com/" in u_clean) else "Official Announcement"
+                    label = "Official Statement on X" if ("x.com/" in u_clean or "twitter.com/" in u_clean) else (_outlet_label_from_url(u_clean) or "Official Announcement")
                     print(f"[social_embeds] Found official primary source: {u_clean}")
                     return u_clean, label
     except Exception:
         pass
 
     # 3. Trusted third-party fallback (prefer top wire/tech publication; never Google Trends/News)
-    low_src = (source_url or "").lower()
-    if source_url and not any(b in low_src for b in ("news.google.com", "trends.google.com", "google.com/trends")):
-        outlet = _trusted_outlet_label(source_url)
-        if outlet:
-            return source_url, outlet
-        domain = urllib.parse.urlparse(source_url).netloc.replace("www.", "")
-        if domain:
-            return source_url, domain
+    label = _outlet_label_from_url(source_url)
+    if label:
+        return source_url, label
     return None, None
+
+
+_EVERGREEN_TIPS_RE = re.compile(
+    r"(?:\bhow\s+to\b|\btips\b|\brecipe\b|\bdiy\b|\bbenefits\b|\bhome\s+remed|"
+    r"कैसे\s+बनाएं|कैसे\s+करें|नुस्खे|उपाय|फायदे|घरेलू|रेसिपी|तरीका|योगर्ट)",
+    re.IGNORECASE,
+)
+_HARD_NEWS_RE = re.compile(
+    r"(?:\blaunched\b|\bannounced\b|\bdeath\b|\baccident\b|\bpolice\b|\bcourt\b|"
+    r"\bgovernment\b|\bcabinet\b|\bbudget\b|\brbi\b|\bpay\s+commission\b|"
+    r"निधन|हादसा|ऐलान|सरकार|योजना|लॉन्च|आयोग|बजट|कोर्ट|पुलिस)",
+    re.IGNORECASE,
+)
+
+
+def _is_evergreen_tips_post(topic: str, category: str = "", format_name: str = "") -> bool:
+    if _HARD_NEWS_RE.search(topic or ""):
+        return False
+    if _EVERGREEN_TIPS_RE.search(topic or ""):
+        return True
+    if (category or "").strip().lower() in ("health", "lifestyle", "festival") and (format_name or "").strip().lower() in ("practical guide", "myth versus fact"):
+        return True
+    return False
+
+
+def find_all_sources(
+    topic: str,
+    source_url: str = "",
+    source_name: str = "",
+    source_text: str = "",
+    category: str = "",
+    format_name: str = "",
+) -> list[dict[str, str]]:
+    """Collect news agency/outlet, in-post cited links, and official brand X/YouTube sources."""
+    sources: list[dict[str, str]] = []
+    seen_urls: set[str] = set()
+    seen_labels: set[str] = set()
+
+    def _add(url: str, label: str) -> None:
+        clean_label = re.sub(r"\s+", " ", (label or "")).strip()
+        if not clean_label:
+            return
+        clean_url = (url or "").strip()
+        norm_url = clean_url.lower().rstrip("/")
+        norm_lbl = clean_label.lower()
+        if norm_url and norm_url in seen_urls:
+            return
+        if norm_lbl in seen_labels:
+            return
+        if norm_url:
+            seen_urls.add(norm_url)
+        seen_labels.add(norm_lbl)
+        sources.append({"url": clean_url, "label": clean_label})
+
+    evergreen_tips = _is_evergreen_tips_post(topic, category=category, format_name=format_name)
+
+    # 1. News agency / originating outlet (skip for evergreen health/lifestyle tips & recipes)
+    if not evergreen_tips:
+        outlet_label = _outlet_label_from_url(source_url, fallback_name=source_name)
+        if outlet_label:
+            _add(source_url, outlet_label)
+
+    # 1b. Wire agency explicitly credited inside the article (PTI, ANI, Reuters, etc.)
+    for agency in _detect_mentioned_agencies(source_text):
+        if agency.lower() not in seen_labels:
+            _add("", agency)
+
+    # 2. Sources mentioned / linked inside the source post itself
+    page_html = ""
+    if source_url and "news.google.com" not in source_url:
+        try:
+            resp = requests.get(source_url, headers=_HEADERS, timeout=12)
+            if resp.status_code == 200:
+                page_html = resp.text
+        except Exception:
+            page_html = ""
+    if page_html:
+        for cited_u, cited_lbl in _extract_cited_sources_from_html(page_html, source_url, limit=3):
+            if evergreen_tips and not any(g in cited_u.lower() for g in (".gov", "who.int", "icmr.", "aiims.")):
+                continue
+            _add(cited_u, cited_lbl)
+
+    # 3. Official primary announcement (only when source attribution is required)
+    if not evergreen_tips:
+        official_u, official_lbl = find_official_primary_source(topic, source_url=source_url)
+        if official_u and official_lbl:
+            _add(official_u, official_lbl)
+
+    # 4. Brand / company official X and YouTube sources (add both if available)
+    brand = _detect_official_brand(topic) or _detect_official_brand((source_text or "")[:600])
+    if brand:
+        handle, brand_name = brand
+        # 4a. Official X post (or verified brand X profile)
+        tweet_url = None
+        if page_html:
+            m_tw = re.search(rf"https?://(?:x|twitter)\.com/({re.escape(handle)})/status/(\d+)", page_html, re.I)
+            if m_tw:
+                tweet_url = f"https://x.com/{m_tw.group(1)}/status/{m_tw.group(2)}"
+        if not tweet_url:
+            gs_tw = _find_tweet_via_gemini_search(topic, handle=handle)
+            if gs_tw:
+                tweet_url = gs_tw.replace("https://twitter.com/", "https://x.com/")
+        if tweet_url:
+            _add(tweet_url, f"{brand_name} on X")
+        else:
+            _add(f"https://x.com/{handle}", f"{brand_name} Official (X)")
+
+        # 4b. Official YouTube video if available
+        yt_id = find_official_youtube_id(topic, source_url=source_url)
+        if yt_id:
+            _add(f"https://www.youtube.com/watch?v={yt_id}", f"{brand_name} on YouTube")
+
+    return sources
 
 
 def _extract_from_source_page(source_url: str) -> tuple[str | None, str | None]:
