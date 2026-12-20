@@ -755,6 +755,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-20T11:20:31.610046+00:00",
+      "title": "OpenAI's Skydive Agent Automates iPhone Apps and TikTok DMs",
+      "category": "AI Tools",
+      "source_title": "I Let OpenAI\u2019s Skydive Loose on My iPhone\u2014and I Could Barely Keep Up",
+      "source_url": "https://www.wired.com/story/i-let-openai-skydive-loose-on-my-iphone-and-i-could-barely-keep-up/",
+      "fingerprint": "55e26fbbf87f7c2b",
+      "url": "https://www.socialkittools.com/2026/12/openais-skydive-agent-automates-iphone.html",
+      "image": "auto_blogger_upgrade/images/20261220-1120-openai-s-skydive-agent-automates-iphone-apps-and-tiktok-dms.jpg",
+      "format": "deep news report",
+      "summary_label": "In short",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }

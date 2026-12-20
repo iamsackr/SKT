@@ -34,7 +34,7 @@
       "search_description": "TikTok is debuting The Knock, a scripted holiday thriller microdrama created with Rachel Stavis and Made By Us, arriving December 23.",
       "image_prompt": "Cinematic wide 16:9 shot of a dimly lit holiday living room with a glowing Christmas tree beside an ominous front door. In the center, a bright smartphone display shows the official TikTok logo clearly illuminated above a tense vertical video scene. Deep shadows, cool cinematic blues contrasted with warm holiday fairy lights, polished wood floor reflections, and sharp dramatic focus create a suspenseful atmosphere.",
       "image_alt": "TikTok logo displayed in a moody holiday thriller production setting",
-      "html_body": "<p>TikTok and Made By Us Studios are releasing a holiday-themed horror microseries titled The Knock on December 23. The short-form project will stream on TikTok and on Pine\n<p><strong>Source:</strong> <a href=\"https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/\" rel=\"nofollow noopener\" target=\"_blank\">Tubefilter</a></p>",
+      "html_body": "<p>TikTok and Made By Us Studios are releasing a holiday horror microseries titled The Knock, scheduled to premiere on Dec. 23 across TikTok and its dedicated vertical video platform,\n<p><strong>Source:</strong> <a href=\"https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/\" rel=\"nofollow noopener\" target=\"_blank\">Tubefilter</a></p>",
       "style_problems_left": [],
       "has_source": true,
       "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
@@ -50,8 +50,9 @@
     "reasons": [
       "article too short"
     ],
-    "attempts": 0,
-    "saved_at": "2026-12-20T08:26:35.534651+00:00"
+    "attempts": 1,
+    "saved_at": "2026-12-20T08:26:35.534651+00:00",
+    "next_retry_at": "2026-12-20T13:19:22.719668+00:00"
   },
   {
     "plan": {
