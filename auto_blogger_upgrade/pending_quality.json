@@ -2,60 +2,6 @@
   {
     "plan": {
       "chosen_index": 3,
-      "topic": "How to hide notification previews on macOS for privacy",
-      "category": "Latest Tech",
-      "platform": "general",
-      "discover_angle": "Privacy-conscious users frequently work in public spaces or share screens; this guide provides an immediate, actionable solution to prevent sensitive message leaks.",
-      "primary_keyword": "hide notification previews Mac",
-      "secondary_keywords": [
-        "macOS privacy settings",
-        "hide iMessage previews Mac",
-        "secure screen sharing Mac",
-        "macOS notification tips"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Privacy",
-        "macOS Tips"
-      ],
-      "key_facts": [
-        "Notification previews can expose sensitive information during presentations or screen sharing.",
-        "macOS allows users to toggle notification visibility based on whether the screen is locked or unlocked.",
-        "Adjusting these settings ensures that private iMessages remain hidden from unauthorized viewers."
-      ],
-      "source_title": "How to hide your notification previews on Mac",
-      "source_url": "https://www.engadget.com/2345364/hide-notification-previews-on-mac/",
-      "fingerprint": "4584288586f6e2cb",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Protecting Private Data: How to Hide Notification Previews on Mac",
-      "search_description": "Learn how to hide notification previews on Mac to prevent sensitive messages from appearing on your screen during meetings or in public spaces.",
-      "image_prompt": "A professional, minimalist workspace in a bright coffee shop showing a MacBook Pro screen in the foreground. The screen displays a macOS System Settings menu focused on the Notifications panel. The Apple logo is clearly visible on the back of the laptop lid. The lighting is natural and soft, highlighting the clean, modern interface of the OS without any readable text or garbled UI elements. A coffee cup sits to the side, slightly out of focus.",
-      "image_alt": "A MacBook Pro on a desk showing the macOS Notifications settings menu.",
-      "html_body": "<p>When using a Mac in public spaces or presenting during screen-sharing sessions, incoming notification banners can inadvertently expose private messages and alerts. macOS provides built-in privacy controls that allow users to manage these previews without disabling notifications entirely. By default, macOS displays at least part of an incoming message, such as content from iMessage or WhatsApp, directly within the notification banner or the Notification Center.</p>\n<h2>Managing Global Notification Previews in System Settings</h2>\n<p>To adjust how your Mac handles these alerts, navigate to the System Settings app and select the Notifications menu, which is marked by a red icon featuring a bell. Within this menu, the Show Previews setting dictates when content is visible. Selecting Always keeps previews visible regardless of the machine's state. Choosing When Unlocked, which is the default configuration for new setups, hides content on the Lock Screen but displays it once the user logs in via password or Touch ID. For complete privacy, users can set this option to Never, which suppresses all notification content globally.</p>\n<h2>Customizing Privacy for Specific Applications</h2>\n<p>Beyond global settings, macOS allows users to define notification behavior on an app-by-app basis. This is useful for maintaining alerts for most services while restricting sensitive information from specific tools like Messages, Mail, or Calendar. Within the same Notifications menu, scrolling down to the Application Notifications section reveals a list of installed apps. Selecting an individual app allows users to toggle specific banner preferences, exclude the app from notification summaries, or disable its notifications entirely. Notifications from websites allowed in Safari also appear in this list.</p>\n<h2>Handling Screen Sharing and Mirrored Alerts</h2>\n<p>The Notifications menu includes additional privacy features, such as the ability to turn off all notifications specifically when sharing your Mac's screen. This prevents messages from appearing while using AirPlay or presenting during a meeting. Users can also configure settings to suppress notification banners while the computer is in sleep mode or locked. For compatible hardware, the menu also includes options to summarize notifications using Apple Intelligence.</p>\n<p>There are specific limitations regarding cross-device integration. Mirrored notifications from an iPhone follow the specific settings configured on the mobile device rather than the Mac. To modify how these mirrored alerts appear, users must navigate to Settings followed by Notifications on their iPhone. Changing these preferences on the phone will also alter how the notifications are displayed on the mobile device itself.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345364/hide-notification-previews-on-mac/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345364/hide-notification-previews-on-mac/",
-      "source_title": "How to hide your notification previews on Mac",
-      "official_source_url": "https://www.engadget.com/2345364/hide-notification-previews-on-mac/",
-      "official_source_label": "Engadget",
-      "reference_text": "How to hide your notification previews on Mac\nYou don't have to turn off notifications entirely to keep your messages private.\nNotifications on a Mac work pretty much the same way they do on an iPhone \u2014 you get a banner with a preview of the message, and it goes right to the Notification Center. By default, notifications show at least part of their content. If you receive a message on iMessage or WhatsApp, you can read a few lines of it without having to open the app.\nThe thing is, having that preview visible might not be ideal. Maybe you're sharing your screen during a meeting, using AirPlay to cast your screen to a TV or someone is looking at your MacBook in a coffee shop, and you don't want them to read all your incoming messages and alerts. The good news is that you can hide the content of notifications on macOS without having to them turn off completely. Of course, this means you'll lose some convenience, but it works to keep your messages private until you're actually ready to read them.\nChanging how macOS shows notifications\nApple provides a few options for controlling how your computer shows notifications, and you can change these by opening the System Settings app. There, look for the Notifications menu on the left \u2014 it's marked by a red icon with a bell in the latest versions of macOS.\nIn Show Previews, you'll find three different options. Set it to Always to always show a preview of all your notifications, regardless of whether your machine is locked or unlocked. Switching to When Unlocked will only show the content when you're using your Mac after logging in with your password or Touch ID \u2014 the content will be hidden on the Lock Screen. If you want to turn off previews completely, set this option to Never. When Unlocked is the most balanced option for most people, and it's the default setting when you set up a new Mac.\nThere are a few other settings in that same menu that are worth checking out. For instance, you can turn off all notifications only when you're sharing your Mac's screen, which prevents your messages from appearing during a meeting or presentation. You can also turn off notification banners when your computer is in sleep mode or when the screen is locked. There are also options to mirror notifications from your iPhone and even summarize notifications using Apple Intelligence if your machine supports that.\nCustomize notification previews for individual apps\nIf you want to customize things even further, macOS lets you set specific notification settings for each app. This is especially useful if you still want to receive most notifications as usual but want to hide previews or banners just from, say, Messages and Calendar. In the same Notifications menu within System Settings, scroll down to the Application Notifications section and pick the app you want to customize.\nClicking on an app will reveal a number of options, such as the places you want notifications from that app to appear and whether you want temporary or persistent alerts. You can also choose to exclude a specific app from the notification summary or even disable all notifications for it. For example, you could leave previews set to Always for most apps and switch Messages and Mail to Never. Notifications from websites you've allowed in Safari will also appear in this list.\nHere's the catch, though. Your iPhone's mirrored notifications follow iOS settings, and you can't change them from your Mac. To do so, use your iPhone and go to Settings > Notifications to change how they appear. Keep in mind that this will also change how notifications are shown on your phone.",
-      "format_used": "news report",
-      "source_word_count": 625,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-20T20:18:09.576497+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 3,
       "topic": "5 signs your home security camera needs an immediate upgrade",
       "category": "Latest Tech",
       "platform": "tech",
@@ -162,5 +108,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-20T20:18:28.966410+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 4,
+      "topic": "Apple's Invisible AI Watermarking in Edited Photos Explained",
+      "category": "Latest Tech",
+      "platform": "ai",
+      "discover_angle": "Users are concerned about privacy and metadata; this explains how Apple's AI tools are silently tagging your photos and what it means for your digital ownership.",
+      "primary_keyword": "Apple AI photo watermark",
+      "secondary_keywords": [
+        "iOS AI editing features",
+        "Apple intelligence metadata",
+        "AI generated photo detection",
+        "hidden photo watermarks"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Apple",
+        "AI Privacy"
+      ],
+      "key_facts": [
+        "Apple's AI photo tools leave invisible watermarks on images.",
+        "The watermark persists even after minor edits are applied to the photo.",
+        "This technology is part of Apple's broader initiative to identify AI-generated or manipulated content."
+      ],
+      "source_title": "Why iOS is hiding an invisible watermark in your AI-edited photos",
+      "source_url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+      "fingerprint": "77de13e53d70ebbf",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Apple AI Photo Watermarking: What Your Edited Images Now Carry",
+      "search_description": "Apple has introduced invisible SynthID watermarks to photos edited with AI tools in iOS. Learn how these tags work and how to check your own image files.",
+      "image_prompt": "A high-resolution close-up of an iPhone screen displaying a photo editing interface with the Apple logo visible in the corner of the device. The image on the screen shows a person being removed from a background scene, with a subtle, glowing digital grid overlaying the edited area to represent the invisible SynthID watermark. The background is a clean, modern studio desk, soft natural lighting, professional photography style, 16:9 aspect ratio.",
+      "image_alt": "An iPhone screen showing an AI-edited photo with a subtle digital watermark overlay.",
+      "html_body": "<p>Apple has introduced invisible watermarking to images processed through its suite of artificial intelligence tools, starting with the release of iOS 27.2. This tagging system, developed by Google DeepMind, applies to photos edited or generated using Clean Up, Extend, Spatial Reframing, Image Playground, and Image Wand. While users may utilize these tools for tasks like removing background objects, the software now embeds a digital signature that identifies the content as having been altered by AI.</p>\n<p>The implementation of SynthID ensures that the watermark remains embedded within the image file without affecting visual quality. Apple notes that the watermark is imperceptible to the human eye, meaning it does not appear during standard photo browsing or when sharing images between users. The signature is designed to be durable, persisting through common image manipulations such as cropping, applying filters, or lossy compression. These measures are intended to prevent the watermark from being easily stripped away by standard editing workflows.</p>\n<p>Because the watermark is invisible, determining its presence requires the use of a specialized detector. Google offers a free verification tool at SynthID.com, where users can upload images to check for the signature. Google's Gemini, Search, and Chrome platforms are equipped to identify these watermarks when prompted by a user. Apple provides information regarding this tagging process on its official support pages, though the automated nature of the system means many users may be unaware their edited photos are being marked.</p>\n<p>The detection system has specific limitations regarding what it can verify. A positive identification does not distinguish between a minor edit, such as removing a photobomber, and an image generated entirely from scratch. a negative result from a detector does not serve as a guarantee of authenticity. The current technology primarily identifies content generated by Google and its partners, including OpenAI, NVIDIA, and Kakao. Images produced by other AI models, or those subjected to advanced re-generation attacks intended to strip the watermark, may return no detection results, meaning these tools cannot definitively certify that an image is original or unedited.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+      "source_title": "Why iOS is hiding an invisible watermark in your AI-edited photos",
+      "official_source_url": "https://www.engadget.com/2345278/why-ios-27-hides-invisible-watermark-ai-photos/",
+      "official_source_label": "Engadget",
+      "reference_text": "Why iOS is hiding an invisible watermark in your AI-edited photos\nApple quietly started tagging some edited photos, and you can check yours for free.\nWhile iOS is hiding invisible SynthID watermarks in some images, Apple is pretty straightforward about it on its support page. Most iPhone owners don't spend their days reading Apple support pages, though, so if this is your first time using Apple's AI image tools, you probably had no idea until now. The SynthID watermark started with iOS 27.2 and applies to images created or edited with Clean Up, Extend, Spatial Reframing, Image Playground and Image Wand. The purpose is to identify AI-generated images, but that's not always possible or as clear-cut as it sounds (more on that below).\nThe watermark isn't exclusive to images generated from scratch in Image Playground. It also goes onto real photos in your library if you edit them with any of those tools. Removing a photobomber from the background, for instance, can earn you a watermark. Ordinary edits like cropping or adjusting color won't add one.\nHow it works and how to check\nSynthID comes from Google DeepMind, not Apple. It adds an invisible digital watermark to an image the moment it's created, and Google says it doesn't alter the image's quality. Apple backs that up on its own support page, which says the watermark doesn't change how the image looks. You won't see the watermark while scrolling through your photos, and neither will anyone you send an image to. The only way to find it is with a SynthID detector.\nSynthID.com is Google's detector, and it's free for anyone to use. Go to the site, upload a photo you suspect has a SynthID watermark and follow the on-screen steps. Gemini, Search and Chrome can also check for watermarks when asked. The point of the watermark is to help people tell AI images from real ones, though some people take issue with it showing up after a small, irrelevant edit.\nCan you get rid of a SynthID watermark?\nAI can weaken them, but watermarks have a habit of fighting back. According to Google, SynthID is designed to resist cropping, filters and lossy compression, which are all common when you share a photo. In other words, a screenshot or a run through a photo editor probably won't get rid of it. That durability matters because people try to strip watermarks. One method is a re-generation attack, where another model rebuilds the image from scratch.\nWatermarks also don't differentiate between a tiny edit and a fully AI-generated photo, and a positive check won't tell you which one you're looking at. To SynthID, a removed object or person is no different from a fully generated scene. A photo that comes back clean isn't necessarily real, either. Google's detector checks for content from Google and its partners, like OpenAI, NVIDIA and Kakao. Images made with other tools, or ones where the mark has been stripped, may show no watermark at all. Tools can help you flag edits, but none of them can certify that a photo is real.",
+      "format_used": "news report",
+      "source_word_count": 514,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T22:20:03.650944+00:00"
   }
 ]
