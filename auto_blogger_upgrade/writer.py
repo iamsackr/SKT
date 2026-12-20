@@ -574,24 +574,14 @@ def _source_word_count(source_text: str) -> int:
 
 
 def _fit_format_to_source(fmt: dict, source_text: str) -> dict:
-    """Match article length to the evidence available.
-
-    A thin source cannot support a long format without repetition, so it
-    always becomes a short straight news brief with no summary box. A
-    medium source is capped so the writer cannot pad it to full length.
-    """
+    """Match article length to the evidence available while keeping AdSense-grade depth."""
     words = _source_word_count(source_text)
     if words < _THIN_SOURCE_WORDS:
-        brief = next(item for item in _FORMATS if item["name"] == "straight news brief")
-        # A 256-word source cannot support a 350-450 word article without
-        # padding or invented context. Length follows evidence.
-        if words < 400:
-            return {**brief, "words": (240, 330)}
-        return {**brief, "words": (320, 440)}
+        report = next(item for item in _FORMATS if item["name"] == "news report")
+        return {**report, "words": (480, 650)}
     fitted = dict(fmt)
-    if words < 1100:
-        low, high = fitted["words"]
-        fitted["words"] = (min(low, 450), min(high, 650))
+    low, high = fitted["words"]
+    fitted["words"] = (max(low, 550), max(high, 800))
     return fitted
 
 
@@ -714,7 +704,8 @@ EDITORIAL DECISIONS (perform internally; do not output)
 3. Select the most useful truthful angle. Do not merely rewrite the source headline.
 4. Separate confirmed facts, attributed claims, allegations, estimates and unknowns.
 5. Decide what the article can explain without inventing information.
-6. Make sure the headline's promise can be fully delivered by the body.
+6. Include one concrete, story-specific section (with a specific <h2> heading, never generic "Why It Matters") explaining the practical workflow, privacy, cost, or adoption impact for creators, marketers, or users grounded in the source facts.
+7. Make sure the headline's promise can be fully delivered by the body.
 
 HEADLINE
 Write one strong, curiosity-led headline, ideally 50-75 characters.
@@ -981,8 +972,8 @@ def write_humanized_article(topic_plan: dict, recent_formats=None, recent_summar
     source_title = (topic_plan.get("source_title") or "Original source").strip()
 
     source_text = _fetch_source_text(source_url, max_hours=float(topic_plan.get("max_source_age_hours") or 6.0))
-    if len(source_text) < 450:
-        raise TopicSkipped("Could not retrieve enough readable source text.")
+    if len(source_text) < 450 or _source_word_count(source_text) < 350:
+        raise TopicSkipped("Source article too thin for a deep, high-value article.")
 
     today = datetime.now(timezone.utc).strftime("%B %d, %Y")
     fmt = _fit_format_to_source(
