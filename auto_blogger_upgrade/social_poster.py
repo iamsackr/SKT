@@ -401,6 +401,78 @@ def _post_threads(title: str, description: str, post_url: str, image_url: str, t
     return False
 
 
+def _post_fcm_push(title: str, description: str, post_url: str, image_url: str) -> bool:
+    """Send Web Push notification via Firebase Cloud Messaging HTTP v1 to all RTDB subscribers."""
+    sa_raw = (os.environ.get("FIREBASE_SERVICE_ACCOUNT_JSON") or "").strip()
+    if not sa_raw:
+        print("[social_poster] FIREBASE_SERVICE_ACCOUNT_JSON not configured; skipping FCM push.")
+        return False
+    try:
+        from google.oauth2 import service_account
+        from google.auth.transport.requests import Request as GoogleAuthRequest
+
+        sa_info = json.loads(sa_raw)
+        project_id = sa_info.get("project_id") or "social-kit-tools"
+        creds = service_account.Credentials.from_service_account_info(
+            sa_info,
+            scopes=[
+                "https://www.googleapis.com/auth/firebase.messaging",
+                "https://www.googleapis.com/auth/firebase.database",
+                "https://www.googleapis.com/auth/userinfo.email",
+            ],
+        )
+        creds.refresh(GoogleAuthRequest())
+        access_token = creds.token
+        rtdb_base = os.environ.get("FIREBASE_RTDB_URL", "https://social-kit-tools-default-rtdb.firebaseio.com").rstrip("/")
+
+        tok_resp = requests.get(
+            f"{rtdb_base}/fcm_tokens.json",
+            params={"access_token": access_token},
+            timeout=15,
+        )
+        if tok_resp.status_code != 200 or not tok_resp.json():
+            print("[social_poster] No FCM push subscribers yet.")
+            return False
+
+        tokens_map = tok_resp.json() or {}
+        sent = 0
+        fcm_url = f"https://fcm.googleapis.com/v1/projects/{project_id}/messages:send"
+        headers = {"Authorization": f"Bearer {access_token}", "Content-Type": "application/json"}
+        body_text = (description or title)[:160]
+
+        for tk_key, entry in list(tokens_map.items()):
+            token = (entry or {}).get("token") if isinstance(entry, dict) else None
+            if not token:
+                continue
+            payload = {
+                "message": {
+                    "token": token,
+                    "notification": {
+                        "title": title[:110],
+                        "body": body_text,
+                        **({"image": image_url} if image_url and image_url.startswith("http") else {}),
+                    },
+                    "webpush": {
+                        "fcm_options": {"link": post_url},
+                    },
+                }
+            }
+            r = requests.post(fcm_url, headers=headers, json=payload, timeout=12)
+            if r.status_code == 200:
+                sent += 1
+            elif r.status_code in (400, 404, 410) and "UNREGISTERED" in r.text:
+                requests.delete(
+                    f"{rtdb_base}/fcm_tokens/{tk_key}.json",
+                    params={"access_token": access_token},
+                    timeout=10,
+                )
+        print(f"[social_poster] FCM push sent to {sent} subscriber(s).")
+        return sent > 0
+    except Exception as exc:
+        print(f"[social_poster] FCM push warning: {exc}")
+        return False
+
+
 def publish_to_social_media(
     *,
     title: str,
@@ -424,4 +496,5 @@ def publish_to_social_media(
         "reddit": _post_reddit(title, description, post_url, tags),
         "tumblr": _post_tumblr(title, description, post_url, tags),
         "threads": _post_threads(title, description, post_url, image_url, tags),
+        "fcm_push": _post_fcm_push(title, description, post_url, image_url),
     }

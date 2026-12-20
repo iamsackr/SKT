@@ -1018,6 +1018,7 @@
     .skt-save-btn { border: none; background: transparent; color: var(--text-muted); cursor: pointer; padding: 2px 3px; font-size: 0.85rem; line-height: 1; flex-shrink: 0; }
     .skt-save-btn.saved { color: var(--primary); }
     .skt-comment-count { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; }
+    .skt-unique-views { display: inline-flex; align-items: center; gap: 4px; flex-shrink: 0; color: var(--text-muted); font-weight: 600; }
     #skt-latest-comments .dsq-widget-list { list-style: none; padding: 0; margin: 0; }
     #skt-latest-comments .dsq-widget-item { padding: 12px 0; border-bottom: 1px solid var(--border); }
 
@@ -4633,7 +4634,17 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       comment.innerHTML = '<i class="fa-regular fa-comments"></i> <span class="disqus-comment-count" data-skt-count="' + cached + '" data-disqus-url="' + cleanUrl + '">' + cached + '</span>';
       metaEl.appendChild(sep);
       metaEl.appendChild(comment);
-      if (showSave) metaEl.appendChild(makeSaveBtn(cleanUrl, title));
+      if (showSave) {
+        var viewsSpan = document.createElement('span');
+        viewsSpan.className = 'skt-unique-views';
+        viewsSpan.id = 'skt-unique-views';
+        viewsSpan.title = 'Unique Readers';
+        viewsSpan.style.display = 'none';
+        viewsSpan.innerHTML = '<i class="fa-regular fa-eye"></i> <span id="skt-view-count">0</span>';
+        metaEl.appendChild(viewsSpan);
+        metaEl.appendChild(makeSaveBtn(cleanUrl, title));
+        if (window.sktTrackUniqueView) window.sktTrackUniqueView(cleanUrl);
+      }
       if (window.DISQUSWIDGETS) window.DISQUSWIDGETS.getCount({ reset: true });
     }
     function scanCards() {
@@ -4960,6 +4971,136 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         try { img.fetchPriority = 'high'; } catch(e) {}
       } else {
         img.loading = 'lazy';
+      }
+    });
+  })();
+  //]]>
+  </script>
+
+  <script type='text/javascript'>
+  //<![CDATA[
+  (function() {
+    var RTDB_BASE = 'https://social-kit-tools-default-rtdb.firebaseio.com';
+    var FB_CFG = {
+      apiKey: 'AIzaSyB9M-H6H_v9-fKtHjYdVK2Hzb26FBaUMJs',
+      authDomain: 'social-kit-tools.firebaseapp.com',
+      projectId: 'social-kit-tools',
+      storageBucket: 'social-kit-tools.firebasestorage.app',
+      messagingSenderId: '898001112791',
+      appId: '1:898001112791:web:c9d2752dd66c60fc17aa92'
+    };
+    var VAPID_KEY = 'BJ65lsh1Nr9Mi55Lp8rV__4xSpRfWoWwIupUAkUYW8LC9zyzVLxOO_AQvxMK-QwHFhE6b2IdtT7i9Rcw_qLDLhs';
+
+    function slugKey(url) {
+      var p = (url || location.pathname).replace(/^https?:\/\/[^/]+/, '').replace(/[^a-zA-Z0-9_-]/g, '_');
+      return (p || 'home').slice(0, 120);
+    }
+
+    function showViews(count) {
+      var wrap = document.getElementById('skt-unique-views');
+      var num = document.getElementById('skt-view-count');
+      if (wrap && num && typeof count === 'number' && !isNaN(count) && count >= 0) {
+        num.textContent = count.toLocaleString();
+        wrap.style.display = 'inline-flex';
+      }
+    }
+
+    window.sktTrackUniqueView = function(url) {
+      var key = slugKey(url);
+      var lsKey = 'skt_uv_' + key;
+      var endpoint = RTDB_BASE + '/views/' + encodeURIComponent(key) + '.json';
+      var seen = false;
+      try { seen = !!localStorage.getItem(lsKey); } catch(e) {}
+      if (!seen) {
+        fetch(endpoint, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ '.sv': { increment: 1 } })
+        }).then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(val) {
+            if (typeof val === 'number') {
+              try { localStorage.setItem(lsKey, '1'); } catch(e) {}
+              showViews(val);
+            }
+          }).catch(function() {});
+      } else {
+        fetch(endpoint)
+          .then(function(r) { return r.ok ? r.json() : null; })
+          .then(function(val) { if (typeof val === 'number') showViews(val); })
+          .catch(function() {});
+      }
+    };
+
+    function loadScript(src, cb) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = cb;
+      document.head.appendChild(s);
+    }
+
+    function subscribeFcmToken() {
+      if (!('serviceWorker' in navigator)) return;
+      loadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js', function() {
+        loadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js', function() {
+          try {
+            if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
+            var messaging = firebase.messaging();
+            navigator.serviceWorker.register('/firebase-messaging-sw.js').then(function(reg) {
+              return messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
+            }).then(function(token) {
+              if (!token) return;
+              var tkKey = token.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120);
+              fetch(RTDB_BASE + '/fcm_tokens/' + encodeURIComponent(tkKey) + '.json', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ token: token, updated_at: new Date().toISOString() })
+              }).catch(function() {});
+            }).catch(function() {});
+          } catch(e) {}
+        });
+      });
+    }
+
+    function showPushPrompt() {
+      if (!('Notification' in window) || Notification.permission !== 'default') return;
+      try { if (localStorage.getItem('skt_push_prompt') === 'dismissed') return; } catch(e) {}
+      if (document.getElementById('skt-push-banner')) return;
+      var bar = document.createElement('div');
+      bar.id = 'skt-push-banner';
+      bar.style.cssText = 'position:fixed;bottom:18px;right:18px;z-index:2500;width:min(92vw,340px);background:#ffffff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 16px;box-shadow:0 16px 36px rgba(15,23,42,0.16);font-family:inherit;';
+      bar.innerHTML = '<div style="display:flex;align-items:flex-start;gap:10px;">' +
+        '<div style="width:34px;height:34px;border-radius:10px;background:#f3e8ff;color:#6366f1;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><i class="fa-solid fa-bell"></i></div>' +
+        '<div style="flex:1;">' +
+          '<div style="font-size:0.92rem;font-weight:700;color:#0f172a;margin-bottom:3px;">Get Latest Post Alerts</div>' +
+          '<div style="font-size:0.8rem;color:#475569;line-height:1.45;margin-bottom:10px;">Allow notifications to get alerted whenever we publish a new article.</div>' +
+          '<div style="display:flex;gap:8px;justify-content:flex-end;">' +
+            '<button id="skt-push-no" type="button" style="border:1px solid #e2e8f0;background:#f8fafc;color:#475569;padding:6px 12px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;">No Thanks</button>' +
+            '<button id="skt-push-allow" type="button" style="border:none;background:#6366f1;color:#ffffff;padding:6px 14px;border-radius:8px;font-size:0.8rem;font-weight:600;cursor:pointer;">Allow</button>' +
+          '</div>' +
+        '</div></div>';
+      document.body.appendChild(bar);
+      document.getElementById('skt-push-no').onclick = function() {
+        try { localStorage.setItem('skt_push_prompt', 'dismissed'); } catch(e) {}
+        bar.remove();
+      };
+      document.getElementById('skt-push-allow').onclick = function() {
+        bar.remove();
+        Notification.requestPermission().then(function(perm) {
+          if (perm === 'granted') {
+            subscribeFcmToken();
+          } else {
+            try { localStorage.setItem('skt_push_prompt', 'dismissed'); } catch(e) {}
+          }
+        }).catch(function() {});
+      };
+    }
+
+    document.addEventListener('DOMContentLoaded', function() {
+      if (document.querySelector('.post-body')) {
+        setTimeout(showPushPrompt, 3500);
+      }
+      if ('Notification' in window && Notification.permission === 'granted') {
+        subscribeFcmToken();
       }
     });
   })();
