@@ -50,7 +50,7 @@ NICHE_KEYWORDS = [
     "social media", "streaming", "podcast", "content creator", "capcut", "threads",
 ]
 
-# Direct Tech, AI & Social RSS feeds (real publisher URLs with full readable source text)
+# Direct Tech & AI RSS feeds (fast-moving breaking news, 1h-2h window)
 DIRECT_TECH_RSS_FEEDS = [
     "https://www.theverge.com/rss/index.xml",
     "https://techcrunch.com/feed/",
@@ -62,11 +62,17 @@ DIRECT_TECH_RSS_FEEDS = [
     "https://9to5mac.com/feed/",
     "https://www.zdnet.com/news/rss.xml",
     "https://mashable.com/feeds/rss/all",
+]
+
+# Direct Social Media & Creator Economy RSS feeds (publish daily/weekly, 24h-48h window)
+CREATOR_SOCIAL_RSS_FEEDS = [
     "https://www.socialmediatoday.com/feeds/news/",
     "https://www.searchenginejournal.com/feed/",
     "https://www.socialmediaexaminer.com/feed/",
     "https://buffer.com/resources/rss/",
     "https://blog.youtube/rss/",
+    "https://www.tubefilter.com/feed/",
+    "https://sproutsocial.com/insights/feed/",
 ]
 
 # Targeted Google News RSS feeds (1h-2h fresh window) prioritizing social platforms, creator tips & latest tech
