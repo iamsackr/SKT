@@ -1466,10 +1466,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle YouTube Tools' onclick='toggleAccordion(event, "yt-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='yt-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/youtube-title-generator.html' onclick='closeMobileMenu()'>YouTube Title &amp; Hook Analyzer</a>
-                   <a href='https://www.socialkittools.com/p/youtube-description-formatter.html' onclick='closeMobileMenu()'>YouTube Description &amp; Timestamp Formatter</a>
-                   <a href='https://www.socialkittools.com/p/youtube-tag-formatter.html' onclick='closeMobileMenu()'>YouTube Tag &amp; Keyword Formatter</a>
-                   <a href='https://www.socialkittools.com/p/youtube-revenue-calculator.html' onclick='closeMobileMenu()'>YouTube AdSense &amp; RPM Calculator</a>
+                   <a href='https://www.socialkittools.com/p/youtube-title-hook-analyzer.html' onclick='closeMobileMenu()'>YouTube Title &amp; Hook Analyzer</a>
+                   <a href='https://www.socialkittools.com/p/youtube-description-timestamp-formatter.html' onclick='closeMobileMenu()'>YouTube Description &amp; Timestamp Formatter</a>
+                   <a href='https://www.socialkittools.com/p/youtube-tag-keyword-formatter.html' onclick='closeMobileMenu()'>YouTube Tag &amp; Keyword Formatter</a>
+                   <a href='https://www.socialkittools.com/p/youtube-adsense-rpm-calculator.html' onclick='closeMobileMenu()'>YouTube AdSense &amp; RPM Calculator</a>
                    <a href='https://www.socialkittools.com/p/youtube-thumbnail-previewer.html' onclick='closeMobileMenu()'>YouTube Thumbnail Previewer</a>
                 </div>
 
@@ -1478,10 +1478,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle TikTok Tools' onclick='toggleAccordion(event, "tt-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='tt-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/tiktok-caption-formatter.html' onclick='closeMobileMenu()'>TikTok Caption &amp; Line-Break Formatter</a>
-                   <a href='https://www.socialkittools.com/p/tiktok-hashtag-generator.html' onclick='closeMobileMenu()'>TikTok Niche Hashtag Generator</a>
-                   <a href='https://www.socialkittools.com/p/tiktok-engagement-calculator.html' onclick='closeMobileMenu()'>TikTok Engagement Rate Calculator</a>
-                   <a href='https://www.socialkittools.com/p/tiktok-safe-zone-preview.html' onclick='closeMobileMenu()'>TikTok 9:16 Safe Zone Previewer</a>
+                   <a href='https://www.socialkittools.com/p/tiktok-caption-line-break-formatter.html' onclick='closeMobileMenu()'>TikTok Caption &amp; Line-Break Formatter</a>
+                   <a href='https://www.socialkittools.com/p/tiktok-niche-hashtag-generator.html' onclick='closeMobileMenu()'>TikTok Niche Hashtag Generator</a>
+                   <a href='https://www.socialkittools.com/p/tiktok-engagement-rate-calculator.html' onclick='closeMobileMenu()'>TikTok Engagement Rate Calculator</a>
+                   <a href='https://www.socialkittools.com/p/tiktok-916-safe-zone-previewer.html' onclick='closeMobileMenu()'>TikTok 9:16 Safe Zone Previewer</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
@@ -1490,10 +1490,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 </div>
                 <div class='nested-acc-content' id='ig-tools-acc'>
                    <a href='https://www.socialkittools.com/p/instagram-caption-copy.html' onclick='closeMobileMenu()'>Instagram Caption Copy</a>
-                   <a href='https://www.socialkittools.com/p/instagram-caption-formatter.html' onclick='closeMobileMenu()'>Instagram Caption Line-Break Formatter</a>
-                   <a href='https://www.socialkittools.com/p/instagram-bio-generator.html' onclick='closeMobileMenu()'>Instagram Bio &amp; Font Styler</a>
+                   <a href='https://www.socialkittools.com/p/instagram-caption-line-break-formatter.html' onclick='closeMobileMenu()'>Instagram Caption Line-Break Formatter</a>
+                   <a href='https://www.socialkittools.com/p/instagram-bio-font-styler.html' onclick='closeMobileMenu()'>Instagram Bio &amp; Font Styler</a>
                    <a href='https://www.socialkittools.com/p/instagram-engagement-calculator.html' onclick='closeMobileMenu()'>Instagram Engagement Calculator</a>
-                   <a href='https://www.socialkittools.com/p/instagram-grid-splitter.html' onclick='closeMobileMenu()'>Instagram Grid &amp; Carousel Splitter</a>
+                   <a href='https://www.socialkittools.com/p/instagram-grid-carousel-splitter.html' onclick='closeMobileMenu()'>Instagram Grid &amp; Carousel Splitter</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
@@ -1502,9 +1502,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 </div>
                 <div class='nested-acc-content' id='fb-tools-acc'>
                    <a href='https://www.socialkittools.com/p/facebook-caption-copy.html' onclick='closeMobileMenu()'>Facebook Caption Copy</a>
-                   <a href='https://www.socialkittools.com/p/facebook-post-formatter.html' onclick='closeMobileMenu()'>Facebook Post &amp; Text Formatter</a>
+                   <a href='https://www.socialkittools.com/p/facebook-post-text-formatter.html' onclick='closeMobileMenu()'>Facebook Post &amp; Text Formatter</a>
                    <a href='https://www.socialkittools.com/p/facebook-engagement-calculator.html' onclick='closeMobileMenu()'>Facebook Engagement Calculator</a>
-                   <a href='https://www.socialkittools.com/p/facebook-utm-builder.html' onclick='closeMobileMenu()'>Facebook UTM Link Builder</a>
+                   <a href='https://www.socialkittools.com/p/facebook-utm-link-builder.html' onclick='closeMobileMenu()'>Facebook UTM Link Builder</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
@@ -1512,9 +1512,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle Twitter/X Tools' onclick='toggleAccordion(event, "tw-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='tw-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/twitter-thread-splitter.html' onclick='closeMobileMenu()'>X / Twitter Thread Splitter</a>
-                   <a href='https://www.socialkittools.com/p/twitter-character-counter.html' onclick='closeMobileMenu()'>X / Twitter Character Counter</a>
-                   <a href='https://www.socialkittools.com/p/twitter-engagement-calculator.html' onclick='closeMobileMenu()'>X / Twitter Engagement Calculator</a>
+                   <a href='https://www.socialkittools.com/p/x-twitter-thread-splitter.html' onclick='closeMobileMenu()'>X / Twitter Thread Splitter</a>
+                   <a href='https://www.socialkittools.com/p/x-twitter-character-counter.html' onclick='closeMobileMenu()'>X / Twitter Character Counter</a>
+                   <a href='https://www.socialkittools.com/p/x-twitter-engagement-calculator.html' onclick='closeMobileMenu()'>X / Twitter Engagement Calculator</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
@@ -1522,8 +1522,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle Pinterest Tools' onclick='toggleAccordion(event, "pt-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='pt-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/pinterest-pin-title-formatter.html' onclick='closeMobileMenu()'>Pinterest Pin SEO Checker</a>
-                   <a href='https://www.socialkittools.com/p/pinterest-aspect-ratio-resizer.html' onclick='closeMobileMenu()'>Pinterest 2:3 Pin Image Resizer</a>
+                   <a href='https://www.socialkittools.com/p/pinterest-pin-seo-checker.html' onclick='closeMobileMenu()'>Pinterest Pin SEO Checker</a>
+                   <a href='https://www.socialkittools.com/p/pinterest-23-pin-image-resizer.html' onclick='closeMobileMenu()'>Pinterest 2:3 Pin Image Resizer</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
@@ -1531,18 +1531,18 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle Snapchat Tools' onclick='toggleAccordion(event, "sc-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='sc-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/snapchat-caption-counter.html' onclick='closeMobileMenu()'>Snapchat Spotlight Caption Counter</a>
-                   <a href='https://www.socialkittools.com/p/snapchat-safe-zone-preview.html' onclick='closeMobileMenu()'>Snapchat 9:16 Safe Zone Previewer</a>
+                   <a href='https://www.socialkittools.com/p/snapchat-spotlight-caption-counter.html' onclick='closeMobileMenu()'>Snapchat Spotlight Caption Counter</a>
+                   <a href='https://www.socialkittools.com/p/snapchat-916-safe-zone-previewer.html' onclick='closeMobileMenu()'>Snapchat 9:16 Safe Zone Previewer</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
-                  <a href='https://www.socialkittools.com/p/creator-tools.html' class='nested-acc-link' onclick='closeMobileMenu()'><i class='fa-solid fa-wand-magic-sparkles' style='color:#6d28d9;'></i> Creator Utilities</a>
+                  <a href='https://www.socialkittools.com/p/creator-utilities.html' class='nested-acc-link' onclick='closeMobileMenu()'><i class='fa-solid fa-wand-magic-sparkles' style='color:#6d28d9;'></i> Creator Utilities</a>
                   <button class='nested-acc-toggle' aria-label='Toggle Creator Utilities' onclick='toggleAccordion(event, "cr-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='cr-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/caption-transcript-cleaner.html' onclick='closeMobileMenu()'>Caption &amp; Transcript Cleaner</a>
-                   <a href='https://www.socialkittools.com/p/utm-qr-code-generator.html' onclick='closeMobileMenu()'>UTM Link &amp; QR Code Generator</a>
-                   <a href='https://www.socialkittools.com/p/image-compressor-resizer.html' onclick='closeMobileMenu()'>Creator Image Resizer &amp; Converter</a>
+                   <a href='https://www.socialkittools.com/p/caption-transcript-cleaner-srtvtt.html' onclick='closeMobileMenu()'>Caption &amp; Transcript Cleaner</a>
+                   <a href='https://www.socialkittools.com/p/utm-link-qr-code-generator.html' onclick='closeMobileMenu()'>UTM Link &amp; QR Code Generator</a>
+                   <a href='https://www.socialkittools.com/p/creator-image-resizer-converter.html' onclick='closeMobileMenu()'>Creator Image Resizer &amp; Converter</a>
                 </div>
 
               </div>
@@ -1767,16 +1767,16 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       <div class='tools-grid'>
         <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-caption-copy.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-closed-captioning' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Caption Copy</h3></a>
         <a class='tool-card fb' href='https://www.socialkittools.com/p/facebook-caption-copy.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-closed-captioning' style='font-size: 28px; color:#1877f2;'/><h3 style='font-size: 1rem;'>Facebook Caption Copy</h3></a>
-        <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-title-generator.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-youtube' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube Title &amp; Hook Analyzer</h3></a>
+        <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-title-hook-analyzer.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-youtube' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube Title &amp; Hook Analyzer</h3></a>
         <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-thumbnail-previewer.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-eye' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube Thumbnail Previewer</h3></a>
-        <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-revenue-calculator.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-calculator' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube RPM &amp; AdSense Calculator</h3></a>
-        <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-caption-formatter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-instagram' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Caption Line-Break Formatter</h3></a>
-        <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-grid-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-table-cells' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Grid &amp; Carousel Splitter</h3></a>
-        <a class='tool-card tw' href='https://www.socialkittools.com/p/twitter-thread-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-x-twitter' style='font-size: 28px;'/><h3 style='font-size: 1rem;'>X / Twitter Thread Splitter</h3></a>
-        <a class='tool-card tt' href='https://www.socialkittools.com/p/tiktok-safe-zone-preview.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-tiktok' style='font-size: 28px; color:#25f4ee;'/><h3 style='font-size: 1rem;'>TikTok 9:16 Safe Zone Previewer</h3></a>
-        <a class='tool-card fb' href='https://www.socialkittools.com/p/facebook-post-formatter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-facebook' style='font-size: 28px; color:#1877f2;'/><h3 style='font-size: 1rem;'>Facebook Post &amp; Text Formatter</h3></a>
-        <a class='tool-card pt' href='https://www.socialkittools.com/p/pinterest-aspect-ratio-resizer.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-pinterest' style='font-size: 28px; color:#e60023;'/><h3 style='font-size: 1rem;'>Pinterest 2:3 Pin Resizer</h3></a>
-        <a class='tool-card' href='https://www.socialkittools.com/p/caption-transcript-cleaner.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-closed-captioning' style='font-size: 28px; color:#6d28d9;'/><h3 style='font-size: 1rem;'>SRT / VTT Transcript Cleaner</h3></a>
+        <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-adsense-rpm-calculator.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-calculator' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube RPM &amp; AdSense Calculator</h3></a>
+        <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-caption-line-break-formatter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-instagram' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Caption Line-Break Formatter</h3></a>
+        <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-grid-carousel-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-table-cells' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Grid &amp; Carousel Splitter</h3></a>
+        <a class='tool-card tw' href='https://www.socialkittools.com/p/x-twitter-thread-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-x-twitter' style='font-size: 28px;'/><h3 style='font-size: 1rem;'>X / Twitter Thread Splitter</h3></a>
+        <a class='tool-card tt' href='https://www.socialkittools.com/p/tiktok-916-safe-zone-previewer.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-tiktok' style='font-size: 28px; color:#25f4ee;'/><h3 style='font-size: 1rem;'>TikTok 9:16 Safe Zone Previewer</h3></a>
+        <a class='tool-card fb' href='https://www.socialkittools.com/p/facebook-post-text-formatter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-facebook' style='font-size: 28px; color:#1877f2;'/><h3 style='font-size: 1rem;'>Facebook Post &amp; Text Formatter</h3></a>
+        <a class='tool-card pt' href='https://www.socialkittools.com/p/pinterest-23-pin-image-resizer.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-pinterest' style='font-size: 28px; color:#e60023;'/><h3 style='font-size: 1rem;'>Pinterest 2:3 Pin Resizer</h3></a>
+        <a class='tool-card' href='https://www.socialkittools.com/p/caption-transcript-cleaner-srtvtt.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-closed-captioning' style='font-size: 28px; color:#6d28d9;'/><h3 style='font-size: 1rem;'>SRT / VTT Transcript Cleaner</h3></a>
       </div>
 
       <h2 class='section-title'>Organized Tool Categories</h2>
@@ -1789,7 +1789,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         <a class='tool-card' href='https://www.socialkittools.com/p/twitter-tools.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-x-twitter' style='font-size: 28px; color: var(--text-main);'/><h3 style='font-size: 1rem;'>Twitter/X Tools</h3></a>
         <a class='tool-card' href='https://www.socialkittools.com/p/pinterest-tools.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-pinterest' style='font-size: 28px; color: #e60023;'/><h3 style='font-size: 1rem;'>Pinterest Tools</h3></a>
         <a class='tool-card' href='https://www.socialkittools.com/p/snapchat-tools.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-snapchat' style='font-size: 28px; color: #eab308;'/><h3 style='font-size: 1rem;'>Snapchat Tools</h3></a>
-        <a class='tool-card' href='https://www.socialkittools.com/p/creator-tools.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-wand-magic-sparkles' style='font-size: 28px; color: #6d28d9;'/><h3 style='font-size: 1rem;'>Creator Utilities</h3></a>
+        <a class='tool-card' href='https://www.socialkittools.com/p/creator-utilities.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-wand-magic-sparkles' style='font-size: 28px; color: #6d28d9;'/><h3 style='font-size: 1rem;'>Creator Utilities</h3></a>
       </div>
 
       <h2 class='section-title'>How SocialKitTools Works</h2>
@@ -2461,7 +2461,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <li><a href='https://www.socialkittools.com/p/twitter-tools.html'>Twitter/X Tools</a></li>
           <li><a href='https://www.socialkittools.com/p/pinterest-tools.html'>Pinterest Tools</a></li>
           <li><a href='https://www.socialkittools.com/p/snapchat-tools.html'>Snapchat Tools</a></li>
-          <li><a href='https://www.socialkittools.com/p/creator-tools.html'>Creator Utilities</a></li>
+          <li><a href='https://www.socialkittools.com/p/creator-utilities.html'>Creator Utilities</a></li>
         </ul>
       </div>
       <div class='footer-col'>
@@ -2681,10 +2681,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-brands fa-youtube",
         desc: "Optimize titles, format timestamped descriptions, clean tags, estimate AdSense RPM earnings, and preview thumbnails locally.",
         tools: [
-          { url: 'youtube-title-generator.html', title: 'YouTube Title & Hook Analyzer', icon: 'fa-solid fa-heading', cls: 'yt', desc: 'Score title length, mobile truncation (60 chars), and generate hook variations.' },
-          { url: 'youtube-description-formatter.html', title: 'YouTube Description & Timestamp Formatter', icon: 'fa-solid fa-align-left', cls: 'yt', desc: 'Format 00:00 chapters, social links, and check the 5,000-character limit.' },
-          { url: 'youtube-tag-formatter.html', title: 'YouTube Tag & Keyword Formatter', icon: 'fa-solid fa-tags', cls: 'yt', desc: 'Clean, deduplicate, and format comma-separated tags within the 500-char limit.' },
-          { url: 'youtube-revenue-calculator.html', title: 'YouTube AdSense & RPM Calculator', icon: 'fa-solid fa-calculator', cls: 'yt', desc: 'Estimate daily, monthly, and yearly creator revenue from views and RPM.' },
+          { url: 'youtube-title-hook-analyzer.html', title: 'YouTube Title & Hook Analyzer', icon: 'fa-solid fa-heading', cls: 'yt', desc: 'Score title length, mobile truncation (60 chars), and generate hook variations.' },
+          { url: 'youtube-description-timestamp-formatter.html', title: 'YouTube Description & Timestamp Formatter', icon: 'fa-solid fa-align-left', cls: 'yt', desc: 'Format 00:00 chapters, social links, and check the 5,000-character limit.' },
+          { url: 'youtube-tag-keyword-formatter.html', title: 'YouTube Tag & Keyword Formatter', icon: 'fa-solid fa-tags', cls: 'yt', desc: 'Clean, deduplicate, and format comma-separated tags within the 500-char limit.' },
+          { url: 'youtube-adsense-rpm-calculator.html', title: 'YouTube AdSense & RPM Calculator', icon: 'fa-solid fa-calculator', cls: 'yt', desc: 'Estimate daily, monthly, and yearly creator revenue from views and RPM.' },
           { url: 'youtube-thumbnail-previewer.html', title: 'YouTube Thumbnail Previewer', icon: 'fa-solid fa-eye', cls: 'yt', desc: 'Preview your local thumbnail and title in Desktop, Mobile, and Suggested feeds.' }
         ]
       },
@@ -2693,10 +2693,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-brands fa-tiktok",
         desc: "Format TikTok captions, build balanced niche hashtag sets, calculate engagement rate, and check 9:16 safe zones locally.",
         tools: [
-          { url: 'tiktok-caption-formatter.html', title: 'TikTok Caption & Line-Break Formatter', icon: 'fa-solid fa-closed-captioning', cls: 'tt', desc: 'Format readable captions and check TikTok character and hashtag limits.' },
-          { url: 'tiktok-hashtag-generator.html', title: 'TikTok Niche Hashtag Generator', icon: 'fa-solid fa-hashtag', cls: 'tt', desc: 'Generate balanced broad and niche hashtag sets for your video topic.' },
-          { url: 'tiktok-engagement-calculator.html', title: 'TikTok Engagement Rate Calculator', icon: 'fa-solid fa-chart-line', cls: 'tt', desc: 'Calculate engagement rate from views, likes, comments, and shares.' },
-          { url: 'tiktok-safe-zone-preview.html', title: 'TikTok 9:16 Safe Zone Previewer', icon: 'fa-solid fa-mobile-screen', cls: 'tt', desc: 'Check your local 9:16 image against TikTok UI button and caption overlays.' }
+          { url: 'tiktok-caption-line-break-formatter.html', title: 'TikTok Caption & Line-Break Formatter', icon: 'fa-solid fa-closed-captioning', cls: 'tt', desc: 'Format readable captions and check TikTok character and hashtag limits.' },
+          { url: 'tiktok-niche-hashtag-generator.html', title: 'TikTok Niche Hashtag Generator', icon: 'fa-solid fa-hashtag', cls: 'tt', desc: 'Generate balanced broad and niche hashtag sets for your video topic.' },
+          { url: 'tiktok-engagement-rate-calculator.html', title: 'TikTok Engagement Rate Calculator', icon: 'fa-solid fa-chart-line', cls: 'tt', desc: 'Calculate engagement rate from views, likes, comments, and shares.' },
+          { url: 'tiktok-916-safe-zone-previewer.html', title: 'TikTok 9:16 Safe Zone Previewer', icon: 'fa-solid fa-mobile-screen', cls: 'tt', desc: 'Check your local 9:16 image against TikTok UI button and caption overlays.' }
         ]
       },
       instagram: {
@@ -2705,10 +2705,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         desc: "Copy Instagram captions, preserve clean line breaks, style 150-char bios, calculate engagement, and split images into 3x1/3x3 grids.",
         tools: [
           { url: 'instagram-caption-copy.html', title: 'Instagram Caption Copy', icon: 'fa-solid fa-closed-captioning', cls: 'ig', desc: 'Extract and copy captions and hashtags from any public Instagram post or Reel.' },
-          { url: 'instagram-caption-formatter.html', title: 'Instagram Caption Line-Break Formatter', icon: 'fa-solid fa-closed-captioning', cls: 'ig', desc: 'Add clean invisible line breaks so Instagram never collapses your paragraphs.' },
-          { url: 'instagram-bio-generator.html', title: 'Instagram Bio & Font Styler', icon: 'fa-solid fa-user-pen', cls: 'ig', desc: 'Format 150-character bios with clean Unicode styles and CTA templates.' },
+          { url: 'instagram-caption-line-break-formatter.html', title: 'Instagram Caption Line-Break Formatter', icon: 'fa-solid fa-closed-captioning', cls: 'ig', desc: 'Add clean invisible line breaks so Instagram never collapses your paragraphs.' },
+          { url: 'instagram-bio-font-styler.html', title: 'Instagram Bio & Font Styler', icon: 'fa-solid fa-user-pen', cls: 'ig', desc: 'Format 150-character bios with clean Unicode styles and CTA templates.' },
           { url: 'instagram-engagement-calculator.html', title: 'Instagram Engagement Calculator', icon: 'fa-solid fa-chart-pie', cls: 'ig', desc: 'Measure post and Reel engagement rate by followers or reach.' },
-          { url: 'instagram-grid-splitter.html', title: 'Instagram Grid & Carousel Splitter', icon: 'fa-solid fa-table-cells', cls: 'ig', desc: 'Slice any local image into 3x1, 3x2, or 3x3 PNG tiles directly in your browser.' }
+          { url: 'instagram-grid-carousel-splitter.html', title: 'Instagram Grid & Carousel Splitter', icon: 'fa-solid fa-table-cells', cls: 'ig', desc: 'Slice any local image into 3x1, 3x2, or 3x3 PNG tiles directly in your browser.' }
         ]
       },
       facebook: {
@@ -2717,9 +2717,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         desc: "Copy Facebook captions, format posts with bold/italic text, calculate Page engagement, and build campaign UTM tracking links.",
         tools: [
           { url: 'facebook-caption-copy.html', title: 'Facebook Caption Copy', icon: 'fa-solid fa-closed-captioning', cls: 'fb', desc: 'Extract and copy full text, descriptions, and hashtags from public Facebook posts and Reels.' },
-          { url: 'facebook-post-formatter.html', title: 'Facebook Post & Text Formatter', icon: 'fa-solid fa-bold', cls: 'fb', desc: 'Apply clean Unicode bold/italic formatting and check See More truncation.' },
+          { url: 'facebook-post-text-formatter.html', title: 'Facebook Post & Text Formatter', icon: 'fa-solid fa-bold', cls: 'fb', desc: 'Apply clean Unicode bold/italic formatting and check See More truncation.' },
           { url: 'facebook-engagement-calculator.html', title: 'Facebook Engagement Calculator', icon: 'fa-solid fa-chart-bar', cls: 'fb', desc: 'Calculate Page post engagement rate and link click-through rate.' },
-          { url: 'facebook-utm-builder.html', title: 'Facebook UTM Link Builder', icon: 'fa-solid fa-link', cls: 'fb', desc: 'Generate clean UTM tracking links for Facebook posts and ads.' }
+          { url: 'facebook-utm-link-builder.html', title: 'Facebook UTM Link Builder', icon: 'fa-solid fa-link', cls: 'fb', desc: 'Generate clean UTM tracking links for Facebook posts and ads.' }
         ]
       },
       twitter: {
@@ -2727,9 +2727,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-brands fa-x-twitter",
         desc: "Split long articles into numbered X threads, count characters with X URL rules, and calculate post engagement.",
         tools: [
-          { url: 'twitter-thread-splitter.html', title: 'X / Twitter Thread Splitter', icon: 'fa-solid fa-list-ol', cls: 'tw', desc: 'Split long drafts into numbered 1/N posts under 280 characters each.' },
-          { url: 'twitter-character-counter.html', title: 'X / Twitter Character Counter', icon: 'fa-solid fa-text-width', cls: 'tw', desc: 'Count characters with X rules (URLs = 23 chars, 280 standard / 25k Premium).' },
-          { url: 'twitter-engagement-calculator.html', title: 'X / Twitter Engagement Calculator', icon: 'fa-solid fa-chart-simple', cls: 'tw', desc: 'Compute X engagement rate from impressions, likes, replies, and reposts.' }
+          { url: 'x-twitter-thread-splitter.html', title: 'X / Twitter Thread Splitter', icon: 'fa-solid fa-list-ol', cls: 'tw', desc: 'Split long drafts into numbered 1/N posts under 280 characters each.' },
+          { url: 'x-twitter-character-counter.html', title: 'X / Twitter Character Counter', icon: 'fa-solid fa-text-width', cls: 'tw', desc: 'Count characters with X rules (URLs = 23 chars, 280 standard / 25k Premium).' },
+          { url: 'x-twitter-engagement-calculator.html', title: 'X / Twitter Engagement Calculator', icon: 'fa-solid fa-chart-simple', cls: 'tw', desc: 'Compute X engagement rate from impressions, likes, replies, and reposts.' }
         ]
       },
       pinterest: {
@@ -2737,8 +2737,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-brands fa-pinterest",
         desc: "Optimize Pin titles and descriptions for Pinterest search and resize local images to crisp 2:3 (1000x1500) Pins.",
         tools: [
-          { url: 'pinterest-pin-title-formatter.html', title: 'Pinterest Pin SEO Checker', icon: 'fa-solid fa-magnifying-glass-chart', cls: 'pt', desc: 'Check 100-char Pin titles, 500-char descriptions, and keyword placement.' },
-          { url: 'pinterest-aspect-ratio-resizer.html', title: 'Pinterest 2:3 Pin Image Resizer', icon: 'fa-solid fa-crop-simple', cls: 'pt', desc: 'Resize and crop any local image to 1000x1500 (2:3) in your browser.' }
+          { url: 'pinterest-pin-seo-checker.html', title: 'Pinterest Pin SEO Checker', icon: 'fa-solid fa-magnifying-glass-chart', cls: 'pt', desc: 'Check 100-char Pin titles, 500-char descriptions, and keyword placement.' },
+          { url: 'pinterest-23-pin-image-resizer.html', title: 'Pinterest 2:3 Pin Image Resizer', icon: 'fa-solid fa-crop-simple', cls: 'pt', desc: 'Resize and crop any local image to 1000x1500 (2:3) in your browser.' }
         ]
       },
       snapchat: {
@@ -2746,8 +2746,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-brands fa-snapchat",
         desc: "Check Snapchat Spotlight caption limits and preview 9:16 vertical safe zones before posting.",
         tools: [
-          { url: 'snapchat-caption-counter.html', title: 'Snapchat Spotlight Caption Counter', icon: 'fa-solid fa-closed-captioning', cls: 'sc', desc: 'Format Spotlight captions and hashtags within recommended limits.' },
-          { url: 'snapchat-safe-zone-preview.html', title: 'Snapchat 9:16 Safe Zone Previewer', icon: 'fa-solid fa-mobile-screen', cls: 'sc', desc: 'Preview your local vertical image with Snapchat Spotlight UI overlays.' }
+          { url: 'snapchat-spotlight-caption-counter.html', title: 'Snapchat Spotlight Caption Counter', icon: 'fa-solid fa-closed-captioning', cls: 'sc', desc: 'Format Spotlight captions and hashtags within recommended limits.' },
+          { url: 'snapchat-916-safe-zone-previewer.html', title: 'Snapchat 9:16 Safe Zone Previewer', icon: 'fa-solid fa-mobile-screen', cls: 'sc', desc: 'Preview your local vertical image with Snapchat Spotlight UI overlays.' }
         ]
       },
       creator: {
@@ -2755,9 +2755,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-solid fa-wand-magic-sparkles",
         desc: "Clean SRT/VTT transcripts, build UTM links with downloadable QR codes, and resize/convert images 100% locally.",
         tools: [
-          { url: 'caption-transcript-cleaner.html', title: 'Caption & Transcript Cleaner (SRT/VTT)', icon: 'fa-solid fa-file-lines', cls: 'cr', desc: 'Paste transcripts or upload your own .srt/.vtt file to strip timestamps cleanly.' },
-          { url: 'utm-qr-code-generator.html', title: 'UTM Link & QR Code Generator', icon: 'fa-solid fa-qrcode', cls: 'cr', desc: 'Build campaign UTM URLs and download a PNG QR code directly in browser.' },
-          { url: 'image-compressor-resizer.html', title: 'Creator Image Resizer & Converter', icon: 'fa-solid fa-image', cls: 'cr', desc: 'Resize, compress, and convert local PNG/JPG/WebP images without uploading.' }
+          { url: 'caption-transcript-cleaner-srtvtt.html', title: 'Caption & Transcript Cleaner (SRT/VTT)', icon: 'fa-solid fa-file-lines', cls: 'cr', desc: 'Paste transcripts or upload your own .srt/.vtt file to strip timestamps cleanly.' },
+          { url: 'utm-link-qr-code-generator.html', title: 'UTM Link & QR Code Generator', icon: 'fa-solid fa-qrcode', cls: 'cr', desc: 'Build campaign UTM URLs and download a PNG QR code directly in browser.' },
+          { url: 'creator-image-resizer-converter.html', title: 'Creator Image Resizer & Converter', icon: 'fa-solid fa-image', cls: 'cr', desc: 'Resize, compress, and convert local PNG/JPG/WebP images without uploading.' }
         ]
       }
     };
@@ -2979,7 +2979,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       else if (path.includes('tiktok')) currentPlatformKey = 'tiktok';
       else if (path.includes('youtube')) currentPlatformKey = 'youtube';
       else if (path.includes('pinterest')) currentPlatformKey = 'pinterest';
-      else if (path.includes('caption-transcript') || path.includes('utm-qr') || path.includes('image-compressor') || path.includes('creator-tools')) currentPlatformKey = 'creator';
+      else if (path.includes('caption-transcript') || path.includes('utm-link-qr') || path.includes('creator-image-resizer') || path.includes('creator-utilities')) currentPlatformKey = 'creator';
 
       if (!currentPlatformKey || !toolsRegistry[currentPlatformKey]) return;
       const currentCat = toolsRegistry[currentPlatformKey];
@@ -3002,7 +3002,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         twitter: { title: "All Twitter/X Tools", url: "twitter-tools.html", icon: "fa-brands fa-x-twitter", color: "var(--text-main)" },
         pinterest: { title: "All Pinterest Tools", url: "pinterest-tools.html", icon: "fa-brands fa-pinterest", color: "#e60023" },
         snapchat: { title: "All Snapchat Tools", url: "snapchat-tools.html", icon: "fa-brands fa-snapchat", color: "#eab308" },
-        creator: { title: "All Creator Utilities", url: "creator-tools.html", icon: "fa-solid fa-wand-magic-sparkles", color: "#6d28d9" }
+        creator: { title: "All Creator Utilities", url: "creator-utilities.html", icon: "fa-solid fa-wand-magic-sparkles", color: "#6d28d9" }
       };
 
       html += `<div style='border-top: 1px solid var(--border); margin-top: 30px; padding-top: 25px;'><h3 style='text-align: center; font-size: 1.5rem; font-weight: 700; color: var(--text-main); margin-bottom: 25px;'>Our Other Free Tools</h3><div class='tools-grid' style='padding: 0; margin-bottom: 35px;'>`;
@@ -3953,6 +3953,32 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     }
 
     function renderSafeToolUI(slug, toolMeta) {
+      const _SLUG_ALIAS = {
+        'caption-transcript-cleaner-srtvtt': 'caption-transcript-cleaner',
+        'utm-link-qr-code-generator': 'utm-qr-code-generator',
+        'creator-image-resizer-converter': 'image-compressor-resizer',
+        'youtube-title-hook-analyzer': 'youtube-title-generator',
+        'youtube-description-timestamp-formatter': 'youtube-description-formatter',
+        'youtube-tag-keyword-formatter': 'youtube-tag-formatter',
+        'youtube-adsense-rpm-calculator': 'youtube-revenue-calculator',
+        'tiktok-caption-line-break-formatter': 'tiktok-caption-formatter',
+        'tiktok-niche-hashtag-generator': 'tiktok-hashtag-generator',
+        'tiktok-engagement-rate-calculator': 'tiktok-engagement-calculator',
+        'tiktok-916-safe-zone-previewer': 'tiktok-safe-zone-preview',
+        'instagram-caption-line-break-formatter': 'instagram-caption-formatter',
+        'instagram-bio-font-styler': 'instagram-bio-generator',
+        'instagram-grid-carousel-splitter': 'instagram-grid-splitter',
+        'facebook-post-text-formatter': 'facebook-post-formatter',
+        'facebook-utm-link-builder': 'facebook-utm-builder',
+        'x-twitter-thread-splitter': 'twitter-thread-splitter',
+        'x-twitter-character-counter': 'twitter-character-counter',
+        'x-twitter-engagement-calculator': 'twitter-engagement-calculator',
+        'pinterest-pin-seo-checker': 'pinterest-pin-title-formatter',
+        'pinterest-23-pin-image-resizer': 'pinterest-aspect-ratio-resizer',
+        'snapchat-spotlight-caption-counter': 'snapchat-caption-counter',
+        'snapchat-916-safe-zone-previewer': 'snapchat-safe-zone-preview'
+      };
+      slug = _SLUG_ALIAS[slug] || slug;
       const ws = document.getElementById('skt-tool-workspace');
       const res = document.getElementById('result-container');
       const guideBox = document.getElementById('tool-content-container');
