@@ -737,6 +737,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-20T10:23:55.334878+00:00",
+      "title": "Anthropic blocks pre-training research: safety measure or competitive squeeze?",
+      "category": "AI Models",
+      "source_title": "Is Anthropic restricting AI research for safety \u2014 or to \u2018kneecap\u2019 its competitors?",
+      "source_url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "fingerprint": "99d63dfd4ca55808",
+      "url": "https://www.socialkittools.com/2026/12/anthropic-blocks-pre-training-research.html",
+      "image": "auto_blogger_upgrade/images/20261220-1023-anthropic-blocks-pre-training-research-safety-measure-or-com.jpg",
+      "format": "comparison analysis",
+      "summary_label": "What to know",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
