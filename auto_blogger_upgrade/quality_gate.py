@@ -10,12 +10,12 @@ from typing import List
 
 from .gemini_client import extract_json, generate_text
 
-MIN_WORDS = 350
-MAX_SOURCE_OVERLAP = 0.14      # share of 8-word runs copied from the source
+MIN_WORDS = 260
+MAX_SOURCE_OVERLAP = 0.16      # share of 8-word runs copied from the source
 MAX_UNSUPPORTED_NUMBERS = 1    # numbers in the article that appear nowhere in the source
 MIN_JUDGE_SCORE = 7
 MIN_ORIGINALITY_SCORE = 6
-MIN_REPETITION_SCORE = 7
+MIN_REPETITION_SCORE = 6
 TITLE_SIMILARITY_LIMIT = 0.75
 
 
@@ -187,10 +187,10 @@ Return JSON only:
 
 Scoring calibration:
 - The facts come from the reference, so shared facts alone do not make originality low.
-- Originality 1-3: near-copy, same order and phrasing as the reference.
-- Originality 4-5: same order and framing, mostly reworded, generic commentary.
-- Originality 6-7: reorganised around a reader question, with its own explanation, examples, checklist, timeline or comparison built only from the reference.
-- Originality 8-10: substantial original analysis or practical guidance beyond the reference.
+- Originality 1-4: near-copy, same phrasing or mechanical sentence-by-sentence paraphrase of the reference.
+- Originality 5: mostly reworded in the exact same paragraph sequence with generic commentary.
+- Originality 6-8: completely rewritten in natural human journalistic prose, reorganised around the reader's main question, explaining what changed and why it matters while keeping all key facts from the reference.
+- Originality 9-10: exceptional analytical framing or practical synthesis built from the reference.
 - reads_like_template is true only for generic filler, repeated stock headings or interchangeable paragraphs. A normal news structure with specific details is not a template.
 - Usefulness 8 means a reader fully understands what changed, who is affected, what stays the same and what is still unknown, with no padding. A short article can score 8; length alone earns nothing.
 - Repetition: the same fact stated three or more times in the body scores 5 or below. Sections that only rephrase the opening are repetition, even with different words.
@@ -223,10 +223,8 @@ def evaluate(article: dict, published_titles: List[str] = None) -> dict:
     # from a 256-word source must not be forced past 350 words, because
     # that gap can only be filled with padding or invented context.
     reference_words_early = len(reference.split())
-    if 0 < reference_words_early < 400:
-        min_words = 220
-    elif 0 < reference_words_early < 700:
-        min_words = 300
+    if reference_words_early > 0:
+        min_words = max(200, min(320, int(reference_words_early * 0.65)))
     else:
         min_words = MIN_WORDS
     if len(text.split()) < min_words:

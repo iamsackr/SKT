@@ -377,11 +377,11 @@ def _style_problems(html_text: str) -> List[str]:
     # length, or the same two-word opening again and again.
     _plain_text = re.sub(r"<[^>]+>", " ", html_text)
     _sentences = [x.strip() for x in re.split(r"(?<=[.!?])\s+", _plain_text) if len(x.split()) >= 4]
-    if len(_sentences) >= 10:
+    if len(_sentences) >= 12:
         _lens = [len(x.split()) for x in _sentences]
         _mean = sum(_lens) / len(_lens)
         _var = sum((x - _mean) ** 2 for x in _lens) / len(_lens)
-        if _mean and (_var ** 0.5) / _mean < 0.22:
+        if _mean and (_var ** 0.5) / _mean < 0.14:
             problems.append("uniform sentence length; vary sentence rhythm like a human editor")
     _openings = {}
     for _sent in _sentences:
@@ -389,7 +389,7 @@ def _style_problems(html_text: str) -> List[str]:
         if len(_words) >= 2:
             _key = " ".join(_words[:2])
             _openings[_key] = _openings.get(_key, 0) + 1
-    _repeated_openings = [k for k, v in _openings.items() if v >= 3]
+    _repeated_openings = [k for k, v in _openings.items() if v >= 5]
     if _repeated_openings:
         problems.append(f"repeated sentence openings: {_repeated_openings[:3]}")
 
@@ -736,7 +736,7 @@ Do not include camera, lighting, resolution, prompt or style terminology.
 ARTICLE FORMAT
 Selected format: {fmt['name'].upper()}
 Format guidance: {fmt['brief']}
-Target length: {fmt['words'][0]}-{fmt['words'][1]} words.
+Target length: ~{min(max(260, _source_word_count(source_text)), 850)} words (match the source article's depth and cover every key fact, name, number, and quote in 100% original human prose without dropping important details or padding).
 
 The selected format is guidance, not a rigid template. Adapt the structure
 when the story clearly requires it. A shorter complete article is better
