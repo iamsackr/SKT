@@ -34,7 +34,7 @@
       "search_description": "Apple's Siri team is recruiting engineers to build on-device Apple Siri AI agents designed to process complex tasks locally for a billion users.",
       "image_prompt": "An editorial shot inside a minimalist modern research lab at night with the glowing Apple logo clearly illuminated on a frosted glass wall in the background. In the foreground, an engineer works beside a sleek desk where an iPhone rests on a wooden stand. The scene features deep blue ambient lighting, soft shadows, clean architectural lines, and cinematic depth of field.",
       "image_alt": "Glowing Apple logo in a modern laboratory near an iPhone on a desk",
-      "html_body": "<p>Apple's Siri team is recruiting engineers to build on-device Apple Siri AI agents designed to process complex tasks locally for a billion users.</p>\n<h2>Apple Job Listing Reveals Work on On-Device Siri AI Agents</h2>\n<p>...intro...</p>\n<h2>...</h2>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
+      "html_body": "<p>Apple\u2019s Siri team is hiring a Machine Learning Research Engineer to develop on\u2011device AI agents that could handle complex requests for the company\u2019s roughly one\u2011billion iPhone users.</p>\n<h2>Job posting outlines on\u2011device Siri agent research</h2>\n<p>The listing, spotted by 9to5Mac and shared by X user Aaron\u202fPerris, describes the role as \u201cbuilding the next generation of agents and deploying them at the largest customer scale in the world.\u201d  Applicants are told they will define how AI models reason through user requests and complete tasks, then train large\u2011language models and optimise them to run efficiently on the iPhone itself. The posting makes clear that the effort is still in a research phase; no product timeline or specific features are disclosed.</p>\n<h2>Scope of work and technical challenges</h2>\n<p>According to the description, engineers will focus on two fronts: first, training language models capable of interpreting natural\u2011language commands; second, compressing those models so they can execute locally without relying on cloud servers. Apple\u2019s emphasis on \u201cfast and efficient\u201d execution reflects the company\u2019s long\u2011standing goal of preserving user privacy by keeping data on the device. A top comment on the X post, from user Augusto\u202fGalindo, notes that Apple still trails competitors in voice\u2011recognition accuracy, especially with multilingual queries and proper\u2011noun recognition.</p>\n<h2>Related AI initiatives and timeline hints</h2>\n<p>Apple introduced a refreshed Siri powered by generative AI with iOS\u202f27 in September, and iOS\u202f27.3 added deeper integration with native apps. The company has promised third\u2011party app \u201cskills\u201d by next spring. Bloomberg\u2019s Mark\u202fGurman has previously reported that a more proactive Siri could appear as early as 2027, though the current job ad does not confirm any release date. Earlier Bloomberg and Axios reports have highlighted other Apple openings for agents that browse the web, control apps, and even write code, suggesting a broader strategy to embed AI assistants across the ecosystem.</p>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
       "style_problems_left": [],
       "has_source": true,
       "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
@@ -48,10 +48,11 @@
       "editorial_review_required": true
     },
     "reasons": [
-      "article too short"
+      "unsupported claims: ['The article claims the job posting was spotted by 9to5Mac; the reference only mentions Aaron Perris shared a screenshot on X.']"
     ],
-    "attempts": 0,
-    "saved_at": "2026-12-20T08:52:20.362891+00:00"
+    "attempts": 1,
+    "saved_at": "2026-12-20T08:52:20.362891+00:00",
+    "next_retry_at": "2026-12-20T17:17:57.838548+00:00"
   },
   {
     "plan": {
