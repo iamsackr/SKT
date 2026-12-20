@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 7,
-      "topic": "Optimizing Apple TV 4K Keyboard Settings for Faster Text Entry",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Most Apple TV users struggle with the default remote typing experience; this reveals a hidden, faster keyboard layout that solves a major daily frustration for streaming enthusiasts.",
-      "primary_keyword": "Apple TV 4K keyboard settings",
-      "secondary_keywords": [
-        "faster typing on Apple TV",
-        "Apple TV remote tips",
-        "Apple TV 4K hidden features",
-        "how to type faster on Apple TV"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Apple TV",
-        "Productivity Hacks"
-      ],
-      "key_facts": [
-        "The Apple TV 4K includes an alternate on-screen keyboard layout designed for faster input.",
-        "Many users are unaware of keyboard setting adjustments that improve remote navigation.",
-        "Optimizing input settings significantly reduces the time spent searching for shows and apps."
-      ],
-      "source_title": "The keyboard settings you should be using on your Apple TV 4K for faster typing",
-      "source_url": "https://www.engadget.com/2345315/use-keyboard-settings-apple-tv-4k-faster-typing/",
-      "fingerprint": "392e2257757a4034",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "How to Speed Up Text Entry on Your Apple TV 4K",
-      "search_description": "Discover hidden keyboard settings and remote tricks for your Apple TV 4K to reduce the time spent searching for shows and apps with faster text entry.",
-      "image_prompt": "A close-up shot of an Apple TV 4K remote held in a hand in a dimly lit living room, with the Apple TV logo clearly visible on the sleek black television screen in the background. The screen displays a grid-style on-screen keyboard interface, contrasting with the typical linear layout. The composition focuses on the tactile experience of navigating the interface, using soft, cinematic lighting to highlight the remote's texture and the sharpness of the television display.",
-      "image_alt": "Close-up of an Apple TV 4K remote focused on the television screen displaying a grid keyboard.",
-      "html_body": "<p>Apple\u202fTV\u202f4K users can now switch from the default linear on\u2011screen keyboard to a grid layout, a change Apple says can cut the time spent scrolling through letters when searching for content.</p>\n<p>To select the new layout, go to Settings\u202f\u2192\u202fGeneral\u202f\u2192\u202fKeyboard Layout on the TV. The menu offers three choices: the original linear arrangement, a grid that places letters closer together, and an Auto mode that automatically uses the linear layout with the touch\u2011enabled Siri Remote while applying the grid for other remotes.</p>\n<p>The Siri Remote also includes a shortcut for entering passwords: pressing the Play/Pause button while the keyboard is active cycles through lowercase letters, uppercase letters and numbers/symbols, eliminating the need to navigate to a separate symbols screen.</p>\n<p>For users who prefer a full QWERTY keyboard, Apple allows an iPhone or iPad to act as a remote input device. With the latest iOS and tvOS versions, the same Apple ID, and Bluetooth and Wi\u2011Fi enabled, a notification appears on the mobile device whenever a text field is selected on the TV. Tapping the notification brings up the standard iOS keyboard for faster entry.</p>\n<p>These options require up\u2011to\u2011date software on both devices, but the linear keyboard remains the default setting and no further details about future updates have been provided.</p>\n<p><strong>Source:</strong> <a href=\"https://www.youtube.com/watch?v=i95OoTtGpXQ\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2345315/use-keyboard-settings-apple-tv-4k-faster-typing/",
-      "source_title": "The keyboard settings you should be using on your Apple TV 4K for faster typing",
-      "official_source_url": "https://www.youtube.com/watch?v=i95OoTtGpXQ",
-      "official_source_label": "Official Announcement",
-      "reference_text": "The keyboard settings you should be using on your Apple TV 4K for faster typing\nSpend less time searching for a show to watch with a few simple tweaks.\nPretty much everyone has been there: You settle in to see what's new on your favorite streaming service after a long day, only to spend more time scrolling through the options than you do watching them. There may not be a fix for that, but if you're using Apple's streaming box, there are at least a couple of ways to make searching for a new show a little quicker. It all comes down to how much faster you can type on your Apple TV 4K with just a tweak or two.\nBy default, the Apple TV 4K has a pretty unintuitive keyboard setup. The default linear layout used by this and plenty of other streaming services, streaming sticks and smart TVs works by letting you scroll through letters with just the left and right buttons, but it's far from the fastest way to type. If you dig around in Settings, you can change this layout to one that doesn't require so much scrolling \u2014 or delegate typing to your iPhone for even more ease.\nSwitch to a grid keyboard layout for smoother typing\nApple TV actually has two built-in keyboard layouts. There's the linear one you may be used to, but there's also a grid keyboard that can cut down the time it takes to select each letter. To switch between layouts, you just need to open Settings on your Apple TV, then navigate to General > Keyboard Layout. Here, you can select from the linear and grid layouts, or the Auto option, which opens the linear layout when you're using a touch-enabled remote and the grid layout with others. Using a touch remote does make it easier to scroll through the linear layout, but the grid can be quicker to use since there's less distance between one end of the alphabet and the other.\nThe Apple TV remote does have one trick to make typing faster, especially for when you're entering passwords. If you press the Play/Pause button while you're typing, the keyboard will switch between lowercase letters, uppercase letters and special symbols (or just between lowercase letters and numbers/symbols in most streaming service search tools). This may not be necessary when you're searching for a show, but it can definitely make things quicker if you're trying to log in with a secure password that has a mix of uppercase letters, lowercase letters and symbols.\nType more comfortably on your iPhone or iPad\nEven with the grid layout enabled, typing with an Apple TV remote can feel infuriatingly slow. For one thing, it's still arranged alphabetically, instead of in the standard QWERTY layout. But with one setting enabled, you can ditch the Apple TV remote and its quirky layouts entirely and use your iPhone or iPad to enter text instead.\nFirst, make sure you're running the latest versions of iOS and tvOS on your iPhone (or iPad) and Apple TV, respectively, and that both devices are signed into the same Apple account. You also need to enable both Bluetooth and Wi-Fi on the iPhone or iPad for this to work. If you meet those requirements, you may already be getting notifications on your second device that allow you to use it as a keyboard. If not, head to Settings > Notifications > Apple TV Keyboard (on your iPhone or iPad, not the Apple TV), where you can choose to turn notifications on or off. With them on, your device will get a notification any time you open a text field on your Apple TV. Just tap it, and you'll get the standard iOS keyboard, which you can use to enter text in a much more natural way.",
-      "format_used": "straight news brief",
-      "source_word_count": 637,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-20T03:20:26.310374+00:00",
-    "next_retry_at": "2026-12-20T08:50:46.228710+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 5,
       "topic": "Transforming vintage DVD players into modern media centers using Raspberry Pi",
       "category": "Latest Tech",
@@ -161,5 +107,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-20T04:21:50.528865+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 1,
+      "topic": "TikTok launches a new holiday\u2011themed original micro\u2011drama series that blends Hallmark\u2011style romance with a festive horror twist",
+      "category": "Social Media",
+      "platform": "tiktok",
+      "discover_angle": "Holiday viewers scrolling for quick, binge\u2011ready entertainment will click because TikTok\u2019s surprise festive horror micro\u2011drama feels like a Hallmark movie gone spooky, offering fresh, short\u2011form content perfect for the season",
+      "primary_keyword": "TikTok holiday original microdrama",
+      "secondary_keywords": [
+        "TikTok festive series",
+        "TikTok original content 2024",
+        "holiday microdrama TikTok",
+        "TikTok Hallmark horror"
+      ],
+      "labels": [
+        "Social Media",
+        "TikTok Originals",
+        "Holiday Content"
+      ],
+      "key_facts": [
+        "The series opens like a classic Hallmark romance with a couple unpacking in a new home",
+        "It quickly turns into a spooky, festive horror storyline",
+        "It\u2019s TikTok\u2019s first original micro\u2011drama released specifically for the holiday season"
+      ],
+      "source_title": "TikTok\u2019s next original microdrama is a festive fright",
+      "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
+      "fingerprint": "6eec44e877c4a81f",
+      "category_fallback": true,
+      "max_source_age_hours": 48.0
+    },
+    "article": {
+      "title": "TikTok Launches Holiday Original Microdrama The Knock",
+      "search_description": "TikTok debuts its first festive original microdrama, The Knock, a horror series starring Adam Rose and Zaria that begins with a Hallmark-style premise.",
+      "image_prompt": "A cinematic shot of a young couple happily unpacking cardboard boxes inside a cozy, dimly lit living room with a glowing Christmas tree in the background. In the foreground, a mysterious, dark package sits on the floor. A large, high-definition television screen mounted on the wall displays the TikTok logo prominently. The lighting is warm and festive but transitions into deep, moody shadows. Realistic textures of moving boxes and holiday decorations. 16:9 aspect ratio, high-quality digital photography style.",
+      "image_alt": "A couple unpacking boxes near a Christmas tree with the TikTok logo visible on a nearby screen.",
+      "html_body": "<p>TikTok and Made By Us Studios are set to release a festive horror microseries titled <em>The Knock</em> on December 23. The project marks a continuation of TikTok\u2019s push into vertical, short-form narrative content, positioning the platform as a primary destination for original microseries production.</p>\n<h2>Plot and Production of The Knock</h2>\n<p>The series follows a couple, portrayed by actors Adam Rose and Zaria, who move into a new home during the holiday season. While the initial premise mimics a traditional holiday romance, the tone shifts when the couple begins receiving mysterious packages at their door. According to the series description, these deliveries contain physical manifestations of the couple's darkest secrets. <em>Deadline</em> reports that the narrative is inspired by an actual case file from director Rachel Stavis.</p>\n<h2>Rachel Stavis and TikTok\u2019s Content Strategy</h2>\n<p>Rachel Stavis, who appears in the series, is a nondenominational exorcist known for her work with high-profile clients in the entertainment industry. Her professional background includes hosting the Tubi series <em>Celebrity Exorcism</em>, authoring the HarperCollins memoir <em>Sister of Darkness: The Chronicles of a Modern Exorcist</em>, and writing and co-directing the horror short film <em>Posies</em>.</p>\n<p><em>The Knock</em> is a result of a multiyear production partnership between TikTok and Made By Us, which was first announced in October. The series will be available for viewing directly on TikTok and through PineDrama, the platform's dedicated microseries site. This release aligns with TikTok\u2019s broader strategy of commissioning vertical content from various creators and production houses, including ongoing projects with Issa Rae\u2019s HOORAE and the musical duo Barlow & Bear.</p>\n<p><strong>Source:</strong> <a href=\"https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/\" rel=\"nofollow noopener\" target=\"_blank\">tubefilter.com</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
+      "source_title": "TikTok\u2019s next original microdrama is a festive fright",
+      "official_source_url": "https://www.tubefilter.com/2026/12/18/tiktok-made-by-us-the-knock-christmas-horror-movie/",
+      "official_source_label": "tubefilter.com",
+      "reference_text": "At first, it seems like a Hallmark movie. A cheerful couple unpacks moving boxes in their new house, their Christmas tree glittering in the background. The air is light and full of possibilities. This home is going to be their fresh start. A new life together.\nThen someone knocks on their door.\nThus begins TikTok and Made By Us Studios\u2018 new festive horror microseries, The Knock.\nGet the creator economy news that matters.\nDaily industry updates, straight to your inbox.\nCreated and directed by Rachel Stavis\u2013who describes herself as \u201cHollywood\u2019s Premiere Exorcist\u201d\u2013The Knock stars Adam Rose and Zaria as the aforementioned couple. Before they\u2019ve even spent a night in their new place, mysterious packages start appearing on their doorstep\u2013and each package \u201ccontain[s] a piece of their darkest secrets,\u201d according to the series\u2019 description.\nDeadline reports The Knock is inspired by one of Stavis\u2019s case files.\nStavis, who appears in the microseries, has spent years working as a nondenominational exorcist. According to her website bio, she\u2019s \u201c[k]nown as Hollywood\u2019s best kept secret\u2013serving rock icons, Oscar winners and many more\u2013she cleanses the darkness that consumes even the most elite.\u201d\nShe has published a memoir, Sister of Darkness: The Chronicles of a Modern Exorcist, with HarperCollins; hosted Tubi\u2019s Celebrity Exorcism; and wrote and co-directed award-winning horror short film Posies, scored by Chappell Roan and distributed by Gunpowder & Sky.\nThe Knock is part of an overall, multiyear production partnership between TikTok and Made By Us that was announced in October. TikTok, which is (we would say) leading the pack in terms of major content platforms investing in microseries, is also producing vertical series with Issa Rae\u2018s HOORAE and musical duo Barlow & Bear.\nThese shows, and The Knock, all go out on TikTok\u2019s own microseries platform, PineDrama, as well as on TikTok itself.\nThe Knock debuts Dec. 23\u2013just in time to spread some Christmas cheer.\nYou can check out its trailer below:",
+      "format_used": "straight news brief",
+      "source_word_count": 319,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 5"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T07:14:28.777627+00:00"
   }
 ]
