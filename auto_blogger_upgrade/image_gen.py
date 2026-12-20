@@ -470,25 +470,18 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     """Ensure the image generator always receives a detailed, title-matched 16:9 editorial prompt."""
     clean_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()
     clean_title = re.sub(r"\s+", " ", (title or "")).strip()
-    brands = _detect_brands(clean_title + " " + clean_prompt)
-    brand_line = ""
-    if brands:
-        brand_line = (
-            " The scene must visually represent the story subject without rendering any text, "
-            "wordmarks, signs, or brand names (real brand logos are composited separately). "
-            "Leave the bottom-left corner clean for a logo badge."
-        )
     if clean_prompt and len(clean_prompt) >= 60:
         base = clean_prompt
     else:
         base = (
-            "Striking editorial cover scene featuring modern technology hardware, "
-            "dramatic rim lighting, rich atmospheric depth, and a bold foreground focal object"
+            f"Striking editorial photograph representing '{clean_title or clean_prompt}', "
+            "featuring modern studio lighting, rich atmospheric depth, and a clear foreground subject"
         )
     return (
-        f"{base}{brand_line}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
+        f"{base}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
         "high-contrast Wired and The Verge magazine cover photography, 16:9 widescreen, "
-        "strictly no text, no words, no letters, no logos, no watermarks."
+        "pure visual scene with strictly no text, no words, no letters, no UI screenshots, "
+        "no brand names, no logos, no badges, no watermarks."
     )
 
 
@@ -555,9 +548,6 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
 
     img = Image.open(io.BytesIO(img_bytes))
     img = _fit_discover_1200x675(img)
-    brands = _detect_brands(title + " " + prompt)
-    if brands:
-        img = _overlay_brand_badges(img, brands)
     if not _is_meaningful_image(img):
         raise RuntimeError(
             "Generated image was blank or low-detail; refusing to publish."
