@@ -1,21 +1,25 @@
-name: Cleanup Thin Blogger Posts
+name: Audit & Cleanup Blogger Posts
 
 on:
   workflow_dispatch:
     inputs:
-      apply_changes:
-        description: "Actually revert thin (<350w) posts to Draft and fix layout (false = preview only)"
+      mode:
+        description: "audit = export report to GitHub | apply_report = revert flagged posts in report | apply_auto = revert & fix immediately"
         required: true
-        default: "false"
+        default: "audit"
         type: choice
         options:
-          - "false"
-          - "true"
+          - "audit"
+          - "apply_report"
+          - "apply_auto"
       min_words:
         description: "Minimum word count to keep live"
         required: false
         default: "350"
         type: string
+
+permissions:
+  contents: write
 
 jobs:
   cleanup:
@@ -32,15 +36,23 @@ jobs:
       - name: Install dependencies
         run: pip install -r auto_blogger_upgrade/requirements.txt
 
-      - name: Scan and clean Blogger posts
+      - name: Run Blogger post audit / cleanup
         env:
           BLOGGER_BLOG_ID: ${{ secrets.BLOGGER_BLOG_ID }}
           BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
           BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
           BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
         run: |
-          if [ "${{ github.event.inputs.apply_changes }}" = "true" ]; then
-            python -u -m auto_blogger_upgrade.cleanup_thin_posts --min-words "${{ github.event.inputs.min_words }}" --apply
-          else
-            python -u -m auto_blogger_upgrade.cleanup_thin_posts --min-words "${{ github.event.inputs.min_words }}"
+          python -u -m auto_blogger_upgrade.cleanup_thin_posts --mode "${{ github.event.inputs.mode }}" --min-words "${{ github.event.inputs.min_words }}"
+
+      - name: Commit audit report to GitHub
+        if: github.event.inputs.mode == 'audit'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add auto_blogger_upgrade/audit_posts_report.json
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update Blogger post & thumbnail quality audit report"
+            git pull --rebase --autostash origin main
+            git push origin main
           fi
