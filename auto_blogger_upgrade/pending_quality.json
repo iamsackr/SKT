@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 5,
-      "topic": "Apple\u2019s Siri team is hiring to build next\u2011generation AI agents that run locally on iPhone and other devices",
-      "category": "AI Tools",
-      "platform": "ai",
-      "discover_angle": "Readers eager for smarter, privacy\u2011focused iPhone assistants will click to learn how Apple\u2019s new on\u2011device AI agents could reshape Siri and everyday tasks",
-      "primary_keyword": "Apple Siri AI agents",
-      "secondary_keywords": [
-        "iPhone AI assistants",
-        "Apple on\u2011device AI",
-        "Siri next generation",
-        "AI agents for smartphones"
-      ],
-      "labels": [
-        "AI Tools",
-        "AI Agents",
-        "On\u2011device AI"
-      ],
-      "key_facts": [
-        "Apple\u2019s Siri team is developing next\u2011gen AI agents for iPhone",
-        "The effort was disclosed in a new job listing",
-        "Agents will run locally, emphasizing privacy and speed"
-      ],
-      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
-      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
-      "fingerprint": "1dde56115a98f6fb",
-      "category_fallback": true
-    },
-    "article": {
-      "title": "Apple Hiring for On-Device AI Agents to Advance Siri",
-      "search_description": "Apple is recruiting engineers to build next-generation AI agents that run locally on iPhone, prioritizing privacy and speed for Siri interactions.",
-      "image_prompt": "A high-end, minimalist studio photograph of a clean, modern workspace featuring an iPhone displaying the Apple logo on a dark, sleek desk. Soft, professional lighting highlights the device's screen and metallic edges. The atmosphere is sophisticated and focused on engineering and technology. No people are visible. The composition is wide-angle 16:9, emphasizing the premium hardware design typical of Apple marketing materials.",
-      "image_alt": "An iPhone resting on a desk, representing Apple's development of local AI agents.",
-      "html_body": "<p>Apple is recruiting for its Siri team to develop a new generation of AI agents designed to run on devices like the iPhone. A job listing posted this week for a Machine Learning Research Engineer, Siri Agent Modeling, states that the company is building agents to be deployed at the largest customer scale in the world.</p>\n<h2>Siri Agent Modeling and On-Device Performance</h2>\n<p>The role requires engineers to help define how AI models reason through requests and complete tasks for a billion users. The work involves training large language models to perform these tasks while ensuring the models are fast and efficient enough to operate directly on the device.</p>\n<h2>Current Siri Capabilities and Future Projections</h2>\n<p>Apple released Siri AI with iOS 27 in September. As of the release of iOS 27.3, Siri can perform actions within Apple\u2019s own applications, with support for third-party app skills expected to arrive in the spring. While Mark Gurman of Bloomberg has reported that a more proactive version of Siri could arrive as soon as 2027, the current job listing does not specify a release date or describe particular features.</p>\n<h2>Broader Apple AI Agent Research</h2>\n<p>Other recent job listings have provided clues regarding Apple's interest in agent-based technology. In November, Bloomberg reported on openings for work on agents capable of browsing the web, controlling apps, and writing code. Axios reported this month that Apple is exploring the use of AI chat apps to sell hardware through the Apple Store.</p>\n<p><strong>Source:</strong> <a href=\"https://x.com/aaronp613/status/2134407963657798032\" rel=\"nofollow noopener\" target=\"_blank\">Official Statement on X</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://9to5mac.com/2026/12/19/apple-siri-ai-agents-on-device/",
-      "source_title": "Apple says its Siri team is building the \u2018next generation of agents\u2019",
-      "official_source_url": "https://x.com/aaronp613/status/2134407963657798032",
-      "official_source_label": "Official Statement on X",
-      "reference_text": "Apple\u2019s Siri team is apparently building AI agents designed to run on devices like the iPhone. In a new job listing, Apple says it is \u201cbuilding the next generation of agents and deploying them at the largest customer scale in the world.\u201d\nSiri AI agents on your iPhone\nAaron Perris shared a screenshot on X of the job listing Apple posted this week for its Siri team in Cupertino.\nApple calls the role Machine Learning Research Engineer, Siri Agent Modeling.\nA few lines later, Apple tells applicants they\u2019ll help define how AI models reason through requests and complete tasks for a billion users.\nThe job involves both training large language models to carry out those tasks and making the models fast and efficient enough to run on the device itself.\nIt certainly sounds like a forward-looking technology project and not a currently public effort.\nApple rolled out Siri AI with iOS 27 in September. With iOS 27.3, Siri can do more in Apple\u2019s own apps. Apple says support for app skills in third-party apps is coming in the spring.\nBloomberg\u2019s Mark Gurman has reported that a more proactive Siri could arrive as soon as 2027. Apple\u2019s job listing doesn\u2019t specify a release date or describe any particular feature.\nOther Apple job listings have offered clues about how the company plans to use AI agents. In November, Bloomberg spotted openings for work on an agent that could browse the web, control apps, and write code.\nEarlier this month, Axios highlighted Apple Store listings that suggest Apple is exploring ways to sell hardware through AI chat apps.\nDo more with your Apple products",
-      "format_used": "straight news brief",
-      "source_word_count": 271,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "originality score 4",
-      "generic heading: ['Siri Agent Modeling and On-Device Performance', 'Current Siri Capabilities and Future Projections', 'Broader Apple AI Agent Research']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-19T22:19:01.334772+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 3,
       "topic": "The critical difference between power strips and surge protectors for your home office setup",
       "category": "Latest Tech",
@@ -159,5 +105,60 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-19T23:18:10.908617+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 1,
+      "topic": "Transforming Vintage DVD Players into Modern Media Centers with Raspberry Pi",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Nostalgia meets modern utility; this DIY project shows readers how to repurpose obsolete hardware into a functional smart home entertainment hub.",
+      "primary_keyword": "DIY Raspberry Pi media center",
+      "secondary_keywords": [
+        "repurpose old DVD player",
+        "Raspberry Pi projects",
+        "home theater DIY",
+        "vintage tech hacks"
+      ],
+      "labels": [
+        "Latest Tech",
+        "DIY Projects",
+        "Retro Tech"
+      ],
+      "key_facts": [
+        "Old DVD players can be gutted to house a Raspberry Pi single-board computer",
+        "The project allows for a custom media center interface using existing hardware aesthetics",
+        "This DIY approach reduces electronic waste while creating a unique home theater component"
+      ],
+      "source_title": "You can turn your old DVD player into a media center using Raspberry Pi",
+      "source_url": "https://www.engadget.com/2345330/turn-old-dvd-player-into-media-center-using-raspberry-pi/",
+      "fingerprint": "e1b9e4a741393013",
+      "category_fallback": true
+    },
+    "article": {
+      "title": "Turn Your Old DVD Player Into a DIY Raspberry Pi Media Center",
+      "search_description": "Repurpose obsolete DVD hardware into a functional home theater hub by housing a Raspberry Pi inside the chassis to reduce electronic waste.",
+      "image_prompt": "A close-up, high-angle shot of an opened vintage DVD player chassis on a wooden workbench. Inside, a Raspberry Pi single-board computer is neatly mounted with brass standoffs. Wires connect the Pi to the original front panel buttons and a new IR sensor. Soft, warm workshop lighting highlights the metallic textures of the chassis and the green circuit board. The Raspberry Pi logo is clearly visible on the board. No text, no people, professional tech photography style.",
+      "image_alt": "The internal components of a vintage DVD player repurposed with a Raspberry Pi board.",
+      "html_body": "<p>Repurposing an outdated DVD player as a Raspberry Pi media center provides a way to house a modern single-board computer within an established home theater aesthetic. By gutting the interior of an old player, users can create a dedicated enclosure for a Raspberry Pi 3B+, 4, or 5 running media software such as LibreELEC or OSMC, effectively hiding the exposed circuit boards and cables typical of DIY computing projects.</p>\n\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px\"><strong>Key points</strong></p><ul style=\"margin:0;padding-left:20px\"><li>Old DVD player chassis can be gutted to house a Raspberry Pi 3B+, 4, or 5.</li><li>The project supports custom media interfaces via software like LibreELEC or OSMC.</li><li>Physical disc playback requires a separate slim USB DVD drive, as internal players are typically incompatible.</li></ul></div>\n\n<h2>Chassis Modification and Component Mounting</h2>\n<p>The conversion process begins by removing the original DVD player's logic board, power supply, and optical disc drive after the unit has been unplugged for several hours. The front bezel and physical buttons can be retained to maintain the device's original exterior appearance. To secure the Raspberry Pi, attach M2.5 nylon or brass standoffs to the circuit board and affix them to the bottom of the chassis using M2.5 screws or two-part epoxy. Positioning the Pi near the rear of the unit facilitates the use of short panel-mount extension cables for HDMI and power, while ensuring the microSD card slot remains accessible.</p>\n<p>Storage components, such as a 2.5-inch solid-state drive or USB flash drive, can be attached to the floor of the chassis using heavy-duty adhesive Velcro strips. If a slim USB DVD drive is added for physical media playback, it can be aligned with the front bezel by using layered foam tape or small L-brackets. Internal USB hubs should be positioned with ports facing the Pi to keep the internal cabling organized within the shell.</p>\n\n<h2>GPIO Wiring for Power and Remote Control</h2>\n<p>The DVD player's original power button can be repurposed to manage the Raspberry Pi by wiring a tactile switch to the GPIO header. Connecting the switch to Pin 5 (GPIO 3) and Pin 6 (Ground) allows for system control; adding the line <code>dtoverlay=gpio-shutdown</code> to the <code>config.txt</code> file on the microSD card enables the button to trigger safe shutdowns and wake-up commands.</p>\n<p>To integrate remote control support, an infrared receiver module, such as a 38kHz TSOP38238 or VS1838B, can be mounted behind the player's tinted front IR window. Connecting the sensor's legs to the Pi, specifically Pin 12 (GPIO 18) for the left leg, Pin 9 (Ground) for the middle, and Pin 1 (3.3V) for the right, allows the system to register inputs from standard universal remotes. Enabling this feature requires adding <code>dtoverlay=gpio-ir,gpio_pin=18</code> to the <code>config.txt</code> file.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2345330/turn-old-dvd-player-into-media-center-using-raspberry-pi/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2345330/turn-old-dvd-player-into-media-center-using-raspberry-pi/",
+      "source_title": "You can turn your old DVD player into a media center using Raspberry Pi",
+      "official_source_url": "https://www.engadget.com/2345330/turn-old-dvd-player-into-media-center-using-raspberry-pi/",
+      "official_source_label": "Engadget",
+      "reference_text": "You can turn your old DVD player into a media center using Raspberry Pi\nWho's up for a good DIY project?\nDVDs haven't quite gone the way of the VHS tape just yet. Though big-box stores don't carry very many \u2014 if any \u2014 DVD titles anymore, there's no need to toss the old DVD player just yet. After all, what's old often becomes new again ... just look at the revival of vinyl records and cassette tapes as proof. DVDs may very well become trendy a few years down the road. In the meantime, however, your old DVD player still has a valuable use. You can repurpose it to serve as a Raspberry Pi media center.\nWhether you just want to hide your Raspberry Pi and its cables within a sleek enclosure that already blends into your entertainment center, or you want to turn your Pi into a full streaming and physical media hub, an old DVD player can do the job.\nWhat you need to turn your old DVD player into a Raspberry Pi media center\nYou may already know that Raspberry Pi computers are always practical but rarely aesthetically pleasing. With a bare circuit board, exposed ports and chips and a mess of cables out in the open, the Pi does not make a very attractive decor accent.\nYour old DVD player can solve that, meaning you don't have to spend money on a case for your Raspberry Pi. But you can also go a step further and use the DVD player as a Raspberry Pi media center in your living room or anywhere else you have a TV. You'll just need to add a few components, starting with a Raspberry Pi 3B+, 4 or 5 that runs Kodi via LibreELEC or OSMC media center software.\nYou'll also need a 16GB or larger microSD card and the Raspberry Pi power supply. If you still want to play DVD discs, a slim USB DVD drive is your best bet since standard DVD players typically can't function as an external DVD drive for a Pi. If you don't plan on playing DVDs, you can skip the USB DVD drive. But you can use a 2.5-inch solid-state drive or a USB flash drive for locally stored movies. Finally, you'll need HDMI and USB-C/micro-USB extension cables.\nDisassembling the old DVD player and mounting the new hardware\nOnce you have everything you need, it's time to take out the DVD player components you won't need and replace them with the Raspberry Pi hardware. Unplug the DVD player and let it sit for a few hours, then remove the optical disc drive, main logic board and power supply board. You can keep the front-panel buttons and bezel and the bottom of the chassis.\nWhen those components have been removed, you can mount the Raspberry Pi, a USB hub and the SSD or USB DVD drive if desired. Attach M2.5 nylon or brass standoffs to your Pi's four corner holes, then affix the standoffs to the bottom of the DVD player's chassis using either M2.5 screws or two-part epoxy. You'll want to place the Pi near the rear of the DVD player so you can use shorter panel-mount extension cables for HDMI and power. Also, make sure the microSD card slot is accessible once the Pi is enclosed.\nUsing heavy-duty adhesive Velcro strips on the bottom, press the SSD (if you choose to add one) to the chassis floor. You can use the same method, or double-sided foam mounting tape, to mount your internal USB hubs so the ports face toward the Pi. If you're adding a USB DVD drive, you can use layered foam tape or small L-brackets to elevate it to the height of the old DVD player's front bezel before you secure it. Finally, mount the rear panel ports either using the old DVD player's existing holes, or use short panel-mount HDMI and panel-mount USB-C power cables by bolting them to the back of the player.\nThe finishing touches to your new Raspberry Pi media center/old DVD player\nIf you know your way around electronic devices, this next step is a nice finishing touch. You can add an infrared sensor and repurpose the power button to set up remote control operation (or power button operation) by wiring them to a Raspberry Pi GPIO header with female-to-female Dupont jumper wires and one line of configuration text.\nYou can do this by either using the tactile switch on the back of the DVD player's front circuit board, or you can add a new two-pin momentary tactile switch behind the DVD player's power button with hot glue. Then plug one wire onto Pin 5 (GPIO 3) and a second wire onto Pin 6 (Ground), connect the Pi's microSD card to your computer, open the config.txt file and add dtoverlay=gpio-shutdown at the bottom. Save that file and boot your Pi. When you press the button while Pi is running, a safe shutdown will occur. And when you press the button again while the Pi is shut down, it will wake up.\nTo use a remote, buy a cheap 3-pin TSOP38238 or VS1838B 38kHz IR receiver module and affix it behind the DVD player's front IR window, which is tinted. Then, with the rounded dome facing you and the legs pointing down, connect the left leg of the sensor to Pin 12 (GPIO 18), the middle leg to Pin 9 (Ground), and the right leg to Pin 1 (3.3V). Next, open that same config.txt file on the microSD card and add dtoverlay=gpio-ir,gpio_pin=18 at the bottom. Save the code, reboot, and your Pi should recognize standard universal remotes.\nNow you've got yourself a single-interface Raspberry Pi media center to play digital files, network shares, streaming add-ons and physical DVDs, cleanly organized in one location \u2014 the body of your old DVD player.",
+      "format_used": "practical guide",
+      "source_word_count": 975,
+      "summary_label": "Key points",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "originality score 4",
+      "repetition score 7",
+      "generic heading: ['Chassis Modification and Component Mounting', 'GPIO Wiring for Power and Remote Control']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-20T00:17:58.017720+00:00"
   }
 ]
