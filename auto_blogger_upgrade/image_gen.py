@@ -494,14 +494,17 @@ def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageF
 def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     """Ensure the image generator always receives a detailed, title-matched 16:9 editorial prompt."""
     clean_prompt = re.sub(r"\s+", " ", (prompt or "")).strip()
-    # Strip instructions that tempt image models into hallucinating fake company logos or screen text
-    clean_prompt = re.sub(
-        r"\b(?:displaying|showing|featuring|with)\s+(?:the\s+)?[A-Za-z0-9._-]+\s+(?:logo|icon|wordmark|branding|emblem)\b",
-        "with a clean glowing abstract screen",
-        clean_prompt,
-        flags=re.IGNORECASE,
-    )
     clean_title = re.sub(r"\s+", " ", (title or "")).strip()
+    brands = _detect_brands(f"{clean_title} {clean_prompt}", limit=2)
+    if brands:
+        names = " and ".join(b["display"] for b in brands)
+        brand_line = (
+            f" Include the exact, accurate official {names} logo naturally inside the scene "
+            "(for example on a sleek monitor, tablet, or smartphone screen) with true brand colors "
+            "and clean geometry, integrated into the photograph rather than a corner badge."
+        )
+    else:
+        brand_line = " Pure visual scene with no text, no words, no letters, no logos."
     if clean_prompt and len(clean_prompt) >= 60:
         base = clean_prompt
     else:
@@ -510,11 +513,9 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
             "featuring modern studio lighting, rich atmospheric depth, and a clear foreground subject"
         )
     return (
-        f"{base}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
+        f"{base}.{brand_line} Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
         "high-contrast Wired and The Verge magazine cover photography, 16:9 widescreen, "
-        "pure visual scene with unbranded devices and abstract glowing screens, "
-        "strictly no text, no words, no letters, no UI screenshots, "
-        "no brand names, no logos, no icons, no badges, no watermarks."
+        "strictly no corner watermarks, no gibberish text, no UI clutter."
     )
 
 
@@ -586,7 +587,6 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
             "Generated image was blank or low-detail; refusing to publish."
         )
 
-    img = _overlay_brand_badges(img, _detect_brands(title or prompt, limit=1))
     img.save(out_path, format="JPEG", quality=90, optimize=True)
     return out_path
 
