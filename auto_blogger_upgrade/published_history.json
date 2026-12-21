@@ -989,6 +989,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-21T17:24:40.474823+00:00",
+      "title": "Earendil Launches Pi Roam to Expand Autonomous Agent Networks",
+      "category": "AI Tools",
+      "source_title": "Earendil releases Pi Roam, an open-source agentic operating system",
+      "source_url": "https://techcrunch.com/2026/12/21/earendil-releases-pi-roam-an-open-source-agentic-operating-system/",
+      "fingerprint": "c1124a4d47afa2c4",
+      "url": "https://www.socialkittools.com/2026/12/earendil-launches-pi-roam-to-expand.html",
+      "image": "auto_blogger_upgrade/images/20261221-1724-earendil-launches-pi-roam-to-expand-autonomous-agent-network.jpg",
+      "format": "deep news report",
+      "summary_label": "What to know",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
