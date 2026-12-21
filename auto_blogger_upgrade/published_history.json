@@ -953,6 +953,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-21T08:45:57.726391+00:00",
+      "title": "Senate Passes Mandatory Tracking for Advanced AI Chips",
+      "category": "AI Models",
+      "source_title": "U.S. Senate unanimously votes for mandatory AI chip location tracking",
+      "source_url": "https://mashable.com/tech/ai-chip-export-control-tracking-restriction-legislation-senate",
+      "fingerprint": "871cba48c160e802",
+      "url": "https://www.socialkittools.com/2026/12/senate-passes-mandatory-tracking-for.html",
+      "image": "auto_blogger_upgrade/images/20261221-0845-senate-passes-mandatory-tracking-for-advanced-ai-chips.jpg",
+      "format": "detailed explainer",
+      "summary_label": "Key points",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
