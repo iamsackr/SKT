@@ -1007,6 +1007,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-21T18:27:07.297580+00:00",
+      "title": "Proton Launches Privacy-Focused AI Translation Service",
+      "category": "AI Tools",
+      "source_title": "Proton takes on Google Translate with a privacy-focused translation service",
+      "source_url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+      "fingerprint": "e1be009d73e10680",
+      "url": "https://www.socialkittools.com/2026/12/proton-launches-privacy-focused-ai.html",
+      "image": "auto_blogger_upgrade/images/20261221-1826-proton-launches-privacy-focused-ai-translation-service.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
