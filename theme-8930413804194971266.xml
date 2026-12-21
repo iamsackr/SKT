@@ -5082,11 +5082,15 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token: token, updated_at: new Date().toISOString() })
+              }).then(function(res) {
+                if (res && res.ok) { try { console.info('[SKT Push] Subscribed token saved'); } catch(e) {} }
               });
             }).catch(function(err) {
               try { console.warn('[SKT Push]', err); } catch(e) {}
             });
-          } catch(e) {}
+          } catch(e) {
+            try { console.warn('[SKT Push] init error', e); } catch(e2) {}
+          }
         });
       });
     }
@@ -5125,14 +5129,19 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       };
     }
 
-    document.addEventListener('DOMContentLoaded', function() {
+    function initPush() {
       if (document.querySelector('.post-body')) {
         setTimeout(showPushPrompt, 3500);
       }
       if ('Notification' in window && Notification.permission === 'granted') {
         subscribeFcmToken();
       }
-    });
+    }
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', initPush);
+    } else {
+      initPush();
+    }
   })();
   //]]>
   </script>
