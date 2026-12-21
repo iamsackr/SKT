@@ -565,8 +565,8 @@ _SUMMARY_LABELS = [
 ]
 
 
-_THIN_SOURCE_WORDS = 700
-_SUMMARY_MIN_SOURCE_WORDS = 900
+_THIN_SOURCE_WORDS = 550
+_SUMMARY_MIN_SOURCE_WORDS = 800
 
 
 def _source_word_count(source_text: str) -> int:
@@ -578,10 +578,10 @@ def _fit_format_to_source(fmt: dict, source_text: str) -> dict:
     words = _source_word_count(source_text)
     if words < _THIN_SOURCE_WORDS:
         report = next(item for item in _FORMATS if item["name"] == "news report")
-        return {**report, "words": (480, 650)}
+        return {**report, "words": (400, 560)}
     fitted = dict(fmt)
     low, high = fitted["words"]
-    fitted["words"] = (max(low, 550), max(high, 800))
+    fitted["words"] = (max(low, 520), max(high, 780))
     return fitted
 
 
@@ -1108,17 +1108,17 @@ def rewrite_to_pass_gate(article: dict, reasons: List[str], pass_no: int = 1) ->
 
     reference_words = _source_word_count(reference)
     thin_source = reference_words < _THIN_SOURCE_WORDS
-    thin_target = "240-330" if reference_words < 400 else "320-440"
+    min_target = max(380, min(480, int(reference_words * 0.90))) if reference_words > 0 else 420
+    thin_target = f"{min_target}-{min_target + 140}"
     needs_expand = any("too short" in r.lower() for r in (reasons or []))
     padded = any("padded" in r.lower() for r in (reasons or []))
     if padded and thin_source:
         length_rule = (
-            f"- SHORTEN the article to {thin_target} words. Delete invented "
+            f"- Keep the article tight at {thin_target} words. Delete invented "
             "timelines, advice sections, generic significance paragraphs and "
-            "every restated fact. Shorter is the fix, not rewording."
+            "every restated fact."
         )
     elif needs_expand and thin_source:
-        min_target = max(240, min(310, int(reference_words * 0.65)))
         length_rule = (
             f"- Expand the article to at least {min_target} words (aim for {thin_target} words) "
             "using supported detail already in the reference. Never pad with invented context."
@@ -1200,8 +1200,7 @@ Return only the revised HTML body, without markdown fences or commentary."""
         system_instruction=_WRITER_SYSTEM,
         temperature=0.6 if structural else 0.35,
         response_mime_type="text/plain",
-        # A shorten-rewrite must not return 2112 words. Cap the tokens.
-        max_output_tokens=1000 if thin_source else 1800,
+        max_output_tokens=1600 if thin_source else 1800,
     )
     rewritten = _strip_fences(rewritten)
 
@@ -1222,7 +1221,7 @@ Return only the revised HTML body, without markdown fences or commentary."""
         rewritten = _clean_body_html(rewritten)
         if thin_source:
             rewritten = _trim_html_to_words(
-                rewritten, 340 if reference_words < 400 else 450
+                rewritten, 580
             )
         rewritten = _ensure_intro_paragraph(
             rewritten,
