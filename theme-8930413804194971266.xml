@@ -1456,10 +1456,11 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <a href='https://www.socialkittools.com/' onclick='closeMobileMenu()'><i class='fa-solid fa-house mobile-nav-ico'></i>Home</a>
           
           <div class='dropdown' id='tools-dropdown'>
-            <a class='dropbtn' href='javascript:void(0)' onclick='toggleDropdown(event, "tools-dropdown")'><span><i class='fa-solid fa-toolbox mobile-nav-ico'></i>Tools</span> <i class='fa-solid fa-chevron-down' style='font-size:11px;'></i></a>
+            <a class='dropbtn' href='https://www.socialkittools.com/p/tools.html' onclick='if(window.innerWidth&lt;=900){toggleDropdown(event, "tools-dropdown");}'><span><i class='fa-solid fa-toolbox mobile-nav-ico'></i>Tools</span> <i class='fa-solid fa-chevron-down' style='font-size:11px;'></i></a>
             <div class='dropdown-content' id='tools-dropdown-content'>
               <div class='nested-accordion'>
                 <div class='nav-section-title'>Creator Utilities</div>
+                <a href='https://www.socialkittools.com/p/tools.html' onclick='closeMobileMenu()' style='display:flex;align-items:center;gap:8px;padding:9px 12px;margin-bottom:6px;border-radius:10px;background:#f5f3ff;color:#5b21b6;font-weight:700;font-size:0.88rem;text-decoration:none;'><i class='fa-solid fa-grid-2' style='color:#6d28d9;'></i> All Tools Directory (28)</a>
 
                 <div class='nested-acc-wrapper'>
                   <a href='https://www.socialkittools.com/p/youtube-tools.html' class='nested-acc-link' onclick='closeMobileMenu()'><i class='fa-brands fa-youtube' style='color:#ff0033;'></i> YouTube Tools</a>

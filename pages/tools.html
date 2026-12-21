@@ -1,0 +1,168 @@
+<style>
+  .skt-all-tools { max-width: 1060px; margin: 0 auto; font-family: 'Inter', sans-serif; color: #0f172a; }
+  .skt-tools-hero { background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%); border: 1px solid #ddd6fe; border-radius: 18px; padding: 30px 24px; text-align: center; margin-bottom: 24px; }
+  .skt-tools-hero h1 { margin: 0 0 8px 0; font-size: 2rem; font-weight: 800; color: #4c1d95; }
+  .skt-tools-hero p { margin: 0 auto 18px; max-width: 680px; color: #475569; font-size: 1rem; }
+  .skt-tools-search { max-width: 460px; margin: 0 auto; display: flex; align-items: center; gap: 10px; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 999px; padding: 8px 16px; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05); }
+  .skt-tools-search input { border: none; outline: none; width: 100%; font-size: 0.95rem; background: transparent; color: #0f172a; }
+  .skt-filter-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 26px; }
+  .skt-filter-pill { border: 1px solid #cbd5e1; background: #f8fafc; color: #334155; padding: 7px 14px; border-radius: 999px; font-size: 0.85rem; font-weight: 600; cursor: pointer; transition: 0.2s; }
+  .skt-filter-pill.active, .skt-filter-pill:hover { background: #6d28d9; border-color: #6d28d9; color: #ffffff; }
+  .skt-cat-section { margin-bottom: 30px; }
+  .skt-cat-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; padding-bottom: 8px; border-bottom: 2px solid #e2e8f0; }
+  .skt-cat-head h2 { margin: 0; font-size: 1.25rem; font-weight: 800; color: #1e293b; display: flex; align-items: center; gap: 9px; }
+  .skt-cat-head a { font-size: 0.85rem; font-weight: 700; color: #6d28d9; text-decoration: none; }
+  .skt-tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; }
+  .skt-tool-item { display: flex; flex-direction: column; justify-content: space-between; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 14px; padding: 16px 18px; text-decoration: none !important; color: #0f172a; transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease; }
+  .skt-tool-item:hover { transform: translateY(-3px); border-color: #8b5cf6; box-shadow: 0 10px 24px rgba(109, 40, 217, 0.1); }
+  .skt-tool-item h3 { margin: 0 0 6px 0; font-size: 1.02rem; font-weight: 700; color: #4c1d95; }
+  .skt-tool-item p { margin: 0 0 10px 0; font-size: 0.88rem; color: #475569; line-height: 1.5; }
+  .skt-tool-cta { font-size: 0.82rem; font-weight: 700; color: #6d28d9; }
+</style>
+
+<div class="skt-all-tools">
+  <div class="skt-tools-hero">
+    <h1>All Free Creator &amp; Social Media Tools</h1>
+    <p>Every free browser-based utility on Social Kit Tools — format captions, preview thumbnails &amp; safe zones, calculate engagement &amp; RPM, split X threads, and more.</p>
+    <div class="skt-tools-search">
+      <i class="fa-solid fa-magnifying-glass" style="color:#6d28d9;"></i>
+      <input id="skt-tools-filter-input" placeholder="Search tools (e.g. YouTube, Instagram, Caption, RPM, QR)..." type="text" oninput="filterAllTools()"/>
+    </div>
+  </div>
+
+  <div class="skt-filter-row" id="skt-tools-filter-pills">
+    <button class="skt-filter-pill active" onclick="setToolPlatform('all', this)" type="button">All Platforms (28)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('youtube', this)" type="button">YouTube (5)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('tiktok', this)" type="button">TikTok (4)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('instagram', this)" type="button">Instagram (5)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('facebook', this)" type="button">Facebook (4)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('twitter', this)" type="button">Twitter / X (3)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('pinterest', this)" type="button">Pinterest (2)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('snapchat', this)" type="button">Snapchat (2)</button>
+    <button class="skt-filter-pill" onclick="setToolPlatform('utilities', this)" type="button">Creator Utilities (3)</button>
+  </div>
+
+  <div class="skt-cat-section" data-platform="youtube">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-youtube" style="color:#ff0033;"></i> YouTube Tools</h2>
+      <a href="https://www.socialkittools.com/p/youtube-tools.html">Open YouTube Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/youtube-title-hook-analyzer.html"><h3>YouTube Title &amp; Hook Analyzer</h3><p>Check title length, truncation, power words, and click-through hook strength.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/youtube-description-timestamp-formatter.html"><h3>YouTube Description &amp; Timestamp Formatter</h3><p>Cleanly format chapters, timestamps, links, and above-the-fold descriptions.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/youtube-tag-keyword-formatter.html"><h3>YouTube Tag &amp; Keyword Formatter</h3><p>Organize, deduplicate, and stay within YouTube's 500-character tag limit.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/youtube-adsense-rpm-calculator.html"><h3>YouTube AdSense &amp; RPM Calculator</h3><p>Estimate monthly and annual YouTube ad revenue from views and niche RPM.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/youtube-thumbnail-previewer.html"><h3>YouTube Thumbnail Previewer</h3><p>Preview your thumbnail on desktop, mobile, and dark mode before publishing.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="tiktok">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-tiktok" style="color:#0f172a;"></i> TikTok Tools</h2>
+      <a href="https://www.socialkittools.com/p/tiktok-tools.html">Open TikTok Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/tiktok-caption-line-break-formatter.html"><h3>TikTok Caption &amp; Line-Break Formatter</h3><p>Add clean line breaks and spacing to TikTok captions without collapsing.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/tiktok-niche-hashtag-generator.html"><h3>TikTok Niche Hashtag Generator</h3><p>Build balanced niche, mid-tier, and broad hashtag sets for TikTok discovery.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/tiktok-engagement-rate-calculator.html"><h3>TikTok Engagement Rate Calculator</h3><p>Measure video engagement rate by views or followers in seconds.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/tiktok-916-safe-zone-previewer.html"><h3>TikTok 9:16 Safe Zone Previewer</h3><p>Check that text and faces avoid TikTok UI icons, captions, and overlays.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="instagram">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-instagram" style="color:#e1306c;"></i> Instagram Tools</h2>
+      <a href="https://www.socialkittools.com/p/instagram-tools.html">Open Instagram Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/instagram-caption-copy.html"><h3>Instagram Caption Copy</h3><p>Copy and structure clean Instagram captions ready to paste.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/instagram-caption-line-break-formatter.html"><h3>Instagram Caption Line-Break Formatter</h3><p>Preserve invisible paragraph breaks in Instagram posts and Reels captions.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/instagram-bio-font-styler.html"><h3>Instagram Bio &amp; Font Styler</h3><p>Style Unicode bio text, dividers, and check the 150-character bio limit.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/instagram-engagement-calculator.html"><h3>Instagram Engagement Calculator</h3><p>Calculate post and account engagement rates from likes, comments, and saves.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/instagram-grid-carousel-splitter.html"><h3>Instagram Grid &amp; Carousel Splitter</h3><p>Split wide images into seamless Instagram carousel slides or profile grids.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="facebook">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-facebook" style="color:#1877f2;"></i> Facebook Tools</h2>
+      <a href="https://www.socialkittools.com/p/facebook-tools.html">Open Facebook Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/facebook-caption-copy.html"><h3>Facebook Caption Copy</h3><p>Draft, format, and copy clean Facebook post captions quickly.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/facebook-post-text-formatter.html"><h3>Facebook Post &amp; Text Formatter</h3><p>Format bold, italic, and structured spacing for Facebook posts.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/facebook-engagement-calculator.html"><h3>Facebook Engagement Calculator</h3><p>Evaluate page post engagement across reactions, comments, and shares.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/facebook-utm-link-builder.html"><h3>Facebook UTM Link Builder</h3><p>Generate clean UTM-tagged campaign links for Facebook posts and ads.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="twitter">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-x-twitter" style="color:#0f172a;"></i> Twitter / X Tools</h2>
+      <a href="https://www.socialkittools.com/p/twitter-tools.html">Open Twitter/X Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/x-twitter-thread-splitter.html"><h3>X / Twitter Thread Splitter</h3><p>Split long-form writing into numbered 280-character X thread posts.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/x-twitter-character-counter.html"><h3>X / Twitter Character Counter</h3><p>Count characters, URLs, and emojis accurately against X limits.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/x-twitter-engagement-calculator.html"><h3>X / Twitter Engagement Calculator</h3><p>Calculate engagement rate from impressions, likes, replies, and reposts.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="pinterest">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-pinterest" style="color:#e60023;"></i> Pinterest Tools</h2>
+      <a href="https://www.socialkittools.com/p/pinterest-tools.html">Open Pinterest Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/pinterest-pin-seo-checker.html"><h3>Pinterest Pin SEO Checker</h3><p>Audit pin title, description keywords, and character limits for search.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/pinterest-23-pin-image-resizer.html"><h3>Pinterest 2:3 Pin Image Resizer</h3><p>Resize and crop images to the optimal 1000x1500 (2:3) Pinterest Pin ratio.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="snapchat">
+    <div class="skt-cat-head">
+      <h2><i class="fa-brands fa-snapchat" style="color:#eab308;"></i> Snapchat Tools</h2>
+      <a href="https://www.socialkittools.com/p/snapchat-tools.html">Open Snapchat Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/snapchat-spotlight-caption-counter.html"><h3>Snapchat Spotlight Caption Counter</h3><p>Check Spotlight caption length and readability before posting.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/snapchat-916-safe-zone-previewer.html"><h3>Snapchat 9:16 Safe Zone Previewer</h3><p>Verify vertical Snaps and Spotlight videos stay inside the safe zone.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+
+  <div class="skt-cat-section" data-platform="utilities">
+    <div class="skt-cat-head">
+      <h2><i class="fa-solid fa-wand-magic-sparkles" style="color:#6d28d9;"></i> Creator Utilities</h2>
+      <a href="https://www.socialkittools.com/p/creator-utilities.html">Open Utilities Hub &#8594;</a>
+    </div>
+    <div class="skt-tools-grid">
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/caption-transcript-cleaner-srtvtt.html"><h3>Caption &amp; Transcript Cleaner (SRT/VTT)</h3><p>Strip timestamps and formatting from SRT/VTT subtitle files into clean text.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/utm-link-qr-code-generator.html"><h3>UTM Link &amp; QR Code Generator</h3><p>Create UTM-tracked URLs and download crisp QR codes in your browser.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+      <a class="skt-tool-item" href="https://www.socialkittools.com/p/creator-image-resizer-converter.html"><h3>Creator Image Resizer &amp; Converter</h3><p>Resize and convert PNG, JPG, and WebP images privately in your browser.</p><span class="skt-tool-cta">Open Tool &#8594;</span></a>
+    </div>
+  </div>
+</div>
+
+<script>
+  var activePlatform = 'all';
+  function setToolPlatform(plat, btn) {
+    activePlatform = plat;
+    document.querySelectorAll('.skt-filter-pill').forEach(function(b) { b.classList.remove('active'); });
+    if (btn) btn.classList.add('active');
+    filterAllTools();
+  }
+  function filterAllTools() {
+    var q = (document.getElementById('skt-tools-filter-input').value || '').toLowerCase().trim();
+    document.querySelectorAll('.skt-cat-section').forEach(function(sec) {
+      var platMatch = activePlatform === 'all' || sec.getAttribute('data-platform') === activePlatform;
+      var visibleCards = 0;
+      sec.querySelectorAll('.skt-tool-item').forEach(function(card) {
+        var txt = card.textContent.toLowerCase();
+        var show = platMatch && (!q || txt.indexOf(q) !== -1);
+        card.style.display = show ? 'flex' : 'none';
+        if (show) visibleCards++;
+      });
+      sec.style.display = visibleCards > 0 ? 'block' : 'none';
+    });
+  }
+</script>
