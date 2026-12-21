@@ -1025,6 +1025,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-21T21:26:38.751173+00:00",
+      "title": "Deadline Today: Filing Your Apple Siri Settlement Claim",
+      "category": "AI Tools",
+      "source_title": "This is the last chance to file a claim in Apples $250 million Siri settlement",
+      "source_url": "https://mashable.com/tech/file-claim-apple-250-million-siri-settlement",
+      "fingerprint": "8a338b1d5015235b",
+      "url": "https://www.socialkittools.com/2026/12/deadline-today-filing-your-apple-siri.html",
+      "image": "auto_blogger_upgrade/images/20261221-2126-deadline-today-filing-your-apple-siri-settlement-claim.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
