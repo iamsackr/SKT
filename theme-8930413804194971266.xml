@@ -1513,9 +1513,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                   <button class='nested-acc-toggle' aria-label='Toggle Twitter/X Tools' onclick='toggleAccordion(event, "tw-tools-acc")'><i class='fa-solid fa-chevron-down'></i></button>
                 </div>
                 <div class='nested-acc-content' id='tw-tools-acc'>
-                   <a href='https://www.socialkittools.com/p/x-x-twitter-thread-splitter.html' onclick='closeMobileMenu()'>X / Twitter Thread Splitter</a>
-                   <a href='https://www.socialkittools.com/p/x-x-twitter-character-counter.html' onclick='closeMobileMenu()'>X / Twitter Character Counter</a>
-                   <a href='https://www.socialkittools.com/p/x-x-twitter-engagement-calculator.html' onclick='closeMobileMenu()'>X / Twitter Engagement Calculator</a>
+                   <a href='https://www.socialkittools.com/p/x-twitter-thread-splitter.html' onclick='closeMobileMenu()'>X / Twitter Thread Splitter</a>
+                   <a href='https://www.socialkittools.com/p/x-twitter-character-counter.html' onclick='closeMobileMenu()'>X / Twitter Character Counter</a>
+                   <a href='https://www.socialkittools.com/p/x-twitter-engagement-calculator.html' onclick='closeMobileMenu()'>X / Twitter Engagement Calculator</a>
                 </div>
 
                 <div class='nested-acc-wrapper'>
@@ -1773,7 +1773,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         <a class='tool-card yt' href='https://www.socialkittools.com/p/youtube-adsense-rpm-calculator.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-calculator' style='font-size: 28px; color:#ff0033;'/><h3 style='font-size: 1rem;'>YouTube RPM &amp; AdSense Calculator</h3></a>
         <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-caption-line-break-formatter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-instagram' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Caption Line-Break Formatter</h3></a>
         <a class='tool-card ig' href='https://www.socialkittools.com/p/instagram-grid-carousel-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-solid fa-table-cells' style='font-size: 28px; color:#e1306c;'/><h3 style='font-size: 1rem;'>Instagram Grid &amp; Carousel Splitter</h3></a>
-        <a class='tool-card tw' href='https://www.socialkittools.com/p/x-x-twitter-thread-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-x-twitter' style='font-size: 28px;'/><h3 style='font-size: 1rem;'>X / Twitter Thread Splitter</h3></a>
+        <a class='tool-card tw' href='https://www.socialkittools.com/p/x-twitter-thread-splitter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-x-twitter' style='font-size: 28px;'/><h3 style='font-size: 1rem;'>X / Twitter Thread Splitter</h3></a>
         <a class='tool-card tt' href='https://www.socialkittools.com/p/tiktok-916-safe-zone-previewer.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-tiktok' style='font-size: 28px; color:#25f4ee;'/><h3 style='font-size: 1rem;'>TikTok 9:16 Safe Zone Previewer</h3></a>
         <a class='tool-card fb' href='https://www.socialkittools.com/p/facebook-post-text-formatter.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-facebook' style='font-size: 28px; color:#1877f2;'/><h3 style='font-size: 1rem;'>Facebook Post &amp; Text Formatter</h3></a>
         <a class='tool-card pt' href='https://www.socialkittools.com/p/pinterest-23-pin-image-resizer.html' style='padding: 20px; text-decoration: none;'><i class='fa-brands fa-pinterest' style='font-size: 28px; color:#e60023;'/><h3 style='font-size: 1rem;'>Pinterest 2:3 Pin Resizer</h3></a>
@@ -2728,9 +2728,9 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         icon: "fa-brands fa-x-twitter",
         desc: "Split long articles into numbered X threads, count characters with X URL rules, and calculate post engagement.",
         tools: [
-          { url: 'x-x-twitter-thread-splitter.html', title: 'X / Twitter Thread Splitter', icon: 'fa-solid fa-list-ol', cls: 'tw', desc: 'Split long drafts into numbered 1/N posts under 280 characters each.' },
-          { url: 'x-x-twitter-character-counter.html', title: 'X / Twitter Character Counter', icon: 'fa-solid fa-text-width', cls: 'tw', desc: 'Count characters with X rules (URLs = 23 chars, 280 standard / 25k Premium).' },
-          { url: 'x-x-twitter-engagement-calculator.html', title: 'X / Twitter Engagement Calculator', icon: 'fa-solid fa-chart-simple', cls: 'tw', desc: 'Compute X engagement rate from impressions, likes, replies, and reposts.' }
+          { url: 'x-twitter-thread-splitter.html', title: 'X / Twitter Thread Splitter', icon: 'fa-solid fa-list-ol', cls: 'tw', desc: 'Split long drafts into numbered 1/N posts under 280 characters each.' },
+          { url: 'x-twitter-character-counter.html', title: 'X / Twitter Character Counter', icon: 'fa-solid fa-text-width', cls: 'tw', desc: 'Count characters with X rules (URLs = 23 chars, 280 standard / 25k Premium).' },
+          { url: 'x-twitter-engagement-calculator.html', title: 'X / Twitter Engagement Calculator', icon: 'fa-solid fa-chart-simple', cls: 'tw', desc: 'Compute X engagement rate from impressions, likes, replies, and reposts.' }
         ]
       },
       pinterest: {
