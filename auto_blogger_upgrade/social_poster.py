@@ -443,7 +443,12 @@ def _post_fcm_push(title: str, description: str, post_url: str, image_url: str) 
 
         for tk_key, entry in list(tokens_map.items()):
             token = (entry or {}).get("token") if isinstance(entry, dict) else None
-            if not token:
+            if not token or len(token) < 20:
+                requests.delete(
+                    f"{rtdb_base}/fcm_tokens/{tk_key}.json",
+                    params={"access_token": access_token},
+                    timeout=10,
+                )
                 continue
             payload = {
                 "message": {
@@ -461,13 +466,15 @@ def _post_fcm_push(title: str, description: str, post_url: str, image_url: str) 
             r = requests.post(fcm_url, headers=headers, json=payload, timeout=12)
             if r.status_code == 200:
                 sent += 1
-            elif r.status_code in (400, 404, 410) and "UNREGISTERED" in r.text:
-                requests.delete(
-                    f"{rtdb_base}/fcm_tokens/{tk_key}.json",
-                    params={"access_token": access_token},
-                    timeout=10,
-                )
-        print(f"[social_poster] FCM push sent to {sent} subscriber(s).")
+            else:
+                print(f"[social_poster] FCM token {tk_key[:12]} failed ({r.status_code}): {r.text[:180]}")
+                if r.status_code in (400, 404, 410) and ("UNREGISTERED" in r.text or "INVALID_ARGUMENT" in r.text):
+                    requests.delete(
+                        f"{rtdb_base}/fcm_tokens/{tk_key}.json",
+                        params={"access_token": access_token},
+                        timeout=10,
+                    )
+        print(f"[social_poster] FCM push sent to {sent}/{len(tokens_map)} subscriber(s).")
         return sent > 0
     except Exception as exc:
         print(f"[social_poster] FCM push warning: {exc}")
