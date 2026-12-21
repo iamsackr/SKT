@@ -421,10 +421,25 @@ def main() -> None:
         # Quality queue: important articles that failed the gate earlier.
         # Try the oldest once; if it still fails, keep it queued (max 3
         # attempts / 24h) and move on to fresh topics in the same run.
+        ist_tz = dt.timezone(dt.timedelta(hours=5, minutes=30))
+        today_ist_str = dt.datetime.now(ist_tz).strftime("%Y-%m-%d")
+        all_skt_cats = ("Social Media", "Creator Tips", "AI Tools", "Latest Tech", "AI Models")
+        early_today_counts = {c: 0 for c in all_skt_cats}
+        for _p in past_posts:
+            _cn = _p.get("category")
+            if _cn in early_today_counts:
+                try:
+                    if dt.datetime.fromisoformat((_p.get("published_at") or "").replace("Z", "+00:00")).astimezone(ist_tz).strftime("%Y-%m-%d") == today_ist_str:
+                        early_today_counts[_cn] += 1
+                except Exception:
+                    pass
+        has_zero_today = any(v == 0 for v in early_today_counts.values())
+
         queue = _load_quality_queue()
         if queue:
             item = queue[0]
             q_attempts = int(item.get("attempts") or 0)
+            q_cat = (item.get("plan") or {}).get("category") or ""
             try:
                 saved_at = dt.datetime.fromisoformat(item.get("saved_at") or "")
                 age_hours = (dt.datetime.now(dt.timezone.utc) - saved_at).total_seconds() / 3600
@@ -435,7 +450,9 @@ def main() -> None:
                 queue_not_due = dt.datetime.now(dt.timezone.utc) < next_retry
             except Exception:
                 queue_not_due = False
-            if queue_not_due:
+            if has_zero_today and q_cat and early_today_counts.get(q_cat, 0) > 0:
+                print(f"[run] Deferring queued {q_cat} article so zero-post categories publish first.")
+            elif queue_not_due:
                 # A queued article must not eat quota on every run. It retries
                 # after its backoff; fresh topics use this run instead.
                 print(f"[run] Queued article backing off until {item.get('next_retry_at')}; trying fresh topics.")
@@ -549,12 +566,12 @@ def main() -> None:
     # Fallback order follows the same mix deficit: if the target category
     # has no good story, try the next most-needed category, not a random one.
     attempts_per_category = 2
-    max_total_attempts = 4
+    max_total_attempts = 8
     max_source_skips = 8
     total_attempt = 0
     source_skips = 0
 
-    for cat in category_order:
+    for cat_idx, cat in enumerate(category_order):
         if chosen_article or not candidates or total_attempt >= max_total_attempts:
             break
         print(f"[run] Searching category: {cat}")
@@ -582,11 +599,12 @@ def main() -> None:
                 continue
             plan_category = topic_plan.get("category") or cat
             if plan_category != cat:
-                # Never throw away the best story over the mix target. The
-                # picker already hard-filters to the target category when
-                # enough matching stories exist; a mismatch here means it
-                # did not, so publish under the story's true category and
-                # let the deficit calculation rebalance on later runs.
+                if today_counts.get(cat, 0) == 0 and today_counts.get(plan_category, 0) > 0:
+                    has_more_zero_cats = any(today_counts.get(c, 0) == 0 for c in category_order[cat_idx + 1 :])
+                    if has_more_zero_cats:
+                        print(f"[run] Deferring {plan_category} story (already posted today) so zero-post categories get priority.")
+                        total_attempt -= 1
+                        break
                 print(f"[run] Accepting best available story under its true category {plan_category} (target was {cat}).")
 
             try:
