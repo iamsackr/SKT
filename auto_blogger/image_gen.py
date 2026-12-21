@@ -9,7 +9,7 @@ import textwrap
 import urllib.parse
 from pathlib import Path
 import requests
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFilter, ImageFont
 
 from .config import DISCOVER_IMAGE_HEIGHT, DISCOVER_IMAGE_WIDTH, GEMINI_IMAGE_MODELS
 from .gemini_client import get_api_key
@@ -38,7 +38,10 @@ def _fit_discover_1200x675(img: Image.Image) -> Image.Image:
         top = (h - new_h) // 2
         img = img.crop((0, top, w, top + new_h))
 
-    return img.resize((DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), Image.Resampling.LANCZOS)
+    out = img.resize((DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT), Image.Resampling.LANCZOS)
+    out = ImageEnhance.Contrast(out).enhance(1.03)
+    out = ImageEnhance.Color(out).enhance(1.04)
+    return out.filter(ImageFilter.UnsharpMask(radius=1.35, percent=65, threshold=2))
 
 
 def _discover_gemini_image_models(api_key: str) -> list[str]:
@@ -131,7 +134,7 @@ def _try_huggingface_image(prompt: str) -> bytes | None:
                 )
                 if pil_img is not None:
                     buf = io.BytesIO()
-                    pil_img.convert("RGB").save(buf, format="JPEG", quality=92)
+                    pil_img.convert("RGB").save(buf, format="JPEG", quality=96, subsampling=0)
                     data = buf.getvalue()
                     if len(data) > 15000:
                         print(f"[image_gen] Generated via HF InferenceClient ({model})")
@@ -255,7 +258,7 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
     for model in ("flux", "flux-realism", "turbo"):
         url = (
             f"https://image.pollinations.ai/prompt/{encoded}"
-            f"?width=1280&height=760&model={model}&nologo=true&seed={seed}"
+            f"?width=1920&height=1120&model={model}&nologo=true&enhance=true&seed={seed}"
         )
         for attempt in range(3):
             try:
@@ -265,7 +268,7 @@ def _try_pollinations_image(prompt: str, seed_key: str) -> bytes | None:
                     if raw_img.height > 400:
                         raw_img = raw_img.crop((0, 0, raw_img.width, raw_img.height - 40))
                     buf = io.BytesIO()
-                    raw_img.save(buf, format="JPEG", quality=92)
+                    raw_img.save(buf, format="JPEG", quality=96, subsampling=0)
                     return buf.getvalue()
                 print(f"[image_gen] Pollinations ({model}) returned {resp.status_code} ({len(resp.content)} bytes)")
                 if resp.status_code in (429, 502, 503, 504) and attempt < 2:
@@ -430,7 +433,7 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
             "Generated image was blank or low-detail; refusing to publish."
         )
 
-    img.save(out_path, format="JPEG", quality=90, optimize=True)
+    img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
     return out_path
 
 

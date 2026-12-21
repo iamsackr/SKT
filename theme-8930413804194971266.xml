@@ -3879,7 +3879,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
                 var fl = (topPost.link || []).find(function(l) { return l.rel === 'alternate'; });
                 if (fl && fl.href) {
                   var fTitle = (topPost.title && topPost.title.$t) ? topPost.title.$t : '';
-                  var fThumb = extractEntryThumb(topPost).replace('/w320-h214-c/', '/w960-h540-c/').replace('=w320-h214-c', '=w960-h540-c');
+                  var fThumb = extractEntryThumb(topPost).replace('/w320-h214-c/', '/w1280-h720-c/').replace('=w320-h214-c', '=w1280-h720-c');
                   var fMenuCats = ['AI Models', 'AI Tools', 'Latest Tech', 'Social Media', 'Creator Tips'];
                   var fTerms = (topPost.category || []).map(function(c) { return c.term || ''; }).filter(function(t) { return t && t.toLowerCase() !== 'blog'; });
                   var fCat = fTerms.find(function(t) { return fMenuCats.some(function(m) { return m.toLowerCase() === t.toLowerCase(); }); }) || fTerms[0] || '';
