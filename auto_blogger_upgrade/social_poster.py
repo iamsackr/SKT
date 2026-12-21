@@ -1,5 +1,6 @@
 """Auto-share published Blogger articles to Facebook, Instagram, Pinterest, and X."""
 
+import json
 import os
 import re
 import time
