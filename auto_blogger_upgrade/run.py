@@ -288,6 +288,7 @@ def _finalize_and_publish(
         category=matched_cat,
         labels=post_labels,
         today_x_count=today_x_count,
+        image_path=str(img_path),
     )
     last = history["posts"][-1]
     last["x_shared"] = bool(social_results.get("x"))

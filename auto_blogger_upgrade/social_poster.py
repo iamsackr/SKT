@@ -190,7 +190,14 @@ def _get_x_oauth2_access_token() -> str | None:
     return None
 
 
-def _post_x(title: str, post_url: str, tags: str, today_x_count: int) -> bool:
+def _post_x(
+    title: str,
+    post_url: str,
+    tags: str,
+    today_x_count: int,
+    image_path: str = "",
+    image_url: str = "",
+) -> bool:
     if today_x_count >= _X_DAILY_LIMIT:
         print(f"[social_poster] X daily limit ({_X_DAILY_LIMIT}) reached; skipping to protect quota.")
         return False
@@ -203,7 +210,7 @@ def _post_x(title: str, post_url: str, tags: str, today_x_count: int) -> bool:
 
     # Prefer free Playwright browser automation when X session cookies are configured
     if has_x_browser_credentials():
-        if post_x_via_browser(tweet_text):
+        if post_x_via_browser(tweet_text, image_path=image_path, image_url=image_url):
             return True
         print("[social_poster] Browser X post failed; checking API fallback if configured.")
 
@@ -490,6 +497,7 @@ def publish_to_social_media(
     category: str,
     labels: list[str] | None = None,
     today_x_count: int = 0,
+    image_path: str = "",
 ) -> dict[str, bool]:
     """Share a newly published Blogger post to configured social channels (best-effort)."""
     if not post_url:
@@ -498,7 +506,7 @@ def publish_to_social_media(
     return {
         "facebook": _post_facebook(title, description, post_url, tags),
         "instagram": _post_instagram(title, description, post_url, image_url, tags),
-        "x": _post_x(title, post_url, tags, today_x_count),
+        "x": _post_x(title, post_url, tags, today_x_count, image_path=image_path, image_url=image_url),
         "telegram": _post_telegram(title, description, post_url, tags),
         "whatsapp": _post_whatsapp(title, description, post_url, tags),
         "reddit": _post_reddit(title, description, post_url, tags),

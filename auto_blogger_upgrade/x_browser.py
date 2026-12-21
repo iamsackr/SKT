@@ -92,8 +92,8 @@ def _load_cookies_from_env() -> list[dict]:
     return []
 
 
-def post_x_via_browser(tweet_text: str) -> bool:
-    """Publish a post to X using headless Chromium and session cookies."""
+def post_x_via_browser(tweet_text: str, image_path: str = "", image_url: str = "") -> bool:
+    """Publish a post to X using headless Chromium and session cookies, attaching an image if available."""
     cookies = _load_cookies_from_env()
     if not cookies:
         return False
@@ -152,6 +152,35 @@ def post_x_via_browser(tweet_text: str) -> bool:
             # Use insert_text for React/Draft.js reliability with URLs and newlines
             page.keyboard.insert_text(tweet_text)
             time.sleep(random.uniform(1.0, 2.0))
+
+            # Attach post thumbnail directly so the X post always shows the image
+            temp_media_path = ""
+            media_file = image_path if (image_path and os.path.isfile(image_path)) else ""
+            if not media_file and image_url and image_url.startswith("http"):
+                try:
+                    import tempfile
+                    import requests as _req
+                    _r = _req.get(image_url, timeout=20)
+                    if _r.status_code == 200 and len(_r.content) > 5000:
+                        fd, temp_media_path = tempfile.mkstemp(suffix=".jpg")
+                        with os.fdopen(fd, "wb") as _f:
+                            _f.write(_r.content)
+                        media_file = temp_media_path
+                except Exception as dl_exc:
+                    print(f"[x_browser] Could not download image for X attachment: {dl_exc}")
+            if media_file:
+                try:
+                    file_input = page.locator('input[data-testid="fileInput"]').first
+                    file_input.set_input_files(media_file)
+                    page.locator('div[data-testid="attachments"]').first.wait_for(state="visible", timeout=10000)
+                    time.sleep(random.uniform(1.5, 2.5))
+                except Exception as media_exc:
+                    print(f"[x_browser] Image attachment warning (posting with link): {media_exc}")
+            if temp_media_path and os.path.isfile(temp_media_path):
+                try:
+                    os.remove(temp_media_path)
+                except Exception:
+                    pass
 
             post_btn = page.locator(
                 'button[data-testid="tweetButton"], button[data-testid="tweetButtonInline"]'
