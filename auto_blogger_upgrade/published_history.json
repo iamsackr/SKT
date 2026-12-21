@@ -899,6 +899,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-21T06:20:50.060410+00:00",
+      "title": "Google Gemini Android Overlay Gains Full Chat Thread Layout",
+      "category": "AI Tools",
+      "source_title": "Gemini\u2019s floating overlay on Android could soon feel more like a proper chat",
+      "source_url": "https://www.androidauthority.com/gemini-floating-overlay-conversational-chat-window-apk-teardown-3748541/",
+      "fingerprint": "90d35318ead836d9",
+      "url": "https://www.socialkittools.com/2026/12/google-gemini-android-overlay-gains.html",
+      "image": "auto_blogger_upgrade/images/20261221-0620-google-gemini-android-overlay-gains-full-chat-thread-layout.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
