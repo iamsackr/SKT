@@ -5071,17 +5071,21 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           try {
             if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
             var messaging = firebase.messaging();
-            navigator.serviceWorker.register('/firebase-messaging-sw.js').then(function(reg) {
+            navigator.serviceWorker.register('/firebase-messaging-sw.js').then(function() {
+              return navigator.serviceWorker.ready;
+            }).then(function(reg) {
               return messaging.getToken({ vapidKey: VAPID_KEY, serviceWorkerRegistration: reg });
             }).then(function(token) {
               if (!token) return;
               var tkKey = token.replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 120);
-              fetch(RTDB_BASE + '/fcm_tokens/' + encodeURIComponent(tkKey) + '.json', {
+              return fetch(RTDB_BASE + '/fcm_tokens/' + encodeURIComponent(tkKey) + '.json', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ token: token, updated_at: new Date().toISOString() })
-              }).catch(function() {});
-            }).catch(function() {});
+              });
+            }).catch(function(err) {
+              try { console.warn('[SKT Push]', err); } catch(e) {}
+            });
           } catch(e) {}
         });
       });
