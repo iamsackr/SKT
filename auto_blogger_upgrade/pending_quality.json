@@ -2,60 +2,6 @@
   {
     "plan": {
       "chosen_index": 1,
-      "topic": "Jolla smartPad: New 8.4-inch tablet runs Android apps on Sailfish OS with optional e-ink back",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "A unique hardware hybrid that solves the Android dependency issue for Linux fans, featuring a rare e-ink secondary display and specific European pricing.",
-      "primary_keyword": "Jolla smartPad Sailfish OS Android apps",
-      "secondary_keywords": [
-        "Jolla smartPad e-ink back",
-        "Sailfish OS Android compatibility",
-        "Jolla tablet pre-order price",
-        "Linux tablet 2026"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Tablets",
-        "Open Source Hardware"
-      ],
-      "key_facts": [
-        "The 8.4-inch Jolla smartPad runs Android apps natively on Sailfish OS.",
-        "The device features an optional e-ink screen on the back.",
-        "Base price is \u20ac649, rising to \u20ac948 with the e-ink screen option."
-      ],
-      "source_title": "Jolla smartPad runs Android apps on Sailfish OS and has an optional e-ink back",
-      "source_url": "https://www.androidauthority.com/jolla-smartpad-e-ink-tablet-3749084/",
-      "fingerprint": "af49f659603827ed",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Jolla smartPad Pairs a 120Hz AMOLED With an Optional E-Ink Back Cover",
-      "search_description": "Jolla opens pre-orders for the smartPad, an 8.4-inch Sailfish OS tablet that runs Android apps and offers a unique secondary e-ink display.",
-      "image_prompt": "A high-end 8.4-inch Jolla smartPad tablet resting on a minimalist wooden desk. The tablet is shown from a three-quarter angle so both the front 120Hz AMOLED screen and the back e-ink screen are visible. The front screen displays the Sailfish OS interface with the official Jolla logo clearly visible. The rear e-ink screen shows a handwritten digital note with a stylus resting nearby. Warm, natural side lighting, shallow depth of field.",
-      "image_alt": "A Jolla smartPad tablet showing both its AMOLED front screen and e-ink back cover.",
-      "html_body": "<div class=\"skt-hero-image-prompt\">A high-resolution studio shot of the Jolla smartPad tablet. The front shows the 8.4-inch AMOLED screen displaying the Sailfish OS interface with its distinct gesture-based UI. The tablet is slightly angled to reveal the back, where the \"Other Half\" e-ink screen is attached, showing a page of handwritten notes and a sketch. The Jolla logo is clearly visible on the device frame. A stylus pen rests next to the tablet on a clean wooden desk.</div>\n\n<p>Jolla opened pre-orders on December 22, 2026, for the smartPad, an 8.4-inch tablet that utilizes the Linux-based Sailfish OS. The device distinguishes itself from the broader tablet market by offering an optional e-ink secondary display and a software environment that prioritizes privacy while maintaining compatibility with Android applications. This launch follows the release of the Jolla Phone last year, marking a continued effort by the Finnish company to establish a hardware ecosystem independent of the standard Android and iOS duopoly.</p>\n\n<div class=\"skt-quick-takeaway\">\n<strong>Quick\n<p><strong>Source:</strong> <a href=\"https://blog.jolla.com/jolla-tablet-closure/\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.androidauthority.com/jolla-smartpad-e-ink-tablet-3749084/",
-      "source_title": "Jolla smartPad runs Android apps on Sailfish OS and has an optional e-ink back",
-      "official_source_url": "https://blog.jolla.com/jolla-tablet-closure/",
-      "official_source_label": "Official Announcement",
-      "reference_text": "Jolla smartPad runs Android apps on Sailfish OS and has an optional e-ink back\nDec 22, 2026 \u2014 3:33 AM ET\n- Jolla has opened pre-orders for the smartPad, an 8.4-inch Sailfish OS tablet that runs Android apps and has an optional e-ink back.\n- It costs \u20ac649 to pre-order through January, plus \u20ac299 for the e-ink back, but it isn't available in the US.\n- Shipping is estimated for July or August 2027, but Jolla has just over 290 of its target of 3,000 pre-orders so far.\nJolla has opened pre-orders for the Jolla smartPad, an 8.4-inch tablet that runs the Linux-based Sailfish OS instead of Android and has an optional e-ink screen for its back. The tablet follows the new Jolla Phone, which the Finnish company announced last December.\nIn its press release, Jolla pitches the smartPad as a tablet, e-reader, and smart notebook in one. It also offers optional AI tools that run on the device, including ones that turn handwriting into editable text and transcribe meetings.\nThe e-ink screen, which Jolla calls the \u201cOther Half,\u201d is sold separately. It replaces the standard back cover with a roughly 7-inch, 300ppi panel that supports pen input, and it can keep the last page visible while the display sleeps. However, Jolla says the design may change, so don\u2019t bank completely on it.\nHere are the Jolla smartPad\u2019s main specs:\n- 8.4-inch 120Hz AMOLED display (2,304 x 1,440)\n- MediaTek MT8875 processor, 16GB of RAM, and 256GB of storage\n- microSD card slot\n- 7,000mAh user-replaceable battery\n- 13MP rear camera, plus a front camera\n- USB-C port with DisplayPort output and a 3.5mm headphone jack\n- Wi-Fi 6E, Bluetooth 5.4, and NFC\n- Physical privacy switch\nYou can still run Android apps through Jolla\u2019s AppSupport layer, though the company suggests checking the ones you rely on before ordering, especially banking apps (you can search for them on SailfishOS.app, a community-run compatibility list). When we went hands-on with the Jolla Phone, we noted that you can install microG as an alternative to Google Play Services and use Aurora Store to get Play Store apps.\nJolla smartPad pricing and availability\nThe Jolla smartPad costs \u20ac649 (~$695) to pre-order through January, after which the price rises to \u20ac849 (~$910). The e-ink Other Half costs another \u20ac299 (~$320), bringing the total to \u20ac948 (~$1,015) at the pre-order price.\nThe tablet will be available in EU countries, the UK, Norway, and Switzerland, but the US isn\u2019t on the list. Jolla\u2019s product page estimates shipping between July 1 and August 31, 2027, and says the Other Half may ship later than the tablet.\nThere are two ways to pre-order the Jolla smartPad. The Community Edition takes half the money now and half at shipping. The Founders Edition requires full payment up front, but it includes the \u20ac79 (~$85) pen and 30% off the Other Half and the \u20ac149 (~$160) folio keyboard.\nBefore you pay, note that Jolla has set a launch target of 3,000 pre-orders, and its page showed just over 290 pre-orders as of writing this. The page doesn\u2019t say what happens if the campaign falls short. Payments are held by pre-order partner Purple Dot until the tablet ships, and you can cancel for a full refund by the deadline in your order portal.\nJolla\u2019s history with tablets is also worth knowing before you place an order. Its first one, the Jolla Tablet, raised more than $2.5 million on Indiegogo, but the company said on its blog in 2016 that it would ship only 540 more units and refund the remaining backers. Its recent record is better: Jolla says it has delivered over 13,000 Jolla Phones this year. If you\u2019re in a supported country and want the e-ink back, the Founders Edition works out about \u20ac90 (~$95) cheaper, but you\u2019ll have to pay for the tablet in full up front. The Community Edition limits how much you commit before shipping.",
-      "format_used": "straight news brief",
-      "source_word_count": 656,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-22T09:30:17.777612+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 1,
       "topic": "Verizon price hikes for grandfathered unlimited plans starting January 2027",
       "category": "Latest Tech",
       "platform": "tech",
@@ -160,5 +106,60 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-22T09:34:10.157351+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 3,
+      "topic": "Meta\u2019s Muse AI faces antitrust challenge in India over WhatsApp integration",
+      "category": "Social Media",
+      "platform": "facebook",
+      "discover_angle": "The rapid expansion of Meta's AI tools is hitting major regulatory roadblocks, signaling a shift in how social platforms integrate AI assistants globally.",
+      "primary_keyword": "Meta Muse AI antitrust",
+      "secondary_keywords": [
+        "WhatsApp AI assistant",
+        "Meta AI India regulation",
+        "AI competition law",
+        "social media antitrust"
+      ],
+      "labels": [
+        "Social Media",
+        "AI Regulation",
+        "Tech News"
+      ],
+      "key_facts": [
+        "An Indian nonprofit has petitioned the competition regulator to block Muse on WhatsApp.",
+        "The challenge argues that Meta is unfairly favoring its own AI assistant over rivals.",
+        "The antitrust complaint was filed just days after the official debut of Muse."
+      ],
+      "source_title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "source_url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "fingerprint": "0ca812f2b2ca2ec2",
+      "category_fallback": false,
+      "max_source_age_hours": 48.0
+    },
+    "article": {
+      "title": "Meta Faces Antitrust Complaint in India Over Muse AI on WhatsApp",
+      "search_description": "An Indian nonprofit has petitioned regulators to block Meta's Muse AI on WhatsApp, alleging the company is unfairly excluding rival AI assistants.",
+      "image_prompt": "A professional, high-angle close-up shot of a smartphone screen displaying the WhatsApp interface with a prominent Meta AI logo and a 'Muse' chat bubble active. The background is a blurred, modern office environment in India with warm natural lighting. The composition emphasizes the digital integration of the AI tool within the messaging app. No readable text, no watermarks, no distorted UI elements, and a clean, sharp focus on the device screen.",
+      "image_alt": "Smartphone screen showing the Muse AI interface within the WhatsApp messaging application.",
+      "html_body": "<p>An Indian nonprofit organization, Together We Fight Society, has petitioned the Competition Commission of India (CCI) to intervene in Meta\u2019s recent deployment of its AI assistant, Muse, on WhatsApp. The complaint, filed last week, argues that Meta is utilizing its dominant market position in India, where WhatsApp maintains a user base exceeding 500 million, to prioritize its own AI tools while systematically excluding competitors from the same communication infrastructure.</p>\n<div class=\"skt-quick-takeaway\">\n    <strong>Quick Takeaway:</strong> An Indian nonprofit has filed a 505-page antitrust complaint against Meta, seeking to block the company\u2019s new AI assistant, Muse, from WhatsApp in India unless third-party AI agents are granted equal access to the platform.\n</div>\n\n<h2>The Antitrust Complaint Against Meta and Muse</h2>\n\n<p>The 505-page filing submitted to the CCI requests that the regulator either mandate the restoration of third-party AI agent access to the WhatsApp Business API or, failing that, restrain Meta from promoting or offering Muse to Indian users. The nonprofit contends that Meta\u2019s current strategy creates an artificial barrier to entry for other AI service providers, effectively granting Muse an unfair competitive advantage in the rapidly evolving market for AI-driven customer service and personal assistance tools.</p>\n\n<p>Mohit, the treasurer of Together We Fight Society, stated that the organization\u2019s objective is to foster a more inclusive digital ecosystem rather than targeting a specific enterprise. The group has expressed its intent to respect the CCI\u2019s independent assessment process. This filing marks the second time the organization has challenged a major technology firm in India; in 2021, the group filed a complaint against Apple regarding its app distribution and payment commission policies, which resulted in the CCI initiating a formal investigation into the company\u2019s App Store practices.</p>\n\n<h2>WhatsApp Business API and Third-Party AI Restrictions</h2>\n\n<p>The conflict stems from a policy shift Meta implemented in October 2025, which took effect in January of this year. By modifying the terms of the WhatsApp Business API, Meta effectively cut off third-party AI chatbots from providing services through the messaging platform. This decision impacted a wide range of developers, including major industry players such as OpenAI, Microsoft, and Perplexity, who had previously utilized the API to reach customers.</p>\n\n<p>The timing of the Muse launch in India, occurring just two days after the exclusion of these third-party agents, serves as a central pillar of the nonprofit's argument regarding anti-competitive behavior. While the CCI has confirmed receipt of the complaint, the regulator has not yet requested further information or taken formal action against the company.</p>\n\n<h2>Global Regulatory Scrutiny of Meta\u2019s AI Strategy</h2>\n\n<p>Meta\u2019s decision to restrict third-party AI access on WhatsApp has drawn significant regulatory attention beyond India. In the United Kingdom, the Competition and Markets Authority (CMA) recently issued an order requiring Meta to allow rival AI assistants to continue operating on the platform while the regulator conducts a formal investigation into potential competition law violations.</p>\n\n<p>Similar interventions have occurred in the European Union and Brazil. In June, the European Commission issued an interim order directing Meta to restore free access to WhatsApp for competing general-purpose AI assistants pending the outcome of its own antitrust probe. Meanwhile, Brazilian competition authorities have moved beyond initial restoration orders, opening formal proceedings against the company to examine the impact of these restrictions on the local market.</p>\n\n<p>Within India, the government has shown preliminary interest in the matter. Local reports suggest that the Indian Ministry of Information Technology is considering summoning Meta to address the restrictions placed on third-party bots, though the ministry has not yet initiated formal proceedings. Meta and the CCI did not respond to requests for comment regarding the filing or the ongoing regulatory discussions.</p>\n<p><strong>Source:</strong> <a href=\"https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/",
+      "source_title": "Indian nonprofit asks competition regulator to block Muse on WhatsApp unless rival AI assistants are allowed",
+      "official_source_url": "https://www.gov.uk/government/news/cma-orders-meta-to-allow-rival-ai-agents-access-to-whatsapp",
+      "official_source_label": "Official Announcement",
+      "reference_text": "An Indian nonprofit has urged the country\u2019s antitrust watchdog to block Meta\u2019s AI assistant Muse on WhatsApp in India unless the company restores access to rival AI bots on the messaging platform, TechCrunch has learned.\nIn its complaint filed with the Competition Commission of India (CCI) last week, nonprofit Together We Fight Society seeks the restrictions if the regulator declines to direct Meta to restore access to WhatsApp for third-party AI assistants and agents, according to the 505-page filing reviewed by TechCrunch.\nThe complaint comes as Meta looks to expand its AI offerings in India, where WhatsApp has more than 500 million users \u2014 the messaging platform\u2019s largest market by users. The company launched Muse in the country last week, just two days after it cut off third-party AI agents from using WhatsApp\u2019s Business API to serve customers.\nTogether We Fight Society alleges that Meta is leveraging WhatsApp\u2019s dominant position in India\u2019s instant messaging market to give Muse an unfair advantage in the emerging market for AI agents, denying competing service providers access to the same distribution channel.\nThe non-profit has asked the regulator to restrain Meta and the other parties named in the complaint \u201cfrom offering or promoting Muse within WhatsApp to users in India for so long as third-party AI assistants and agents are excluded from it.\u201d\nThe complaint also seeks orders under Section 48 of India\u2019s Competition Act, which deals with liability for contraventions by companies.\nThe CCI has acknowledged receipt of the complaint but has yet to seek further information from the non-profit, a person familiar with the matter told TechCrunch. Reuters first reported on the antitrust complaint earlier on Tuesday.\n\u201cWe hope that this initiative encourages Meta to revisit its practices in the interest of greater consumer choice, fair competition and innovation,\u201d Mohit, treasurer at Together We Fight Society, told TechCrunch.\n\u201cOur objective is to promote a more open and inclusive digital ecosystem, rather than to target any particular enterprise,\u201d he said. \u201cWe remain respectful of the independent assessment of the Competition Commission of India and do not wish to prejudge the outcome of the proceedings.\u201d\nTogether We Fight Society previously filed an antitrust complaint against Apple in 2021, alleging that the iPhone maker abused its position in the app distribution market by requiring developers to use its own in-app payment system and charging commissions of up to 30%. The complaint prompted the CCI to open an investigation into Apple\u2019s App Store practices in December that year.\nMeta and CCI did not respond to requests for comment.\nIn October 2025, WhatsApp changed its business platform\u2019s terms to restrict third-party AI chatbots from offering their services through the messaging app. OpenAI, Perplexity, Microsoft and other AI agent developers were among those affected by the policy, which came into effect in January this year.\nThe restrictions have drawn regulatory scrutiny across the world, including in the European Union, Britain and Brazil, over concerns that Meta is favoring its own AI offerings.\nEarlier this month, Britain\u2019s Competition and Markets Authority ordered Meta to allow rival AI assistants and agents to continue operating on WhatsApp while it investigates if the policy goes against its competition laws. The European Commission issued a similar interim order in June, directing Meta to restore free access to WhatsApp for competing general-purpose AI assistants pending the outcome of its antitrust investigation.\nLast week, Brazil\u2019s competition regulator, which had previously ordered Meta to restore access to WhatsApp for rival AI providers, opened formal proceedings against the company over the restrictions.\nLocal outlets reported last week that India\u2019s IT ministry indicated its plans to summon Meta over WhatsApp\u2019s restrictions on third-party AI bots. The ministry is yet to take any formal action on the matter.\nThe Indian IT ministry did not respond to a request for comment.",
+      "format_used": "straight news brief",
+      "source_word_count": 631,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "repetition: key phrases repeated across sections: access whatsapp, business api, third party, whatsapp business",
+      "padded beyond thin source: 599 words from a 631-word source"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-22T16:18:49.109950+00:00"
   }
 ]
