@@ -1295,6 +1295,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T19:20:43.610389+00:00",
+      "title": "MIT Media Lab Tool Analyzes Misinformation in Your YouTube History",
+      "category": "Social Media",
+      "source_title": "\u201cMisinfo-Wrapped\u201d reveals the misleading and deceptive YouTube videos you watched this year",
+      "source_url": "https://www.tubefilter.com/2026/12/22/misinfo-wrapped-youtube-misinformation-recap-mit-media-lab/",
+      "fingerprint": "dfb389158406850c",
+      "url": "https://www.socialkittools.com/2026/12/mit-media-lab-tool-analyzes.html",
+      "image": "auto_blogger_upgrade/images/20261222-1918-mit-media-lab-tool-analyzes-misinformation-in-your-youtube-h.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
