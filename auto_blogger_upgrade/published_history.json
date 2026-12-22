@@ -1205,6 +1205,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T08:41:09.377676+00:00",
+      "title": "Google lists which cars can now stream YouTube on Android Auto",
+      "category": "Latest Tech",
+      "source_title": "Google confirms cars that support Android Auto video apps and how to check",
+      "source_url": "https://9to5google.com/2026/12/21/google-confirms-what-vehicles-support-android-auto-video-apps-and-how-to-check/",
+      "fingerprint": "c87675d18eb4d2a0",
+      "url": "https://www.socialkittools.com/2026/12/google-lists-which-cars-can-now-stream.html",
+      "image": "auto_blogger_upgrade/images/20261222-0840-google-lists-which-cars-can-now-stream-youtube-on-android-au.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
