@@ -1151,6 +1151,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T05:18:27.618883+00:00",
+      "title": "Small Business Leaders Link AI Agent Adoption to Faster Growth",
+      "category": "AI Tools",
+      "source_title": "94% of SMB leaders using AI say it saves their teams \u2018meaningful\u2019 time",
+      "source_url": "https://www.zdnet.com/business/smbs-ai-agents-stronger-growth-2027-salesforce-report/",
+      "fingerprint": "7971be3fbff6251f",
+      "url": "https://www.socialkittools.com/2026/12/small-business-leaders-link-ai-agent.html",
+      "image": "auto_blogger_upgrade/images/20261222-0518-small-business-leaders-link-ai-agent-adoption-to-faster-grow.jpg",
+      "format": "detailed explainer",
+      "summary_label": "Key points",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
