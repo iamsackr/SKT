@@ -1079,6 +1079,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T00:19:33.891405+00:00",
+      "title": "WhatsApp Tests Email Alerts for Missed Messages and Calls",
+      "category": "Social Media",
+      "source_title": "WhatsApp is testing a new way to alert you about incoming messages and calls",
+      "source_url": "https://9to5mac.com/2026/12/21/whatsapp-is-testing-a-new-way-to-alert-you-about-incoming-messages-and-calls/",
+      "fingerprint": "6cabf45a2aa4f633",
+      "url": "https://www.socialkittools.com/2026/12/whatsapp-tests-email-alerts-for-missed.html",
+      "image": "auto_blogger_upgrade/images/20261222-0019-whatsapp-tests-email-alerts-for-missed-messages-and-calls.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
