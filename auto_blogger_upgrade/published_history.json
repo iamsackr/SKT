@@ -1277,6 +1277,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T18:11:04.062920+00:00",
+      "title": "EFF Extension Restores Traditional Search Results by Blocking AI Summaries",
+      "category": "AI Tools",
+      "source_title": "This free tool blocks AI summaries from Google and Bing \u2013 how to try it",
+      "source_url": "https://www.zdnet.com/innovation/block-ai-summaries-google-bing-just-links/",
+      "fingerprint": "cd0b31046c18b37a",
+      "url": "https://www.socialkittools.com/2026/12/eff-extension-restores-traditional.html",
+      "image": "auto_blogger_upgrade/images/20261222-1810-eff-extension-restores-traditional-search-results-by-blockin.jpg",
+      "format": "practical guide",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
