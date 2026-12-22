@@ -5091,8 +5091,8 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
 
     function subscribeFcmToken() {
       if (!('serviceWorker' in navigator)) return;
-      loadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js', function() {
-        loadScript('https://www.gstatic.com/firebasejs/10.12.5/firebase-messaging-compat.js', function() {
+      loadScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js', function() {
+        loadScript('https://www.gstatic.com/firebasejs/10.14.1/firebase-messaging-compat.js', function() {
           try {
             if (!firebase.apps.length) firebase.initializeApp(FB_CFG);
             var messaging = firebase.messaging();
