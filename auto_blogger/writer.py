@@ -1239,7 +1239,7 @@ Return only the revised HTML body, without markdown fences or commentary."""
             .replace("&#8212;", ", ")
         )
         rewritten = re.sub(
-            r"(?is)<p[^>]*>\s*(?:<strong>)?\s*source\s*:.*?</p>\s*$",
+            r"(?is)<p[^>]*>\s*(?:<[^>]+>\s*)*source\s*(?:</[^>]+>\s*)*:.*?</p>",
             "",
             rewritten,
         ).strip()
