@@ -1133,6 +1133,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T04:21:14.511254+00:00",
+      "title": "Samsung Redesigns Chip Layout in Exynos 2700 to Combat Thermal Throttling",
+      "category": "Latest Tech",
+      "source_title": "Samsung announces Exynos 2700: Here\u2019s what the chip expected in the Galaxy S27 brings",
+      "source_url": "https://www.androidauthority.com/samsung-exynos-2700-announced-3748958/",
+      "fingerprint": "c875df2555f35cc7",
+      "url": "https://www.socialkittools.com/2026/12/samsung-redesigns-chip-layout-in-exynos.html",
+      "image": "auto_blogger_upgrade/images/20261222-0421-samsung-redesigns-chip-layout-in-exynos-2700-to-combat-therm.jpg",
+      "format": "deep news report",
+      "summary_label": "Quick takeaway",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
