@@ -5155,9 +5155,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     }
 
     function initPush() {
-      if (document.querySelector('.post-body')) {
-        setTimeout(showPushPrompt, 3500);
-      }
+      setTimeout(showPushPrompt, 3500);
       if ('Notification' in window && Notification.permission === 'granted') {
         subscribeFcmToken();
       }
