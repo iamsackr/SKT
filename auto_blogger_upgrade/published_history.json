@@ -1331,6 +1331,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T21:18:42.215206+00:00",
+      "title": "OpenAI Syncs ChatGPT History Across Microsoft Office Apps",
+      "category": "Latest Tech",
+      "source_title": "OpenAI brings shared ChatGPT history to Microsoft Office",
+      "source_url": "https://9to5mac.com/2026/12/22/chatgpt-microsoft-office-shared-history/",
+      "fingerprint": "fbb5e1e72b4d6f20",
+      "url": "https://www.socialkittools.com/2026/12/openai-syncs-chatgpt-history-across.html",
+      "image": "auto_blogger_upgrade/images/20261222-2118-openai-syncs-chatgpt-history-across-microsoft-office-apps.jpg",
+      "format": "detailed explainer",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }

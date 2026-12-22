@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 1,
-      "topic": "Samsung Wallet to display car battery level and range via SmartThings integration",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "A practical tech update that solves a daily pain point for EV owners: checking vehicle status without opening the car app, leveraging the widely used Samsung Wallet ecosystem.",
-      "primary_keyword": "Samsung Wallet car battery level",
-      "secondary_keywords": [
-        "SmartThings car integration",
-        "Samsung digital car key features",
-        "EV battery range tracking",
-        "Samsung Wallet update 2026"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Smart Devices",
-        "Automotive Tech"
-      ],
-      "key_facts": [
-        "Samsung Wallet will soon reveal car battery level and range directly within the wallet interface.",
-        "The feature relies on integration with Samsung's SmartThings platform to fetch real-time vehicle status.",
-        "This update enhances the utility of digital car keys by providing critical vehicle diagnostics without needing the manufacturer's specific app."
-      ],
-      "source_title": "Your digital car key in Samsung Wallet may soon reveal your car\u2019s battery level, range, and more",
-      "source_url": "https://www.androidauthority.com/samsung-wallet-car-key-vehicle-status-3749320/",
-      "fingerprint": "db6e8cb2888eab9e",
-      "category_fallback": false,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Samsung Wallet will soon show your EV's battery level and range",
-      "search_description": "An APK teardown reveals Samsung Wallet is adding a Vehicle Status section to display EV battery level, range, and odometer via SmartThings integration.",
-      "image_prompt": "A close-up, high-angle shot of a modern smartphone resting on a dark, textured leather dashboard surface. The screen displays a clean, minimalist digital car key interface with a prominent Samsung logo at the top. Below the logo, a simple, abstract gauge icon represents battery status, rendered in soft blue and white tones. The background is blurred, showing the faint outline of a car steering wheel and a windshield with soft daylight streaming in. The lighting is natural and diffused, highlighting the phone's glass texture. No readable text other than the logo and abstract icons. The composition is balanced, with the phone centered and slightly angled to the right. The color palette is cool, dominated by slate greys, whites, and a hint of electric blue.",
-      "image_alt": "Smartphone displaying a digital car key interface with battery status icon",
-      "html_body": "<p>Samsung\u2019s Wallet app is being updated to include a \u201cVehicle Status\u201d pane for digital car keys, according to an APK teardown of Samsung Wallet Digital Key\u202fv1.5.50.5 performed by SammyGuru. The code strings uncovered suggest the pane will surface vehicle range, odometer reading and, for electric models, battery\u2011level percentage.</p>\n<h2>Vehicle Status section displays range, odometer and battery level</h2>\n<p>The extracted string resources label the three data points as \u201cRange,\u201d \u201cOdometer\u201d and \u201cBattery level.\u201d For electric vehicles the battery is shown as a percentage; the other metrics are presented as raw values. The strings also include a \u201cRefresh\u201d label, indicating users can manually update the displayed figures.</p>\n<h2>Linking a digital key requires SmartThings</h2>\n<p>The feature appears only after a user selects the \u201cLink to SmartThings car\u201d option, which is offered at the end of the key\u2011adding flow or later via the key\u2019s menu. During linking the app verifies the vehicle ID, brand and model, then transmits that information together with the key\u2019s ID to retrieve status data from an internal source.</p>\n<h2>Availability limits and warning prompt</h2>\n<p>Battery\u2011level data is limited to electric vehicles, as noted in the code. If SmartThings registers a warning for the linked car, the key interface displays the message \u201cOpen SmartThings to check on your car?\u201d prompting the user to view the alert in the SmartThings app.</p>\n<h2>Disconnect option removes status view</h2>\n<p>The key\u2019s menu includes a \u201cDisconnect\u201d choice. Selecting it triggers a popup warning that the vehicle\u2019s status will no longer be visible in Samsung Wallet, giving users control over the data connection.</p>\n<p>Because the information comes from a development build, Samsung has not confirmed a public release schedule. The feature remains experimental and may change before any rollout.</p>\n<p><strong>Source:</strong> <a href=\"https://www.androidauthority.com/samsung-wallet-car-key-vehicle-status-3749320/\" rel=\"nofollow noopener\" target=\"_blank\">Android Authority</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.androidauthority.com/samsung-wallet-car-key-vehicle-status-3749320/",
-      "source_title": "Your digital car key in Samsung Wallet may soon reveal your car\u2019s battery level, range, and more",
-      "official_source_url": "https://www.androidauthority.com/samsung-wallet-car-key-vehicle-status-3749320/",
-      "official_source_label": "Android Authority",
-      "reference_text": "Your digital car key in Samsung Wallet may soon reveal your car\u2019s battery level, range, and more\nDec 22, 2026 \u2014 12:22 PM ET\n- Samsung is working on adding new functionality to digital car keys in Samsung Wallet.\n- Wallet users could see a new \"Vehicle Status\" section for car keys.\n- Vehicle Status would provide several details on your car, such as range, odometer, and battery level.\nBefore hopping into your car, wouldn\u2019t it be nice to know how much further your vehicle can travel? Or say you\u2019re at the auto shop and you\u2019re asked how many miles are on your odometer, it would be great if you could simply pull up the answer on your phone. Having these details on hand could be pretty useful, and it appears Samsung Wallet is working on making that happen.\nAn APK teardown of Samsung Wallet Digital Key v1.5.50.5, conducted by SammyGuru, reveals Samsung is preparing new functionality for stored digital car keys. The investigation managed to surface a new \u201cVehicle Status\u201d section. By linking a digital key to your car in SmartThings, Vehicle Status will display information about your car in Wallet, including range, odometer, and battery level.\n<string name=\"detail_h2c_vehicle_status_title\">Vehicle status</string>\n<string name=\"detail_h2c_battery_level\">Battery level</string>\n<string name=\"detail_h2c_range\">Range</string>\n<string name=\"detail_h2c_odometer\">Odometer</string>\n<string name=\"detail_h2c_vehicle_status_refresh\">Refresh</string>\u00a0\nIt\u2019s reported that battery level data won\u2019t appear for every car. Battery level information will only be available for electric vehicles, and the data will be provided as a percentage. Additionally, if SmartThings has a warning for your car, your digital key will ask, \u201cOpen SmartThings to check on your car?\u201d\nReportedly, Vehicle Status only appears in the Wallet app when you link the digital key by using a \u201cLink to SmartThings car\u201d option. This option is said to appear at the end of adding a key, or you can access it in the key\u2019s menu. You\u2019ll also have the ability to disconnect the key from the same menu.\n<string name=\"connect_with_key_on_smartthings\">Link to SmartThings car</string>\n<string name=\"detail_h2c_connect_tooltip\">Link to your car in SmartThings to show more info in Samsung Wallet.</string>\n<string name=\"detail_h2c_connected_toast\">Key linked to your car in SmartThings.</string>\n<string name=\"detail_h2c_disconnect_popup_title\">Disconnect this key from your car in SmartThings?</string>\n<string name=\"detail_h2c_disconnect_popup_message\">You won\\'t see your car\\'s status in Samsung Wallet.</string> Before offering to link your key to a SmartThings car, it appears the app checks to make sure your key matches the vehicle. This is done by using the vehicle ID, brand, and model name. The link then sends that data along with the key\u2019s ID. From there, the key reads the information from a data source inside Samsung Wallet.\nAs is true with any APK teardown, this is just a feature that\u2019s under development. There\u2019s no guarantee that it will get a public release. So it\u2019s unclear if and when a rollout will happen.",
-      "format_used": "news report",
-      "source_word_count": 460,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-22T18:25:45.064716+00:00",
-    "next_retry_at": "2026-12-22T22:21:59.833628+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 2,
       "topic": "Google Analytics expands search trend data to help site managers understand traffic context",
       "category": "Social Media",
@@ -164,5 +109,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-22T19:18:17.304514+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "Google and GM launch Gemini-powered in-car assistant with offline support",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "Drivers are increasingly interested in how AI is moving from smartphones into their vehicles to handle navigation and vehicle diagnostics without needing a constant internet connection.",
+      "primary_keyword": "Gemini AI in-car assistant",
+      "secondary_keywords": [
+        "Google Gemini automotive",
+        "GM OnStar AI assistant",
+        "offline AI voice assistant",
+        "Gemini powered car features"
+      ],
+      "labels": [
+        "AI Tools",
+        "Automotive AI",
+        "Google Gemini"
+      ],
+      "key_facts": [
+        "The new OnStar AI Assistant is powered by Google's Gemini models.",
+        "The system features offline support, allowing it to function without a constant internet connection.",
+        "The technology will debut in the 2027 Cadillac LYRIQ with a wider rollout to GM vehicles expected next year."
+      ],
+      "source_title": "Google and GM launch a new Gemini-powered in-car assistant with offline support",
+      "source_url": "https://www.androidauthority.com/gm-onstar-ai-assistant-google-gemini-3749444/",
+      "fingerprint": "ee8e70a28dfbf39f",
+      "category_fallback": false,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "GM Brings Offline Gemini AI Assistance to 2027 Cadillac LYRIQ",
+      "search_description": "General Motors is integrating Google's Gemini into its OnStar assistant, enabling offline vehicle control for the 2027 Cadillac LYRIQ and future models.",
+      "image_prompt": "A close-up, eye-level shot of a modern car dashboard in a 2027 Cadillac LYRIQ. A large, high-resolution infotainment screen displays a sleek, minimalist OnStar AI interface with the Google Gemini logo clearly visible. The interior is sophisticated, showing ambient lighting and premium materials. The lighting suggests a sunset through the windshield, casting a soft glow on the dashboard. Professional automotive photography style, shallow depth of field, sharp focus on the digital interface.",
+      "image_alt": "The infotainment screen of a Cadillac LYRIQ displaying the OnStar AI assistant interface with the Google Gemini logo.",
+      "html_body": "<p>General Motors is integrating Google\u2019s Gemini artificial intelligence models into its OnStar AI Assistant, moving beyond previous in-car voice commands to a more specialized, vehicle-aware system. The rollout begins with the 2027 Cadillac LYRIQ, marking the first time GM has utilized Google Cloud\u2019s automotive AI tools to power its proprietary assistant. This update, announced on December 22, 2026, aims to bridge the gap between cloud-based intelligence and the practical requirements of driving, specifically by maintaining functionality in areas with poor or no cellular connectivity.</p>\n<p>The system distinguishes itself from standard voice assistants by processing cabin-specific commands locally, rather than relying entirely on a cloud connection. According to Google Cloud Chief Product Officer Karthik Narain, the assistant is engineered to function where traditional AI often struggles, specifically in connectivity dead zones while the driver remains focused on the road. While more complex, open-ended queries are still sent to Gemini in the cloud, routine tasks related to the vehicle\u2019s hardware are handled on-device to ensure consistent performance regardless of signal strength.</p>\n<p>GM has trained the assistant on its own proprietary vehicle data, allowing the system to understand and control specific car features through natural language. For example, a driver complaining about cold hands will prompt the assistant to activate the heated steering wheel. Users can also ask for explanations regarding vehicle systems, such as how One-Pedal Driving operates, or request status updates on features like automatic high beams. The assistant can also perform physical actions, such as opening the charging port, and retains the ability to connect the driver to a live OnStar human advisor if the request falls outside the AI\u2019s capabilities.</p>\n<p>The OnStar AI Assistant is being distributed to eligible 2027 Cadillac LYRIQ vehicles through an over-the-air update. The feature is included as part of the OnStar Basics package at no extra cost to the owner. Drivers who prefer their previous assistant configuration retain the option to switch back at any time. Looking ahead, GM has confirmed that this Gemini-powered functionality will expand to the 2027 Chevrolet Silverado and GMC Sierra light-duty trucks starting next year, a rollout that will coincide with the launch of a new OnStar mobile application.</p>\n<p>While the assistant provides a more context-aware experience than previous iterations, the exact limitations of its offline capabilities remain an evolving metric. The system currently represents a departure from standard Gemini integrations in cars with Google built-in, which typically offer more limited offline functionality. By combining GM\u2019s vehicle-specific training with Google\u2019s cloud-based conversational models, the companies are attempting to standardize a more reliable, hands-free interface for common in-car adjustments and troubleshooting.</p>\n<p><strong>Source:</strong> <a href=\"https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.androidauthority.com/gm-onstar-ai-assistant-google-gemini-3749444/",
+      "source_title": "Google and GM launch a new Gemini-powered in-car assistant with offline support",
+      "official_source_url": "https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/",
+      "official_source_label": "Official Announcement",
+      "reference_text": "Google and GM launch a new Gemini-powered in-car assistant with offline support\nDec 22, 2026 \u2014 4:06 PM ET\n- GM's new OnStar AI Assistant, built on Google's Gemini, is rolling out to the 2027 Cadillac LYRIQ.\n- It's trained on GM vehicle info and controls car features, and can keep the conversation going in connectivity dead zones.\n- It's included with OnStar Basics at no extra cost. The Silverado and Sierra trucks are expected to get it next year.\nGeneral Motors started rolling out Gemini to around four million US vehicles back in April, but its plans for integrating Google\u2019s AI into its vehicles don\u2019t end there. GM is now putting Gemini to work behind the scenes of its own OnStar AI Assistant, starting with the 2027 Cadillac LYRIQ. And there\u2019s a little more to it than swapping \u201cHey Google\u201d for \u201cHey OnStar.\u201d\nGoogle announced today that it teamed up with GM to build the new assistant using Google Cloud\u2019s automotive AI tools. Gemini models provide the conversational abilities and general knowledge, while GM\u2019s engineers have integrated the assistant with the vehicle\u2019s various systems.\nThere\u2019s a fair bit of overlap with what Gemini in cars with Google built-in can already do, such as adjusting the climate controls based on a vague complaint about the temperature. One example GM gives in its own press release is that saying \u201cHey OnStar, my hands are cold\u201d will prompt the assistant to switch on the heated steering wheel.\n\u201cAn in-car assistant has to work where most AI never gets tested: in a connectivity dead zone, while the driver\u2019s eyes are on the road.\u201d \u2014 Karthik Narain, Chief Product Officer, Google Cloud\nGM has also trained the assistant on its own vehicle information, meaning you can ask it whether your high beams are set to automatic, get a rundown of how One-Pedal Driving works, or have it open the charging port when you\u2019re ready to plug in. If you\u2019d prefer to speak to an actual human, it can put you through to an OnStar advisor.\nOne area in which OnStar AI Assistant could have the edge over Gemini is when you lose your internet connection. Cadillac says Gemini currently offers the same limited offline functionality as Google Assistant, whereas Google claims you can keep a conversation going with GM\u2019s new assistant even when driving through a dead zone. Cabin commands are processed locally, with more open-ended requests going to Gemini in the cloud. Exactly how chatty it\u2019ll remain without a signal is yet to be seen, but there seems to be a concerted effort to upgrade in this area. After all, you tend to lose connection more often on the road than when you\u2019re just pottering around at home.\nOnStar AI Assistant is rolling out in phases to eligible 2027 Cadillac LYRIQs via an OTA update. It\u2019s included with OnStar Basics at no extra cost, and you can switch back to your previous default assistant at any time. GM says the 2027 Chevrolet Silverado and GMC Sierra light-duty trucks will get the assistant next year, alongside the launch of a new OnStar mobile app.",
+      "format_used": "news report",
+      "source_word_count": 520,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-22T21:18:05.201798+00:00"
   }
 ]
