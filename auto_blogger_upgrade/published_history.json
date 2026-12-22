@@ -1259,6 +1259,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T17:26:08.640980+00:00",
+      "title": "Google Retracts Admission That AI Search Slashes Publisher Traffic",
+      "category": "Latest Tech",
+      "source_title": "Google admits that 'far fewer people click through to see the source' in search thanks to AI",
+      "source_url": "https://www.engadget.com/2354185/google-admits-far-fewer-people-click-through-to-see-the-source-in-search/",
+      "fingerprint": "49ebe209bb48e651",
+      "url": "https://www.socialkittools.com/2026/12/google-retracts-admission-that-ai.html",
+      "image": "auto_blogger_upgrade/images/20261222-1725-google-retracts-admission-that-ai-search-slashes-publisher-t.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
