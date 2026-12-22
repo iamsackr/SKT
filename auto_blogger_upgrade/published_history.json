@@ -1313,6 +1313,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-22T20:22:59.631730+00:00",
+      "title": "Buffer Signups Shift Toward AI Agents and API Automation",
+      "category": "Creator Tips",
+      "source_title": "Buffer in 2026: Everything We Shipped This Year",
+      "source_url": "https://buffer.com/resources/buffer-in-2026-everything-we-shipped-this-year/",
+      "fingerprint": "199cb4d97cd94e16",
+      "url": "https://www.socialkittools.com/2026/12/buffer-signups-shift-toward-ai-agents.html",
+      "image": "auto_blogger_upgrade/images/20261222-2022-buffer-signups-shift-toward-ai-agents-and-api-automation.jpg",
+      "format": "deep news report",
+      "summary_label": "Quick takeaway",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
