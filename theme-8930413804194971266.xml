@@ -227,6 +227,13 @@
     .dropbtn:hover { color: var(--primary); }
     .dropbtn i { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
     .dropdown.active .dropbtn i { transform: rotate(180deg); color: var(--primary); }
+    .dropbtn-group { display: flex; align-items: center; gap: 4px; }
+    .dropbtn-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 500; font-size: 15px; color: var(--text-main); transition: color 0.3s; white-space: nowrap; }
+    .dropbtn-link:hover { color: var(--primary); }
+    .dropbtn-arrow { background: none; border: none; color: var(--text-main); cursor: pointer; padding: 6px 4px; display: inline-flex; align-items: center; justify-content: center; transition: color 0.3s; -webkit-tap-highlight-color: transparent; }
+    .dropbtn-arrow:hover { color: var(--primary); }
+    .dropbtn-arrow i { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    .dropdown.active .dropbtn-arrow i { transform: rotate(180deg); color: var(--primary); }
     
     .dropdown-content { display: block; visibility: hidden; opacity: 0; position: absolute; background-color: var(--bg-card); min-width: 320px; box-shadow: var(--shadow-md); z-index: 1005; border-radius: 12px; top: 100%; left: 0; padding: 15px; border: 1px solid var(--border); margin-top: 10px; max-height: 85vh; overflow-y: auto; scrollbar-width: none; -ms-overflow-style: none; transform: translateY(-8px); transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s ease; pointer-events: none; }
     .dropdown-content::-webkit-scrollbar { display: none; }
@@ -539,9 +546,15 @@
       .dropdown { width: 100%; box-sizing: border-box; }
       .dropdown.active .dropbtn { background: var(--bg-hover); color: var(--primary); border-color: var(--border); }
       .dropdown.active .dropbtn i { transform: rotate(180deg); color: var(--primary); }
+      .dropbtn-group { display: flex; justify-content: space-between; align-items: center; gap: 0; width: 100%; min-height: 52px; box-sizing: border-box; border-radius: 12px; background: #f8fafc; border: 1px solid #e2e8f0; overflow: hidden; transition: 0.2s; }
+      .dropbtn-group:hover, .dropdown.active .dropbtn-group { background: #f5f3ff; border-color: #c4b5fd; }
+      .dropbtn-link { flex: 1; display: flex; align-items: center; gap: 0; padding: 12px 14px; font-size: 14.5px; font-weight: 600; color: var(--text-main); text-decoration: none; min-width: 0; }
+      .dropdown.active .dropbtn-link { color: var(--primary); }
+      .dropbtn-arrow { padding: 12px 14px; min-height: 52px; border: none; border-left: 1px solid #e2e8f0; color: var(--text-main); background: transparent; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
+      .dropdown.active .dropbtn-arrow { color: var(--primary); }
       
-      .dropdown-content { display: block; position: static; box-shadow: none; border: none; background: transparent; padding: 0; width: 100%; min-width: 0; transform: none; margin-top: 0; border-radius: 0; box-sizing: border-box; max-height: 0; opacity: 0; overflow: hidden; pointer-events: none; transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, padding 0.35s ease; }
-      .dropdown.active .dropdown-content { max-height: 2500px; opacity: 1; padding: 8px 0 0 0; overflow: visible; pointer-events: auto; }
+      .dropdown-content { display: none; position: static; box-shadow: none; border: none; background: transparent; padding: 0; width: 100%; min-width: 0; transform: none; margin-top: 0; border-radius: 0; box-sizing: border-box; max-height: none; opacity: 1; overflow: visible; pointer-events: auto; transition: none; }
+      .dropdown.active .dropdown-content { display: block; padding: 8px 0 0 0; }
       
       .nested-accordion { width: 100%; box-sizing: border-box; padding: 0; gap: 8px; }
       .nav-section-title { display: none; }
@@ -1240,7 +1253,7 @@
       .nav-container { gap: 16px !important; }
       .nav-brand { font-size: 20px !important; }
       .nav-links { gap: 13px !important; }
-      .nav-links > a, .dropbtn { font-size: 14px !important; }
+      .nav-links > a, .dropbtn, .dropbtn-link { font-size: 14px !important; }
     }
 
     /* SKT update v18: mobile post meta in two lines, bigger, nothing cut */
@@ -1295,14 +1308,14 @@
       .nav-container { gap: 16px !important; }
       .nav-menu { gap: 11px !important; }
       .nav-links { gap: 13px !important; }
-      .nav-links > a, .dropbtn { font-size: 14px !important; }
+      .nav-links > a, .dropbtn, .dropbtn-link { font-size: 14px !important; }
       .nav-brand { font-size: 20px !important; }
       .lang-btn { min-width: 128px !important; }
     }
     @media (max-width: 1180px) {
       .navbar { padding: 0 20px !important; }
       .nav-links { gap: 10px !important; }
-      .nav-links > a, .dropbtn { font-size: 13px !important; }
+      .nav-links > a, .dropbtn, .dropbtn-link { font-size: 13px !important; }
       .nav-brand { font-size: 18px !important; }
       .skt-saved-nav-btn { padding: 0 10px !important; }
       .lang-btn { min-width: 118px !important; padding-left: 12px !important; padding-right: 12px !important; }
@@ -1323,6 +1336,22 @@
     @media (min-width: 1501px) {
       .nav-links { gap: 24px !important; }
       .nav-menu { gap: 16px !important; }
+    }
+    /* Fix mobile side menu scroll (override desktop justify-content: flex-end !important) */
+    @media (max-width: 850px) {
+      .nav-menu {
+        top: 0 !important;
+        bottom: 0 !important;
+        height: 100dvh !important;
+        max-height: 100dvh !important;
+        justify-content: flex-start !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+        touch-action: pan-y;
+      }
+      .nav-links > a, .dropbtn, .dropbtn-link { font-size: 14.5px !important; }
     }
   ]]></b:skin>
   
@@ -1412,7 +1441,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     <b:section class='hidden-ad-section' id='vignette-ad-widget' maxwidgets='1' showaddelement='yes'>
       <b:widget id='HTML96' locked='false' title='Site-wide Ads (e.g. Vignette)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bellnewyork.org/14/ddc61ae4267608936b2043ac96a1895c"></script>]]></b:widget-setting>
+          <b:widget-setting name='content'/>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
@@ -1457,7 +1486,10 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           <a href='https://www.socialkittools.com/' onclick='closeMobileMenu()'><i class='fa-solid fa-house mobile-nav-ico'></i>Home</a>
           
           <div class='dropdown' id='tools-dropdown'>
-            <a class='dropbtn' href='https://www.socialkittools.com/p/tools.html' onclick='if(window.innerWidth&lt;=900){toggleDropdown(event, "tools-dropdown");}'><span><i class='fa-solid fa-toolbox mobile-nav-ico'></i>Tools</span> <i class='fa-solid fa-chevron-down' style='font-size:11px;'></i></a>
+            <div class='dropbtn-group'>
+              <a class='dropbtn-link' href='https://www.socialkittools.com/p/tools.html' onclick='closeMobileMenu()'><i class='fa-solid fa-toolbox mobile-nav-ico'></i><span>Tools</span></a>
+              <button aria-label='Toggle Tools categories' class='dropbtn-arrow' onclick='toggleDropdown(event, "tools-dropdown")' type='button'><i class='fa-solid fa-chevron-down' style='font-size:11px;'></i></button>
+            </div>
             <div class='dropdown-content' id='tools-dropdown-content'>
               <div class='nested-accordion'>
                 <div class='nav-section-title'>Creator Utilities</div>
@@ -1674,29 +1706,25 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     <b:section class='ad-slot-section' id='ad-slot-above-related-tools' maxwidgets='4' name='Ads Above Related Tools (4 Rows)' showaddelement='yes'>
       <b:widget id='HTML101' locked='false' title='Above Related Tools - Ad Row 1 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/562052ccc80f38d1b9eae8e7e51bde17"></script>
-<div id="container-562052ccc80f38d1b9eae8e7e51bde17"></div>]]></b:widget-setting>
+          <b:widget-setting name='content'/>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
       <b:widget id='HTML102' locked='false' title='Above Related Tools - Ad Row 2 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bicea.org/21/a36ad069dec14fdbea688afb95f71fdb"></script>
-<div id="container-a36ad069dec14fdbea688afb95f71fdb"></div>]]></b:widget-setting>
+          <b:widget-setting name='content'/>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
       <b:widget id='HTML103' locked='false' title='Above Related Tools - Ad Row 3 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/22d21901dfcc7e04d083242d2c8eb73e"></script>
-<div id="container-22d21901dfcc7e04d083242d2c8eb73e"></div>]]></b:widget-setting>
+          <b:widget-setting name='content'/>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
       <b:widget id='HTML104' locked='false' title='Above Related Tools - Ad Row 4 (4:1)' type='HTML' version='2' visible='false'>
         <b:widget-settings>
-          <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/eb334bc971381120f4bae851e751fee4"></script>
-<div id="container-eb334bc971381120f4bae851e751fee4"></div>]]></b:widget-setting>
+          <b:widget-setting name='content'/>
         </b:widget-settings>
         <b:includable id='main'><data:content/></b:includable>
       </b:widget>
@@ -1715,29 +1743,25 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       <b:section class='ad-slot-section' id='ad-slot-above-results' maxwidgets='4' name='Ads Above Download/Copy Button (4 Rows)' showaddelement='yes'>
         <b:widget id='HTML105' locked='false' title='Above Download Button - Ad Row 1 (4:1)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bellnewyork.org/21/b1e64ce22db2a6eadbd615bf17d9bd08"></script>
-<div id="container-b1e64ce22db2a6eadbd615bf17d9bd08"></div>]]></b:widget-setting>
+            <b:widget-setting name='content'/>
           </b:widget-settings>
           <b:includable id='main'><data:content/></b:includable>
         </b:widget>
         <b:widget id='HTML106' locked='false' title='Above Download Button - Ad Row 2 (4:1)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/52df2453eec80e32c48b6fb062a4c44c"></script>
-<div id="container-52df2453eec80e32c48b6fb062a4c44c"></div>]]></b:widget-setting>
+            <b:widget-setting name='content'/>
           </b:widget-settings>
           <b:includable id='main'><data:content/></b:includable>
         </b:widget>
         <b:widget id='HTML107' locked='false' title='Above Download Button - Ad Row 3 (4:1)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bicea.org/21/b6a48621d12ea7d79a517c336349a2e9"></script>
-<div id="container-b6a48621d12ea7d79a517c336349a2e9"></div>]]></b:widget-setting>
+            <b:widget-setting name='content'/>
           </b:widget-settings>
           <b:includable id='main'><data:content/></b:includable>
         </b:widget>
         <b:widget id='HTML108' locked='false' title='Above Download Button - Ad Row 4 (4:1)' type='HTML' version='2' visible='false'>
           <b:widget-settings>
-            <b:widget-setting name='content'><![CDATA[<script async="async" data-cfasync="false" src="https://bancadeltempoidea.org/21/8d40ddf4a0136ce1c539c45da92bc94e"></script>
-<div id="container-8d40ddf4a0136ce1c539c45da92bc94e"></div>]]></b:widget-setting>
+            <b:widget-setting name='content'/>
           </b:widget-settings>
           <b:includable id='main'><data:content/></b:includable>
         </b:widget>
@@ -2764,8 +2788,23 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       }
     };
 
+    function closeAllNavPopups(exceptId) {
+      document.querySelectorAll('.dropdown').forEach(d => {
+        if (d.id !== exceptId) d.classList.remove('active');
+      });
+      if (exceptId !== 'lang-wrapper') {
+        const langWrapper = document.getElementById('lang-wrapper');
+        if (langWrapper) langWrapper.classList.remove('active');
+      }
+      if (exceptId !== 'skt-desktop-search-pop') {
+        const pop = document.getElementById('skt-desktop-search-pop');
+        if (pop) pop.classList.remove('open');
+      }
+    }
+
     function toggleDesktopSearch(e) {
       if (e) { e.preventDefault(); e.stopPropagation(); }
+      closeAllNavPopups('skt-desktop-search-pop');
       const pop = document.getElementById('skt-desktop-search-pop');
       if (!pop) return;
       pop.classList.toggle('open');
@@ -2781,11 +2820,16 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
       if (wrap && pop && !wrap.contains(e.target)) pop.classList.remove('open');
     });
 
+    document.addEventListener('keydown', function(e) {
+      if (e.key === 'Escape') closeAllNavPopups();
+    });
+
     function toggleLangMenu(e) { 
       if (e) {
         e.preventDefault();
         e.stopPropagation();
       }
+      closeAllNavPopups('lang-wrapper');
       const langWrapper = document.getElementById('lang-wrapper');
       if (langWrapper) langWrapper.classList.toggle('active');
       if (window.sktLoadTranslate) window.sktLoadTranslate();
@@ -2796,11 +2840,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
         e.preventDefault();
         e.stopPropagation();
       }
-      document.querySelectorAll('.dropdown').forEach(d => {
-        if (d.id !== id) d.classList.remove('active');
-      });
-      const langWrapper = document.getElementById('lang-wrapper');
-      if (langWrapper) langWrapper.classList.remove('active');
+      closeAllNavPopups(id);
       const dropdown = document.getElementById(id);
       if (dropdown) dropdown.classList.toggle('active');
     }
@@ -3280,7 +3320,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     }
 
     function buildAdSrcdoc(key, width, height) {
-      return `<!DOCTYPE html><html><head><style>html,body{margin:0;padding:0;width:${width}px;height:${height}px;overflow:hidden;background:transparent;}</style></head><body><script>atOptions={'key':'${key}','format':'iframe','height':${height},'width':${width},'params':{}};<\/script><script data-cfasync="false" src="https://bellnewyork.org/22/${key}"><\/script></body></html>`;
+      return '';
     }
 
     function createAdIframeElement(key, width, height) {
@@ -3480,16 +3520,23 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
           var relFeed = primaryCat
             ? '/feeds/posts/default/-/' + encodeURIComponent(primaryCat) + '?alt=json&max-results=13'
             : '/feeds/posts/default?alt=json&max-results=13';
-          fetch(relFeed).then(function(r) { return r.json(); }).then(function(data) {
-            var seen = {};
-            var cards = [];
-            ((data.feed && data.feed.entry) || []).forEach(function(e) {
+          var seen = {};
+          var cards = [];
+          function appendRelEntries(data) {
+            ((data && data.feed && data.feed.entry) || []).forEach(function(e) {
               if (cards.length >= 12) return;
               var linkObj = (e.link || []).find(function(l) { return l.rel === 'alternate'; });
               if (!linkObj || !linkObj.href || linkObj.href.indexOf(curPath) !== -1 || seen[linkObj.href]) return;
               seen[linkObj.href] = true;
               cards.push(buildCompactArticleCard(e, linkObj.href));
             });
+          }
+          fetch(relFeed).then(function(r) { return r.json(); }).then(function(data) {
+            appendRelEntries(data);
+            if (primaryCat && cards.length < 4) {
+              return fetch('/feeds/posts/default?alt=json&max-results=13').then(function(r2) { return r2.json(); }).then(function(d2) { appendRelEntries(d2); }).catch(function() {});
+            }
+          }).then(function() {
             if (cards.length > 0) {
               relGrid.innerHTML = cards.join('');
               relBox.style.display = 'block';
