@@ -1583,6 +1583,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-23T22:18:14.842353+00:00",
+      "title": "NVIDIA Shield TV Pro vs. Modern Rivals: The Best Android Streaming Box",
+      "category": "AI Tools",
+      "source_title": "Which Android streaming box is the most similar to the Apple TV 4K?",
+      "source_url": "https://www.engadget.com/2348551/android-streaming-box-similar-to-apple-tv-4k/",
+      "fingerprint": "f954af1e165b7233",
+      "url": "https://www.socialkittools.com/2026/12/nvidia-shield-tv-pro-vs-modern-rivals.html",
+      "image": "auto_blogger_upgrade/images/20261223-2218-nvidia-shield-tv-pro-vs-modern-rivals-the-best-android-strea.jpg",
+      "format": "comparison analysis",
+      "summary_label": "What to know",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
