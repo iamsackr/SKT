@@ -1457,6 +1457,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-23T09:32:36.735252+00:00",
+      "title": "Claude AI Adds Password Storage and Automated Logins",
+      "category": "AI Tools",
+      "source_title": "Claude can now save your passwords and sign in for you, but you should think twice",
+      "source_url": "https://www.androidauthority.com/claude-saved-logins-feature-3749521/",
+      "fingerprint": "372e0ac30725f104",
+      "url": "https://www.socialkittools.com/2026/12/claude-ai-adds-password-storage-and.html",
+      "image": "auto_blogger_upgrade/images/20261223-0932-claude-ai-adds-password-storage-and-automated-logins.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
