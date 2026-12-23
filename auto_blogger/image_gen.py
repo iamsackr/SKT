@@ -363,15 +363,207 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
 
 
 def _is_meaningful_image(img: Image.Image) -> bool:
-    """Reject blank, solid-color, or nearly featureless images."""
+    """Reject blank, solid-color, or white-background brand logo/wordmark banners."""
     from PIL import ImageStat
     small = img.convert("RGB").resize((64, 36))
     stat = ImageStat.Stat(small)
-    # Require noticeable pixel variance across RGB channels
-    return max(stat.stddev) >= 12.0
+    if max(stat.stddev) < 12.0:
+        return False
+    px = list(small.getdata())
+    near_white = sum(1 for r, g, b in px if min(r, g, b) >= 232)
+    if near_white / len(px) > 0.68:
+        return False
+    return True
 
 
-def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path, title: str = "") -> Path:
+_NON_PERSON_CAPS = {
+    "google", "gemini", "openai", "chatgpt", "claude", "anthropic", "meta", "llama", "apple",
+    "microsoft", "copilot", "nvidia", "perplexity", "youtube", "shorts", "tiktok", "instagram",
+    "reels", "facebook", "twitter", "pinterest", "snapchat", "threads", "capcut", "android",
+    "iphone", "ios", "macos", "windows", "chrome", "safari", "github", "vercel", "cloudflare",
+    "amazon", "aws", "netflix", "spotify", "reddit", "discord", "whatsapp", "telegram",
+    "monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday",
+    "january", "february", "march", "april", "may", "june", "july", "august", "september",
+    "october", "november", "december", "ai", "tech", "latest", "breaking", "update", "report",
+    "tools", "creator", "creators", "social", "media", "video", "model", "models", "agent",
+    "agents", "api", "app", "apps", "new", "how", "why", "what", "when", "where", "who",
+    "the", "and", "for", "with", "from", "into", "over", "after", "before", "amid", "near",
+    "india", "united", "states", "uk", "us", "eu", "china", "japan",
+}
+
+
+def _detect_real_person_candidates(text: str) -> list[str]:
+    """Detect likely real person names (2-3 capitalized words) in English tech/creator titles."""
+    found: list[str] = []
+    for m in re.finditer(r"\b([A-Z][a-z]{1,18}(?:\s+[A-Z][a-z]{1,18}){1,2})\b", text or ""):
+        cand = m.group(1).strip()
+        words = cand.split()
+        if any(w.lower() in _NON_PERSON_CAPS for w in words):
+            continue
+        if cand not in found:
+            found.append(cand)
+        if len(found) >= 4:
+            break
+    return found
+
+
+def _fetch_bing_photo(query: str, min_w: int = 500, min_h: int = 300, exclude_domains: list[str] | None = None) -> Image.Image | None:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    }
+    try:
+        q = urllib.parse.quote_plus(f"{query} photo")
+        url = f"https://www.bing.com/images/search?q={q}&qft=+filterui:imagesize-large&form=IRFLTR"
+        resp = requests.get(url, headers=headers, timeout=15)
+        if resp.status_code != 200:
+            return None
+        murls = re.findall(r'murl&quot;:&quot;(https?://[^&]+)&quot;', resp.text)
+        if not murls:
+            murls = re.findall(r'"murl":"(https?://[^"]+)"', resp.text)
+        for img_u in murls[:10]:
+            low = img_u.lower()
+            if any(b in low for b in ("logo", "favicon", "avatar", ".svg", "poster", "banner", "template", "watermark", "shutterstock", "gettyimages", "alamy", "istockphoto")):
+                continue
+            if exclude_domains and any(d in low for d in exclude_domains):
+                continue
+            try:
+                r = requests.get(img_u, headers=headers, timeout=12)
+                if r.status_code == 200 and len(r.content) > 15000:
+                    pil = Image.open(io.BytesIO(r.content)).convert("RGB")
+                    if pil.width >= min_w and pil.height >= min_h and _is_meaningful_image(pil):
+                        return pil
+            except Exception:
+                continue
+    except Exception:
+        pass
+    return None
+
+
+def _fetch_real_person_photo(person_name: str) -> Image.Image | None:
+    """Fetch a real portrait photo via Wikipedia/Wikimedia first, then Bing Images."""
+    headers = {"User-Agent": "SocialKitToolsBot/1.0 (https://www.socialkittools.com)"}
+    try:
+        api = "https://en.wikipedia.org/w/api.php"
+        r = requests.get(
+            api,
+            params={"action": "query", "titles": person_name, "prop": "pageimages", "pithumbsize": 1000, "format": "json", "redirects": 1},
+            headers=headers,
+            timeout=12,
+        )
+        if r.status_code == 200:
+            pages = r.json().get("query", {}).get("pages", {})
+            for p in pages.values():
+                thumb = (p.get("thumbnail") or {}).get("source")
+                if thumb:
+                    ir = requests.get(thumb, headers=headers, timeout=15)
+                    if ir.status_code == 200 and len(ir.content) > 10000:
+                        pil = Image.open(io.BytesIO(ir.content)).convert("RGB")
+                        if pil.width >= 350 and pil.height >= 350 and _is_meaningful_image(pil):
+                            return pil
+    except Exception:
+        pass
+    return _fetch_bing_photo(f"{person_name} portrait", min_w=420, min_h=300)
+
+
+def _fetch_source_article_image(source_url: str) -> Image.Image | None:
+    """Extract the real event/news photograph (og:image / twitter:image) from the source article."""
+    url = (source_url or "").strip()
+    if not url or "trends.google.com" in url or "news.google.com" in url:
+        return None
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+    }
+    try:
+        resp = requests.get(url, headers=headers, timeout=15)
+        if resp.status_code != 200:
+            return None
+        html_txt = resp.text[:250000]
+        patterns = [
+            r'<meta[^>]+property=["\x27]og:image(?::secure_url)?["\x27][^>]+content=["\x27]([^"\x27]+)["\x27]',
+            r'<meta[^>]+content=["\x27]([^"\x27]+)["\x27][^>]+property=["\x27]og:image(?::secure_url)?["\x27]',
+            r'<meta[^>]+name=["\x27]twitter:image(?::src)?["\x27][^>]+content=["\x27]([^"\x27]+)["\x27]',
+            r'<meta[^>]+content=["\x27]([^"\x27]+)["\x27][^>]+name=["\x27]twitter:image(?::src)?["\x27]',
+        ]
+        cand_urls: list[str] = []
+        for pat in patterns:
+            for m in re.finditer(pat, html_txt, re.IGNORECASE):
+                u = m.group(1).strip().replace("&amp;", "&")
+                if u.startswith("//"):
+                    u = "https:" + u
+                if u.startswith("http") and u not in cand_urls:
+                    cand_urls.append(u)
+        for img_u in cand_urls:
+            low = img_u.lower()
+            if any(bad in low for bad in ("logo", "favicon", "default", "placeholder", "avatar", ".svg", "brand", "masthead", "wordmark", "no-image", "site-image", "share-img", "poster", "banner", "template")):
+                continue
+            r = requests.get(img_u, headers=headers, timeout=15)
+            if r.status_code == 200 and len(r.content) > 15000:
+                pil = Image.open(io.BytesIO(r.content)).convert("RGB")
+                if pil.width >= 500 and pil.height >= 280 and _is_meaningful_image(pil):
+                    print(f"[image_gen] Fetched real source photo ({pil.width}x{pil.height}): {img_u[:80]}")
+                    return pil
+    except Exception as exc:
+        print(f"[image_gen] Source article image fetch skipped: {exc}")
+    return None
+
+
+def _detect_face_x_ratio(src: Image.Image) -> float | None:
+    sw = 120
+    sh = max(40, int(src.height * sw / max(1, src.width)))
+    small = src.resize((sw, sh), Image.Resampling.BILINEAR)
+    px = small.load()
+    y_limit = max(1, int(sh * 0.55))
+    xs = 0
+    cnt = 0
+    for y in range(y_limit):
+        for x in range(sw):
+            r, g, b = px[x, y]
+            if r > 95 and g > 40 and b > 20 and r > g and r > b and (r - min(g, b)) > 15:
+                xs += x
+                cnt += 1
+    if cnt < 18:
+        return None
+    return max(0.15, min(0.85, (xs / cnt) / sw))
+
+
+def _crop_panel_upper_center(img: Image.Image, panel_w: int, panel_h: int) -> Image.Image:
+    src = img.convert("RGB")
+    w, h = src.size
+    target_ratio = panel_w / max(1, panel_h)
+    cur_ratio = w / max(1, h)
+    if cur_ratio > target_ratio:
+        new_w = max(1, int(h * target_ratio))
+        fx = _detect_face_x_ratio(src)
+        if fx is not None:
+            left = max(0, min(w - new_w, int(fx * w - new_w / 2)))
+        else:
+            left = max(0, (w - new_w) // 2)
+        cropped = src.crop((left, 0, left + new_w, h))
+    else:
+        new_h = max(1, int(w / target_ratio))
+        cropped = src.crop((0, 0, w, min(h, new_h)))
+    return cropped.resize((panel_w, panel_h), Image.Resampling.LANCZOS)
+
+
+def _compose_split_discover_1200x675(left_img: Image.Image, right_img: Image.Image) -> Image.Image:
+    """Create a clean, non-overlapping 50/50 1200x675 split (real person + real event/person)."""
+    target_w, target_h = DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT
+    gap = 4
+    left_w = (target_w - gap) // 2
+    right_w = target_w - gap - left_w
+
+    left_panel = _crop_panel_upper_center(left_img, left_w, target_h)
+    right_panel = _crop_panel_upper_center(right_img, right_w, target_h)
+
+    canvas = Image.new("RGB", (target_w, target_h), (248, 250, 252))
+    canvas.paste(left_panel, (0, 0))
+    canvas.paste(right_panel, (left_w + gap, 0))
+    canvas = ImageEnhance.Contrast(canvas).enhance(1.04)
+    canvas = ImageEnhance.Color(canvas).enhance(1.05)
+    return canvas.filter(ImageFilter.UnsharpMask(radius=1.1, percent=35, threshold=2))
+
+
+def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path, title: str = "", source_url: str = "", category: str = "") -> Path:
     """Generate and save a 1200x675 JPEG image, returning its local file path.
 
     Fails closed: raises RuntimeError if no real story-specific AI image can be
@@ -379,6 +571,47 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
     """
     out_dir.mkdir(parents=True, exist_ok=True)
     out_path = out_dir / f"{slug}.jpg"
+
+    person_candidates = _detect_real_person_candidates(title)
+    for cand in _detect_real_person_candidates(prompt):
+        if cand not in person_candidates:
+            person_candidates.append(cand)
+
+    if person_candidates:
+        src_event_pil = _fetch_source_article_image(source_url) if source_url else None
+        if len(person_candidates) >= 2:
+            people_imgs = []
+            for pname in person_candidates[:4]:
+                p_pil = _fetch_real_person_photo(pname)
+                if p_pil is not None:
+                    people_imgs.append(p_pil)
+                if len(people_imgs) == 2:
+                    break
+            if len(people_imgs) == 2:
+                img = _compose_split_discover_1200x675(people_imgs[0], people_imgs[1])
+                img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
+                print(f"[image_gen] Saved real 50/50 split for {person_candidates[0]} + {person_candidates[1]}: {out_path.name}")
+                return out_path
+        person_pil = _fetch_real_person_photo(person_candidates[0])
+        if person_pil is not None and src_event_pil is not None:
+            img = _compose_split_discover_1200x675(person_pil, src_event_pil)
+            img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
+            print(f"[image_gen] Saved real 50/50 person+source split for {person_candidates[0]}: {out_path.name}")
+            return out_path
+        if src_event_pil is not None:
+            img = _fit_discover_1200x675(src_event_pil)
+            img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
+            print(f"[image_gen] Saved real source event photo for {person_candidates[0]}: {out_path.name}")
+            return out_path
+        if person_pil is not None:
+            alt_event = _fetch_bing_photo(title or person_candidates[0])
+            if alt_event is not None:
+                img = _compose_split_discover_1200x675(person_pil, alt_event)
+            else:
+                img = _fit_discover_1200x675(person_pil)
+            img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
+            print(f"[image_gen] Saved real person photo for {person_candidates[0]}: {out_path.name}")
+            return out_path
 
     img_bytes = None
     full_prompt = _build_rich_visual_prompt(prompt, title, platform)
