@@ -5167,7 +5167,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
               return fetch(RTDB_BASE + '/fcm_tokens/' + encodeURIComponent(tkKey) + '.json', {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ token: token, updated_at: new Date().toISOString() })
+                body: JSON.stringify({ token: token, origin: window.location.hostname, updated_at: new Date().toISOString() })
               }).then(function(res) {
                 if (res && res.ok) { try { console.info('[SKT Push] Subscribed token saved'); } catch(e) {} }
               });
@@ -5216,6 +5216,7 @@ DISQUS_SHORTNAME=social-kit-tools</b:widget-setting>
     }
 
     function initPush() {
+      if (window.location.hostname !== 'www.socialkittools.com') return;
       setTimeout(showPushPrompt, 3500);
       if ('Notification' in window && Notification.permission === 'granted') {
         subscribeFcmToken();
