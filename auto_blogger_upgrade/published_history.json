@@ -1547,6 +1547,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-23T20:20:23.009115+00:00",
+      "title": "Meta Expands Data Matching to Boost Ad Conversion Tracking",
+      "category": "Social Media",
+      "source_title": "Meta adds more data to help connect ads to conversions",
+      "source_url": "https://www.socialmediatoday.com/news/meta-adds-more-data-to-help-connect-ads-to-conversions/886665/",
+      "fingerprint": "1f1246c4f24c32de",
+      "url": "https://www.socialkittools.com/2026/12/meta-expands-data-matching-to-boost-ad.html",
+      "image": "auto_blogger_upgrade/images/20261223-2019-meta-expands-data-matching-to-boost-ad-conversion-tracking.jpg",
+      "format": "feature breakdown",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
