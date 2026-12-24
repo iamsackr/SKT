@@ -1637,6 +1637,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-24T02:18:29.435698+00:00",
+      "title": "OpenAI CEO Calls for Federal Regulation as AI Surpasses Human Ability",
+      "category": "AI Models",
+      "source_title": "Altman says AI models now smarter than people in important ways, calls for regulation",
+      "source_url": "https://mashable.com/tech/altman-ai-models-smarter-than-people-calls-regulation",
+      "fingerprint": "4e06ba18374fcf5c",
+      "url": "https://www.socialkittools.com/2026/12/openai-ceo-calls-for-federal-regulation.html",
+      "image": "auto_blogger_upgrade/images/20261224-0218-openai-ceo-calls-for-federal-regulation-as-ai-surpasses-huma.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
