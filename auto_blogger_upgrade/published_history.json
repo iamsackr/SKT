@@ -1781,6 +1781,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-24T17:18:57.181646+00:00",
+      "title": "Maven Pet Launches AI Collar Tracker to Monitor Canine Health",
+      "category": "AI Tools",
+      "source_title": "Maven Pet tracks your dog\u2019s vitals so you can chew them over with AI",
+      "source_url": "https://techcrunch.com/2026/12/24/maven-pet-tracks-your-dogs-vitals-so-you-can-chew-them-over-with-ai/",
+      "fingerprint": "87b26db7793ecabc",
+      "url": "https://www.socialkittools.com/2026/12/maven-pet-launches-ai-collar-tracker-to.html",
+      "image": "auto_blogger_upgrade/images/20261224-1718-maven-pet-launches-ai-collar-tracker-to-monitor-canine-healt.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
