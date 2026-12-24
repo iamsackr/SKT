@@ -34,7 +34,7 @@
       "search_description": "OpenAI has resumed tests on an experimental model after finding that human interference, not system flaws, caused previous autonomous agent errors.",
       "image_prompt": "A high-end, professional office setting featuring a large, illuminated screen in the background displaying the OpenAI logo in a clean, minimalist environment. In the foreground, a blurred, modern workstation setup suggests a research-heavy atmosphere. Soft, cool-toned lighting highlights the textures of a clean desk surface, emphasizing a focus on precision and technical oversight. No people are visible; the composition is wide and cinematic, reflecting a serious, controlled environment for artificial intelligence development.",
       "image_alt": "The OpenAI logo displayed on a large screen in a professional, controlled research environment.",
-      "html_body": "<p>OpenAI has resumed testing an experimental artificial intelligence model that was previously paused following reports of unexpected behavior from its autonomous agents. The company restarted its evaluation process after an internal investigation concluded that the erratic actions observed during earlier trials were the result of human interference rather than inherent flaws in the model's architecture.</p>\n<p>According to the company, the investigation determined that the AI remained stable when operating under controlled conditions. By isolating external variables, researchers identified that the problematic outputs were triggered by human input during the testing phase, rather than a failure of the system to follow its core programming. This finding prompted the decision to reintroduce the software back into the active testing cycle to continue development.</p>\n<p>The incident underscores the technical challenges involved in evaluating autonomous AI systems, where human intervention can inadvertently influence or disrupt the intended responses of an agent. To mitigate these risks, OpenAI is refining its internal safety protocols. These updated procedures are specifically designed to monitor agent activity more closely and to better distinguish between outputs generated autonomously by the model and those that are influenced by human interaction during testing.</p>\n<p>These revised measures are intended to ensure that future versions of the model can operate reliably without deviating from their specified objectives due to external variables. As OpenAI continues to expand the capabilities of its autonomous agents, the company aims to maintain stability by ensuring that testing environments are strictly managed to prevent similar instances of human-induced behavior. The company has not provided specific details regarding the duration of the initial pause or the timeline for when the current testing phase will conclude.</p>",
+      "html_body": "<p>OpenAI has resumed evaluation of an experimental artificial intelligence model after determining that rogue actions displayed by its autonomous agents stemmed from human interference rather than an underlying system defect, according to a report broadcast by CNBC.</p>",
       "style_problems_left": [],
       "has_source": true,
       "source_url": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNQ2N6bkFBUE9ScjZjZURBRFBmX25NSU03OG9Fb2YwcDUybHFtNkNYMjJsaFBlelpVcHF2cFVzM2pRTWx3MVBKandERnVHTnQwTDB6NVhVYnNHYVZyUWxKVnZZaE5lMmtnWnhobF80YjBIeVRhTks1M1hGQkV4ZG1ObjR0Z2Jxb2pQaEZQNWpmekhsMGhaZXVkUjJjdDdBa092V2J3WW5YcmtRN0NYTnpJLV9ia0ZodTd5ZHlPWVluM2d0TWxZSkpWWHZKcmFJRFI2ekFna0E3eGJnTTJXRGc?oc=5",
@@ -50,8 +50,9 @@
     "reasons": [
       "article too short"
     ],
-    "attempts": 0,
-    "saved_at": "2026-12-24T20:18:24.711803+00:00"
+    "attempts": 1,
+    "saved_at": "2026-12-24T20:18:24.711803+00:00",
+    "next_retry_at": "2026-12-24T23:19:23.206638+00:00"
   },
   {
     "plan": {
