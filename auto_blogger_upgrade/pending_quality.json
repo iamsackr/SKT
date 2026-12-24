@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 4,
-      "topic": "Complexio Launches Context Broker to Streamline Enterprise AI Tool Integration",
-      "category": "AI Tools",
-      "platform": "ai",
-      "discover_angle": "Businesses are struggling to connect fragmented AI tools; this new 'context broker' promises to fix the interoperability nightmare for enterprise workflows.",
-      "primary_keyword": "enterprise AI tools",
-      "secondary_keywords": [
-        "AI context broker",
-        "business AI integration",
-        "Complexio AI",
-        "AI workflow automation"
-      ],
-      "labels": [
-        "AI Tools",
-        "Enterprise Tech",
-        "AI Integration"
-      ],
-      "key_facts": [
-        "Complexio has officially opened its context broker platform.",
-        "The tool is designed to bridge data gaps between disparate enterprise AI applications.",
-        "It aims to solve the problem of siloed information in corporate AI deployments."
-      ],
-      "source_title": "Complexio opens context broker for enterprise AI tools - ChannelLife UK",
-      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZE5SejBQQk9RVDRNemdGak5CUlloN3hWYlMtSHAwRXlibm15QmVjTFFsQnVLLWkxYk5JTWx5UldEaFg1ZUV5X25GeUZBMlhsZXY5Q2lfdThuNGJ5VG9QVG9sajkyRk9tbE9fZU43STJhanZINE11UnJ1ak5SSF9WNDlmTGt6bGlxem5FMnQ4aw?oc=5",
-      "fingerprint": "27375504af595140",
-      "category_fallback": false,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Complexio Launches Context Broker to Solve Enterprise AI Tool Silos",
-      "search_description": "Complexio has introduced a context broker that allows enterprise AI tools to access workflow maps, aiming to bridge data gaps in corporate environments.",
-      "image_prompt": "A professional, high-end office environment featuring a large wall-mounted monitor displaying a complex, glowing network map of interconnected business workflows and data nodes. The Complexio logo is prominently visible on the screen. The scene is shot with a shallow depth of field, focusing on the intricate data visualization, with a modern, clean, and corporate aesthetic. Cinematic lighting highlights the professional atmosphere of a collaborative enterprise workspace.",
-      "image_alt": "The Complexio logo displayed on a screen showing a complex workflow map.",
-      "html_body": "<p>Enterprise teams deploying third-party artificial intelligence agents can now feed real-time operational context into their chosen tools without sending data outside internal systems, following the release of Complexio's Context Broker.</p>\n<div class=\"skt-quick-takeaway\">\n    <p><strong>Quick Takeaway:</strong> London-based Complexio has launched a Context Broker that uses the Model Context Protocol to provide third-party AI tools with access to internal business workflow maps while maintaining data governance.</p>\n</div>\n\n\n\n<h2>Governed Access Through the Model Context Protocol</h2>\n\n<p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNZE5SejBQQk9RVDRNemdGak5CUlloN3hWYlMtSHAwRXlibm15QmVjTFFsQnVLLWkxYk5JTWx5UldEaFg1ZUV5X25GeUZBMlhsZXY5Q2lfdThuNGJ5VG9QVG9sajkyRk9tbE9fZU43STJhanZINE11UnJ1ak5SSF9WNDlmTGt6bGlxem5FMnQ4aw?oc=5",
-      "source_title": "Complexio opens context broker for enterprise AI tools - ChannelLife UK",
-      "official_source_url": "",
-      "official_source_label": "",
-      "reference_text": "Title: Complexio opens context broker for enterprise AI tools\n\nURL Source: https://news.google.com/rss/articles/CBMijwFBVV95cUxNZE5SejBQQk9RVDRNemdGak5CUlloN3hWYlMtSHAwRXlibm15QmVjTFFsQnVLLWkxYk5JTWx5UldEaFg1ZUV5X25GeUZBMlhsZXY5Q2lfdThuNGJ5VG9QVG9sajkyRk9tbE9fZU43STJhanZINE11UnJ1ak5SSF9WNDlmTGt6bGlxem5FMnQ4aw?oc=5\n\nFinal URL: https://channellife.co.uk/story/complexio-opens-context-broker-for-enterprise-ai-tools\n\nPublished Time: 2026-12-24T22:15:00+13:00\n\nMarkdown Content:\n![Image 1: Joseph Gabriel Lagonsin](https://channellife.co.uk/rails/active_storage/representations/redirect/eyJfcmFpbHMiOnsiZGF0YSI6MjAyMywicHVyIjoiYmxvYl9pZCJ9fQ==--5faa1ec477eab11d306a6e0826f9765ad95449f4/eyJfcmFpbHMiOnsiZGF0YSI6eyJmb3JtYXQiOiJ3ZWJwIiwicmVzaXplX3RvX2ZpbGwiOlsxNjAsMTYwXSwicXVhbGl0eSI6ODV9LCJwdXIiOiJ2YXJpYXRpb24ifX0=--89ddf5e6765c65a563c2258053e9d33c05d195da/IMG_3306.webp)\nJOSEPH GABRIEL LAGONSIN News Editor\n\nComplexio has opened its Context Broker to let AI tools access enterprise workflow maps under governed controls. The product extends the company's platform to third-party AI tools and data systems through the Model Context Protocol.\n\nThe London-based company says the broker gives connected tools access to a map of how work is carried out inside a business, based on company communications and structured systems. The system keeps data inside the customer's own environment and limits access to the permissions of the signed-in user.\n\nThe move is intended to address a problem many companies say is holding back the use of AI agents in day-to-day operations. Complexio cited survey findings showing that many incorrect answers from AI agents can be traced to missing or inconsistent business context, while concerns over data security and governance have delayed deployment in many organisations.\n\nRather than relying only on connectors to files or software systems, its platform builds a continuous map of workflows, decision points and handovers between teams. It does this by reading company communications, connecting to structured systems and building an ontology in the customer's own business language.\n\nComplexio says that map can then be used by external AI tools to answer questions about how tasks are typically handled, who is involved and what happened in similar cases before. Requests are traceable to source material, and structured systems are queried only when a question is asked.\n\n**How it works**\n\nThe broker connects through the Model Context Protocol, an open standard used by AI tools and data platforms to access governed information sources. This allows customers to keep using their existing tools while adding the workflow context built by Complexio's platform.\n\nAccording to the company, the broker can also be used to create dashboards from plain-language prompts. For example, a team could ask an AI tool to build a dashboard for invoice reconciliations or supplier response times. Once published, the dashboard runs inside the customer's own environment, refreshes with current data and no longer sends information to an AI model.\n\nNo AI model runs inside the data layer itself, Complexio says. Instead, reasoning remains with the external tool chosen by the customer, while each request is recorded and existing controls continue to apply to the customer's own systems.\n\n**Customer base**\n\nComplexio says the platform was developed in live production environments, first with Hafnia and Topi\u0107 Group, and is now in use at companies including Heidmar Maritime Holdings, Centalion, Alassia NewShips Management, Sogemm, BW Epic Kosan and C Transport Maritime.\n\nIt has mapped thousands of processes and automation opportunities across departments such as chartering, operations, finance, claims, procurement and compliance. Among the processes cited were laytime and demurrage calculations, payment reconciliation and trade compliance checks.\n\nThe company also runs its own applications on the same platform. These include Stevie, an enterprise AI assistant, and Enterprise Automator, which maps processes and proposes automations that are activated only after approval by a named person.\n\nComplexio was formed as a joint venture between Hafnia and S\u00edmbolo. It says Gartner named the company in three research reports this year covering process intelligence, the emerging AI context platform market and agentic analytics.\n\nMatthew Talbot, Co-Chief Executive Officer at Complexio, said: \"Data platforms have done excellent work on governed data, and they're right that context is now the constraint. But the context an AI needs before it can be trusted with real work isn't in a table. It sits in years of communications between the people who do the job, in every industry. Complexio maps how that work actually gets done and makes it available to whichever AI tool a company has chosen.\"",
-      "format_used": "practical guide",
-      "source_word_count": 632,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-24T09:27:08.778361+00:00",
-    "next_retry_at": "2026-12-24T18:18:11.032972+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 1,
       "topic": "How to watch the 2026 NFL Christmas games without cable using streaming services",
       "category": "Latest Tech",
@@ -163,5 +108,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-24T10:25:37.779407+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 5,
+      "topic": "Rabbit R1 Launches Major OS3 Software Overhaul Billed as a Device Rebirth",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "Rabbit is rolling out OS3, a sweeping software overhaul aimed at redeeming its controversial AI gadget with faster responses, redesigned UI, and upgraded agent capabilities.",
+      "primary_keyword": "Rabbit R1 OS3 update",
+      "secondary_keywords": [
+        "Rabbit OS3 features",
+        "Rabbit R1 rebirth",
+        "Rabbit R1 software update",
+        "AI hardware gadgets"
+      ],
+      "labels": [
+        "AI Tools",
+        "Rabbit R1",
+        "AI Gadgets"
+      ],
+      "key_facts": [
+        "Rabbit has rolled out OS3, representing a comprehensive software rewrite for the R1 handheld AI companion.",
+        "The company is branding the update as a 'rebirth' intended to resolve sluggish performance, battery drain, and UI shortcomings from the initial launch.",
+        "OS3 introduces an overhauled interface, faster Large Action Model (LAM) execution, and improved everyday utility for existing hardware owners."
+      ],
+      "source_title": "Rabbit R1 gets a \u2018rebirth\u2019 with OS3 software overhaul",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "fingerprint": "2ef077968210ad18",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Rabbit R1 OS3 update promises 30\u2011hour standby and multi\u2011device AI agents",
+      "search_description": "Rabbit rolls out OS3 for the R1 handheld AI companion, adding a faster UI, multi\u2011agent support and 30\u2011hour standby, while keeping the same hardware.",
+      "image_prompt": "A close\u2011up of Rabbit's bright orange R1 handheld AI device sitting on a desk, its screen showing the new OS3 interface with the Rabbit logo prominent. Behind it a laptop displays icons for multiple connected devices, suggesting a network. Soft ambient lighting highlights the device\u2019s texture, and a subtle reflection on the desk adds depth. The scene feels like a tech\u2011focused editorial illustration.",
+      "image_alt": "Rabbit R1 handheld AI device displaying the OS3 interface beside a laptop showing connected devices",
+      "html_body": "<p>Rabbit is repositioning its R1 hardware as a remote control for a broader network of AI agents through the release of its OS3 software update. The company, which previously launched OS3 for macOS, Windows, and Linux in September, now treats the R1 as a voice-based interface that can manage \"Rabbits\", the company's term for its AI agents, across as many as 20 different devices per user account.</p>\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>Quick takeaway</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>OS3 transforms the R1 into a remote interface for agents running on personal computers.</li><li>The update extends R1 standby battery life to 30\u201340 hours, up from six hours.</li><li>Users can now use natural language and sketches to \"vibe-code\" native apps for the R1.</li><li>Rabbit is not currently manufacturing new R1 hardware while it evaluates the software's reception.</li><li>Hosted AI model access via Rabbit starts at $20 per month.</li></ul></div>\n\n\n\n<h2>Operating R1 as a multi-device agent hub</h2>\n<p>By moving the primary agent workload to local computers, Rabbit aims to leverage the processing power and file access of a user's existing hardware. Founder and CEO Jesse Lyu stated that the R1 is designed to be a portable tool for directing these agents, rather than a standalone device meant to replace a smartphone. While a mobile app is currently in development, the company has prioritized the R1 and desktop integration to ensure users understand the agentic capabilities of the OS3 ecosystem. The system is hardware-agnostic, with Lyu demonstrating its functionality via landline phone and ham radio.</p>\n\n<h2>Software-driven performance and development</h2>\n<p>The OS3 update introduces \"vibe-coding,\" a feature that allows users to prompt the creation of native games and applications using natural language and sketches. These applications can be previewed live on a digital visualization of the R1 hardware. Beyond new features, the update addresses a significant pain point for early adopters by increasing the device's standby battery life to between 30 and 40 hours. Users can choose to use Rabbit\u2019s own hosted models for $20 per month, or connect their own third-party API keys or local models to the system.</p>\n\n<h2>Future hardware and the R1 lifecycle</h2>\n<p>Rabbit is not currently producing additional R1 units, citing limited remaining inventory. The company\u2019s future hardware roadmap is shifting toward a planned cyberdeck, a miniature laptop inspired by the Sony Vaio P, and a compact, stick-shaped voice tool. Whether the company manufactures more R1 hardware will depend on user reception to the OS3 software update.</p>\n<p><strong>Source:</strong> <a href=\"https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update\" rel=\"nofollow noopener\" target=\"_blank\">The Verge</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "source_title": "Rabbit R1 gets a \u2018rebirth\u2019 with OS3 software overhaul",
+      "official_source_url": "https://www.theverge.com/ai-artificial-intelligence/1062692/rabbit-r1-rebirth-os3-software-update",
+      "official_source_label": "The Verge",
+      "reference_text": "Rabbit has updated the R1, one of the first dedicated AI gadgets to hit the market, with new software that it calls a \u201crebirth\u201d for the poorly received hardware. OS3 \u2014 which it calls an \u201cagentic operating system\u201d \u2014 arrives on the R1 having previously launched on macOS, Windows, and Linux in September.\nRabbit R1 gets a \u2018rebirth\u2019 with OS3 software overhaul\nThe update brings better battery life, multiple agents, and improved vibe-coding.\nWhen the R1 was released in 2024 it underwhelmed \u2014 The Verge gave it 3/10 in our review, calling it \u201cunderpowered and undercooked.\u201d OS3 is a fundamental rethink of how it should work, taking advantage of the fact that AI agents have now caught up to some of Rabbit\u2019s ambitions.\nWhile the R1 launched as a mostly standalone AI gadget, Rabbit founder and CEO Jesse Lyu now sees it as just one device in a network of hardware running OS3. With up to 20 devices now enabled per account, it\u2019s possible to run OS3 agents \u2014 called Rabbits \u2014 across every computer you own, with their own access to the files and apps on each, and all the context about you that entails. The R1 then becomes a remote voice interface to not only manage those agents on-the-go, but also direct them to use the files and apps across your other devices.\nIf you\u2019re wondering if all that couldn\u2019t be achieved with a smartphone app instead of the R1, so did I (in fact, Lyu himself proved the point by setting up OS3 interfaces via landline phone and ham radio, so it really is pretty hardware-agnostic). Lyu showed me a work-in-progress version of a mobile app, which is on the way, but not launching yet. That\u2019s because Lyu is worried that users of an app will expect direct access to an agent running in the cloud, while R1 owners will be more willing to install OS3 and its agents on a computer first, and understand that \u201cthe best use of OS3 is connected to 20 of your devices.\u201d\nThe crux of Lyu\u2019s new vision for Rabbit is that local agents, running on your device with access to your files, are cheaper, more private, and more useful than agents like Muse or Instinct that run in a virtual machine. That said, the model behind it will likely run in the cloud anyway \u2014 Rabbit offers its own hosted models, from $20 per month, or will let you plug in the API key for third-party models, or connect a local model if you have one.\nThe update does more than just turn the R1 into a portal for OS3 agents though. You can also use the OS to vibe-code apps and games to run natively on the R1, using natural language prompts and stick figure sketches, which you can preview and update live from your computer on a small visualization of the bright orange hardware. Lyu mostly shows me little games \u2014 one with swimming koi, another a side-scrolling beat \u2018em up \u2014 but in theory it opens up the possibility of more complex day-to-day apps than the basic Spotify and Uber integrations the R1 first launched with, which Lyu says were \u201cbasically web apps.\u201d\nMore mundanely, OS3 fixes battery life too. Lyu tells me the R1 should now get \u201c30 to 40 hours\u201d of standby time, a marked step up from the meager six it managed at launch.\nFor all the talk of a rebirth, Rabbit isn\u2019t about to start manufacturing new R1 hardware. Lyu tells me there\u2019s a \u201climited inventory left,\u201d and the reception to the new software will determine whether they make more. It doesn\u2019t sound likely though. Instead the hardware team\u2019s focus is on a planned cyberdeck. The design I see is essentially a chunky, colorful miniature laptop with a 40 percent keyboard and full-size keys, which Lyu says was inspired by the Sony Vaio P \u2014 a device we\u2019ve called both \u201cstunningly unusable\u201d and \u201cthe sickest laptop of the late 2000s,\u201d so all bets are off. Further afield Rabbit is looking at a compact, stick-shaped AI voice tool, and whatever the R2 might become if and when it arrives.\nLyu says the R1 was never really intended to replace your phone, and the OS3 update doesn\u2019t change that. In a sense, its ambition has become smaller: a portable tool to talk to your AI agents, a little more like Meta\u2019s Muse Charm (though Lyu also points out that at $199, the R1 was a bargain compared to the $299 Charm). But install those agents \u2014 and OS3 \u2014 across enough other devices, and Lyu envisions a level of hardware interconnectivity that even Apple can\u2019t offer in its iOS ecosystem. It\u2019s not a bad pitch \u2014 but then the original R1 sounded pretty great too. Let\u2019s wait and see how the rebirth turns out.",
+      "format_used": "feature breakdown",
+      "source_word_count": 809,
+      "summary_label": "Quick takeaway",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-24T18:20:59.882523+00:00"
   }
 ]

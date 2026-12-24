@@ -1799,6 +1799,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-24T18:24:08.153144+00:00",
+      "title": "BookedOS Custom ROM Targets E-Ink Display Ghosting on Android",
+      "category": "Latest Tech",
+      "source_title": "This custom ROM wants to make everyday Android apps work better on E-Ink screens",
+      "source_url": "https://www.androidauthority.com/bookedos-android-17-e-ink-custom-rom-3749910/",
+      "fingerprint": "84936e546ee4d037",
+      "url": "https://www.socialkittools.com/2026/12/bookedos-custom-rom-targets-e-ink.html",
+      "image": "auto_blogger_upgrade/images/20261224-1823-bookedos-custom-rom-targets-e-ink-display-ghosting-on-androi.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
