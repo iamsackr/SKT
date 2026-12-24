@@ -1673,6 +1673,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-24T04:25:11.808204+00:00",
+      "title": "Global YouTube Buffering Issues Persist Despite Stable Connections",
+      "category": "Latest Tech",
+      "source_title": "YouTube users report endless buffering and painfully low video quality",
+      "source_url": "https://www.androidauthority.com/youtube-buffering-playback-issues-3749843/",
+      "fingerprint": "d98368cd096c3eef",
+      "url": "https://www.socialkittools.com/2026/12/global-youtube-buffering-issues-persist.html",
+      "image": "auto_blogger_upgrade/images/20261224-0425-global-youtube-buffering-issues-persist-despite-stable-conne.jpg",
+      "format": "practical guide",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
