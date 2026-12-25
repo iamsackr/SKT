@@ -1925,6 +1925,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-25T06:19:51.210239+00:00",
+      "title": "Google Messages Redesign Moves Pinned Chats to Top Bar",
+      "category": "Latest Tech",
+      "source_title": "What new Google Messages features are rolling out [December 2026]",
+      "source_url": "https://9to5google.com/2026/12/24/new-google-messages-features/",
+      "fingerprint": "6a03e03dddeb7eb6",
+      "url": "https://www.socialkittools.com/2026/12/google-messages-redesign-moves-pinned.html",
+      "image": "auto_blogger_upgrade/images/20261225-0619-google-messages-redesign-moves-pinned-chats-to-top-bar.jpg",
+      "format": "feature breakdown",
+      "summary_label": "What to know",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
