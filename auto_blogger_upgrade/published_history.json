@@ -1979,6 +1979,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-25T20:21:20.373852+00:00",
+      "title": "Pope Leo XIV Calls for Ethical Restraint in Christmas AI Warning",
+      "category": "AI Models",
+      "source_title": "Pope Leo XIV issues a Christmas Day wake-up call on AI",
+      "source_url": "https://mashable.com/tech/pope-leo-xiv-ai-warning-christmas-message-2026",
+      "fingerprint": "a8916c54ed23fb1c",
+      "url": "https://www.socialkittools.com/2026/12/pope-leo-xiv-calls-for-ethical.html",
+      "image": "auto_blogger_upgrade/images/20261225-2021-pope-leo-xiv-calls-for-ethical-restraint-in-christmas-ai-war.jpg",
+      "format": "deep news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
