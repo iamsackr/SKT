@@ -1907,6 +1907,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-25T03:21:01.261772+00:00",
+      "title": "Nvidia App Bug Causes Heavy SSD Writes After Screenshot",
+      "category": "Latest Tech",
+      "source_title": "Nvidia App Bug Reportedly Triggers 30GB of SSD Writes and 40 Minutes of High CPU Use After a Single Screenshot - International Business Times Australia",
+      "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPOFFUTlI0Rmx5TEFieExJQ3hNR19EczhoNmViYnBFazJlUW1iV3loem5CSHpneTk5LTQzY0FOS2ZVdDM4VjVCRGp6R2I4Qnp3Mm9aUVgwbDdYbFJxNXJsMEhlalVVS0xDWEVNMG9OT2NCYllZTklyV1Ryd29vb3o1WktTdw?oc=5",
+      "fingerprint": "b44d2e49063b609e",
+      "url": "https://www.socialkittools.com/2026/12/nvidia-app-bug-causes-heavy-ssd-writes.html",
+      "image": "auto_blogger_upgrade/images/20261225-0320-nvidia-app-bug-causes-heavy-ssd-writes-after-screenshot.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
