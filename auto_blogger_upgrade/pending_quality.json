@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 9,
-      "topic": "NASA Hubble Space Telescope captures a young star siphoning atmosphere from an exoplanet",
-      "category": "Latest Tech",
-      "platform": "general",
-      "discover_angle": "Space enthusiasts and science readers are drawn to rare, visually compelling cosmic events; this discovery of a star 'eating' its planet's atmosphere provides a dramatic, high-interest narrative for a holiday-week audience.",
-      "primary_keyword": "Hubble telescope exoplanet discovery",
-      "secondary_keywords": [
-        "NASA space news",
-        "DS Tucanae Ab",
-        "exoplanet atmosphere",
-        "astronomy news 2026"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Space Exploration",
-        "Astronomy"
-      ],
-      "key_facts": [
-        "NASA's Hubble Space Telescope observed a young star siphoning gas from its orbiting exoplanet.",
-        "The exoplanet involved in the observation is identified as DS Tucanae Ab.",
-        "This is the first time scientists have directly observed a star's magnetic field consuming the atmosphere of an exoplanet."
-      ],
-      "source_title": "A star is slurping up its planets atmosphere. Hubble caught it.",
-      "source_url": "https://mashable.com/science/hubble-first-star-siphoning-planet-atmosphere",
-      "fingerprint": "f5da92d8ab1bd5bf",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Hubble Telescope Captures Star Siphoning Atmosphere from Exoplanet",
-      "search_description": "NASA's Hubble telescope has observed a young star, DS Tucanae A, using its magnetic field to siphon atmosphere from the orbiting exoplanet DS Tucanae Ab.",
-      "image_prompt": "A cinematic, scientific visualization of a young, glowing star in deep space, with a distinct, bright blue magnetic field line connecting the star to a nearby, smaller orbiting exoplanet. The exoplanet appears to have a glowing trail of gas being pulled toward the star. High-contrast, vibrant space aesthetic with distant nebulae in the background. Ultra-detailed, sharp focus, professional astronomical art style, wide-angle composition.",
-      "image_alt": "A young star using its magnetic field to siphon atmosphere from an orbiting exoplanet.",
-      "html_body": "<p>A close-orbiting, Neptune-sized world 140 light-years from Earth faces gradual destruction as stellar forces channel its gas directly into its parent star instead of letting the material drift into deep space.</p>\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3\n<p><strong>Source:</strong> <a href=\"https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://mashable.com/science/hubble-first-star-siphoning-planet-atmosphere",
-      "source_title": "A star is slurping up its planets atmosphere. Hubble caught it.",
-      "official_source_url": "https://science.nasa.gov/missions/hubble/nasas-hubble-telescope-spots-host-star-stripping-planets-atmosphere/",
-      "official_source_label": "Official Announcement",
-      "reference_text": "Young stars can strip the atmosphere off a nearby planet and blast it into space, but Hubble has now caught one pulling the stolen gas in and gulping it down.\nThe planet, called DS Tucanae Ab, is a warm world about the size of Neptune. It circles its star every eight days, at less than 8 million miles. Mercury orbits our sun from more than four times that distance. The star, DS Tucanae A, is a young, sun-like star about 140 light-years from Earth.\nThe team expected the escaping gas to taper off from the star like a comet's tail. Instead, NASA's Hubble Space Telescope saw much of it racing straight toward the star.\nYou May Also Like\nThat backward flow is the first sign of \"magnetic siphoning,\" where a star's magnetic field catches gas escaping an exoplanet and reels it into the star. Magnetic fields are invisible, so nobody saw it happen directly. But Hubble measured how fast the gas moved and in which direction. When the team compared those measurements with computer models, a magnetic field pulling the gas inward explained it best. The find shows that a star's magnetism, not just its stellar winds and radiation, can help shape how young planetary systems develop.\n\"When I analyzed that data, I realized that there was something interesting happening, but we didn't know exactly what it was,\" said Leonardo dos Santos, who led the research, in a statement. \"We spent a few years trying to make heads or tails of what we were observing.\"\nNASA's TESS satellite first spotted the planet in 2019. TESS watches for tiny dips in starlight that happen when a planet crosses in front of its star. Because the planet orbits so close to its active host, astronomers saw it right away as a good place to catch an atmosphere escaping.\nDos Santos, an astronomer at the Space Telescope Science Institute in Baltimore, started watching the planet with Hubble in 2020. Hubble can see ultraviolet light, something human eyes can't. That let the team study the planet's upper atmosphere and track hydrogen gas as it drifted off.\nThe incoming hydrogen was moving at 60 to 250 miles per second. At that speed, you could cross the continental United States in under a minute. The team also found gas both ahead of and trailing behind the planet as it moved along its orbit. The team's results appear in the journal Nature Astronomy.\nLike Earth, DS Tucanae A has north and south magnetic poles. But it's young, active, and made of plasma \u2014 a hot, electrically charged gas \u2014 so its magnetic field is a tangled mess. Some field lines arc from pole to pole, some make small loops near the surface, and some curve far out into space.\n\"You need a strong atmospheric outflow from the planet to make its way inward until it intersects and is captured by the star's magnetic field,\" dos Santos said.\nWant more science and tech news delivered straight to your inbox? Sign up for Mashable's Light Speed newsletter or get Mashable push alerts today.\nOnce caught, the gas follows those invisible lines like a train on its tracks, straight into the star.\nAll told, the planet may be losing over four Earths' worth of material every billion years. Since the whole planet weighs just under 15 Earths, it could eventually lose its thick atmosphere altogether and end up as a dense, rocky core.\nIt may get a reprieve, though. As the star ages, it should settle down, the researchers said. And as the planet loses its light hydrogen, what's left of its atmosphere should become heavier and richer in what astronomers call \"metals,\" meaning any element heavier than helium. Both changes would slow the leak.\nThe team has now started a new Hubble survey to look for the same thing around other stars, said Parke Loyd, a co-author based at Eureka Scientific in California.\n\"There are some initial indications from this survey we're conducting with Hubble that a lot of planets have these escaping atmospheres,\" Loyd said in a statement. \"This might become something of a pattern.\"\nElisha Sauers writes about space for Mashable, taking deep dives into NASA's moon and Mars missions, chatting up astronauts and history-making discoverers, and jetting above the clouds. Through 17 years of reporting, she's covered a variety of topics, including health, business, and government, with a penchant for public records requests. She previously worked for The Virginian-Pilot in Norfolk, Virginia, and The Capital in Annapolis, Maryland. Her work has earned numerous state awards, including the Virginia Press Association's top honor, Best in Show, and national recognition for narrative storytelling. For each year she has covered space, Sauers has won National Headliner Awards, including first place for her Sex in Space series. Send space tips and story ideas to [email protected] or text 443-684-2489. Follow her on X at @elishasauers.",
-      "format_used": "deep news report",
-      "source_word_count": 815,
-      "summary_label": "Quick takeaway",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-25T07:19:27.646469+00:00",
-    "next_retry_at": "2026-12-25T21:18:16.194381+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 1,
       "topic": "Apple TV+ cancels multiple high-profile original series including Dark Matter and Loot",
       "category": "Latest Tech",
@@ -162,5 +107,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-25T08:28:13.858858+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "Bluetooth-enabled power tools: benefits, market outlook, and consumer considerations",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Readers are curious about how Bluetooth is transforming everyday tools\u2014this story explains the real advantages, the top models launching soon, and whether the tech is worth the extra cost, tapping into the DIY and construction audience on Discover",
+      "primary_keyword": "Bluetooth power tools",
+      "secondary_keywords": [
+        "wireless power tools",
+        "Bluetooth drill",
+        "smart construction tools",
+        "DIY Bluetooth tools"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Hardware",
+        "IoT"
+      ],
+      "key_facts": [
+        "Bluetooth integration lets users track tool usage and control functions via smartphones",
+        "Wireless connectivity reduces cord clutter and enables data-driven maintenance alerts",
+        "Adoption is still niche due to higher prices and battery-life trade\u2011offs"
+      ],
+      "source_title": "Your next set of power tools may include Bluetooth \u2014 here's why",
+      "source_url": "https://www.engadget.com/2356418/why-set-power-tools-may-include-bluetooth/",
+      "fingerprint": "a4fae5031794737a",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Bluetooth Power Tools: Are Connectivity Features Worth the Price?",
+      "search_description": "Bluetooth power tools offer tracking and performance settings, but higher costs and range limitations may not suit every DIY user or job site professional.",
+      "image_prompt": "A close-up, professional studio photograph of a modern cordless power drill resting on a workshop workbench, with a smartphone displaying a tool management app interface positioned next to it. The smartphone screen shows a clear, bright digital dashboard with battery status and location icons. The lighting is crisp and industrial, highlighting the textures of the drill casing and the sleek screen of the phone. Shallow depth of field with a blurred background of organized garage tools.",
+      "image_alt": "A professional power drill next to a smartphone showing a tool management app.",
+      "html_body": "<p>Major power tool manufacturers, including Milwaukee, DeWalt, and Bosch, have increasingly integrated Bluetooth connectivity into their professional-grade equipment, such as drills, impact drivers, and rotary hammers. This shift moves power tools from standalone mechanical devices into the realm of connected hardware, allowing users to synchronize their equipment with companion smartphone applications. While the trend may initially appear to be an unnecessary addition to traditional hardware, these digital features are designed to address specific logistical and operational challenges in both small workshops and larger job sites.</p>\n<div class=\"skt-quick-takeaway\">\n    <strong>Quick Takeaway</strong>\n    <ul>\n        <li>Bluetooth-enabled power tools allow for remote customization, maintenance logging, and location tracking via smartphone apps.</li>\n        <li>The technology often commands a significant price premium, with some connected models costing nearly double their standard counterparts.</li>\n        <li>While Bluetooth is standard for consumer tools, industrial alternatives like Ultra-wideband (UWB) offer superior location precision at a higher cost.</li>\n    </ul>\n</div>\n\n<h2>Inventory Management and Performance Customization</h2>\n\n<p>The primary utility of Bluetooth integration centers on asset management and granular control over tool performance. Milwaukee\u2019s One-Key system exemplifies this, offering tracking capabilities that record a tool's last known location whenever it passes within 300 feet of a smartphone running the associated application. This proximity-based tracking allows users to trigger audible alerts to find misplaced tools, a feature that has evolved since Ryobi first introduced similar concepts in 2014. Beyond location services, these apps provide a digital interface for adjusting torque and speed settings. This functionality is particularly beneficial for users looking to digitize maintenance logs or ensure consistent performance across repetitive tasks, such as vehicle maintenance or specialized assembly work.</p>\n\n<h2>The Financial and Practical Trade-offs</h2>\n\n<p>The inclusion of wireless connectivity introduces a distinct price gap between standard tools and their connected counterparts. For instance, a standard Milwaukee M18 half-inch drill driver retails for $139, while the app-connected One-Key variant is priced at $269. Because the physical mechanical components are identical in both models, the price difference is attributed entirely to the Bluetooth module and the software ecosystem. Users must also contend with the inherent limitations of Bluetooth technology, including signal range and susceptibility to physical obstructions. If a smartphone is outside the effective range or if the environment blocks the signal, the ability to adjust settings or track the tool is lost.</p>\n\n<p>Manufacturers have adopted different strategies for implementing this technology. Milwaukee and DeWalt generally require users to commit to a connected or non-connected model at the point of purchase. In contrast, Bosch utilizes a modular approach, selling many of its tools as Connected-Ready. This allows users to purchase the base tool and install a separate connectivity module at a later date if their needs change. This flexibility acknowledges that not every user requires digital integration, and as one brand representative noted, the practical application of using a smartphone to configure tools on a busy commercial job site may not always be efficient for every worker.</p>\n\n<h2>Bluetooth Versus Ultra-wideband Precision</h2>\n\n<p>While Bluetooth is the current industry standard for consumer-grade tools, it faces competition from other wireless technologies, most notably Ultra-wideband (UWB). UWB offers significantly higher precision, capable of locating items within 10 to 30 centimeters, whereas Bluetooth typically ranges from 1 to 5 meters. Although UWB is frequently used in industrial construction through specialized hardware tags, it requires more expensive, denser infrastructure to function effectively. Bluetooth remains the more accessible choice for the broader market due to its low power consumption and universal compatibility with existing smartphones. the technology is evolving; the Bluetooth 6.0 specification introduced Channel Sounding, which has demonstrated accuracy within 20 centimeters in testing. While UWB remains superior for tracking equipment across large, multi-story construction projects, Bluetooth continues to be the preferred choice for tasks requiring both device communication and performance fine-tuning.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2356418/why-set-power-tools-may-include-bluetooth/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2356418/why-set-power-tools-may-include-bluetooth/",
+      "source_title": "Your next set of power tools may include Bluetooth \u2014 here's why",
+      "official_source_url": "https://www.engadget.com/2356418/why-set-power-tools-may-include-bluetooth/",
+      "official_source_label": "Engadget",
+      "reference_text": "Your next set of power tools may include Bluetooth \u2014 here's why\nBluetooth power tools have some legitimate perks, but not everyone needs to purchase them.\nAt first glance, Bluetooth on a power tool seems kind of obnoxious, as if we need another example of everything being connected to everything these days. After careful consideration, however, some Bluetooth power tools come with a variety of nifty benefits, especially if the goal is to streamline your workshop. There are some caveats, but there always are (more on that below). Milwaukee, DeWalt and Bosch all sell connected drills, impact drivers, rotary hammers and more. Through the app, you can tweak performance and log your tool's data.\nEach brand has its own name for its respective system, and each comes with a companion app. The price point differences will certainly turn some consumers away, but the additional features are practical, not shoehorned in for aesthetic appeal or rampant consumerism. For instance, tracking is a big draw. In a garage workshop full of tools, misplacing one from time to time is inevitable. Milwaukee's tracking tag reports a tool's last location when it passes within 300 feet of the phone running the app. You can also set the tool to ring, similar to Find My or Apple AirTags. These aren't brand-new features by any means (Ryobi released something similar back in 2014), but it looks like Bluetooth power tools are becoming more mainstream.\nIs it worth paying extra?\nThe extra features come with commensurate costs. A Milwaukee M18 half-inch drill driver sells for $139 at Home Depot, versus $269 for the app-connected One-Key version. In all physical respects, it's the same tool, only one comes with Bluetooth capabilities. Also, since we're talking about Bluetooth here; range can be an issue. If your phone is too far from the tool, you have no control over the settings or location, not to mention Bluetooth's known obstruction vulnerabilities.\nNot every tool is going to include Bluetooth, and you do have a degree of choice depending on the brand you go with. With Milwaukee and DeWalt, you make your decision at the time of purchase. Bosch, on the other hand, sells many of its tools as Connected-Ready, so you can add the connectivity module later if you want. Other brands avoid Bluetooth altogether, yet still integrate special modes and speeds into their tools.\nToolGuyd shared a snarky but perfectly valid point made by a brand rep made about the trend: \"If you're on a commercial job site, are you going to whip out your smartphone to start changing settings before syncing them to your tool?\" Of course, not everyone will use these tools on major commercial projects. For some, Bluetooth is more applicable in smaller shops or when you're outside working on your vehicle, especially if you want to cut down on paper records and know exactly when your tools need maintenance.\nIs there a better technology than Bluetooth?\nThere are a few competitive alternatives out there, depending on what you need. Ultra-wideband (UWB) is more precise when looking for a lost tool, to the tune of 10 to 30 centimeters of accuracy versus Bluetooth's 1 to 5 meters. The Apple AirTag 2nd gen uses a UWB chip and, according to Apple, it expands Precision Finding range by up to 50 percent. The Samsung Galaxy SmartTag3 and Motorola Moto Tag 2 do the same. While portable tools don't come with UWB, hardware UWB tags are frequently used throughout the construction industry.\nUWB also has its own downsides. It requires denser, carefully installed hardware, and it's more expensive. And, it doesn't last as long. Bluetooth is relatively cheap, only takes tiny sips of power and works with nearly every smartphone on the planet. Besides, Bluetooth is improving, slowly but surely. Bluetooth 6.0 added Channel Sounding, which reached + or \u2013 20 centimeters of accuracy in testing. If you simply need to fine-tune a drill's torque, UWB can't do that, and Bluetooth is the obvious choice. For locating a Sawzall on a multistory construction project with over a thousand workers on site, UWB will give you that extra boost.",
+      "format_used": "news report",
+      "source_word_count": 688,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "padded beyond thin source: 612 words from a 688-word source"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-25T21:19:13.651834+00:00"
   }
 ]
