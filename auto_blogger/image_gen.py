@@ -309,12 +309,143 @@ _BRAND_CONFIG = [
 ]
 
 
+_BRANDS = [
+    (r"google cloud", "Google Cloud", "Google_Cloud", (66, 133, 244)),
+    (r"chatgpt|gpt-\d", "ChatGPT", "ChatGPT", (16, 163, 127)),
+    (r"openai", "OpenAI", "OpenAI", (0, 0, 0)),
+    (r"gemini", "Gemini", "Gemini_(chatbot)", (66, 133, 244)),
+    (r"tiktok", "TikTok", "TikTok", (0, 0, 0)),
+    (r"youtube", "YouTube", "YouTube", (255, 0, 0)),
+    (r"instagram", "Instagram", "Instagram", (225, 48, 108)),
+    (r"facebook", "Facebook", "Facebook", (24, 119, 242)),
+    (r"threads", "Threads", "Threads_(social_network)", (0, 0, 0)),
+    (r"whatsapp", "WhatsApp", "WhatsApp", (37, 211, 102)),
+    (r"snapchat", "Snapchat", "Snapchat", (200, 180, 0)),
+    (r"pinterest", "Pinterest", "Pinterest", (230, 0, 35)),
+    (r"reddit", "Reddit", "Reddit", (255, 69, 0)),
+    (r"telegram", "Telegram", "Telegram_(software)", (38, 165, 228)),
+    (r"discord", "Discord", "Discord", (88, 101, 242)),
+    (r"spotify", "Spotify", "Spotify", (30, 185, 84)),
+    (r"netflix", "Netflix", "Netflix", (229, 9, 20)),
+    (r"twitch", "Twitch", "Twitch_(service)", (145, 70, 255)),
+    (r"linkedin", "LinkedIn", "LinkedIn", (10, 102, 194)),
+    (r"capcut", "CapCut", "CapCut", (0, 0, 0)),
+    (r"claude", "Claude", "Claude_(language_model)", (217, 119, 87)),
+    (r"anthropic", "Anthropic", "Anthropic", (217, 119, 87)),
+    (r"perplexity", "Perplexity", "Perplexity_AI", (32, 184, 205)),
+    (r"deepseek", "DeepSeek", "DeepSeek", (77, 107, 254)),
+    (r"grok|xai|x\.ai", "Grok", "Grok_(chatbot)", (0, 0, 0)),
+    (r"copilot", "Copilot", "Microsoft_Copilot", (0, 164, 239)),
+    (r"microsoft|windows", "Microsoft", "Microsoft", (0, 164, 239)),
+    (r"nvidia", "NVIDIA", "Nvidia", (118, 185, 0)),
+    (r"apple|iphone|ipad|macbook", "Apple", "Apple_Inc.", (0, 0, 0)),
+    (r"samsung|galaxy", "Samsung", "Samsung", (20, 40, 160)),
+    (r"android", "Android", "Android_(operating_system)", (61, 220, 132)),
+    (r"chrome", "Chrome", "Google_Chrome", (66, 133, 244)),
+    (r"pixel", "Pixel", "Google_Pixel", (66, 133, 244)),
+    (r"google", "Google", "Google", (66, 133, 244)),
+    (r"\bmeta\b", "Meta", "Meta_Platforms", (0, 129, 251)),
+    (r"amazon", "Amazon", "Amazon_(company)", (255, 153, 0)),
+    (r"tesla", "Tesla", "Tesla,_Inc.", (204, 0, 0)),
+    (r"adobe", "Adobe", "Adobe_Inc.", (237, 28, 36)),
+    (r"canva", "Canva", "Canva", (0, 196, 204)),
+    (r"github", "GitHub", "GitHub", (0, 0, 0)),
+    (r"cloudflare", "Cloudflare", "Cloudflare", (243, 128, 32)),
+    (r"\bon x\b|\bx\s+(app|update|feature|post|account|premium)\b|x\.com|twitter", "X", "X_(social_network)", (0, 0, 0)),
+]
+
+
+def _detect_brands(text: str, limit: int = 2) -> list[dict]:
+    low = (text or "").lower()
+    hits = []
+    for pattern, display, wiki_page, colour in _BRANDS:
+        m = re.search(pattern, low)
+        if m:
+            hits.append((m.start(), -len(m.group(0)), display, wiki_page, colour))
+    hits.sort()
+    brands, seen = [], set()
+    for _pos, _neg, display, wiki_page, colour in hits:
+        if display in seen:
+            continue
+        seen.add(display)
+        brands.append({"display": display, "wiki_page": wiki_page, "colour": colour})
+    if any(b["display"] in ("Google Cloud", "Chrome", "Pixel", "Gemini") for b in brands):
+        brands = [b for b in brands if b["display"] != "Google"]
+    return brands[:limit]
+
+
 def _detect_brand_theme(text: str):
-    low = f" {(text or '').lower()} "
-    for key, wiki_page, palette in _BRAND_CONFIG:
-        if key in low:
-            return wiki_page, palette
+    brands = _detect_brands(text, limit=1)
+    if brands:
+        return brands[0]["wiki_page"], ((15, 23, 42), brands[0]["colour"], (56, 189, 248))
     return None, ((15, 23, 42), (139, 92, 246), (56, 189, 248))
+
+
+def _fetch_brand_logo(wiki_page: str):
+    try:
+        resp = requests.get(
+            "https://en.wikipedia.org/w/api.php",
+            params={"action": "query", "prop": "pageimages", "format": "json", "pithumbsize": 400, "titles": wiki_page},
+            headers={"User-Agent": "SocialKitTools/1.0 (editorial thumbnail)"},
+            timeout=15,
+        )
+        if resp.status_code != 200:
+            return None
+        pages = (resp.json().get("query") or {}).get("pages") or {}
+        thumb = ""
+        for page in pages.values():
+            thumb = ((page.get("thumbnail") or {}).get("source") or "")
+            if thumb:
+                break
+        if not thumb:
+            return None
+        img_resp = requests.get(thumb, headers={"User-Agent": "SocialKitTools/1.0"}, timeout=15)
+        if img_resp.status_code != 200 or len(img_resp.content) < 500:
+            return None
+        logo = Image.open(io.BytesIO(img_resp.content)).convert("RGBA")
+        bbox = logo.getbbox()
+        if bbox:
+            logo = logo.crop(bbox)
+        return logo
+    except Exception:
+        return None
+
+
+def _overlay_brand_badges(img: Image.Image, brands: list[dict]) -> Image.Image:
+    """Composite exact official PNG brand logos (or exact-spelled badges) bottom-left."""
+    if not brands:
+        return img
+    base = img.convert("RGBA")
+    pad, gap, badge_h = 28, 18, 118
+    x = pad
+    y = base.height - pad - badge_h
+    for brand in brands:
+        logo = _fetch_brand_logo(brand["wiki_page"])
+        if logo is not None:
+            scale = min(84 / logo.height, 300 / logo.width)
+            logo = logo.resize(
+                (max(1, int(logo.width * scale)), max(1, int(logo.height * scale))),
+                Image.Resampling.LANCZOS,
+            )
+            badge_w = logo.width + 44
+        else:
+            logo = None
+            font = _load_font(46, bold=True)
+            badge_w = max(int(ImageDraw.Draw(base).textlength(brand["display"], font=font)) + 52, len(brand["display"]) * 34 + 52)
+        overlay = Image.new("RGBA", base.size, (0, 0, 0, 0))
+        draw = ImageDraw.Draw(overlay)
+        draw.rounded_rectangle([x + 4, y + 6, x + badge_w + 4, y + badge_h + 6], radius=24, fill=(0, 0, 0, 90))
+        draw.rounded_rectangle([x, y, x + badge_w, y + badge_h], radius=24, fill=(255, 255, 255, 238))
+        base = Image.alpha_composite(base, overlay)
+        if logo is not None:
+            base.alpha_composite(logo, (x + (badge_w - logo.width) // 2, y + (badge_h - logo.height) // 2))
+        else:
+            draw = ImageDraw.Draw(base)
+            font = _load_font(46, bold=True)
+            draw.text((x + badge_w / 2, y + badge_h / 2), brand["display"], font=font, fill=brand["colour"] + (255,), anchor="mm")
+        print(f"[image_gen] Exact brand badge added: {brand['display']}")
+        x += badge_w + gap
+    return base.convert("RGB")
 
 
 def _load_font(size: int, bold: bool = False) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
@@ -339,11 +470,12 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     clean_title = re.sub(r"\s+", " ", (title or "")).strip()
     wiki_page, _palette = _detect_brand_theme((clean_title + " " + clean_prompt))
     brand_line = ""
-    if wiki_page:
+    brands = _detect_brands(clean_title + " " + clean_prompt)
+    if brands:
+        names = " and ".join(b["display"] for b in brands)
         brand_line = (
-            f" Include the official {wiki_page.replace('_', ' ')} logo clearly and recognizably "
-            f"somewhere in the thumbnail (on a device screen, sign, badge, or product) so the "
-            f"brand is instantly identifiable, as part of the scene rather than a watermark."
+            f" Theme the studio hardware, lighting, and accent colors around {names}, "
+            f"leaving the bottom-left corner clean for an official logo badge. Do NOT draw or spell any letters or text."
         )
     if clean_prompt and len(clean_prompt) >= 60:
         base = clean_prompt
@@ -358,7 +490,7 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     return (
         f"{base}{brand_line}. Shot on 50mm f/1.8 lens, shallow depth of field, crisp detail, "
         "high-contrast Wired and The Verge magazine cover photography, 16:9 widescreen, "
-        "strictly no readable body text, no watermarks."
+        "strictly NO text, NO letters, NO words, NO numbers, NO typography, NO watermarks anywhere in the image."
     )
 
 
@@ -546,21 +678,36 @@ def _crop_panel_upper_center(img: Image.Image, panel_w: int, panel_h: int) -> Im
 
 
 def _compose_split_discover_1200x675(left_img: Image.Image, right_img: Image.Image) -> Image.Image:
-    """Create a clean, non-overlapping 50/50 1200x675 split (real person + real event/person)."""
+    """Create a 1200x675 50/50 split with a smooth blurred merge border (no hard straight line, no cut faces)."""
     target_w, target_h = DISCOVER_IMAGE_WIDTH, DISCOVER_IMAGE_HEIGHT
-    gap = 4
-    left_w = (target_w - gap) // 2
-    right_w = target_w - gap - left_w
+    half_w = target_w // 2
+    blend_w = 36
+    overlap = blend_w // 2
 
-    left_panel = _crop_panel_upper_center(left_img, left_w, target_h)
-    right_panel = _crop_panel_upper_center(right_img, right_w, target_h)
+    left_panel = _crop_panel_upper_center(left_img, half_w + overlap, target_h)
+    right_panel = _crop_panel_upper_center(right_img, (target_w - half_w) + overlap, target_h).convert("RGBA")
 
-    canvas = Image.new("RGB", (target_w, target_h), (248, 250, 252))
-    canvas.paste(left_panel, (0, 0))
-    canvas.paste(right_panel, (left_w + gap, 0))
-    canvas = ImageEnhance.Contrast(canvas).enhance(1.04)
-    canvas = ImageEnhance.Color(canvas).enhance(1.05)
-    return canvas.filter(ImageFilter.UnsharpMask(radius=1.1, percent=35, threshold=2))
+    alpha = Image.new("L", right_panel.size, 255)
+    alpha_px = alpha.load()
+    for x in range(blend_w):
+        t = x / max(1, blend_w - 1)
+        val = int(255 * (t * t * (3.0 - 2.0 * t)))
+        for y in range(target_h):
+            alpha_px[x, y] = val
+    right_panel.putalpha(alpha)
+
+    canvas = Image.new("RGBA", (target_w, target_h))
+    canvas.paste(left_panel.convert("RGBA"), (0, 0))
+    canvas.alpha_composite(right_panel, (half_w - overlap, 0))
+    merged = canvas.convert("RGB")
+
+    seam_box = (half_w - overlap, 0, half_w + overlap, target_h)
+    seam_blur = merged.crop(seam_box).filter(ImageFilter.GaussianBlur(radius=2.5))
+    merged.paste(seam_blur, seam_box)
+
+    merged = ImageEnhance.Contrast(merged).enhance(1.04)
+    merged = ImageEnhance.Color(merged).enhance(1.05)
+    return merged.filter(ImageFilter.UnsharpMask(radius=1.1, percent=35, threshold=2))
 
 
 def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path, title: str = "", source_url: str = "", category: str = "") -> Path:
@@ -661,6 +808,9 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
 
     img = Image.open(io.BytesIO(img_bytes))
     img = _fit_discover_1200x675(img)
+    brands = _detect_brands(f"{title} {prompt}")
+    if brands:
+        img = _overlay_brand_badges(img, brands)
     if not _is_meaningful_image(img):
         raise RuntimeError(
             "Generated image was blank or low-detail; refusing to publish."
