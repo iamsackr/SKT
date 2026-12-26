@@ -2033,6 +2033,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-26T16:23:22.733115+00:00",
+      "title": "ChatGPT CarPlay Integration Offers Voice-Only Access Without System Control",
+      "category": "AI Tools",
+      "source_title": "Using ChatGPT in CarPlay is great, but there are some limitations",
+      "source_url": "https://www.engadget.com/2352575/using-chatgpt-in-carplay-great-but-limited/",
+      "fingerprint": "d4dd2c80f1da2f8d",
+      "url": "https://www.socialkittools.com/2026/12/chatgpt-carplay-integration-offers.html",
+      "image": "auto_blogger_upgrade/images/20261226-1622-chatgpt-carplay-integration-offers-voice-only-access-without.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
