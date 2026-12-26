@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 1,
-      "topic": "How to secure your smartphone SIM card against physical theft and SIM swapping attacks",
-      "category": "Latest Tech",
-      "platform": "general",
-      "discover_angle": "Most users don't realize how easily a thief can hijack their digital identity by simply removing a SIM card; this guide provides actionable steps to lock down your number before it's too late.",
-      "primary_keyword": "how to protect SIM card from theft",
-      "secondary_keywords": [
-        "SIM swap protection",
-        "secure smartphone SIM",
-        "prevent SIM card hijacking",
-        "mobile security tips"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Cybersecurity",
-        "Mobile Privacy"
-      ],
-      "key_facts": [
-        "Thieves can physically remove a SIM card in seconds to gain control over your phone number.",
-        "SIM swapping allows attackers to intercept two-factor authentication codes for banking and email accounts.",
-        "Setting a SIM PIN is a simple, effective barrier against unauthorized use of your cellular service."
-      ],
-      "source_title": "Protect your phone's SIM card in only a few simple steps",
-      "source_url": "https://www.engadget.com/2352598/protect-phone-sim-card-simple-steps/",
-      "fingerprint": "a08a348d45fddba0",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Why a SIM PIN is your first line of defense against physical theft",
-      "search_description": "Learn how to protect SIM card from theft by setting a PIN, a simple way to prevent unauthorized access to your mobile number if your device is stolen.",
-      "image_prompt": "A close-up, high-detail macro shot of a smartphone SIM card tray being partially ejected from a sleek, modern smartphone. The lighting is dramatic and focused on the metallic contact points of the SIM card. In the background, a soft-focus office environment suggests a professional setting. The composition emphasizes the physical vulnerability of the card. The image should feel like a high-end tech publication photograph with sharp textures and a shallow depth of field.",
-      "image_alt": "A smartphone SIM card being ejected from a device to illustrate physical security risks.",
-      "html_body": "<p>Enabling a SIM PIN requires a four\u2011digit code whenever the device restarts or a physical SIM or eSIM is moved to another phone, adding a basic barrier against unauthorized use of a stolen SIM.</p>\n<p>On iPhone and iPad the option appears under Settings\u202f\u2192\u202fCellular\u202f\u2192\u202fSIM\u202fPIN; on Google Pixel it is found in Settings\u202f\u2192\u202fSecurity\u202f&\u202fprivacy\u202f\u2192\u202fMore security\u202f&\u202fprivacy; Samsung Galaxy devices locate it under Settings\u202f\u2192\u202fSecurity\u202fand\u202fprivacy\u202f\u2192\u202fMore security settings\u202f\u2192\u202fSIM card security. Dual\u2011SIM users must select the specific line before toggling the lock.</p>\n<p>SIM cards are shipped with a default PIN, commonly\u202f0000,\u202f1234 or\u202f5678. Users should consult purchase documentation or contact their carrier to obtain the current code, especially if the PIN has been changed, as carriers do not retain modified codes.</p>\n<p>Entering the wrong PIN repeatedly locks the SIM and prompts for a PIN Unblocking Key (PUK). Providing an incorrect PUK too many times renders the SIM unusable, requiring a replacement from the carrier.</p>\n<p>While a SIM PIN blocks access when the phone is rebooted or the card is transferred, it does not prevent remote SIM\u2011swap attacks that exploit carrier processes. Consequently, the feature should be used alongside other security measures.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2352598/protect-phone-sim-card-simple-steps/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2352598/protect-phone-sim-card-simple-steps/",
-      "source_title": "Protect your phone's SIM card in only a few simple steps",
-      "official_source_url": "https://www.engadget.com/2352598/protect-phone-sim-card-simple-steps/",
-      "official_source_label": "Engadget",
-      "reference_text": "Protect your phone's SIM card in only a few simple steps\nAnd know how to recover it if you lock yourself out\nLocking your SIM (not to be confused with the nasty practice of carrier locking) can help protect your wireless service plan from being abused if your phone isn't in your hands. When your phone is rebooted, or someone attempts to activate or deactivate a physical SIM card or an eSIM, the user will be asked to enter a four-digit code before clearing the SIM for action.\nTo toggle what Apple dubs a SIM PIN on an iPhone or iPad, head to Settings > Cellular > SIM PIN. On a Google Pixel, the SIM lock toggle can be found in Settings > Security & privacy > More security & privacy. Similarly, for Samsung Galaxy users, it'll be Settings > Security and privacy > More security settings > SIM card security. Dual SIM users will need to select a number before being able to switch the lock on or off. SIM locking is available on most devices with cellular capabilities, including fixed-point Wi-Fi modems and hotspots. Before you lock your SIM for the first time, you'll need to know the code that's already been assigned to it.\nDefault codes and PUKs\nSIMs come with a default code that you will need to enter if you wish to toggle locking on or off or to change the code \u2014 typically \"0000,\" \"1234\" or \"5678.\" Prepaid card buyers can consult informational materials they received on purchase to check for the code. In many cases, however, you'll need to contact your carrier. If you've modified the code, your carrier will not know what it is.\nIf you happen to have entered the wrong code too many times, your SIM will no longer accept entries and will ask for a PIN Unblocking Key or PUK instead. Again, you'll need to consult your prepaid card or carrier. Once you've put in too many incorrect entries for the PUK, your SIM card can no longer be used and will need to be replaced.\nSIM locking does not prevent abusers from taking over an account with a SIM swap attack. Even against physical theft, a SIM lock only kicks in if the attacker reboots the phone or moves the card to a different phone. Still, a layer of protection is better than none, and it should be implemented in concert with other measures such as these settings to protect your Android phone from theft.",
-      "format_used": "news report",
-      "source_word_count": 417,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-26T17:18:48.095872+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 3,
       "topic": "Does HDMI Cable Color Matter? Tech Specs, Bandwidth, and Cable Myths Explained",
       "category": "Latest Tech",
@@ -160,5 +106,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-26T19:20:15.783625+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 3,
+      "topic": "Older iPad models may lose iOS updates by 2027, leaving them vulnerable and outdated",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "Find out if your iPad is on the at\u2011risk list before Apple stops support and learn quick steps to protect your device or plan an upgrade.",
+      "primary_keyword": "iPad update 2027",
+      "secondary_keywords": [
+        "iPad models no longer supported",
+        "Apple iPad software updates",
+        "iPad security after support ends",
+        "how to extend iPad lifespan"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Apple",
+        "iOS Updates"
+      ],
+      "key_facts": [
+        "Apple will cease iOS updates for certain iPad models starting in 2027",
+        "At\u2011risk devices include iPad Air 2, iPad mini 4, and the original 12.9\u2011inch iPad Pro",
+        "Users can mitigate risks by upgrading hardware or applying third\u2011party security measures"
+      ],
+      "source_title": "These older iPad models are less likely to update in 2027",
+      "source_url": "https://www.engadget.com/2352682/older-ipad-models-less-likely-update-2027/",
+      "fingerprint": "b52d86adc64eb677",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Older iPad Models Face Potential Software Support Cutoff in 2027",
+      "search_description": "Apple may end iPadOS support for several devices by 2027. Learn which older iPad models are at risk and how to manage your device's security and lifespan.",
+      "image_prompt": "A clean, high-angle studio shot of three different older iPad models resting on a minimalist wooden desk. Each screen displays a generic, high-resolution abstract wallpaper. In the center, a large, clear Apple logo is displayed on a sleek, professional monitor positioned behind the tablets. The lighting is soft and natural, highlighting the metallic textures of the devices. No text or UI elements are visible on the screens. 16:9 aspect ratio, professional tech photography style.",
+      "image_alt": "Several older iPad models displayed on a desk with an Apple logo in the background.",
+      "html_body": "<p>Apple\u2019s upcoming software cycles may soon exclude several older tablet models from receiving major operating system updates. While the company is not expected to announce the official compatibility list for iPadOS 28 until early June, historical release patterns suggest that the iPad 9th gen from 2021, the iPad mini 6th gen from 2021, and the iPad Air 4th gen from 2020 are currently at risk of being phased out by 2027. These devices all remain compatible with iPadOS 27, but their reliance on the A13, A14, and A15 Bionic chips places them in a vulnerable position following Apple's recent decision to drop support for five models equipped with A12 chips.</p>\n<p>The transition away from these specific models is consistent with Apple\u2019s tendency to retire hardware based on chip architecture. If these three models are excluded from future updates, they will not stop functioning or lose their current capabilities. Instead, they will remain on their last supported version of the operating system. Based on previous cycles, these devices will likely continue to receive security patches for their final version of the software for a period of time, a trend currently observed with the iPad Air 3rd gen and iPad mini 5th gen. These older tablets remain capable of handling routine tasks such as video playback, web browsing, and e-reading, though users will eventually encounter software limitations as third-party developers typically restrict application support to the two most recent versions of the operating system.</p>\n<p>Hardware limitations further define the lifespan of these devices, particularly regarding advanced software features. None of the three at-risk models support Apple Intelligence on iPadOS 27, and they will not gain access to these AI-driven tools regardless of future updates. While users may be tempted to skip updates once their device reaches the end of its major feature support, maintaining security patches is essential to protect the hardware from vulnerabilities. Apple generally does not label a device as obsolete until seven years after it has been removed from store shelves, providing a functional window for those who do not require the latest software features or local AI processing.</p>\n<p>For those currently evaluating hardware, the oldest models that support the current iPadOS 27 include the 2020 releases: the iPad Air 4th gen, the 11-inch iPad Pro 2nd gen, and the 12.9-inch iPad Pro 4th gen. When purchasing older equipment, these specific models are less ideal for users seeking a long-term investment. To ensure a longer period of software compatibility, experts suggest prioritizing devices equipped with the M2 chip or newer. Models featuring the M3, M4, or M5 chips offer a more substantial runway for users who want to avoid the upcoming cutoff, as these newer architectures are expected to remain supported for several years. Regardless of the model, securing at least two to three years of use before an upgrade is recommended given the cost of the hardware.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2352682/older-ipad-models-less-likely-update-2027/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2352682/older-ipad-models-less-likely-update-2027/",
+      "source_title": "These older iPad models are less likely to update in 2027",
+      "official_source_url": "https://www.engadget.com/2352682/older-ipad-models-less-likely-update-2027/",
+      "official_source_label": "Engadget",
+      "reference_text": "These older iPad models are less likely to update in 2027\nApple\u2019s iPadOS 28 cutoff could potentially hit three models, including the iPad 9th gen.\nApple won't announce iPadOS 28, or which iPads support it, until early June. If your iPad is from 2021 or earlier, it could be on the chopping block. Three models are currently flirting with obsolescence: the iPad 9th gen (2021), iPad mini 6th gen (2021) and iPad Air 4th gen (2020). This is based entirely on past patterns, so take it with a grain of salt.\nAll three run iPadOS 27 and are still on Apple's compatibility list. Apple tends to drop iPads based on chip generation, however, and this year it cut five models with A12 chips, including the iPad 8th gen. The three at-risk iPads use the A13, A14 and A15 Bionic chips, so they are next in line. With several older products left behind this year, a little more trimming is expected, with the new software typically rolling out in September.\nWhat happens if your iPad loses support?\nYour iPad won't stop working or turn into the Cupertino version of M3GAN and chase you around the house. It will remain on iPadOS 27 and will likely continue receiving security updates for that version. We can see that now with older models on iPadOS 26: neither the iPad Air 3rd gen nor the iPad mini 5th gen can run iPadOS 27, but both still receive iPadOS 26 security updates. That pattern will probably continue with iPadOS 27 for a time. Unfortunately, you'll miss out on some new features, and apps may eventually stop supporting your iPad too, since developers usually support only the last two versions of iPadOS.\nIt'll take a year or two, but you'll eventually notice the cutoff. Hardware is another limit: none of the three at-risk iPads support Apple Intelligence, even on iPadOS 27, so Apple's newest AI tools will never come to them. For now, keep installing the updates your iPad receives. Updates after the cutoff are mostly security patches, so skipping them leaves your iPad exposed.\nWhich older iPads are still worth buying?\nRight now, the oldest iPads that run iPadOS 27 are the 2020 models: the iPad Air (4th gen), iPad Pro 11-inch (2nd gen) and iPad Pro 12.9-inch (4th gen). The iPad (9th gen) from 2021 is the oldest standard iPad on the list. When shopping for deals on older generations, avoid these models and look for something a few years newer. The iPad Pro M2 and newer should be safe for iPadOS 28, so that's where to focus. Given the cost of iPads, you want to get at least two to three years out of one before upgrading.\nFor video, browsing or e-reading, an older iPad will do the job for a while, even after it stops receiving new versions. If you want several more years of routine updates, though, buy a newer model. Even models like the iPad Pro M5 and iPad Air M4 have many years of runway left before Apple pulls the plug. Apple doesn't label a device \"obsolete\" until seven years after it leaves the shelves. Unless you plan to run RAM-hungry local AI, an M3 or M4 iPad will still offer a fairly premium experience.",
+      "format_used": "news report",
+      "source_word_count": 545,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "repetition: key phrases repeated across sections: ipad air, operating system, these devices, they will"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-26T20:18:34.928711+00:00"
   }
 ]

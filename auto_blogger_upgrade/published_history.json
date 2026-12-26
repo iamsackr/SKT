@@ -2069,6 +2069,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-26T20:18:59.933930+00:00",
+      "title": "Inside the Viral $300 Adam Mosseri Negroni Recipe",
+      "category": "Social Media",
+      "source_title": "I tried Adam Mosseri\u2019s $300 Negroni and unfortunately it\u2019s very good",
+      "source_url": "https://www.theverge.com/tech/1060515/meta-instagram-adam-mosseri-negroni",
+      "fingerprint": "fa9fd7065ba458e2",
+      "url": "https://www.socialkittools.com/2026/12/inside-viral-300-adam-mosseri-negroni.html",
+      "image": "auto_blogger_upgrade/images/20261226-2018-inside-the-viral-300-adam-mosseri-negroni-recipe.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
