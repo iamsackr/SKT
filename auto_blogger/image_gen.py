@@ -494,6 +494,49 @@ def _build_rich_visual_prompt(prompt: str, title: str, platform: str) -> str:
     )
 
 
+def _verify_image_vision(img: Image.Image, title: str = "", person_name: str = "") -> dict:
+    fallback = {"no_text_or_logo": True, "person_match": True, "single_image_enough": None}
+    try:
+        from .gemini_client import _discover_text_models, get_api_key, extract_json
+        api_key = get_api_key()
+        models = [m for m in _discover_text_models(api_key) if "flash" in m.lower()][:2]
+        if not models:
+            return fallback
+        thumb = img.convert("RGB").copy()
+        thumb.thumbnail((640, 360), Image.Resampling.LANCZOS)
+        buf = io.BytesIO()
+        thumb.save(buf, format="JPEG", quality=80)
+        b64 = base64.b64encode(buf.getvalue()).decode("ascii")
+        p_note = f'Must clearly show the real person "{person_name}" (correct identity, face uncropped).' if person_name else "No specific person check required."
+        v_prompt = (
+            f'Inspect this news thumbnail candidate for headline: "{(title or "")[:140]}".\n'
+            f'1. "no_text_or_logo": true ONLY if there is NO overlaid text, NO headline banner, NO quote text, NO captions, and NO media/company logos pasted on the image.\n'
+            f'2. "person_match": {p_note} Return true if satisfied or if no person check required, false if wrong person or face cut off.\n'
+            f'3. "single_image_enough": true if this single clean photo already represents the headline well on its own; false if it needs a 50/50 companion photo.\n'
+            'Return ONLY valid JSON: {"no_text_or_logo": true, "person_match": true, "single_image_enough": true}'
+        )
+        for model in models:
+            url = f"{_BASE_URL}/models/{model}:generateContent?key={api_key}"
+            payload = {
+                "contents": [{"parts": [{"text": v_prompt}, {"inlineData": {"mimeType": "image/jpeg", "data": b64}}]}],
+                "generationConfig": {"temperature": 0.0, "responseMimeType": "application/json", "maxOutputTokens": 120},
+            }
+            resp = requests.post(url, json=payload, timeout=20)
+            if resp.status_code == 200:
+                cands = resp.json().get("candidates") or []
+                parts = cands[0].get("content", {}).get("parts") or [] if cands else []
+                txt = "".join(p.get("text", "") for p in parts).strip()
+                if txt:
+                    parsed = extract_json(txt)
+                    return {
+                        "no_text_or_logo": bool(parsed.get("no_text_or_logo", True)),
+                        "person_match": bool(parsed.get("person_match", True)),
+                        "single_image_enough": parsed.get("single_image_enough"),
+                    }
+    except Exception:
+        pass
+    return fallback
+
 def _is_meaningful_image(img: Image.Image) -> bool:
     """Reject blank, solid-color, or white-background brand logo/wordmark banners."""
     from PIL import ImageStat
@@ -720,9 +763,8 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
     out_path = out_dir / f"{slug}.jpg"
 
     person_candidates = _detect_real_person_candidates(title)
-    for cand in _detect_real_person_candidates(prompt):
-        if cand not in person_candidates:
-            person_candidates.append(cand)
+    if not person_candidates:
+        person_candidates = _detect_real_person_candidates(prompt)
 
     if person_candidates:
         src_event_pil = _fetch_source_article_image(source_url) if source_url else None
@@ -739,7 +781,18 @@ def generate_discover_image(prompt: str, slug: str, platform: str, out_dir: Path
                 img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
                 print(f"[image_gen] Saved real 50/50 split for {person_candidates[0]} + {person_candidates[1]}: {out_path.name}")
                 return out_path
+        if src_event_pil is not None:
+            sv = _verify_image_vision(src_event_pil, title=title, person_name=person_candidates[0])
+            if not sv["no_text_or_logo"]:
+                src_event_pil = None
+            elif sv["person_match"] and sv["single_image_enough"] is True:
+                img = _fit_discover_1200x675(src_event_pil)
+                img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
+                print(f"[image_gen] Saved single clean source photo for {person_candidates[0]}: {out_path.name}")
+                return out_path
         person_pil = _fetch_real_person_photo(person_candidates[0])
+        if person_pil is not None and not _verify_image_vision(person_pil, title=person_candidates[0], person_name=person_candidates[0])["person_match"]:
+            person_pil = None
         if person_pil is not None and src_event_pil is not None:
             img = _compose_split_discover_1200x675(person_pil, src_event_pil)
             img.save(out_path, format="JPEG", quality=95, subsampling=0, optimize=True)
