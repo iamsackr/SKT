@@ -2195,6 +2195,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-27T19:24:02.889686+00:00",
+      "title": "Google Limits Gemini AI Capabilities to Block Cryptanalysis Attacks",
+      "category": "AI Models",
+      "source_title": "Google adding \u2018cryptanalysis safeguards\u2019 to Gemini Neon and Carbon",
+      "source_url": "https://9to5google.com/2026/12/27/gemini-neon-carbon-safeguards/",
+      "fingerprint": "a1cc080e9db7ebe6",
+      "url": "https://www.socialkittools.com/2026/12/google-limits-gemini-ai-capabilities-to.html",
+      "image": "auto_blogger_upgrade/images/20261227-1923-google-limits-gemini-ai-capabilities-to-block-cryptanalysis.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
