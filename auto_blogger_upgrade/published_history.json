@@ -2141,6 +2141,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-27T16:27:39.099118+00:00",
+      "title": "Why Claude's Blunt Responses Beat ChatGPT's Politeness for Accuracy",
+      "category": "AI Models",
+      "source_title": "Claude may seem a little meaner than ChatGPT, but it's for your own good",
+      "source_url": "https://www.engadget.com/2353362/claude-meaner-than-chatgpt-for-own-good/",
+      "fingerprint": "e7431700759b0c66",
+      "url": "https://www.socialkittools.com/2026/12/why-claudes-blunt-responses-beat.html",
+      "image": "auto_blogger_upgrade/images/20261227-1627-why-claude-s-blunt-responses-beat-chatgpt-s-politeness-for-a.jpg",
+      "format": "comparison analysis",
+      "summary_label": "Quick takeaway",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
