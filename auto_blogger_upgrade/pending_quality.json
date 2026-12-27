@@ -2,60 +2,6 @@
   {
     "plan": {
       "chosen_index": 3,
-      "topic": "The backlash against AI-generated content in holiday marketing and social media",
-      "category": "Social Media",
-      "platform": "social",
-      "discover_angle": "Readers are noticing a flood of low-quality AI content this holiday season; this piece explores the growing cultural fatigue and backlash against 'AI slop' on social platforms.",
-      "primary_keyword": "AI generated content backlash",
-      "secondary_keywords": [
-        "AI slop",
-        "social media trends 2025",
-        "generative AI criticism",
-        "AI holiday marketing"
-      ],
-      "labels": [
-        "Social Media",
-        "AI Ethics",
-        "Digital Culture"
-      ],
-      "key_facts": [
-        "Internet users are increasingly identifying and calling out low-effort AI-generated seasonal content.",
-        "The term 'AI slop' has emerged as a descriptor for mass-produced, low-quality generative media.",
-        "There is a growing trend of social media users prioritizing human-made content over algorithmic output."
-      ],
-      "source_title": "So did we all get AI slop for Christmas?",
-      "source_url": "https://mashable.com/life/ai-slop-christmas-gift-social-media-reactions",
-      "fingerprint": "c5870bfd4a4e005c",
-      "category_fallback": true,
-      "max_source_age_hours": 48.0
-    },
-    "article": {
-      "title": "The Holiday Backlash Against AI Generated Content Is Growing",
-      "search_description": "Social media users are increasingly identifying and rejecting low-quality AI-generated content, labeling mass-produced media as AI slop this holiday season.",
-      "image_prompt": "A living room scene showing a person looking disappointed at a pile of low-quality, bizarrely rendered gifts like a five-legged toy and a misshapen custom blanket. In the background, a digital tablet displays an AI-generated Santa Claus character with obvious visual artifacts. The lighting is warm and festive but the atmosphere feels awkward. The image should look like a candid, high-resolution editorial photograph capturing a moment of genuine cultural frustration during the 2026 holiday season.",
-      "image_alt": "A person looking at poorly rendered AI-generated holiday gifts in a living room.",
-      "html_body": "<p>The 2026 holiday season marked a distinct shift in gift-giving trends, as generative AI tools became a primary source for personalized presents. While these services promised unique, custom-made items, the reality for many recipients involved receiving low-quality merchandise that often failed to meet basic aesthetic or functional standards.</p>\n<h2>The Proliferation of AI-Generated Merchandise</h2>\n<p>During the 2026 season, third-party AI services enabled consumers to produce a wide array of goods, including custom blankets, shirts, advent calendars, and books. These platforms frequently utilized seasonal chatbot agents to streamline production, allowing users to generate content rapidly. However, the output often suffered from significant technical errors. Social media reports documented instances such as a custom fuzzy blanket featuring a horse with five legs, illustrating the common struggle these algorithms face with anatomical consistency.</p>\n<p>Beyond physical goods, the trend extended to digital media. Families utilized AI to create custom songs, often paying around $50 for services that required inputting personal details like full names, birth dates, and specific interests. Other examples included the use of algorithms to transform images of deceased pets into stylized, cartoon-like characters. Some users also reported receiving AI-generated movies characterized by motion blur, as well as custom wrapping paper and gift tags featuring AI-rendered versions of their own relatives.</p>\n<h2>Privacy and Ethical Concerns</h2>\n<p>The rise of these AI-powered gifts has introduced new concerns regarding personal data security. When family members utilize third-party songwriting or image-generation services, they often input sensitive personally identifiable information to customize the output. This practice has prompted questions about how such data is handled and stored by the companies operating these tools.</p>\n<p>The trend has also drawn scrutiny regarding the broader environmental footprint of the industry. The massive data centers required to power the generative tools used to create these gifts have become a point of contention for those wary of the unregulated growth of the AI sector. Despite these concerns, the accessibility of these tools allowed for a widespread influx of AI-generated items throughout the holiday season, leaving many recipients with gifts that were ultimately characterized by their impersonal nature and technical flaws.</p>\n<p><strong>Source:</strong> <a href=\"https://mashable.com/life/ai-slop-christmas-gift-social-media-reactions\" rel=\"nofollow noopener\" target=\"_blank\">Mashable</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://mashable.com/life/ai-slop-christmas-gift-social-media-reactions",
-      "source_title": "So did we all get AI slop for Christmas?",
-      "official_source_url": "https://mashable.com/life/ai-slop-christmas-gift-social-media-reactions",
-      "official_source_label": "Mashable",
-      "reference_text": "The hottest gift of Christmas 2026 was a poorly rendered AI-generated present your parent got you that you never asked for and is going to sit in your closet for years.\nYou have concerns about your digital footprint and want to protect your personally identifiable information online, you say? Well what if your aunt fed your full name, birthday, and personal interests to a third-party AI songwriting company that produced a little custom song for you. And she only paid $50 for it. Change your mind?\nWary about the environmental impact of data centers or the unregulated nature of a ballooning industry? Well your uncle made an AI Santa version of himself and printed it as wrapping paper and gift tags. Say thank you.\nYou May Also Like\nWait, you didn't want 9 AI-generated pictures of your own cats? Too bad, your family members got a hold of AI and now we all must pay for it.\nIn 2026, Santa's AI-powered workshop was busy turning just about everything you love into a worse AI version that your family members could buy for cheap online, from custom shirts and blankets to full books, advent calendars, and even snacks. Thank god he had his seasonal chatbot agent to optimize his workflow.\n    \n        This Tweet is currently unavailable. It might be loading or has been removed.\n    \nFor instance, how else could he have come up with a custom My Little Pony (?) fuzzy blanket, and why does the horse have five legs? Very good.\n    \n        This Tweet is currently unavailable. It might be loading or has been removed.\n    \nWithout AI, your parents would have never been able to memorialize your dead dog, which was turned into a chibi Pok\u00e9mon by an algorithm made by billionaires. His natural aegyo is so refreshing!\n    \n        This Tweet is currently unavailable. It might be loading or has been removed.\n    \nAnd actually, you should be grateful that this new technology has given your family the ability to turn you into lifeless cartoons miming your passions, play computer-generated Christmas songs, and watch AI slop movies with motion blur turned on. This is the spirit of the season.\n    \n        This Tweet is currently unavailable. It might be loading or has been removed.\n    \nI don't know about you, but next year I'm asking for coal.\nChase joined Mashable's Social Good team in 2020, covering online stories about digital activism, climate justice, accessibility, and media representation. Her work also captures how these conversations manifest in politics, popular culture, and fandom. Sometimes she's very funny.",
-      "format_used": "news report",
-      "source_word_count": 418,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-26T21:23:04.159770+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 3,
       "topic": "Why Sony Pushes Frequent PlayStation 5 Firmware Updates",
       "category": "Latest Tech",
       "platform": "tech",
@@ -162,5 +108,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-27T17:25:15.455362+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 7,
+      "topic": "YouTube's new messaging feature exposes personal identity details unless a specific privacy setting is disabled",
+      "category": "Social Media",
+      "platform": "youtube",
+      "discover_angle": "High-urgency privacy concern for creators and viewers as YouTube's newly restored messaging feature risks exposing personal information by default.",
+      "primary_keyword": "YouTube messaging privacy setting",
+      "secondary_keywords": [
+        "YouTube new messaging feature",
+        "YouTube doxxing privacy risk",
+        "how to fix YouTube messaging privacy",
+        "YouTube privacy settings"
+      ],
+      "labels": [
+        "Social Media",
+        "YouTube",
+        "Cybersecurity"
+      ],
+      "key_facts": [
+        "YouTube has re-introduced direct messaging features on its platform.",
+        "The default implementation exposes sensitive user details, creating potential doxxing risks for creators and users.",
+        "Users must navigate to their account settings to manually disable or restrict the feature to protect their personal identity."
+      ],
+      "source_title": "YouTube's new messaging feature can doxx you if you don't change this one setting",
+      "source_url": "https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/",
+      "fingerprint": "2820209598a65c56",
+      "category_fallback": true,
+      "max_source_age_hours": 48.0
+    },
+    "article": {
+      "title": "YouTube Messaging Feature Risks Exposing Your Identity by Default",
+      "search_description": "YouTube's restored messaging feature can reveal your channel to recipients. Learn how to adjust your YouTube messaging privacy setting to stay anonymous.",
+      "image_prompt": "A high-angle, cinematic close-up of a modern smartphone screen held in a hand. The display shows a YouTube mobile app interface with a video player and a prominent, highlighted 'Chat' button next to a user's channel name and avatar. The official YouTube logo is clearly visible in the corner of the screen. The background is softly blurred, suggesting a dimly lit room to emphasize the screen's glow and the privacy implication of the exposed channel identity.",
+      "image_alt": "A smartphone screen displaying the YouTube app with a visible channel name and chat option.",
+      "html_body": "<p>YouTube has reintroduced direct messaging capabilities to its platform, but the implementation poses a significant privacy risk for many users. When a video is shared via the mobile app, the system can automatically reveal the sender's YouTube channel identity to the recipient. This feature is enabled by default for adult users, potentially exposing personal accounts to individuals the sender may not have intended to identify.</p>\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>Key points</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>YouTube's messaging integration identifies the sharer's channel to recipients by default.</li><li>The risk occurs when sharing links through the mobile app on iOS or Android.</li><li>Users must manually disable the feature in account settings to maintain anonymity.</li><li>Notifications regarding this default setting are not consistently reported by all users.</li></ul></div>\n\n\n\n<h2>Mechanism of Channel Identity Exposure</h2>\n\n<p>The current messaging system represents the second time Google has implemented such a feature on YouTube, following a previous iteration that ran from 2017 to 2019. Unlike the earlier version, which appeared to encourage interactions between strangers, the current implementation focuses on sharing videos with known contacts. When a user utilizes the native share button within the mobile app, the recipient who opens that link in the YouTube mobile app sees the sender's channel information displayed directly below the video title header.</p>\n\n<p>This identification is triggered by a specific string in the URL, starting with \"is=\". This identifying data is only appended when the link is generated via the share sheet on the mobile app for iOS or Android. Links shared from a desktop browser, whether by copying the URL or using the share button, do not include this identifier. The feature is limited to interactions where both the sender and the recipient have accounts registered for users aged 18 and older.</p>\n\n<h2>Privacy Implications and User Safety</h2>\n\n<p>The decision to make this an opt-out system has raised concerns regarding the safety of users who rely on pseudonymous accounts. For individuals such as political dissidents, journalists, corporate whistleblowers, or those seeking support in forums for domestic abuse, maintaining anonymity is a matter of personal safety. By defaulting to a system that links a shared video to a user's primary channel, YouTube potentially compromises the privacy of these vulnerable groups.</p>\n\n<p>Evidence suggests that the impact is already being felt by some users. Reports have emerged of individuals being inadvertently outed to family members or social circles when a shared link revealed a private account used to view sensitive content. While some users report having seen a one-time, easily dismissible pop-up notification explaining the system, others allege they never received any warning at all. Even when the in-app share sheet indicates that a user is \"sharing as\" themselves, it does not explicitly clarify that this identity disclosure persists when the link is shared to external platforms like Reddit or Signal.</p>\n\n<h2>Managing Channel Visibility for Shared Links</h2>\n\n<p>Users who wish to prevent their channel from being automatically linked to shared content must manually adjust their account configuration. The setting is located within the YouTube mobile app. To disable it, users must tap their profile picture, select the gear icon in the top right corner to access settings, and navigate to the Privacy menu. Within this section, the toggle labeled \"Channel visibility for shared links\" can be switched off.</p>\n\n<p>Beyond this primary toggle, the system remains opaque. Finding official documentation on the feature requires navigating deep into Google's support pages, where a warning is hidden within a collapsed info box. Because the system is active by default and lacks clear, persistent communication, many privacy-conscious users may remain unaware of the exposure until they have already shared content that reveals their identity.</p>\n<p><strong>Source:</strong> <a href=\"https://support.google.com/youtube/answer/16650958?hl=en&amp;co=GENIE.Platform%3DAndroid#zippy=%2Cshare-when-watching-content%2Cshare-content-without-sharing-your-channel-details\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.engadget.com/2353644/youtube-messaging-feature-doxxing-risk-change-channel-visibility-setting/",
+      "source_title": "YouTube's new messaging feature can doxx you if you don't change this one setting",
+      "official_source_url": "https://support.google.com/youtube/answer/16650958?hl=en&amp;co=GENIE.Platform%3DAndroid#zippy=%2Cshare-when-watching-content%2Cshare-content-without-sharing-your-channel-details",
+      "official_source_label": "Official Announcement",
+      "reference_text": "YouTube's new messaging feature can doxx you if you don't change this one setting\nThis probably shouldn't be an opt-out setting.\nDirect messaging returned to YouTube earlier this year, but the new feature comes with a downside: it can lead to accidental self-doxxing. Recipients who open a YouTube link shared from the app will now see the sender's YouTube channel listed on-screen with the option to message them directly on YouTube.\nThe first issue is that YouTube isn't up-front about this. The second issue is that it's an opt-out system, meaning it's on by default for adult users with access to the messaging feature. Third, YouTube defaults to using your name on your channel. Together, that means you might casually share a YouTube video on a platform like Reddit or Signal without realizing that anyone who clicks can see who shared the link.\nWhile this isn't a problem for some, it could have catastrophic consequences for more vulnerable people. Someone posting on a forum dedicated to helping victims of domestic abuse may need to remain anonymous for their own safety, as may political dissidents and journalists living under oppressive regimes, corporate whistleblowers and sex workers, among others. And even if they're not under threat, some simply like staying anonymous online. Opting users into this system by default is an astonishing privacy overreach, even by Google's standards. Thankfully, opting out only takes a few seconds.\nBy default, YouTube's new messaging feature reveals your channel when you share a link\nThis is the second time Google has implemented messaging on YouTube, after first launching a similar feature between 2017 and 2019. That system seemed to encourage messaging between strangers, which predictably led to harassment. Now, YouTube's messaging seems to focus on sharing videos with people you know in real life. The idea seems to be that sharing a video link lets you both hop on to YouTube's native chat interface to continue (or start) a conversation. When you open a YouTube link in the mobile app, you'll now see the sharer's YouTube account listed below the title header, along with the option to start a chat.\nThe channel info is only visible if both users have 18+ accounts and if the sharer used the share button in the mobile app on iOS or Android. The recipient must also open the link in the mobile app for the chat invitation to appear on their end. The identifying section of the video URL \u2014 a string starting \"is=\" \u2014 does not appear when shared from desktop, whether one clicks the Share button or copies the video URL.\nSome users claim that the feature has already negatively impacted them. One Reddit post, for example, claims to be from a gay 19-year-old whose sexual orientation was outed to his homophobic parents when a YouTube link he sent to his mother revealed the secret account he used to watch videos from queer creators. YouTube has been no stranger to controversial choices in recent years, including relaxing its moderation rules on harmful misinformation in 2025; if incidents like this become widespread, this new feature might be another to add to that list.\nThis one setting stops YouTube from sharing your channel automatically\nWhile the consequences of this change could be disastrous, it's at least easy to reverse. Open the YouTube app on your phone or tablet, tap your profile picture, then tap the gear icon in the top right to open the app's settings. Head to Privacy, then toggle off the setting called Channel visibility for shared links. YouTube has come under public scrutiny for its effects on children, but this opt-out setting shows that its product design choices can impact adults, too.\nYouTube does not make it clear that this setting exists, or that it is turned on by default. It's also uncertain whether it's informing users: Some claim it showed a one-time pop-up partially explaining the system, while others allege they never saw it. Even if YouTube does show a warning, an easily dismissible pop-up can be mistaken for an ad, and users may have reflexively closed it without reading. On top of that, while the in-app share sheet indicates that you are \"sharing as\" yourself, it does not make clear that this applies even when you share to an external platform.\nTapping your name in that section of the in-app share sheet lets you turn off the setting, but that's one layer too deep in an already opaque system. Otherwise, you'll have to dive multiple pages deep into Google's support page and unroll a collapsed info box to find a warning that states \"By default, eligible users who open the links you share can reply to you directly on YouTube.\" When even many privacy-conscious users don't notice that something is amiss until they've found stories from other people who've inadvertently doxxed themselves, it might be time for YouTube to reconsider this approach.",
+      "format_used": "detailed explainer",
+      "source_word_count": 817,
+      "summary_label": "Key points",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "repetition: 3 sentence pairs restate the same fact"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-27T18:18:57.041172+00:00"
   }
 ]
