@@ -2,60 +2,6 @@
   {
     "plan": {
       "chosen_index": 1,
-      "topic": "How to enable the Galaxy home screen swipe-down gesture for one-handed notification access",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Most Samsung users struggle to reach the top of their large screens; this simple settings tweak solves a daily ergonomic frustration instantly.",
-      "primary_keyword": "Samsung Galaxy swipe down gesture",
-      "secondary_keywords": [
-        "Galaxy notification settings",
-        "one-handed mode Samsung",
-        "Android home screen tips",
-        "Galaxy phone customization"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Samsung Galaxy",
-        "Android Tips"
-      ],
-      "key_facts": [
-        "Enabling the swipe-down gesture eliminates the need to stretch your thumb to the top of the screen.",
-        "The feature is found within the Home screen settings menu on most modern Galaxy devices.",
-        "This gesture provides instant access to the notification panel and quick settings from anywhere on the home screen."
-      ],
-      "source_title": "How to access your Galaxy phone notifications by swiping anywhere",
-      "source_url": "https://www.engadget.com/2354114/how-change-home-screen-notification-gesture-galaxy-phone/",
-      "fingerprint": "ce61de745ca3602d",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Stop Stretching: How to Enable the Galaxy Swipe-Down Gesture",
-      "search_description": "Learn how to enable the Samsung Galaxy swipe down gesture on your home screen to access notifications without reaching for the top of your device.",
-      "image_prompt": "A close-up, high-angle shot of a premium Samsung Galaxy smartphone resting on a clean wooden desk. The screen displays the One UI home screen with a subtle motion blur effect indicating a downward swipe gesture. The Samsung logo is clearly visible on the phone's back casing. Soft, natural morning light creates gentle shadows. The composition focuses on the ease of one-handed interaction, with the device positioned to emphasize its large display.",
-      "image_alt": "Close-up of a Samsung Galaxy smartphone showing the home screen with a swipe gesture.",
-      "html_body": "<p>Samsung Galaxy owners can bypass the physical strain of reaching the status bar on large-format devices like the Galaxy S26 Ultra or the Z Fold 8 by enabling a specific gesture in the One UI interface. By activating the \"Swipe down for notification panel\" feature, the operating system allows users to trigger the notification shade with a downward motion anywhere on the home screen or app drawer, rather than requiring a reach to the very top of the device.</p>\n<div class=\"skt-quick-takeaway\">\n    <p><strong>Quick Takeaway:</strong> Samsung Galaxy users can enable a One UI gesture to open the notification panel by swiping down from any empty space on the home screen, eliminating the need to reach the top of the display.</p>\n</div>\n\n<h2>Activating the Swipe Down Gesture in One UI</h2>\n\n<p>To enable this accessibility feature, navigate to the Settings menu on your device and select the Home screen category. Within this menu, locate the toggle labeled \"Swipe down for notification panel\" and switch it to the on position. An alternative, faster route to this setting is available by long-pressing on any empty area of your home screen, which brings up a context menu; tapping the Settings icon there will lead you directly to the same configuration options. Note that on certain Galaxy models, this toggle may be located under the Display settings menu rather than the Home screen menu.</p>\n\n<h2>Behavior and Customization of the Notification Panel</h2>\n\n<p>Once the feature is active, the behavior of the notification panel depends on how you have configured your Quick Settings layout. If your device is set to use a combined notification and Quick Settings view, a single downward swipe reveals both your alerts and the primary row of Quick Settings buttons. A second downward swipe will then expand the interface to show the full array of settings. For users who prefer split panels, the gesture opens the notification view, and you can transition between the notification and Quick Settings panels by swiping left or right. You can further refine the layout by opening the Quick Settings panel, tapping the pencil icon, and selecting the Panel Settings button.</p>\n\n<h2>Troubleshooting Gesture Availability and Constraints</h2>\n\n<p>The swipe-down gesture is designed specifically for the Samsung One UI home screen and app drawer. It does not function while you are actively using a third-party application; inside any app, the standard method of swiping down from the status bar remains the only way to access notifications. If you have replaced the default Samsung interface with a third-party launcher, these specific settings will not be applicable or available.</p>\n\n<p>If the gesture is enabled but fails to trigger as expected, verify that no other conflicting custom gestures are active on the device. ensure your software is current by checking the Software Update section within the main Settings menu. Because feature availability can vary depending on the specific iteration of the operating system, running the latest version of One UI is necessary to ensure all interface gestures function as intended.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2354114/how-change-home-screen-notification-gesture-galaxy-phone/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2354114/how-change-home-screen-notification-gesture-galaxy-phone/",
-      "source_title": "How to access your Galaxy phone notifications by swiping anywhere",
-      "official_source_url": "https://www.engadget.com/2354114/how-change-home-screen-notification-gesture-galaxy-phone/",
-      "official_source_label": "Engadget",
-      "reference_text": "How to access your Galaxy phone notifications by swiping anywhere\nA single toggle in your Home screen settings means you'll never have to stretch your thumb to the top of the screen again.\nIf you have one of Samsung's latest Galaxy phones, you know how hard it can be to reach the top of the screen with just one hand. And on a Galaxy S26 Ultra or an unfolded Z Fold 8, swiping down from the status bar can require some juggling with your hand \u2014 and checking your notifications is one of the things that forces you to reach the top of the screen.\nOne-handed use on any smartphone improves accessibility across the Android ecosystem for those who need it, and Samsung includes this exact feature in its own flavor of Android, One UI. Samsung's one-handed accessibility features make phones easier to use with one hand, such as a gesture that opens the notification panel when you swipe down from anywhere on the screen. Here's how you can enable this gesture on your Galaxy phone, and what to do if it's not working for you.\nTurn on the swipe down notification gesture on your Galaxy\nStart by opening Settings on your Galaxy phone and tapping the Home Screen menu, then look for Swipe Down for Notification Panel and enable the setting. Another easy way to get there is by long-pressing any empty spot on your home screen and then tapping Settings. Depending on which Galaxy phone you have, this notification setting may be located in the Display menu under Settings instead.\nWith the toggle turned on, simply go back to your home screen and try swiping down from anywhere \u2014 like the middle of the screen. You'll see that it's now much easier to pull down the notification panel without having to move your finger all the way to the top. However, how this feature works depends on which layout you use. One UI lets users choose whether to combine the notification panel and Quick Settings on a single screen or split them into separate panels.\nIf you use both panels together, the swipe down gesture brings up both your notifications and the first row of Quick Settings on the same screen \u2014 swiping down a second time expands the panel to reveal even more settings buttons. With split panels, swiping left or right switches between them. To customize your Quick Settings panel, open Quick Settings and tap the pencil icon, then the Panel Settings button.\nWhy swiping down might not show your notifications\nMaybe you're trying to swipe down and your notifications aren't showing up. The \"swipe from anywhere\" gesture only works from the home screen or the app drawer. To bring up your notifications while using an app, you must swipe down from the phone's status bar. The launcher you're using also matters, since these settings only apply to Samsung's One UI home screen. If you've switched to a third-party launcher, the gestures and settings are different.\nAlso check you've set up any other gestures on your phone that might be interfering with the swipe-down gesture to pull up your notifications. Ensure your phone is running the latest version of One UI by going to Settings > Software Update, since some gestures and features may not be available in older versions of the system.",
-      "format_used": "practical guide",
-      "source_word_count": 557,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "repetition: key phrases repeated across sections: home screen, notification panel, quick settings, settings menu"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-27T20:20:42.633194+00:00"
-  },
-  {
-    "plan": {
-      "chosen_index": 1,
       "topic": "5 Clever Raspberry Pi Projects to Transform Your Bedroom Setup",
       "category": "Latest Tech",
       "platform": "tech",
@@ -161,5 +107,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-27T21:19:54.801129+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 3,
+      "topic": "Apps that help break doomscrolling habits",
+      "category": "AI Tools",
+      "platform": "tech",
+      "discover_angle": "With news fatigue at an all\u2011time high, readers will click for a quick list of free apps that instantly curb endless scrolling and boost mental wellbeing, offering a practical solution they can try right now",
+      "primary_keyword": "doomscrolling apps",
+      "secondary_keywords": [
+        "stop doomscrolling",
+        "best productivity apps",
+        "mental health apps",
+        "reduce social media fatigue"
+      ],
+      "labels": [
+        "Creator Tips",
+        "Productivity",
+        "Mental Health"
+      ],
+      "key_facts": [
+        "Doomscrolling contributes to anxiety and wasted time",
+        "Several apps now actively limit scrolling or replace feeds with curated, positive content",
+        "Most of these tools are free or low\u2011cost and work on both iOS and Android"
+      ],
+      "source_title": "Tired of doomscrolling? Try these apps instead",
+      "source_url": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/",
+      "fingerprint": "24e0408f6eb0e6be",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Ten Apps Designed to Break the Cycle of Endless Doomscrolling",
+      "search_description": "Struggling with screen fatigue? Explore ten free and low-cost apps that help reduce doomscrolling by replacing feeds with learning, creativity, and habits.",
+      "image_prompt": "A modern, minimalist workspace featuring a smartphone screen displaying the Kinnu app interface with colorful, bite-sized educational cards. Beside the phone, a physical notebook and a cup of coffee sit on a clean wooden desk. Natural morning light filters through a window, creating a serene, focused atmosphere. The composition is professional, high-resolution, and emphasizes digital well-being, with no cluttered backgrounds or generic tech props.",
+      "image_alt": "A smartphone showing the Kinnu learning app on a clean desk, representing a shift from doomscrolling.",
+      "html_body": "<p>Opening a phone to check a quick message or the time can easily spiral into an hour of consuming celebrity drama, influencer rants, and distressing news reports. This habit, widely known as doomscrolling, has grown into a significant issue, with 64% of Americans reporting that they engage in the practice. Researchers note that prolonged exposure to this cycle often leads to brain fatigue, difficulty focusing, and disrupted sleep patterns.</p>\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>In short</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>Excessive social media consumption is linked to anxiety and reduced attention spans.</li><li>Several mobile tools now offer alternatives to feeds by focusing on learning, creativity, and self-care.</li><li>Most recommended apps are available for free or offer low-cost tiers on both iOS and Android.</li></ul></div>\n\n\n\n<h2>Kinnu, Nerdish, and Vocabulary for Microlearning</h2>\n<p>For those looking to replace passive consumption with active learning, several apps offer structured, bite-sized content. Kinnu focuses on general knowledge, using interactive lessons and quizzes to help users retain information across subjects like history, science, and literature. Similarly, Nerdish provides short, easy-to-digest articles on art, nature, and technology. Most Nerdish articles are designed to be read in about 10 minutes, and the app includes a daily trivia question. While Nerdish is free, a $4.99 monthly subscription removes ads and provides additional features.</p>\n<p>Users interested in language development can utilize Vocabulary, which allows for customized learning routines based on specific interests like business or emotions. The app includes definitions, pronunciation guides, and mini-games. It offers a free trial, followed by a subscription model priced at $4.99 per month or $59.99 per year.</p>\n\n<h2>Elevate and Seterra for Cognitive and Geography Training</h2>\n<p>Apps designed for cognitive training can provide a more structured mental workout than a social media feed. Elevate features over 40 games aimed at improving memory, reading speed, and math skills. Users can track their performance and training streaks over time. The app offers a free version limited to three games per day, with an unlimited access tier available for $39.99 per year.</p>\n<p>For those interested in geography, Seterra offers a library of over 300 games. These challenges cover world flags, oceans, rivers, and mountain ranges. The app allows users to track their progress and view leaderboards, providing a competitive alternative to traditional scrolling.</p>\n\n<h2>Finch, Libby, and Creative Outlets</h2>\n<p>Self-care and creative apps offer a different approach to breaking the scrolling cycle. Finch encourages healthy habits through a virtual pet that thrives when the user completes daily goals such as drinking water or practicing mindfulness. For readers, Libby connects users to their local public library\u2019s digital collection. By using a library card, users can borrow e-books and audiobooks, turning potential scrolling time into reading time.</p>\n<p>Dudel Draw provides a creative outlet by presenting a random shape each day for the user to transform into a drawing. This can be used as a solitary activity or as a way to engage with friends. For those who prefer audio, Radio Garden offers access to over 25,000 live radio stations globally. Users navigate the app by tapping green dots on a map to listen to local broadcasts. While free, it offers an ad-free premium plan for $2.99 per month.</p>\n\n<h2>Drops for Language Acquisition</h2>\n<p>Drops serves as an alternative for users interested in language learning. The app utilizes visually engaging mini-games to build vocabulary in over 45 languages. Lessons are designed to be completed in five-minute increments, making it suitable for short breaks. While a free version is available, unlimited access and premium features are priced at $11.99 per month or $79.99 per year.</p>\n<p><strong>Source:</strong> <a href=\"https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/\" rel=\"nofollow noopener\" target=\"_blank\">TechCrunch</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/",
+      "source_title": "Tired of doomscrolling? Try these apps instead",
+      "official_source_url": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/",
+      "official_source_label": "TechCrunch",
+      "reference_text": "You open your phone to check the time or a quick message. The next thing you know, you\u2019ve lost an hour to endless celebrity drama, cat videos, awful news stories, influencer rants, and whatever else the algorithm threw at you.\nYou probably don\u2019t want to waste more time on this mind-numbing content, but you do it again the next day.\nDoomscrolling, or excessively consuming social media content, has become incredibly widespread. A survey from last year found that 64% of Americans say they doomscroll.\nResearchers warn that it can negatively affect your mental health and attention span. Long periods of scrolling can lead to brain fatigue, difficulty focusing, and disrupted sleep. And negative or stressful content can leave you feeling disheartened, anxious, and emotionally drained.\nIt\u2019s hard to break the cycle, but there are plenty of apps that offer engaging, productive alternatives.\nOf course, you could always read a book or go for a walk (we have a guide on how to stop doomscrolling), but this list is for when you have a few spare minutes and want something to do on your phone besides scrolling.\nKinnu\nKinnu is a microlearning app that turns general knowledge into bite-sized interactive lessons. You can explore a variety of topics, including history, science, technology, literature, and more. There are also quizzes and games that give your brain a workout and help you retain what you\u2019ve learned.\nKinnu is available for free on iOS and Android.\nNerdish\nNerdish is an app that gives you access to short, easy-to-digest articles on topics like history, art, nature, technology, and more. Most articles take around 10 minutes to read and are broken into smaller chapters. You can also listen to the articles.\nThere are quizzes to test your knowledge, along with a daily trivia question. The app offers a great way to spend a few minutes exploring new topics and expanding your knowledge.\nNerdish is free to download on iOS and Android. There\u2019s also a $4.99 monthly subscription that unlocks an ad-free experience and additional features.\nFinch\nFinch is a self-care pet app that\u2019s designed to help you build healthy habits. You care for a cute virtual pet by completing small daily goals, such as drinking enough water, going on a walk, and practicing mindfulness. You can write about your day, complete a breathing exercise, or send good vibes to a friend by adding them to the app.\nThe more self-care you do, the more your pet thrives.\nFinch is available for free on iOS and Android.\nLibby\nLibby is a free reading app that connects you to your local public library\u2019s digital collection of e-books, audiobooks, and magazines. All you need is a library card to borrow thousands of titles, which makes it easy to turn screen time into something productive.\nYou can explore a new book during a commute or while waiting at a doctor\u2019s office, turning moments when your fingers might otherwise itch to scroll into opportunities to read.\nLibby is available for free on iOS and Android.\nDudel Draw\nIf you want to take a break from doomscrolling and try something creative, Dudel Draw might be a good app for you. Each day, the app gives you a random shape that you turn into a drawing. These daily shapes vary from basic geometrical forms to more complex and abstract designs.\nYou can also get your friends in on the creativity with some fun competition by comparing your different creations, which could provide a nice break from sending each other endless TikToks or Instagram Reels.\nDudel Draw is available for free on iOS.\nRadio Garden\nIf you still want to feel connected to the world without scrolling through social media, you can check out Radio Garden. The app lets you listen to over 25,000 live radio stations from across the globe.\nOnce you open the app, you\u2019ll see green dots marking cities and towns. Tap any dot to listen to radio stations broadcasting from that location. You can add favorites or search for radio stations, countries, and places.\nRadio Garden is free, but it also offers an ad-free premium plan for $2.99 per month. The app is available on both iOS and Android.\nElevate\nElevate is an app designed to help improve focus, memory, reading, math skills, and other cognitive abilities. It includes over 40 games to train different abilities you use in everyday life, from reading faster to comparing prices more efficiently.\nYou can track training streaks and compare your mind\u2019s performance over time.\nThe app offers a free version with access to three games per day, or a yearly subscription of $39.99 for unlimited access. It\u2019s available on both iOS and Android.\nVocabulary\nVocabulary is an app that helps you learn new words every day. You can pick your difficulty level and choose categories that interest you, like emotions, the human body, business, and more. Each word comes with a definition, example sentences, and a guide on how to pronounce it.\nThe app also includes mini-games to help you review the words you\u2019ve learned. You can set a goal of how many words you want to learn each week and create a regular learning routine.\nVocabulary offers a free trial, and then costs $4.99 per month or $59.99 per year. It\u2019s available on iOS and Android.\nSeterra\nIf you\u2019re a geography nerd looking to test your knowledge or just want to improve your geography skills, Seterra is perfect for you. The app features over 300 different games to test your map skills. You can test your knowledge of world flags; discover oceans, seas, and rivers; and explore mountain ranges and volcanoes across the globe.\nSeterra lets you track your progress across categories and see leaderboards for top scorers for each game.\nThe app is free and available on both iOS and Android.\nDrops\nIf you want to learn a new language but want to try something other than Duolingo, Drops is a good option. The app uses visually engaging mini\u2011games to help you build vocabulary and common phrases in more than 45 languages, with bite\u2011sized lessons designed to be completed in about five minutes a day.\nDrops is designed for both beginners and experts who want to grow their foreign language vocabulary.\nThe free version of the app offers five-minute lessons per day. You can get unlimited access and premium features for $11.99 per month or $79.99 per year. The app is available on both iOS and Android.\nThis story was originally published in March 2026 and is updated regularly with new information.",
+      "format_used": "deep news report",
+      "source_word_count": 1091,
+      "summary_label": "In short",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "repetition: 5 sentence pairs restate the same fact"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-27T22:18:11.756903+00:00"
   }
 ]
