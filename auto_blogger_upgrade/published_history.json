@@ -2321,6 +2321,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-28T06:19:08.262024+00:00",
+      "title": "Beyond Doomscrolling: Targeted Apps to Reclaim Your Focus",
+      "category": "AI Tools",
+      "source_title": "Tired of doomscrolling? Try these apps instead",
+      "source_url": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/",
+      "fingerprint": "24e0408f6eb0e6be",
+      "url": "https://www.socialkittools.com/2026/12/beyond-doomscrolling-targeted-apps-to.html",
+      "image": "auto_blogger_upgrade/images/20261228-0618-beyond-doomscrolling-targeted-apps-to-reclaim-your-focus.jpg",
+      "format": "detailed explainer",
+      "summary_label": "Quick takeaway",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
