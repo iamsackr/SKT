@@ -2285,6 +2285,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-28T02:18:38.712480+00:00",
+      "title": "Public Opinion on AI Turns Increasingly Pessimistic in U.S. and Europe",
+      "category": "AI Models",
+      "source_title": "New poll finds U.S., Europe are pessimistic about AI",
+      "source_url": "https://mashable.com/tech/new-poll-pessimistic-about-ai-in-us-and-europe",
+      "fingerprint": "9767c6d4523ee665",
+      "url": "https://www.socialkittools.com/2026/12/public-opinion-on-ai-turns-increasingly.html",
+      "image": "auto_blogger_upgrade/images/20261228-0218-public-opinion-on-ai-turns-increasingly-pessimistic-in-u-s-a.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
