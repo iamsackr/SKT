@@ -2555,6 +2555,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-29T21:27:31.798421+00:00",
+      "title": "SpaceX Proposes 605-Satellite Network for Moon Missions",
+      "category": "Latest Tech",
+      "source_title": "SpaceX seeks approval for Lunarlink, a 605-satellite constellation for upcoming moon missions",
+      "source_url": "https://mashable.com/science/spacex-moon-satellite-communications",
+      "fingerprint": "67eaf10a04185ec0",
+      "url": "https://www.socialkittools.com/2026/12/spacex-proposes-605-satellite-network.html",
+      "image": "auto_blogger_upgrade/images/20261229-2127-spacex-proposes-605-satellite-network-for-moon-missions.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
