@@ -2501,6 +2501,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-29T16:29:38.227652+00:00",
+      "title": "Fleet 5 Brings Plain-Language Automation to Apple Fleet Management",
+      "category": "AI Tools",
+      "source_title": "Apple @ Work Podcast: Fleet 5 goes all in on AI with CIO Allen Houchins",
+      "source_url": "https://9to5mac.com/2026/12/29/fleet-5-goes-all-in-on-ai-with-cio-allen-houchins/",
+      "fingerprint": "6cb4fd67ad8947aa",
+      "url": "https://www.socialkittools.com/2026/12/fleet-5-brings-plain-language.html",
+      "image": "auto_blogger_upgrade/images/20261229-1629-fleet-5-brings-plain-language-automation-to-apple-fleet-mana.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
