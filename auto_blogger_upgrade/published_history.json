@@ -2483,6 +2483,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-29T10:20:37.654717+00:00",
+      "title": "CES 2027 Car Trends: Robotaxis Replace Showroom Debuts",
+      "category": "Latest Tech",
+      "source_title": "CES 2027: Car trends on the horizon",
+      "source_url": "https://mashable.com/tech/ces-2027-car-trends-to-expect",
+      "fingerprint": "1a51298d790a6e40",
+      "url": "https://www.socialkittools.com/2026/12/ces-2027-car-trends-robotaxis-replace.html",
+      "image": "auto_blogger_upgrade/images/20261229-1020-ces-2027-car-trends-robotaxis-replace-showroom-debuts.jpg",
+      "format": "detailed explainer",
+      "summary_label": "Quick takeaway",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
