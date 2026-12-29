@@ -2465,6 +2465,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-29T03:18:56.176380+00:00",
+      "title": "Kickstarter\u2019s New Discord Integration Automates Backer Reward Roles",
+      "category": "Creator Tips",
+      "source_title": "Kickstarter\u2019s new Discord tool could save creators days of data entry",
+      "source_url": "https://www.tubefilter.com/2026/12/28/kickstarter-discord-twitch-overlay-backer-rewards/",
+      "fingerprint": "e2377e1d613f106f",
+      "url": "https://www.socialkittools.com/2026/12/kickstarters-new-discord-integration.html",
+      "image": "auto_blogger_upgrade/images/20261229-0318-kickstarter-s-new-discord-integration-automates-backer-rewar.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
