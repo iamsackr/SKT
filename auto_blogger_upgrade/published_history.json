@@ -2609,6 +2609,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-30T18:22:18.049424+00:00",
+      "title": "Google Discontinues Pixel Camera Coach Due to Low Adoption",
+      "category": "Latest Tech",
+      "source_title": "Goodbye Camera Coach: Google kills a signature AI feature on Pixel phones due to lack of use",
+      "source_url": "https://mashable.com/tech/google-ai-pixel-camera-coach-shut-down-jan-31",
+      "fingerprint": "07bac6d295b83175",
+      "url": "https://www.socialkittools.com/2026/12/google-discontinues-pixel-camera-coach.html",
+      "image": "auto_blogger_upgrade/images/20261230-1822-google-discontinues-pixel-camera-coach-due-to-low-adoption.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
