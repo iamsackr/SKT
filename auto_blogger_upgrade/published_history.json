@@ -2645,6 +2645,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-30T22:20:02.255051+00:00",
+      "title": "How Mark Rober Trained Netflix Editors to Adopt a YouTube Workflow",
+      "category": "Creator Tips",
+      "source_title": "Mark Rober spent a month teaching Netflix editors how to nail the YouTube vibe",
+      "source_url": "https://www.tubefilter.com/2026/12/30/mark-rober-netflix-schooled-behind-the-scenes-editing-for-netflix/",
+      "fingerprint": "e7160fad7cd9a678",
+      "url": "https://www.socialkittools.com/2026/12/how-mark-rober-trained-netflix-editors.html",
+      "image": "auto_blogger_upgrade/images/20261230-2219-how-mark-rober-trained-netflix-editors-to-adopt-a-youtube-wo.jpg",
+      "format": "practical guide",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
