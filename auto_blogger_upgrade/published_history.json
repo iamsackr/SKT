@@ -2591,6 +2591,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-30T16:25:47.968574+00:00",
+      "title": "Snapchat to Enforce 90-Minute Daily Time Limit for Teen Users",
+      "category": "Social Media",
+      "source_title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+      "source_url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
+      "fingerprint": "3eb405ace79b4c6c",
+      "url": "https://www.socialkittools.com/2026/12/snapchat-to-enforce-90-minute-daily.html",
+      "image": "auto_blogger_upgrade/images/20261230-1625-snapchat-to-enforce-90-minute-daily-time-limit-for-teen-user.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }

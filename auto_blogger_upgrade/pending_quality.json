@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 4,
-      "topic": "Why some USB ports are white: Understanding legacy hardware color coding",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Most people have old USB cables lying around; this explains the hidden meaning behind the color-coded ports that everyone ignores.",
-      "primary_keyword": "why are some usb ports white",
-      "secondary_keywords": [
-        "usb port color meaning",
-        "usb 2.0 vs 3.0 ports",
-        "usb hardware guide",
-        "legacy usb connector identification"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Hardware Tips",
-        "Tech Explained"
-      ],
-      "key_facts": [
-        "White USB ports typically indicate USB 1.x or 2.0 interface standards.",
-        "Color coding on USB connectors serves as a visual guide for data transfer speeds.",
-        "Older hardware often uses specific color conventions that differ from modern USB-C or blue USB 3.0 ports."
-      ],
-      "source_title": "The reason why some USB ports are white",
-      "source_url": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
-      "fingerprint": "4d23778ddf9524a5",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Why Are Some USB Ports White? Decoding Hardware Color Standards",
-      "search_description": "Ever wonder why some USB ports are white? Discover what this color coding reveals about your hardware's age and data transfer speed capabilities.",
-      "image_prompt": "A close-up, high-detail macro photograph of the back panel of a desktop computer. In the center, a white USB-A port is clearly visible, showing signs of age with slight dust, surrounded by other modern black and blue USB ports. The lighting is soft and professional, highlighting the textured plastic of the port housing and the metallic contacts inside. The composition is clean and technical, emphasizing the color difference between the vintage white port and modern alternatives.",
-      "image_alt": "A close-up macro shot of a white USB port on a computer panel.",
-      "html_body": "<p>When scanning the back panel of a computer, the array of USB ports often appears uniform, but the color of the plastic housing can serve as a functional indicator. While blue and black ports are common in modern setups, white ports frequently appear on older hardware. This color coding serves as a visual guide for the interface standards supported by the port, though it is not a strictly enforced rule across all manufacturers.</p>\n<h2>Understanding USB 1.0 and 1.1 Port Color Conventions</h2>\n<p>Historically, white was the established convention for identifying USB 1.0 and 1.1 ports. These early standards are significantly slower than modern connections, offering data transfer speeds between 1.5 Mbps and 12 Mbps. Because of this limitation, connecting high-speed storage devices to a white port often results in sluggish performance compared to what the hardware is capable of achieving on newer connections. If you identify a white port on your machine, it is best reserved for basic peripherals like keyboards or mice that do not require high-bandwidth data transfers.</p>\n<p>USB technology maintains backward compatibility, meaning newer devices will generally function when plugged into older, slower ports. The primary trade-off for using these legacy ports is the reduced efficiency in data transfer and charging speeds. While the physical connector remains the same, the internal architecture of a USB 1.0 port cannot match the throughput of modern standards, making it unsuitable for tasks that require rapid data movement.</p>\n<h2>Verifying USB Port Capabilities and Manufacturer Variations</h2>\n<p>There is no governing body that enforces these color conventions, which means manufacturers may occasionally use white for aesthetic reasons on modern equipment. A white port on a new PC case does not automatically guarantee that it is limited to the legacy USB 1.0 standard. Because manufacturers are free to color their ports however they see fit, a modern device can feature white ports solely for design purposes, regardless of the actual speed capabilities of the underlying controller.</p>\n<p>Users seeking to verify the capabilities of a specific port can check the Universal Serial Bus controllers section within their Windows Device Manager to see the generation of their controllers. By reviewing the names of the controllers listed in this menu, you can identify the specific USB generation supported by your hardware. Alternatively, testing the write speed with a known USB 2.0 or faster storage device can confirm if the port is performing at modern speeds or is restricted by an older interface standard. If the transfer speeds exceed the capabilities of the USB 1.0 standard, you can be certain that the port is not limited to that legacy generation, regardless of its color.</p>\n<p><strong>Source:</strong> <a href=\"https://www.engadget.com/2354142/reason-why-usb-ports-white/\" rel=\"nofollow noopener\" target=\"_blank\">Engadget</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
-      "source_title": "The reason why some USB ports are white",
-      "official_source_url": "https://www.engadget.com/2354142/reason-why-usb-ports-white/",
-      "official_source_label": "Engadget",
-      "reference_text": "The reason why some USB ports are white\nA tiny splash of color on your computer's rear panel hints at what lies inside. Here's how to decode that clue before you connect anything important.\nUSB ports are so ubiquitous that it might not even occur to you to think about the differences from one port to the next. That's usually fine, since they're largely identical, but paying attention to the color of some USB ports can actually tell you useful information about them before plugging a device in. These days, black USB ports as well as blue ones are what you see most often, but you may still come across a white one from time to time.\nIf you do see a white USB port, it's likely you're looking at an older piece of hardware. That's because white was the convention for marking USB 1.0 ports, the original version of the connection. Thanks to the backward compatibility built into USB, those ports will still work perfectly fine most of the time, but it's worth noting their limitations.\nUSB port color is a guide, not a rule\nWhile USB ports all serve the same purpose, there's a big difference in how efficient they are at it. A USB 1.0 or 1.1 port transfers data at speeds of 1.5 Mbps to 12 Mbps, which is many times slower than anything made today. A storage device connected to a USB 1.0 port will have drastically slower transfers than you're used to, even if the device itself supports more recent standards, and charging speeds will be just as sluggish. If you find yourself using a USB 1.0 port, you should try to limit it to connecting basic devices like standard mice and keyboards, which don't need to transfer data any faster than the ports are capable of.\nTo make things a bit more complicated, just because a USB port is white doesn't mean it's using USB 1.0. It's common industry practice to use different colors to mark a port's capabilities, but there's no governing body that actually enforces those conventions. Manufacturers are free to color their ports however they see fit, so a modern device can have ports in any shade solely for aesthetic reasons. A new white PC case might have white USB ports on the front, for instance, but no up-to-date piece of hardware is likely to be using USB 1.0 ports for any reason.\nFortunately, it's easy to tell whether that white USB port is actually limited to an ancient standard. If it's on a Windows PC, you can open Device Manager and check the Universal Serial Bus controllers section. Then just read the names of the controllers listed there, which should specify their generation. You can also test your USB speed by connecting a storage device that you know to be USB 2.0 or above, transferring a file and checking the write speed. If it's reaching speeds above what USB 1.0 is capable of, you know you're not actually stuck with an older port.",
-      "format_used": "news report",
-      "source_word_count": 504,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "unsupported claims: ['white was the established convention for identifying USB 1.0 and 1.1 ports']"
-    ],
-    "attempts": 0,
-    "saved_at": "2026-12-30T00:19:49.320765+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 3,
       "topic": "Night management agency expands into professional sports representation",
       "category": "Creator Tips",
@@ -160,5 +106,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-30T08:22:43.768326+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "How to disable 'Write with Gemini' pop-ups in Google Docs",
+      "category": "AI Tools",
+      "platform": "ai",
+      "discover_angle": "Users are frustrated by intrusive AI prompts in their daily workflow; this guide provides the exact steps to reclaim a clean writing interface in Google Docs.",
+      "primary_keyword": "how to turn off Gemini in Google Docs",
+      "secondary_keywords": [
+        "remove write with gemini pop up",
+        "disable google docs ai suggestions",
+        "google workspace gemini settings",
+        "stop gemini prompts google docs"
+      ],
+      "labels": [
+        "AI Tools",
+        "Productivity Hacks",
+        "Google Workspace Tips"
+      ],
+      "key_facts": [
+        "Google Docs has introduced persistent 'Write with Gemini' pop-ups for many users.",
+        "These AI prompts appear frequently during standard document editing sessions.",
+        "Users can manage these AI integration settings within their Google Workspace account preferences."
+      ],
+      "source_title": "How to get the AI pop-ups in your Google Docs to go away",
+      "source_url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "fingerprint": "5fcf5bfe73e7f6e3",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "How to Disable 'Write with Gemini' Pop-ups in Google Docs",
+      "search_description": "Follow these steps to remove persistent 'Write with Gemini' AI prompts from your Google Docs interface and manage Workspace smart feature settings.",
+      "image_prompt": "A clean, minimalist office desk featuring a laptop screen displaying a Google Docs interface. A subtle, non-intrusive 'Write with Gemini' AI pop-up is visible near the bottom of the screen, with the official Google Docs logo clearly displayed in the document header. The lighting is natural and soft, focusing on the screen's text editor, capturing a professional, uncluttered workspace environment. High resolution, realistic textures, no text, 16:9 aspect ratio.",
+      "image_alt": "A laptop screen showing a Google Docs document with a Gemini AI prompt visible.",
+      "html_body": "<p>Google Docs users who find the persistent \"Write with Gemini\" text box intrusive can remove the prompt by adjusting their interface preferences. The feature, which appears automatically within the document editor, can be hidden by locating the \"Gemini\" option on the top menu bar. From the resulting drop-down menu, selecting \"bottom bar preferences\" allows users to toggle the AI box off, effectively clearing the bottom portion of the screen.</p>\n<h2>Managing Global Workspace Smart Features</h2>\n<p>Beyond the specific prompt in Google Docs, Google provides a centralized location to manage various AI-driven and automated tools across its broader ecosystem. While these settings impact multiple applications, the controls are located within the Gmail interface. To access these, users must navigate to their Gmail inbox and select the gear icon to open the Settings menu. Clicking \"See all settings\" provides access to a comprehensive list of configuration options.</p>\n<p>Within the General tab, scrolling approximately halfway down the page reveals the \"Google Workspace smart features\" section. Clicking \"Manage Workspace smart feature settings\" opens a dedicated menu where users can toggle off smart features. This global setting is designed to disable various automated functions across the platform, including the AI prompts that appear in Google Docs. It is important to note that this action also disables other automated conveniences, such as the ability for Gmail to automatically generate calendar events based on flight confirmation emails or other data detected within incoming messages.</p>\n<h2>Using Browser Extensions for Interface Control</h2>\n<p>Because Google frequently tests and introduces new interface elements, some users may find that standard settings do not remove every instance of AI-integrated features across the platform. For those seeking a more comprehensive way to hide these elements, third-party browser extensions offer an alternative approach. The \"Bye Bye Gemini\" extension for the Google Chrome web browser is one such tool designed to address these interface concerns.</p>\n<p>The extension functions by using CSS, or Cascading Style Sheets, to identify and hide AI-related elements across various Google services. This includes hiding AI features within Google Search, Gmail, YouTube, Drive, Docs, Sheets, Meet, and Maps. The extension is available as a free download, though a pro version is offered that provides additional functionality, allowing users to toggle specific AI features on or off within these applications rather than hiding them entirely. This method serves as a proactive measure for users who wish to maintain a more consistent interface across their Google products, particularly as the company continues to update its software with new AI-driven capabilities.</p>\n<p><strong>Source:</strong> <a href=\"https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/\" rel=\"nofollow noopener\" target=\"_blank\">TechCrunch</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "source_title": "How to get the AI pop-ups in your Google Docs to go away",
+      "official_source_url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "official_source_label": "TechCrunch",
+      "reference_text": "It happened to me: I opened a Google Doc to write an article, and I was immediately confronted with a text box inviting me to \u201cwrite with Gemini.\u201d I looked for some button to swipe away the garish AI display, but I could not find it. It made me mad.\nNow, instead of writing the article I\u2019m supposed to be working on, I am writing about how to get the AI pop-ups off your Google Docs screen. You\u2019re welcome.\nThe first fix is pretty straightforward:\n- Click \u201cGemini\u201d on the top menu bar above your document.\n- On the drop-down menu, select \u201cbottom bar preferences.\u201d\n- You can choose to turn off that bottom bar, which will get rid of that AI box at the bottom of your screen.\nThat\u2019s one annoying AI pop-up out of your way, but while you\u2019re at it, why not turn off some other potentially bothersome AI features that are embedded across the Google ecosystem? As Benjamin Franklin once said, \u201cAn ounce of prevention is worth a pound of cure.\u201d He was talking about fire safety. I am talking about product design.\nInstead of turning off each individual AI feature like a game of Whac-A-Mole, we can disable \u201csmart features\u201d across our Google workspace via Gmail. Yes, for some reason this menu \u2014 which applies to other apps across the platform \u2014 exists specifically within the Gmail app.\n- First, navigate to your Gmail inbox.\n- From there, find the gear icon for Settings and click it.\n- Then, at the top of the menu, click \u201cSee all settings.\u201d (While you\u2019re here, you might as well pick out a fun theme for your inbox. Would a little bit of whimsy kill you?)\n- After clicking \u201cSee all settings,\u201d scroll about halfway down the page to find \u201cGoogle Workspace smart features,\u201d then click \u201cManage Workspace smart feature settings.\u201d\n- Here, you\u2019re presented with two options: one that lets you toggle off smart features in Google Workspace (like those annoying Gemini pop-ups in Google Docs), and one that applies to other smart features.\n- Some smart features can actually be useful, like when Gmail automatically makes calendar events based on flight confirmation emails that appear in your inbox. But if you don\u2019t want those sorts of features, this where you can toggle off all other smart features.\nGoogle is always testing new features, so before the next time we update this article, you might encounter some other pesky AI features that you don\u2019t need. If you want to get proactive about keeping your Google products (sort of) AI-free, or if the above fixes aren\u2019t cutting it, you might want to try a browser extension.\nIn the Google Chrome web browser, you can download an extension called Bye Bye Gemini, which uses CSS to hide AI elements in products like Google Search, Gmail, YouTube, Drive, Docs, Sheets, Meet, Maps, and more. The app is free, but you can upgrade to the pro version to toggle specific features within these apps on and off.",
+      "format_used": "news report",
+      "source_word_count": 505,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-30T16:23:04.634165+00:00"
   }
 ]
