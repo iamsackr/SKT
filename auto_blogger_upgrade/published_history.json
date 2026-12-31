@@ -2807,6 +2807,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-31T22:18:37.613987+00:00",
+      "title": "SpaceX Launches Grok 5 Beta With Engineering-Focused Upgrades",
+      "category": "AI Models",
+      "source_title": "SpaceX launches Grok 5 beta, here\u2019s who can try it now",
+      "source_url": "https://9to5mac.com/2026/12/31/grok-5-beta-access/",
+      "fingerprint": "56381256bb8ab68a",
+      "url": "https://www.socialkittools.com/2026/12/spacex-launches-grok-5-beta-with.html",
+      "image": "auto_blogger_upgrade/images/20261231-2218-spacex-launches-grok-5-beta-with-engineering-focused-upgrade.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
