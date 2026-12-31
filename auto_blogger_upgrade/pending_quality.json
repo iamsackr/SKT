@@ -1,61 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 7,
-      "topic": "Reports allege SpaceX utilized Anthropic's AI models to train xAI's Grok",
-      "category": "AI Models",
-      "platform": "ai",
-      "discover_angle": "The intersection of major tech giants and AI development is a hot topic; readers want to know how the models they use are actually built and if data sharing is occurring between competitors.",
-      "primary_keyword": "SpaceX Anthropic AI models",
-      "secondary_keywords": [
-        "Grok AI training",
-        "xAI model development",
-        "Anthropic AI controversy",
-        "AI model data training"
-      ],
-      "labels": [
-        "AI Models",
-        "SpaceX",
-        "Tech News"
-      ],
-      "key_facts": [
-        "Reports suggest SpaceX leveraged Anthropic's AI models for training purposes",
-        "The training was allegedly used for xAI's chatbot, Grok",
-        "Anthropic has not yet issued a formal public comment regarding the allegations"
-      ],
-      "source_title": "SpaceX reportedly used Anthropic's AI models to train Grok",
-      "source_url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
-      "fingerprint": "d48d35f68f769e8c",
-      "category_fallback": true,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Reports: SpaceX Used Anthropic Models to Train Grok Chatbot",
-      "search_description": "New reports indicate SpaceX used Anthropic's AI models to train its Grok chatbot for over a year, potentially violating terms regarding model distillation.",
-      "image_prompt": "A high-tech office environment focused on a large workstation screen displaying a complex data visualization of neural network pathways. In the foreground, a sleek, modern server unit features a prominent, glowing Anthropic logo. The lighting is cool-toned with sharp contrasts, emphasizing a professional, analytical atmosphere. The background shows blurred silhouettes of engineers working in a laboratory setting. The image is crisp, detailed, and cinematic, reflecting a high-stakes corporate investigation into AI development practices.",
-      "image_alt": "A high-tech laboratory workstation showing data visualizations with an Anthropic logo visible on a server unit.",
-      "html_body": "<p>SpaceX has permanently barred employees involved in distilling Anthropic\u2019s Claude models from accessing the tool, shuttering internal projects that used competitor outputs to train the Grok chatbot.</p>\n\n<div class=\"skt-quick-takeaway\">\n    <strong>Quick Takeaway</strong>\n    <ul>\n        <li>SpaceX allegedly used Anthropic\n<p><strong>Source:</strong> <a href=\"https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://www.engadget.com/2360256/spacex-reportedly-used-anthropics-ai-models-to-train-grok/",
-      "source_title": "SpaceX reportedly used Anthropic's AI models to train Grok",
-      "official_source_url": "https://www.sec.gov/Archives/edgar/data/2130357/000162828026074944/anthropicpbc-424b4.htm",
-      "official_source_label": "Official Announcement",
-      "reference_text": "SpaceX reportedly used Anthropic's AI models to train Grok\nAnthropic has yet to publicly comment on the allegations.\nSpaceX spent more than a year using Anthropic's AI models to improve the performance of its own Grok chatbot, reports The New York Times. The practice, known as \"distillation,\" involves using the outputs of one large language model to train another. Anthropic and many other AI labs prohibit customers from using their models to train competing systems without permission. If SpaceX was in fact distilling Anthropic's models, it would not be the first time the company has copied the work of one of its competitors. During his testimony in this year's high-profile Musk v. Altman trial, Elon Musk said xAI had \"partly\" used OpenAI's models to train Grok.\nThe Times interviewed more than a dozen current and former SpaceX employees who told the outlet Anthropic has repeatedly cut off the company's AI division, formerly xAI, from Claude. Each time, the company would try to find a new workaround to regain access. At the start of the year, for instance, when Anthropic temporarily revoked the company's access, some xAI engineers continued using Anthropic's models through their own personal Claude accounts. When the company cut off those accounts as well, xAI turned to Blackbox AI, which offers encrypted access to models from other AI providers, to circumvent the ban. Around that time, Musk wrote on X that Claude was \"misanthropic and evil.\"\nRelations between the two companies reportedly improved in April, when Musk told engineers SpaceX had agreed to provide Anthropic with computing power. Many engineers regained access to Claude that month. On May 6, Anthropic publicly announced a deal to use SpaceX's Colossus 1 data center in Tennessee. By July, Musk was publicly praising Anthropic's models. According to Anthropic's IPO prospectus, the company agreed to pay SpaceX about $3.1 billion a month once all the contracted computing capacity is delivered.\nSometime in November, SpaceX and Tesla engineers were told \"per executive leadership\" their access to Claude was once again being revoked. After Anthropic learned the extent of SpaceX's distillation efforts, The Times reports the company's senior leadership complained to their counterparts at SpaceX.\nSpaceX reportedly shut down projects involving hundreds of workers who had been using Anthropic's models to train Grok. Per The Times, those employees would sometimes upload answers from Claude \"directly into Grok.\" SpaceX appears to have run that operation for more than a year. The outlet also describes a project that sought to collect 1 million step-by-step examples of Anthropic's models completing coding tasks. SpaceX halted the project after collecting 100,000 examples. A few days later, some SpaceX and Tesla engineers had their access to Claude restored, but the employees who were directly involved in the distillation effort were permanently cut off. According to The Times, Anthropic also secured the right to audit SpaceX's use of its models.\nAnthropic did not immediately respond to Engadget's comment request.\nSeparately, SpaceX reportedly warned employees against using OpenAI's models to train Grok around the same time it signed a deal with OpenAI to keep the company's models in Grok Build. After SpaceX completed its acquisition of Cursor in August, OpenAI said it would remove its models from the coding tool. At the time, the company wrote it could not \"be confident that SpaceX will use our technology within our terms of service, based on our experience with Elon Musk's companies violating contracts.\"\nThe episode illustrates how intertwined the country's largest AI companies have become, even as they compete with one another. In February, Anthropic publicly accused three Chinese AI labs \u2014 DeepSeek, Moonshot and MiniMax \u2014 of distilling its models on an industrial scale. The company has yet to publicly address The Times' allegations about SpaceX, one of its biggest providers of computing power.",
-      "format_used": "straight news brief",
-      "source_word_count": 631,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 1,
-    "saved_at": "2026-12-30T19:19:05.152284+00:00",
-    "next_retry_at": "2026-12-31T00:19:12.922903+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 2,
       "topic": "Top 10 Digital Marketing Trends for 2027: Strategic Forecasts for Creators and Businesses",
       "category": "Creator Tips",
@@ -162,5 +107,59 @@
     ],
     "attempts": 0,
     "saved_at": "2026-12-30T21:19:59.741021+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "The rise of 24/7 archive broadcasts on Twitch and the debate over creator content strategy",
+      "category": "Creator Tips",
+      "platform": "youtube",
+      "discover_angle": "Creators are questioning whether streaming archive content 24/7 on Twitch actually helps or hurts their long-term channel growth compared to YouTube's evergreen model.",
+      "primary_keyword": "Twitch 24/7 archive streams",
+      "secondary_keywords": [
+        "creator content strategy",
+        "Twitch vs YouTube",
+        "evergreen content",
+        "streaming best practices"
+      ],
+      "labels": [
+        "Creator Tips",
+        "Twitch Strategy",
+        "Content Distribution"
+      ],
+      "key_facts": [
+        "Twitch streamers are increasingly using automated tools to run 24/7 broadcasts of past archive content",
+        "YouTube remains the primary platform for long-form video that maintains discoverability over time",
+        "The strategy raises questions about audience fatigue and the impact on live engagement metrics"
+      ],
+      "source_title": "Some Twitch streamers are running 24/7 broadcasts of archive content. But should they?",
+      "source_url": "https://www.tubefilter.com/2026/12/30/twitch-rerun-channels-gladd-admiralbahroo-monetization-discoverability/",
+      "fingerprint": "a9e738f4da29553d",
+      "category_fallback": true,
+      "max_source_age_hours": 48.0
+    },
+    "article": {
+      "title": "Twitch Streamers Adopt 24/7 Archive Channels to Boost Revenue",
+      "search_description": "Twitch creators are increasingly using automated 24/7 archive broadcasts to generate passive income, sparking debate over platform discoverability.",
+      "image_prompt": "A professional, high-angle interior shot of a modern gaming room with a large wall-mounted screen displaying a Twitch interface. The Twitch logo is clearly visible in the corner of the screen, which shows a live, looping archive broadcast. The room is dimly lit with blue and purple ambient LED lighting. In the foreground, a high-end streaming microphone and keyboard are visible on a desk. The aesthetic is clean, professional, and cinematic, emphasizing the automated nature of the broadcast.",
+      "image_alt": "A professional streaming setup with a Twitch logo visible on a large screen displaying an archive broadcast.",
+      "html_body": "<p>Twitch creators are increasingly turning to automated, 24/7 archive broadcasts to maintain a presence on the platform while they are offline. By utilizing third-party services to cycle through past content, some streamers are treating their channels like dedicated FAST (Free Ad-supported Streaming TV) networks. This strategy aims to bridge the gap left by Twitch's 60-day autodelete policy for VODs, which limits the longevity of content compared to the evergreen nature of YouTube. While these automated streams generate ad revenue, they have also sparked a debate regarding platform discoverability and the viability of the model for creators of different sizes.</p>\n<div class=\"skt-quick-takeaway\" style=\"background:#f5f3ff;border:1px solid #ddd6fe;border-left:4px solid #6d28d9;border-radius:12px;padding:14px 18px;margin:18px 0;\"><p style=\"margin:0 0 8px;\"><strong>What to know</strong></p><ul style=\"margin:0;padding-left:20px;\"><li>Streamers are using automation to loop archive content 24/7, generating passive revenue while offline.</li><li>Earnings from these channels vary significantly, with reports ranging from thousands to hundreds of thousands of dollars.</li><li>Critics argue that automated streams may hinder discoverability for creators who are live and actively engaging with their audience.</li></ul></div>\n\n\n\n<h2>The Economics of Automated Replays</h2>\n\n<p>The financial potential of running these round-the-clock channels has become a point of discussion among creators. Gladd, a streamer with approximately 540,000 followers, reported that a 24/7 channel he launched in April 2026 has generated $54,000 to date. He attributes this success to an automated service called AlwaysOn, which starts at $50 per month and requires minimal manual oversight. These systems can pull from both Twitch and YouTube archives to create a continuous broadcast loop, allowing streamers to monetize content that would otherwise be deleted or sit dormant.</p>\n\n<p>AdmiralBahroo provided further evidence of the model's profitability, noting he has operated 24/7 streams for two years using a custom setup. He reported earnings of more than $288,000 during that period, describing the process as essentially \"free money.\" However, not all creators have seen the same financial returns. CookSux, a streamer with roughly 111,000 followers, reported earning just under $7,400 over a similar multi-year period. He noted that the operating costs and the labor required to manage the channel often consume a significant portion of the potential revenue, suggesting that the model is not a guaranteed windfall for every creator.</p>\n\n<h2>Operational Challenges and Platform Strategy</h2>\n\n<p>The rise of these channels has highlighted a divide in how streamers approach their archives. While YouTube allows videos to generate revenue and views for years, Twitch streamers have historically been hesitant to direct their established audiences away from the site to another platform. Services like AlwaysOn attempt to solve this by offering tiered features, such as the ability to skip \"starting soon\" or \"be right back\" screens, implement live voting systems for chat, and customize content to mimic a traditional TV guide.</p>\n\n<p>Despite the potential for passive income, the practice faces scrutiny regarding the health of the Twitch ecosystem. Twitch has historically struggled with discoverability, and some creators worry that flooding the platform with automated, non-interactive streams forces live creators to compete for visibility against archived footage. Kodie Collings, a streamer in the Star Citizen community, argued that this shift is a negative development for the platform. Collings suggested that clips and highlights are more appropriate tools for audience retention than 24/7 automated channels, which may degrade the chances of new or smaller creators getting in front of potential audience members.</p>\n\n<p>As the trend gains visibility, the industry is left to weigh the benefits of on-platform consistency against the potential for audience fatigue and the dilution of live discovery. While some creators view these automated channels as a necessary evolution to keep up with changing industry trends, others remain skeptical of the long-term impact on the community.</p>\n<p><strong>Source:</strong> <a href=\"https://www.tubefilter.com/2026/12/30/twitch-rerun-channels-gladd-admiralbahroo-monetization-discoverability/\" rel=\"nofollow noopener\" target=\"_blank\">Tubefilter</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://www.tubefilter.com/2026/12/30/twitch-rerun-channels-gladd-admiralbahroo-monetization-discoverability/",
+      "source_title": "Some Twitch streamers are running 24/7 broadcasts of archive content. But should they?",
+      "official_source_url": "https://www.tubefilter.com/2026/12/30/twitch-rerun-channels-gladd-admiralbahroo-monetization-discoverability/",
+      "official_source_label": "Tubefilter",
+      "reference_text": "When a creator uploads a long-form video to YouTube, it lives there forever. New\u2013or returning\u2013viewers can rack up watch time for days, months, years, even decades after its original posting date. And if they\u2019re in the Partner Program, all those views translate into a tidy chunk of passive income.\nBut when a creator streams for eight hours on Twitch, the VOD of their broadcast will live on their channel for no longer than 60 days, thanks to Twitch\u2019s cloud-storage-saving autodelete policy. (Ironic, considering Twitch is owned by the world\u2019s biggest seller of cloud storage.)\nThis means whenever a streamer is not actively live, fans or potential new viewers have a limited number of VODs\u2013which do run ads and generate revenue, btw\u2013to revisit before running out of ways to engage.\nGet the creator economy news that matters.\nDaily industry updates, straight to your inbox.\nSo what? you might be thinking. Nothing is stopping Twitch streamers from making like YouTubers and uploading their broadcast VODs to Google\u2019s platform.\nThat is true. But Twitch streamers have built their audiences\u2013and this is also true\u2013on Twitch. They may not want to direct their viewers to another site.\nWhatever their reason, some streamers have found an on-platform way to turn their archive broadcasts into ongoing revenue: rerun channels.\nThis is what my 24/7 channel made since April, when it was created. Dudes, stop stalling on this:\nThe service I use is FULLY AUTOMATED (you don\u2019t do shit, don\u2019t even need a PC) & it starts as low as just $50/month; this plays ANY saved YT VOD & Twitch VOD you have archived. So this can be for any size streamer.\nFor folks that want more features/hands-on, there are higher tiers that allow for things like skipping \u201cstarting soon\u201d/just chatting/BRB screens, live voting system for chat to choose the game, fully customizing everything like a TV Guide selection, using ANY YT vid you have saved & saves every deleted Twitch VOD, & more.\nPlease DM me for questions or hook ups! I\u2019m just trying to help out my fellow creators man. This service gets my full stamp of approval. The industry is always changing, you need to keep up with the trends. Stop sleeping.\nLinks in replies btw \ud83d\ude09\n\u2014 Gladd (@Gladd) December 27, 2026\nAs Dexerto reports, streamers like Gladd and AdmiralBahroo have set up what are essentially 24/7 FAST channels.\nGladd, who has ~540K followers on Twitch and is known for streaming games like RuneScape and Destiny, said on X that he has been running a 24/7 channel since April 2026, and it has made $54,000 to date.\n\u201cDudes, stop stalling on this,\u201d he said. \u201cThe industry is always changing, you need to keep up with the trends. Stop sleeping.\u201d\nGladd didn\u2019t set the channel up by himself. He used a service called AlwaysOn, and he plugged it pretty liberally in his tweet, saying it\u2019s \u201cFULLY AUTOMATED (you don\u2019t do shit, don\u2019t even need a PC) & it starts as low as just $50/month.\u201d\n\u201c[T]his plays ANY saved YT VOD & Twitch VOD you have archived,\u201d he added. \u201cSo this can be for any size streamer. For folks that want more features/hands-on, there are higher tiers that allow for things like skipping \u2018starting soon\u2019/just chatting/BRB screens, live voting system for chat to choose the game, [and] fully customizing everything like a TV Guide selection.\u201d\nGladd said he\u2019s calling attention to this because \u201cI\u2019m just trying to help out my fellow creators man. This service gets my full stamp of approval.\u201d\nAdmiralBahroo responded to Gladd\u2019s post with his own stats. \u201cIv (sic) been running 24/7 streams for 2 years with the same 3 playlists on loop,\u201d he said, showing a screenshot of more than $288,000 in earnings. \u201cI can confirm its basically free money.\u201d\nHe added that he uses his own custom setup instead of AlwaysOn, but the basic principle is the same.\nNot everyone\u2019s had a positive experience with rerun channels. CookSux, a Just Chatting streamer with ~111K followers, said to \u201ccut the crap.\u201d\n\u201cI\u2019ve been running a 24/7 channel for a couple years now,\u201d CookSux said.\nHis earnings? Just under $7,400.\n\u201cIt\u2019s a lot, but not 5 figures plus,\u201d he said. \u201cThe amount of work and operating cost that goes into running this barely leaves much on the table.\u201d\nOther people also weren\u2019t keen on the idea of rerun channels\u2013not because of the ops investment, but because they think these streamers might be taking discovery space away from people who are actually live in the moment and engaging with chat.\n\u201cI don\u2019t blame creators for taking advantage of this,\u201d Star Citizen streamer Kodie Collings said, \u201cbut I think it\u2019s a terrible direction for Twitch.\n\u201cLive creators shouldn\u2019t be competing with 24/7 automated VOD channels for discoverability. That\u2019s what clips, highlights and stream recaps should be for,\u201d he added.\nWe get it. Twitch has struggled for years to solve its discoverability problem, and to this day most streamers rely on making content outside the platform to drive viewers to their broadcasts. If streamers are already having a hard time being discovered among other live channels, adding a bunch of archive content channels to the mix could further degrade their chances of getting in front of potential new audience members.\nSo what\u2019s the move here? Should Twitch streamers just accept that their VODs have to live on YouTube? Should they go off and self-launch actual FAST channels? Or should they try to build these round-the-clock, on-platform destinations for their viewers?\nWe aren\u2019t going to tell creators what to do. We are, however, going to pay close attention to the wave of 24/7 channels that is likely to hit Twitch after Gladd and Bahroo\u2019s revenue reveals. Maybe they\u2019ll have the answers.",
+      "format_used": "deep news report",
+      "source_word_count": 954,
+      "summary_label": "What to know",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "numbers not found in source: ['111000', '540000']"
+    ],
+    "attempts": 0,
+    "saved_at": "2026-12-31T00:22:32.613528+00:00"
   }
 ]
