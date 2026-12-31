@@ -2717,6 +2717,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-31T03:18:45.127972+00:00",
+      "title": "How to disable Gemini pop-ups in Google Docs",
+      "category": "AI Tools",
+      "source_title": "How to get the AI pop-ups in your Google Docs to go away",
+      "source_url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "fingerprint": "5fcf5bfe73e7f6e3",
+      "url": "https://www.socialkittools.com/2026/12/how-to-disable-gemini-pop-ups-in-google.html",
+      "image": "auto_blogger_upgrade/images/20261231-0318-how-to-disable-gemini-pop-ups-in-google-docs.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
