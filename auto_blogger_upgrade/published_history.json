@@ -2753,6 +2753,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-31T16:22:41.814598+00:00",
+      "title": "How AI is Reshaping the Economics of Fusion Power Startups",
+      "category": "Latest Tech",
+      "source_title": "The next wave of fusion power startups promise to do it cheaper and faster",
+      "source_url": "https://techcrunch.com/2026/12/31/the-next-wave-of-fusion-power-startups-promise-to-do-it-cheaper-and-faster/",
+      "fingerprint": "c073588c81de1a0f",
+      "url": "https://www.socialkittools.com/2026/12/how-ai-is-reshaping-economics-of-fusion.html",
+      "image": "auto_blogger_upgrade/images/20261231-1622-how-ai-is-reshaping-the-economics-of-fusion-power-startups.jpg",
+      "format": "detailed explainer",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
