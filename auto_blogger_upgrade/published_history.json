@@ -2771,6 +2771,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-31T20:26:51.487673+00:00",
+      "title": "AI Models Are Now Generating Mathematical Proofs That Baffle Experts",
+      "category": "AI Models",
+      "source_title": "AI is coming up with math that even experts find strange",
+      "source_url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "fingerprint": "13c371fd565200fa",
+      "url": "https://www.socialkittools.com/2026/12/ai-models-are-now-generating.html",
+      "image": "auto_blogger_upgrade/images/20261231-2026-ai-models-are-now-generating-mathematical-proofs-that-baffle.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
