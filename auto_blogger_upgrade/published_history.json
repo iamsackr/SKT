@@ -2735,6 +2735,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2026-12-31T06:21:02.326325+00:00",
+      "title": "Brazil Mandates Local Content Quotas for Apple TV and Other Streamers",
+      "category": "Latest Tech",
+      "source_title": "Apple TV to face new Brazilian content requirements starting in 2027",
+      "source_url": "https://9to5mac.com/2026/12/30/apple-tv-to-face-new-brazilian-content-requirements-starting-in-2027/",
+      "fingerprint": "dd7e8b178d179d95",
+      "url": "https://www.socialkittools.com/2026/12/brazil-mandates-local-content-quotas.html",
+      "image": "auto_blogger_upgrade/images/20261231-0620-brazil-mandates-local-content-quotas-for-apple-tv-and-other.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
