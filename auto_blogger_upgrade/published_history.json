@@ -2951,6 +2951,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2027-01-01T23:19:44.106172+00:00",
+      "title": "California AB 1709 Takes Effect, Altering Teen Feeds",
+      "category": "Social Media",
+      "source_title": "Californias new social media law takes effect today. Heres what it means for teens.",
+      "source_url": "https://mashable.com/tech/california-social-media-law-what-it-bans",
+      "fingerprint": "bdb7c6c5140c4f8c",
+      "url": "https://www.socialkittools.com/2027/01/california-ab-1709-takes-effect.html",
+      "image": "auto_blogger_upgrade/images/20270101-2319-california-ab-1709-takes-effect-altering-teen-feeds.jpg",
+      "format": "straight news brief",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
