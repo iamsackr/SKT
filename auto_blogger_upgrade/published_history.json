@@ -2933,6 +2933,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2027-01-01T20:22:19.277829+00:00",
+      "title": "Aqara Expands Smart Lighting Lineup With Adaptive Lighting Support",
+      "category": "Latest Tech",
+      "source_title": "HomeKit Weekly: Aqara\u2019s new smart lights bring Adaptive Lighting indoors and out",
+      "source_url": "https://9to5mac.com/2027/01/01/homekit-weekly-aqaras-new-smart-lights-bring-adaptive-lighting-indoors-and-out/",
+      "fingerprint": "ff55f9d7b8846143",
+      "url": "https://www.socialkittools.com/2027/01/aqara-expands-smart-lighting-lineup.html",
+      "image": "auto_blogger_upgrade/images/20270101-2021-aqara-expands-smart-lighting-lineup-with-adaptive-lighting-s.jpg",
+      "format": "feature breakdown",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
