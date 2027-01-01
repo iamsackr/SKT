@@ -2897,6 +2897,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2027-01-01T17:18:13.217011+00:00",
+      "title": "Anthropic Admits Claude Shared Chat Titles and Location Data with Sift",
+      "category": "AI Models",
+      "source_title": "Anthropic says it \u2018unintentionally\u2019 sent chat and location data to a third party",
+      "source_url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "fingerprint": "bc31167fb995501d",
+      "url": "https://www.socialkittools.com/2027/01/anthropic-admits-claude-shared-chat.html",
+      "image": "auto_blogger_upgrade/images/20270101-1718-anthropic-admits-claude-shared-chat-titles-and-location-data.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
