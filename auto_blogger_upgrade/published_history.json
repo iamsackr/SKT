@@ -2843,6 +2843,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2027-01-01T01:18:26.946439+00:00",
+      "title": "FAA Takes Equity Stake in AI Traffic Management Startup",
+      "category": "Latest Tech",
+      "source_title": "The government squeezes in one more startup stake before 2027",
+      "source_url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "fingerprint": "a6dda7ef5fb2f4d0",
+      "url": "https://www.socialkittools.com/2026/12/faa-takes-equity-stake-in-ai-traffic.html",
+      "image": "auto_blogger_upgrade/images/20270101-0118-faa-takes-equity-stake-in-ai-traffic-management-startup.jpg",
+      "format": "industry analysis",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
