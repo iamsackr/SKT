@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 1,
-      "topic": "Google's botched Pixel HiLight notification feature launch on the Pixel 11 series",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Users are actively searching for solutions to the buggy HiLight feature on their new Pixel 11 Pro and Fold devices, making this a high-interest troubleshooting and tech news topic.",
-      "primary_keyword": "Google Pixel 11 HiLight issues",
-      "secondary_keywords": [
-        "Pixel 11 Pro notification light",
-        "Google Pixel 11 Fold bugs",
-        "Pixel HiLight troubleshooting",
-        "latest Google Pixel 11 news"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Google Pixel",
-        "Mobile Hardware"
-      ],
-      "key_facts": [
-        "The HiLight notification light feature debuted on the Pixel 11 Pro, Pro XL, and Fold.",
-        "Initial user reception indicates the launch was poorly executed with significant software flaws.",
-        "Despite the botched rollout, industry analysts believe the hardware component holds potential for future utility."
-      ],
-      "source_title": "Google botched the Pixel HiLight launch, but potential remains",
-      "source_url": "https://9to5google.com/2027/01/01/pixel-hilight-potential/",
-      "fingerprint": "cb00232f77165c24",
-      "category_fallback": false,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Pixel 11 HiLight Launch Struggles and Future Potential",
-      "search_description": "The Pixel 11 series HiLight feature launched with software limitations. Here is what current users need to know about the notification light's functionality.",
-      "image_prompt": "A close-up, high-angle shot of a Google Pixel 11 Pro resting face-down on a dark wooden desk. A subtle, glowing light emanates from the rear camera bar area, casting a soft, diffuse light onto the wood surface. The Google logo is clearly visible on the back of the device. The lighting is moody and professional, emphasizing the hardware design in a quiet, minimalist office environment. Cinematic depth of field, 8k resolution, realistic textures.",
-      "image_alt": "The rear camera bar of a Google Pixel 11 Pro glowing to indicate a notification.",
-      "html_body": "<p>Google introduced the HiLight notification light on the Pixel 11 Pro, Pixel 11 Pro XL, and Pixel Fold as a physical indicator on the back of the device, but the feature arrived with significant functional shortcomings. While the hardware was designed to change how users interact with incoming alerts, its initial software capabilities were narrow, omitting core communication\n<p><strong>Source:</strong> <a href=\"https://9to5google.com/2027/01/01/pixel-hilight-potential/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Google</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://9to5google.com/2027/01/01/pixel-hilight-potential/",
-      "source_title": "Google botched the Pixel HiLight launch, but potential remains",
-      "official_source_url": "https://9to5google.com/2027/01/01/pixel-hilight-potential/",
-      "official_source_label": "9to5Google",
-      "reference_text": "You only get one chance to make a first impression. The HiLight notification light on the Pixel 11 Pro, Pro XL, and Fold botched its debut by launching with too few features. That said, it\u2019s now something I use regularly, and I think Google should keep iterating on it. There is potential for HiLight to be a differentiator for the Pixel series.\nThe rumors around HiLight were more interesting than the hardware that actually launched. From the \u201cPixel Glow\u201d codename, I was under the impression that it was going to be much more prominent and take up the perimeter of the Camera Bar. HiLight being physically larger than the dot we got would have conveyed more confidence in the feature. It could have also unlocked interesting functionality, like a double-tap showing your current battery percentage or a timer countdown. Something a bit more advanced would be integration with Android Live Updates to show the progress bar for deliveries or trips.\nUntil Google introduced message notifications in Android 17 QPR2, I did not appreciate HiLight or use it regularly. The Gemini indicator was something I saw at night when turning off bedroom smart lights, while I don\u2019t receive that many phone calls.\nHiLight for messages is something I use every afternoon after I log off work and flip my phone over. This notification LED is much more prominent than the always-on display (AOD), especially at a distance. It\u2019s an appreciable difference that I can catch out of the corner of my eye. There\u2019s no contest.\nSupport for message notifications should have launched on day one as HiLight\u2019s main capability. Google was working on this feature ahead of the debut and emphasized on launch day that it was coming, but clearly missed the deadline.\nI doubt Google is going to redesign the hardware anytime soon, so my request would be to have HiLight be more persistent for text notifications. I assume \u2014 due to power, heat, and longevity concerns \u2014 the light cannot be permanently on until you dismiss a notification. At the very least, I want HiLight to keep pulsing until you flip the phone over to check the alert.\nAt its core, the idea behind HiLight is to help you use technology less. Google is tapping into that sentiment of wanting to disconnect, with the video (timestamped below) announcing the feature being one of Pixel\u2019s better ads in recent years.\nWith the Android 17 QPR3 Beta, Google introduced a \u201cPriority notifications\u201d option for HiLight when you get \u201ctime-sensitive\u201d alerts. I\u2019m interested to see how manual or AI-heavy setting up this capability will be.\nParadoxically, you need more AI to be able to use technology less. In the not-too-distant future, I believe AI assistants will be really good at discerning which notifications are actually important and should alert the user. The Gemini agent and Daily Brief, as well as Gmail\u2019s AI Inbox, are early indicators of that.\nLooking ahead, there really should be a direct connection between HiLight and the Gemini agent. HiLight glowing when Gemini messages you about an important update would give it a distinct hardware elevation that could ultimately be a selling point for Pixel. If this is going to become a true Pixel differentiator, Google needs to bring HiLight to the base Pixel 12 this year and ideally the Pixel 11a, though rumors suggest otherwise.",
-      "format_used": "feature breakdown",
-      "source_word_count": 558,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "article too short"
-    ],
-    "attempts": 0,
-    "saved_at": "2027-01-02T01:18:49.623503+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 2,
       "topic": "Apple Watch tips for New Year\u2019s Day: setup, health tracking, and ring\u2011closing strategies",
       "category": "Latest Tech",
@@ -161,5 +107,59 @@
     ],
     "attempts": 0,
     "saved_at": "2027-01-02T03:17:58.502919+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 2,
+      "topic": "Moon phase for January 2, 2027 and upcoming full moon schedule",
+      "category": "Latest Tech",
+      "platform": "general",
+      "discover_angle": "People are naturally curious about celestial events at the start of the new year; this provides a quick, factual update on the current lunar cycle for stargazers.",
+      "primary_keyword": "moon phase today",
+      "secondary_keywords": [
+        "January 2 2027 moon phase",
+        "next full moon date",
+        "lunar calendar 2027",
+        "stargazing guide"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Astronomy",
+        "Lifestyle"
+      ],
+      "key_facts": [
+        "The moon phase is specific to the date of January 2, 2027.",
+        "Provides clear visual expectations for the night sky.",
+        "Includes information on when the next full moon will occur."
+      ],
+      "source_title": "Moon phase today: What the Moon will look like on January 2, 2027",
+      "source_url": "https://mashable.com/science/moon-phase-today-jan-2-2027",
+      "fingerprint": "a39d7eee019fac69",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "Moon Phase Today: What to Look for on January 2, 2027",
+      "search_description": "The moon phase today, January 2, 2027, is a Waning Crescent. Find out what you can see in the night sky and when the next full moon occurs this month.",
+      "image_prompt": "A crisp, professional long-exposure photograph of a Waning Crescent moon hanging in a clear, deep blue twilight sky over a dark, silhouetted horizon. The moon shows detailed craters like Aristarchus Plateau and Kepler Crater on its illuminated sliver. The lighting is natural and atmospheric, emphasizing the contrast between the glowing lunar surface and the darkening sky. High resolution, cinematic composition, authentic astronomical appearance, no text or watermarks.",
+      "image_alt": "A Waning Crescent moon visible in the night sky on January 2, 2027.",
+      "html_body": "<p>On January 2, 2027, the Moon has entered the Waning Crescent phase, marking the final stage of the lunar cycle before the arrival of the first New Moon of the year. According to data from NASA's Daily Moon Guide, 24% of the lunar surface is currently illuminated and visible from Earth.</p>\n<h2>Observing Lunar Features on January 2</h2>\n<p>For those looking to observe the lunar surface tonight, specific geological features are visible depending on the equipment used. Without the assistance of visual aids, observers can identify the Aristarchus Plateau and the Kepler Crater. The use of binoculars expands this view to include the Gassendi Crater and the Grimaldi Basin. For those utilizing a telescope, additional details become apparent, including the Schiller Crater and the Reiner Gamma.</p>\n<h2>The Mechanics of the Lunar Cycle</h2>\n<p>NASA reports that a complete lunar cycle spans approximately 29.5 days. During this period, the Moon travels around Earth, changing the portion of its illuminated half that is visible to observers. The cycle begins with the New Moon, where the Moon is positioned between Earth and the sun, rendering the side facing Earth dark and invisible to the naked eye. As the cycle progresses, more of the sunlit side comes into view until reaching the Full Moon, after which the process reverses.</p>\n<h2>The Eight Phases of the Moon</h2>\n<p>The lunar cycle is categorized into eight distinct phases. The cycle starts with the New Moon, followed by the Waxing Crescent, where a small sliver of light appears on the right side in the Northern Hemisphere. This leads to the First Quarter, where the right half of the Moon is lit. The Waxing Gibbous phase follows, showing more than half of the Moon illuminated before it reaches the Full Moon phase, where the entire face is visible.</p>\n<p>Following the Full Moon, the cycle enters the Waning Gibbous phase, where the Moon begins to lose light on the right side. This is followed by the Third Quarter, or Last Quarter, which presents as a half-Moon with the left side illuminated. The final stage is the Waning Crescent, characterized by a thin sliver of light remaining on the left side before the Moon returns to the dark New Moon phase. The next Full Moon is scheduled to occur on January 22.</p>\n<p><strong>Source:</strong> <a href=\"https://moon.nasa.gov/moon-observation/daily-moon-guide/?intent=011#1767622046258::0::\" rel=\"nofollow noopener\" target=\"_blank\">Official Announcement</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://mashable.com/science/moon-phase-today-jan-2-2027",
+      "source_title": "Moon phase today: What the Moon will look like on January 2, 2027",
+      "official_source_url": "https://moon.nasa.gov/moon-observation/daily-moon-guide/?intent=011#1767622046258::0::",
+      "official_source_label": "Official Announcement",
+      "reference_text": "It's the second night of 2027, and the Moon is looking a little slimmer than it did on New Year's Day. We're still in the Waning Crescent phase, with just a few days to go until the first New Moon of the year.\nWhat is today's Moon phase?\nAs of Saturday, Jan. 2, the NASA's Daily Moon Guide tracker tells us the Moon is in the Waning Crescent phase, with 24% of its surface visible.\nWithout any visual aids, tonight you'll see the Aristarchus Plateau and the Kepler Crater. With binoculars you'll also see the Gassendi Crater and the Grimaldi Basin. With a telescope, you'll be able to see a bit more, including the Schiller Crater and the Reiner Gamma.\nYou May Also Like\nWhen is the next Full Moon?\nThe next Full Moon will take place on January 22.\nWhat are Moon phases?\nAccording to NASA, a complete lunar cycle lasts roughly 29.5 days. As the Moon travels around Earth, we see varying portions of its illuminated half. From the New Moon onwards, more of this sunlit side comes into view each night until we reach the Full Moon, when the process begins to reverse.\nThe eight phases of the lunar cycle are:\nNew Moon - The Moon is between Earth and the sun, so the side we see is dark (in other words, it's invisible to the eye).\nWaxing Crescent - A small sliver of light appears on the right side (Northern Hemisphere).\nFirst Quarter - Half of the Moon is lit on the right side. It looks like a half-Moon.\nWaxing Gibbous - More than half is lit up, but it's not quite full yet.\nFull Moon - The whole face of the Moon is illuminated and fully visible.\nWaning Gibbous - The Moon starts losing light on the right side. (Northern Hemisphere)\nThird Quarter (or Last Quarter) - Another half-Moon, but now the left side is lit.\nWaning Crescent - A thin sliver of light remains on the left side before going dark again.\nLois Mackenzie is a freelance reporter at Mashable. Over the years she has written for many publications, covering everything from the local news to the best pair of running shoes. You can find bylines in publications including Fit&Well, Metro, and Coach magazine, usually covering deals on everything from earbuds to TVs, or guides on how to beat your half marathon time.\nLois also holds a Master's degree in Digital Journalism from Strathclyde University and obtained a Master of Arts in English Literature at the University of Aberdeen.",
+      "format_used": "news report",
+      "source_word_count": 425,
+      "summary_label": "",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "repetition: key phrases repeated across sections: full moon, half moon, lunar cycle, new moon"
+    ],
+    "attempts": 0,
+    "saved_at": "2027-01-02T06:17:59.274847+00:00"
   }
 ]
