@@ -2987,6 +2987,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2027-01-02T05:18:29.537862+00:00",
+      "title": "iOS 27 Brings GymKit Fitness Tracking to iPhone and AirPods",
+      "category": "Latest Tech",
+      "source_title": "iOS 27 basically turns your iPhone and AirPods into an Apple Watch at the gym",
+      "source_url": "https://9to5mac.com/2027/01/01/ios-27-basically-turns-your-iphone-and-airpods-into-an-apple-watch-at-the-gym/",
+      "fingerprint": "5e4732138937246c",
+      "url": "https://www.socialkittools.com/2027/01/ios-27-brings-gymkit-fitness-tracking.html",
+      "image": "auto_blogger_upgrade/images/20270102-0518-ios-27-brings-gymkit-fitness-tracking-to-iphone-and-airpods.jpg",
+      "format": "detailed explainer",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
