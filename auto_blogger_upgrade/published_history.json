@@ -2969,6 +2969,24 @@
       "reddit_shared": false,
       "tumblr_shared": false,
       "threads_shared": false
+    },
+    {
+      "published_at": "2027-01-02T02:20:23.018493+00:00",
+      "title": "Plaud AI Cloud Breach Exposes Private Audio and Transcripts",
+      "category": "AI Tools",
+      "source_title": "Plaud says data breach compromised user recordings and AI transcripts",
+      "source_url": "https://9to5google.com/2027/01/01/plaud-says-data-breach-compromised-user-recordings-and-ai-transcripts/",
+      "fingerprint": "fd2b9b2580106c71",
+      "url": "https://www.socialkittools.com/2027/01/plaud-ai-cloud-breach-exposes-private.html",
+      "image": "auto_blogger_upgrade/images/20270102-0220-plaud-ai-cloud-breach-exposes-private-audio-and-transcripts.jpg",
+      "format": "news report",
+      "summary_label": "",
+      "x_shared": true,
+      "telegram_shared": true,
+      "whatsapp_shared": false,
+      "reddit_shared": false,
+      "tumblr_shared": false,
+      "threads_shared": false
     }
   ]
 }
