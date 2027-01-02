@@ -1,60 +1,6 @@
 [
   {
     "plan": {
-      "chosen_index": 2,
-      "topic": "Apple Watch tips for New Year\u2019s Day: setup, health tracking, and ring\u2011closing strategies",
-      "category": "Latest Tech",
-      "platform": "tech",
-      "discover_angle": "Seasonal health focus drives New Year\u2019s resolutions; readers seeking quick ways to boost activity will click for actionable Apple Watch setup and ring\u2011closing tips",
-      "primary_keyword": "Apple Watch New Year tips",
-      "secondary_keywords": [
-        "Apple Watch setup guide",
-        "how to close activity rings",
-        "Apple Watch health features 2024",
-        "New Year fitness resolutions"
-      ],
-      "labels": [
-        "Latest Tech",
-        "Apple Watch",
-        "New Year"
-      ],
-      "key_facts": [
-        "Apple Watch starts at $199, regular $249",
-        "Tips cover initial setup, customizing complications, and maximizing activity rings",
-        "Emphasizes using the watch as a motivator for New Year fitness goals"
-      ],
-      "source_title": "My Apple Watch tips for New Year\u2019s Day, from setup to closing your rings",
-      "source_url": "https://9to5mac.com/2027/01/01/apple-watch-tips-new-years-day-2027/",
-      "fingerprint": "fd9309f7fb2a0cc2",
-      "category_fallback": false,
-      "max_source_age_hours": 12.0
-    },
-    "article": {
-      "title": "Apple Watch New Year tips: set up, calibrate stride, earn ring rewards",
-      "search_description": "Get your Apple Watch ready for 2027 resolutions with a quick setup guide, stride calibration walk, sleep tracking and how to earn the New Year ring award.",
-      "image_prompt": "A close\u2011up of an Apple Watch Ultra on a wrist, displaying a minimalist Modular Ultra face with the activity rings in the top right and the current temperature in the bottom left. The wearer is standing on a snow\u2011dusted park path on New Year's Day, sunrise light casting soft shadows. The Apple logo on the watch case is clearly visible. In the background, a faint city skyline hints at the morning. The scene feels crisp, realistic, and focused on fitness motivation.",
-      "image_alt": "Apple Watch showing activity rings and temperature during a New Year's Day walk",
-      "html_body": "<p>Apple\u2019s latest watch, priced from\u202f$199 (regular\u202f$249) and running watchOS\u202f27, arrives with the familiar Activity rings, a dedicated Sleep app and a growing library of watch faces. A guide from\u202f9to5Mac shows how a few configuration steps and daily habits can turn the device into a practical companion for anyone whose New\u202fYear\u2019s resolution includes moving more.</p>\n\n<h2>Set up essential Apple Watch preferences</h2>\n<p>After pairing the watch by holding the side button until the Apple logo appears and bringing an unlocked iPhone nearby, open the Watch app on the phone and tap\u202fMy\u202fWatch. First, enable <strong>Unlock with iPhone</strong> under Passcode so the watch automatically unlocks when the phone does. Next, go to Apps\u202f\u2192\u202fHealth\u202f\u2192\u202fHealth\u202fDetails and verify that height and weight are current; the watch uses these numbers to calculate calorie burn. Finally, under Notifications scroll to <em>Mirror iPhone Alerts From</em> and deselect any alerts you don\u2019t need on the wrist, keeping the watch quiet while still delivering them to the phone.</p>\n\n<h2>Choose a realistic Move goal</h2>\n<p>The red Move ring records active calories burned each day, whether from a run or a trip to the grocery store. For a first\u2011time setup, pick a goal that feels attainable and revisit it after a few days of wear. Users who received a watch as a gift can look back at a typical day in the Fitness app on their iPhone, tap the Activity rings, then the calendar icon to select a day that included a workout they enjoyed. That day\u2019s active\u2011calorie total makes a solid baseline. watchOS\u202f27 also lets you set different goals for each weekday; tap the Move ring on the watch, use the Digital Crown to adjust the value, then choose <em>Schedule</em> to assign higher targets to weekends when more walking time is possible.</p>\n\n<h2>Kick off with a short outdoor walk</h2>\n<p>A brief walk on New\u202fYear\u2019s Day helps the watch learn your stride, which improves distance and pace estimates for future treadmill sessions. Find a flat area with clear GPS reception, launch the Workout app, scroll to <em>Outdoor Walk</em> and start the session. A single 20\u2011minute walk, or two 10\u2011minute walks, adds minutes to the green Exercise ring; Apple counts each full minute of activity that meets at least a brisk\u2011walk intensity. Even a slower pace contributes to the Move goal, reinforcing the habit without pressure.</p>\n\n<h2>Pick watch faces that keep health data front\u2011and\u2011center</h2>\n<p>For quick glances at temperature and ring progress, the stripped\u2011down version of Modular Ultra works well on the Apple Watch Ultra. It displays a large clock with seconds, the three Activity rings in the top\u2011right corner and the current high\u2011low temperature in the bottom\u2011left, leaving the remaining slots empty for a clean look. Users of any watch model can install Siri\u202fModular from the Face Gallery in the Watch app; the middle layout places a small clock at the top, a Smart Stack widget below, and three bottom complications for items such as temperature or a shortcut to the Workout app. The watch\u2019s Settings\u202f\u2192\u202fClock menu includes a <em>Swipe to Switch Watch Face</em> option, allowing multiple Siri\u202fModular layouts to be cycled through with a simple wrist gesture.</p>\n\n<h2>Use sleep tracking for better recovery</h2>\n<p>Because many owners charge the watch overnight, Apple recommends keeping the battery above 30\u202f% before enabling sleep tracking. In the Watch app, open the Sleep section, turn on <em>Track Sleep with Apple Watch</em> and enable <em>Charging Reminders</em>. The watch will notify you when it reaches a full charge, then begin recording sleep duration once you put it on. The Sleep app on the watch shows the total hours rested, and separate schedules can be set for weekdays and weekends, each with its own wake\u2011up alarm, helping users maintain consistent rest patterns alongside their activity goals.</p>\n\n<h2>Earn the Ring in the New\u202fYear award</h2>\n<p>Apple\u2019s Ring in the New\u202fYear Challenge begins on January\u202f1. Closing the Move, Exercise and Stand rings for any seven consecutive days in the month unlocks a special badge in the Fitness app and awards five animated stickers for Messages and FaceTime. The Stand ring often proves the hardest; it requires standing and moving for at least one minute in 12 different hours each day. Because the challenge accepts any seven\u2011day stretch, users can start early in the month and finish by January\u202f7, or begin later, starting as late as January\u202f25 still allows completion before the month ends.</p>\n<p><strong>Source:</strong> <a href=\"https://9to5mac.com/2027/01/01/apple-watch-tips-new-years-day-2027/\" rel=\"nofollow noopener\" target=\"_blank\">9to5Mac</a></p>",
-      "style_problems_left": [],
-      "has_source": true,
-      "source_url": "https://9to5mac.com/2027/01/01/apple-watch-tips-new-years-day-2027/",
-      "source_title": "My Apple Watch tips for New Year\u2019s Day, from setup to closing your rings",
-      "official_source_url": "https://9to5mac.com/2027/01/01/apple-watch-tips-new-years-day-2027/",
-      "official_source_label": "9to5Mac",
-      "reference_text": "Apple Watch (from $199, reg. $249) can be a great motivator if getting more active is one of your New Year\u2019s resolutions for 2027. Whether you\u2019re setting up your first Apple Watch or giving one you already own another shot, here are some of my favorite tips for getting started and making it your own.\nThree settings to check on a new Apple Watch\nTo pair your Apple Watch, press and hold the side button until the Apple logo appears, then bring your unlocked iPhone near it and follow the setup instructions.\nOpen the Watch app on your iPhone and tap My Watch. Here are three settings I\u2019d check even if you\u2019ve had your Apple Watch for a while.\n- Passcode \u2192 Turn on Unlock with iPhone. The first time you unlock your iPhone after putting on your Apple Watch, your watch unlocks too.\n- Apps \u2192 Health \u2192 Health Details \u2192 Make sure your height and weight are up to date. Apple Watch uses this information to estimate how many calories you burn.\n- Notifications \u2192 Scroll down to Mirror iPhone Alerts From. I like to limit notifications on Apple Watch to the ones I\u2019d want to see right away. You can turn off alerts here and still receive them on your iPhone.\nHow to pick a Move goal\nThe red Move ring on Apple Watch shows how many active calories you burn throughout the day. Going for a run counts, of course, but so does walking around the grocery store.\nIf you\u2019re setting up Activity for the first time today, I\u2019d pick a Move goal you think you can reach, then revisit it after a few days of wearing your watch.\nIf you got an Apple Watch for Christmas, you may already have a week\u2019s worth of activity to look back on. Open the Fitness app on your iPhone, tap your Activity rings, then tap the calendar button to pick a day.\nI\u2019d look for a fairly typical day when you also made time for a workout you enjoyed. The number of active calories you burned that day is a good starting point for your Move goal.\nYou can also set different goals for different days of the week. For example, if you have more time to go for a walk on weekends, you could set a higher Move goal for Saturday and Sunday.\nOpen Activity on Apple Watch, turn the Digital Crown to the Move ring, then tap the plus/minus button. Choose Change Daily Goal to adjust your goal. To customize it by day, tap the button in the top right corner, then tap Schedule. Make your changes and tap Set Schedule.\nTake your Apple Watch for a walk\nA walk outside on New Year\u2019s Day can help Apple Watch learn your stride. That comes in handy for estimating distance and pace the next time you walk on a treadmill.\nFind a flat, open area with good GPS reception. Open the Workout app on Apple Watch, scroll to Outdoor Walk, then tap the play button. Walk at your usual pace for about 20 minutes. You can split that up into two 10-minute walks if you prefer.\nYou may notice that a 20-minute walk adds fewer than 20 minutes to your green Exercise ring. Apple counts each full minute of activity that\u2019s at least as intense as a brisk walk for you. Walking at a slower pace still counts toward your Move goal.\nThree of my favorite Apple Watch faces\nBefore I head out for a walk, I like being able to check the temperature and see how close I am to closing my rings just by glancing at the time.\nThat\u2019s why I like the stripped-down version of Modular Ultra pictured at the top of this post. On Apple Watch Ultra, I use the large clock with seconds and just two complications. My Activity rings are in the top right corner, and the current temperature with the high and low is in the bottom left. I leave the other four spots blank.\nYou don\u2019t need an Ultra for my other pick. Siri Modular is available on any Apple Watch running watchOS 27.\nIn the Watch app on iPhone, tap Face Gallery and look for Siri Modular. I\u2019d try the middle layout pictured above. The smaller clock leaves room for the top widget in your Smart Stack. As that widget changes throughout the day, you still have three spots along the bottom for things like the temperature and a shortcut to Workout.\nOne thing I like about Siri Modular is that you can add it more than once and try a different layout with each one. To switch between them, go to Settings \u2192 Clock on Apple Watch and turn on Swipe to Switch Watch Face.\nTrack your sleep with Apple Watch\nIf you usually charge your Apple Watch overnight, try charging it while you get ready for bed, then wear it to sleep. Apple recommends at least a 30% charge for sleep tracking.\nIn the Watch app on iPhone, open Sleep and turn on Track Sleep with Apple Watch and Charging Reminders. You\u2019ll get a notification when your watch is fully charged.\nIn the morning, open the Sleep app on Apple Watch to see how long you slept. You can also set up separate sleep schedules for weekdays and weekends, each with its own wake-up alarm.\nHow to earn Apple\u2019s Ring in the New Year award\nApple\u2019s Ring in the New Year Challenge starts today. Close your Move, Exercise, and Stand rings for seven days in a row in January and you\u2019ll earn a special award in the Fitness app and five animated stickers for Messages and FaceTime.\nIf you\u2019re setting up your Apple Watch this afternoon, the blue Stand ring may be the trickiest one to close today. A 12-hour Stand goal, for example, means getting up and moving around for at least a minute in 12 different hours.\nThe good news is that any seven consecutive days in January count. Start today and you can earn the award on Thursday, January 7. You can start as late as January 25 and still finish by the end of the month.\nDo more with your Apple Watch",
-      "format_used": "news report",
-      "source_word_count": 1040,
-      "summary_label": "",
-      "editorial_review_required": true
-    },
-    "reasons": [
-      "unsupported claims: ['Apple\u2019s latest watch... arrives with... watchOS 27', 'A guide from 9to5Mac shows how a few configuration steps and daily habits can turn the device into a practical companion', 'watchOS 27 also lets you set different goals for each weekday']"
-    ],
-    "attempts": 0,
-    "saved_at": "2027-01-02T01:21:07.228554+00:00"
-  },
-  {
-    "plan": {
       "chosen_index": 4,
       "topic": "Streaming Guide for the First Week of January 2027: New Releases on Netflix, Prime Video, and Hulu",
       "category": "Latest Tech",
@@ -161,5 +107,59 @@
     ],
     "attempts": 0,
     "saved_at": "2027-01-02T06:17:59.274847+00:00"
+  },
+  {
+    "plan": {
+      "chosen_index": 1,
+      "topic": "How to Stream Oklahoma vs. Wisconsin Bowl Game Online for Free Without Cable",
+      "category": "Latest Tech",
+      "platform": "tech",
+      "discover_angle": "College football fans looking to cut the cord can catch the Oklahoma vs. Wisconsin bowl showdown today using verified live TV streaming services and free trial platforms.",
+      "primary_keyword": "watch Oklahoma vs Wisconsin online free",
+      "secondary_keywords": [
+        "Oklahoma vs Wisconsin live stream",
+        "stream college bowl games without cable",
+        "Oklahoma Wisconsin free live stream",
+        "college football live stream free trial"
+      ],
+      "labels": [
+        "Latest Tech",
+        "Streaming Services",
+        "Cord Cutting"
+      ],
+      "key_facts": [
+        "The Oklahoma Sooners and Wisconsin Badgers face off in a major postseason college football bowl matchup.",
+        "Cord-cutters can legally watch the game live for free using promotional trials from platforms such as Fubo, DirecTV Stream, and YouTube TV.",
+        "The live broadcast is distributed across major sports networks, allowing viewers to access the stream via official network apps and web portals with qualifying digital TV credentials."
+      ],
+      "source_title": "How to watch Oklahoma vs. Wisconsin online for free",
+      "source_url": "https://mashable.com/entertainment/oklahoma-wisconsin-college-football-2027-live-stream-for-free",
+      "fingerprint": "5224c06598444dac",
+      "category_fallback": true,
+      "max_source_age_hours": 12.0
+    },
+    "article": {
+      "title": "How to Watch Oklahoma vs. Wisconsin Online Free Without Cable",
+      "search_description": "Stream the Oklahoma Sooners against the Wisconsin Badgers in the Citrus Bowl today. Here is how to watch Oklahoma vs Wisconsin online free without cable.",
+      "image_prompt": "A modern living room media setup showcasing a wide television screen broadcasting the Citrus Bowl college football game from Camping World Stadium. A glowing official ABC network logo is crisply displayed in the corner of the broadcast interface. The surrounding room features subtle ambient lighting, clean wooden surfaces, and an unbranded tablet showing a live sports streaming menu in soft focus.",
+      "image_alt": "Television showing the ABC live college football broadcast of the Citrus Bowl matchup.",
+      "html_body": "<p>College football fans can watch the Citrus Bowl between the No. 14 Oklahoma Sooners and the No. 25 Wisconsin Badgers on Jan. 2 at 12 p.m. ET by accessing the ABC feed through multiple live television streaming platforms.</p>\n<div class=\"skt-quick-takeaway\n<p><strong>Source:</strong> <a href=\"https://mashable.com/entertainment/oklahoma-wisconsin-college-football-2027-live-stream-for-free\" rel=\"nofollow noopener\" target=\"_blank\">Mashable</a></p>",
+      "style_problems_left": [],
+      "has_source": true,
+      "source_url": "https://mashable.com/entertainment/oklahoma-wisconsin-college-football-2027-live-stream-for-free",
+      "source_title": "How to watch Oklahoma vs. Wisconsin online for free",
+      "official_source_url": "https://mashable.com/entertainment/oklahoma-wisconsin-college-football-2027-live-stream-for-free",
+      "official_source_label": "Mashable",
+      "reference_text": "The College Football bowl games are always exciting \u2014 all fans love the postseason. One game worth kicking off 2027 with is the Citrus Bowl, which sees the Oklahoma Sooners face the Wisconsin Badgers.\nBoth teams were 8-4 in the regular season and finished fifth in their respective divisions. Oklahoma placed significantly higher in the national rankings \u2014 No. 14 vs. Wisconsin at No. 25 \u2014 and are the current favorites thanks to an improved offense.\nIf you want to watch Oklahoma vs. Wisconsin for free from anywhere in the world, here's all the information you need.\nYou May Also Like\nWhen is Oklahoma vs. Wisconsin?\nOklahoma vs. Wisconsin starts at 12 p.m. ET on Jan. 2. This game takes place at Camping World Stadium in Orlando, Florida.\nOklahoma vs. Wisconsin is broadcast on ABC.\nHow to watch college football in 2026\nFans can live stream college football on a wide range of recommended services, some of which include free trials so you can follow the action without actually spending anything.\nESPN Unlimited (no free trial)\nChannels: ESPN, ESPN2, ESPNU, ESPNEWS, ESPN Deportes, SEC Network, ACC Network, ESPN on ABC, ESPN+, ESPN3, SECN+, and ACCNX\nESPN Unlimited provides access to everything that ESPN has to offer. For college football, you get live access to games on ESPN, ESPN2, ESPNU, ESPN+, SEC Network, SECN+, ACC Network, and ABC. The Unlimited plan will set you back $31.99 per month, but for an extra $4 per month you can secure a plan that also includes Disney+ and Hulu.\nFox One (free trial)\nChannels: Fox, FS1, FS2, Big Ten Network\nFox One provides access to live broadcasts on Fox, Fox Sports, FS1, FS2, and Big Ten Network. It costs $19.99 per month, but you can save $38.89 by opting for the annual plan at $199.99. You can also start with a three-day free trial, so you've got the chance to watch select games without spending anything.\nFuboTV (free trial)\nChannels: ABC, ACC Network, Big Ten Network, CBS, CBS Sports Network, ESPN, ESPN 2, ESPNews, Fox, FS1, FS2, Marquee Sports Network, Monumental Sports, NBC, NBCSN, Pac-12 Network, SEC Network, and The CW\nFuboTV offers more than 250 live TV channels and lets you watch on 10 screens at once, if that's your thing. You can try FuboTV with a five-day free trial period.\nFubo takes sports seriously, and that's something we appreciate. With the Pro subscription, you get access to most college football broadcasts. But hardcore fans may want to consider upgrading to the Elite plan, which unlocks access to ESPNU, SEC Network, Pac-12 Network, and ACC Network. Either way, we suggest you test the waters with a trial before you make any commitment.\nHulu + Live TV (free trial)\nChannels: ABC, ACC Network, Big Ten Network, CBS, ESPN, ESPN 2, ESPNews, ESPN U, Fox, FS1, FS2, NBC, and The CW\nHulu + Live TV is not exactly cheap, but it does offer good bang for your buck. You need to cough up $99.99 per month (after a three-day trial), but you get access to over 95 live TV channels, plus Hulu, Disney+, and ESPN+ (all with ads). Plus, the first month will only cost $49.99.\nThe included ESPN+ access provides bonus coverage of even more college football games, on top of live TV networks like ABC, FOX, ESPN, The CW, ACC Network, and more. Now that's value.\nSling (no free trial)\nChannels: ABC, ACC Network, Big Ten Network, ESPN, ESPN 2, ESPN 3, ESPNews, ESPN U, Fox, FS1, FS2, NBC, Pac-12 Network, SEC Network\nSling is a comprehensive sports streaming service that offers a wide range of benefits, but you do need to be careful when selecting a plan. The Orange and Blue package gives you access to FOX, NBC, ABC, ESPN, plus ACC Network, SEC Network, Big Ten Network, and more. We recommend checking your local market to ensure you get access to the channels you actually need.\nYouTube TV (free trial)\nChannels: ABC, ACC Network, Big Ten Network, CBS, CBS Sports Network, ESPN, ESPN 2, ESPNews, Fox, FS1, FS2, NBC, NBCSN, SEC Network, and The CW\nYouTube TV provides access to over 100 live channels. Newsflash: that's a lot. This huge list includes most of the channels you actually need to watch live college football, including NBC, CBS, ABC, FOX, and ESPN, plus networks like FS1 and SEC Network. YouTube TV also offers that all-important free trial so you can watch select games without spending anything.\nHow to watch Oklahoma vs. Wisconsin from anywhere in the world\nIf you're abroad for this fixture, you might need to use a VPN to unblock your favorite streaming service. These tools can hide your real IP address (digital location) and connect you to a secure server in the U.S., meaning you can unblock live streams of college football from anywhere in the world.\nLive stream Oklahoma vs. Wisconsin from anywhere in the world by following these simple steps:\n- Subscribe to a streaming-friendly VPN (like ExpressVPN)\n- Download the app to your device of choice (the best VPNs have apps for Windows, Mac, iOS, Android, Linux, and more)\n- Open up the app and connect to a server in the U.S.\n- Sign in to your favorite streaming service\n- Watch Oklahoma vs. Wisconsin from anywhere in the world\nExpressVPN is the best choice for bypassing geo-restrictions to stream live sport, for a number of reasons:\n- Servers in 105 countries, including the U.S.\n- Easy-to-use app available on all major devices, including iPhone, Android, Windows, Mac, and more\n- Strict no-logging policy so your data is secure\n- Fast connection speeds free from throttling\n- Up to 10 simultaneous connections\n- 30-day money-back guarantee\nA two-year subscription to ExpressVPN is on sale for $68.40 and includes an extra four months for free \u2014 81% off for a limited time. This plan includes a year of free unlimited cloud backup and usually offers a generous 30-day money-back guarantee. Alternatively, you can get a one-month plan for just $12.99.\nMatt Ford is a freelance contributor to Mashable.",
+      "format_used": "deep news report",
+      "source_word_count": 1011,
+      "summary_label": "Quick takeaway",
+      "editorial_review_required": true
+    },
+    "reasons": [
+      "article too short"
+    ],
+    "attempts": 0,
+    "saved_at": "2027-01-02T08:23:12.669431+00:00"
   }
 ]
